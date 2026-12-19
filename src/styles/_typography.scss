@@ -1,0 +1,188 @@
+/* @devstroop/ui — Typography */
+
+@layer ui.base {
+  .ui-text {
+    margin: 0;
+    font-family: var(--ui-font);
+    color: var(--ui-ink-primary);
+
+    &--display1 {
+      font-size: 2.75rem;
+      font-weight: var(--ui-weight-bold);
+      line-height: 1.1;
+      letter-spacing: var(--ui-tracking-tighter);
+      color: var(--ui-ink-heading);
+    }
+
+    &--display2 {
+      font-size: 2.25rem;
+      font-weight: var(--ui-weight-bold);
+      line-height: 1.15;
+      letter-spacing: var(--ui-tracking-tighter);
+      color: var(--ui-ink-heading);
+    }
+
+    &--h1 {
+      font-size: var(--ui-text-3xl);
+      font-weight: var(--ui-weight-bold);
+      line-height: var(--ui-leading-tight);
+      letter-spacing: var(--ui-tracking-tighter);
+      color: var(--ui-ink-heading);
+    }
+
+    &--h2 {
+      font-size: var(--ui-text-2xl);
+      font-weight: var(--ui-weight-bold);
+      line-height: var(--ui-leading-tight);
+      letter-spacing: var(--ui-tracking-tighter);
+      color: var(--ui-ink-heading);
+    }
+
+    &--h3 {
+      font-size: var(--ui-text-xl);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--h4 {
+      font-size: var(--ui-text-lg);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--h5 {
+      font-size: var(--ui-text-md);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--h6 {
+      font-size: var(--ui-text-base);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--subtitle1 {
+      font-size: var(--ui-text-lg);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--subtitle2 {
+      font-size: var(--ui-text-md);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--body1 {
+      font-size: var(--ui-text-md);
+      font-weight: var(--ui-weight-normal);
+      line-height: var(--ui-leading-normal);
+      letter-spacing: var(--ui-tracking-normal);
+    }
+
+    &--body2 {
+      font-size: var(--ui-text-base);
+      font-weight: var(--ui-weight-normal);
+      line-height: var(--ui-leading-normal);
+      letter-spacing: var(--ui-tracking-normal);
+    }
+
+    &--button {
+      font-size: var(--ui-text-md);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-tight);
+      letter-spacing: var(--ui-tracking-tight);
+    }
+
+    &--caption {
+      font-size: var(--ui-text-sm);
+      font-weight: var(--ui-weight-normal);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-wide);
+    }
+
+    &--overline {
+      font-size: var(--ui-text-xs);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-tight);
+      letter-spacing: var(--ui-tracking-wider);
+      text-transform: uppercase;
+      color: var(--ui-ink-secondary);
+    }
+
+    &--relaxed {
+      line-height: var(--ui-leading-relaxed);
+    }
+
+    &--align-start {
+      text-align: start;
+    }
+
+    &--align-center {
+      text-align: center;
+    }
+
+    &--align-end {
+      text-align: end;
+    }
+
+    &--align-justify {
+      text-align: justify;
+    }
+
+    &--muted {
+      color: var(--ui-ink-muted);
+    }
+
+    &--mono {
+      font-family: var(--ui-mono);
+    }
+
+    &--truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &--nowrap {
+      white-space: nowrap;
+    }
+
+    &__anchor {
+      margin-inline-start: var(--ui-space-2);
+      color: var(--ui-ink-muted);
+      text-decoration: none;
+      opacity: 0;
+      transition:
+        opacity var(--ui-duration-fast) var(--ui-ease),
+        color var(--ui-duration-fast) var(--ui-ease);
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+        color: var(--ui-brand);
+      }
+    }
+
+    &:hover > &__anchor {
+      opacity: 1;
+    }
+  }
+
+  .ui-stack > .ui-text {
+    margin-block: 0;
+  }
+}
