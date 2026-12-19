@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Build, Lint & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build CSS
+        run: |
+          if [ -f src/styles/base.scss ]; then
+            pnpm build:css
+          else
+            echo "Skipping build:css (src/styles/base.scss not yet present)"
+          fi
+
+      - name: Audit design tokens
+        run: |
+          if [ -f scripts/audit-tokens.mjs ]; then
+            pnpm lint:tokens
+          else
+            echo "Skipping lint:tokens (scripts/audit-tokens.mjs not yet present)"
+          fi
+
+      - name: Build library
+        run: |
+          if [ -f tsconfig.build.json ]; then
+            pnpm build:js
+          else
+            echo "Skipping build:js (tsconfig.build.json not yet present)"
+          fi
+
+      - name: Build preview
+        run: |
+          if [ -f preview/vite.config.ts ]; then
+            pnpm build:preview
+          else
+            echo "Skipping build:preview (preview/vite.config.ts not yet present)"
+          fi
+
+      - name: Run tests with coverage
+        id: test
+        run: |
+          HAS_TEST_COV=$(node -e "const p = require('./package.json'); console.log(Boolean(p.scripts && p.scripts['test:coverage']))")
+          HAS_TEST=$(node -e "const p = require('./package.json'); console.log(Boolean(p.scripts && p.scripts['test']))")
+
+          if [ "$HAS_TEST_COV" = "true" ]; then
+            pnpm run test:coverage
+          elif [ "$HAS_TEST" = "true" ]; then
+            pnpm test
+          else
+            echo "Skipping tests (no test script configured yet)"
+          fi
+
+          if [ -f coverage/lcov.info ] || [ -f coverage/cobertura-coverage.xml ] || [ -f coverage/clover.xml ]; then
+            echo "has_coverage=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_coverage=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload coverage to Codecov
+        if: steps.test.outputs.has_coverage == 'true'
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
