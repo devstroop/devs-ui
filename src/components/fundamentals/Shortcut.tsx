@@ -123,12 +123,15 @@ export function useShortcut(
       if (e.key.toLowerCase() !== mainKey) return;
 
       if (preventDefault) e.preventDefault();
-      if (stopPropagation) e.stopPropagation();
+      if (stopPropagation) {
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
       onTriggerRef.current?.(e);
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, stopPropagation);
+    return () => window.removeEventListener("keydown", handleKeyDown, stopPropagation);
   }, [serialized, hasTrigger, enabled, ignoreInputs, preventDefault, stopPropagation, allowRepeat, applePlatform]);
 }
 
