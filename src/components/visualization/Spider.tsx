@@ -48,7 +48,7 @@ export function Spider({
     if (maxValue !== undefined && maxValue > 0) return maxValue;
     let hi = 1;
     for (const s of series) {
-      for (const v of s.values) {
+      for (const v of s.values.slice(0, count)) {
         if (Number.isFinite(v) && v > hi) hi = v;
       }
     }
