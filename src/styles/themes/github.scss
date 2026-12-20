@@ -213,8 +213,8 @@
     --ui-scrollbar-thumb-hover: rgba(125, 133, 144, 0.5);
   }
 
-  /* Primer subtle surface default button */
-  .ui-btn {
+  /* Primer subtle surface default button (unvarianted only) */
+  .ui-btn:not(.ui-btn--primary):not(.ui-btn--danger):not(.ui-btn--outlined):not(.ui-btn--flat):not(.ui-btn--active) {
     background: var(--ui-surface-subtle);
 
     &:hover:not(:disabled) {
