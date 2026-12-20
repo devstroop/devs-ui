@@ -1,0 +1,39 @@
+import type { HTMLAttributes } from "react";
+
+export type SkeletonVariant = "text" | "circular" | "rectangular";
+export type SkeletonAnimation = "wave" | "pulse" | "none";
+
+export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
+  variant?: SkeletonVariant;
+  animation?: SkeletonAnimation;
+  width?: number | string;
+  height?: number | string;
+}
+
+export function Skeleton({
+  variant = "text",
+  animation = "pulse",
+  width,
+  height,
+  className = "",
+  style,
+  ...rest
+}: SkeletonProps) {
+  const mergedStyle =
+    width !== undefined || height !== undefined || style
+      ? {
+          ...(width !== undefined ? { width } : {}),
+          ...(height !== undefined ? { height } : {}),
+          ...style,
+        }
+      : undefined;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`ui-skeleton ui-skeleton--${variant} ui-skeleton--${animation} ${className}`.trim()}
+      style={mergedStyle}
+      {...rest}
+    />
+  );
+}
