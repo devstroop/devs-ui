@@ -10,9 +10,14 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   icon?: ReactNode;
   colorFromName?: string;
   status?: AvatarStatus;
+  onlineText?: string;
+  awayText?: string;
+  busyText?: string;
+  offlineText?: string;
   badge?: ReactNode;
   size?: AvatarSize;
   shape?: "circle" | "square";
+  onImageError?: () => void;
   children?: ReactNode;
 }
 
@@ -31,9 +36,14 @@ export function Avatar({
   icon,
   colorFromName,
   status,
+  onlineText = "Online",
+  awayText = "Away",
+  busyText = "Busy",
+  offlineText = "Offline",
   badge,
   size = "md",
   shape = "circle",
+  onImageError,
   className = "",
   style,
   children,
@@ -52,6 +62,13 @@ export function Avatar({
     .filter(Boolean)
     .join(" ");
 
+  const statusLabels: Record<AvatarStatus, string> = {
+    online: onlineText,
+    away: awayText,
+    busy: busyText,
+    offline: offlineText,
+  };
+
   const content =
     src && !imgError ? (
       <img
@@ -59,7 +76,10 @@ export function Avatar({
         src={src}
         alt={alt}
         className="ui-avatar__img"
-        onError={() => setFailedSrc(src)}
+        onError={() => {
+          setFailedSrc(src);
+          onImageError?.();
+        }}
       />
     ) : (
       children ?? icon ?? initials?.slice(0, 2).toUpperCase()
@@ -79,7 +99,8 @@ export function Avatar({
       {status ? (
         <span
           className={`ui-avatar__status ui-avatar__status--${status}`}
-          aria-label={status}
+          aria-label={statusLabels[status] ?? status}
+          title={statusLabels[status] ?? status}
         />
       ) : null}
       {badge ? <span className="ui-avatar__badge">{badge}</span> : null}
@@ -90,12 +111,14 @@ export function Avatar({
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   max?: number;
   size?: AvatarSize;
+  surplusRender?: (surplus: number) => ReactNode;
   children: ReactNode;
 }
 
 export function AvatarGroup({
   max,
   size = "md",
+  surplusRender,
   className = "",
   style,
   children,
@@ -113,11 +136,15 @@ export function AvatarGroup({
       {...rest}
     >
       {visible}
-      {overflow > 0 ? (
-        <div className={`ui-avatar ui-avatar--${size} ui-avatar-group__overflow`}>
-          +{overflow}
-        </div>
-      ) : null}
+      {overflow > 0
+        ? surplusRender
+          ? surplusRender(overflow)
+          : (
+            <div className={`ui-avatar ui-avatar--${size} ui-avatar-group__overflow`}>
+              +{overflow}
+            </div>
+          )
+        : null}
     </div>
   );
 }
