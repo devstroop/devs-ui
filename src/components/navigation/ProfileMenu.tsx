@@ -166,8 +166,8 @@ export function ProfileMenu({
           role="menuitem"
           disabled={item.disabled}
           onKeyDown={(e) => handleItemKeyDown(e, idx)}
-          className={`ui-split__item ui-profile-menu__item ${
-            item.danger ? "ui-split__item--danger" : ""
+          className={`ui-profile-menu__item ${
+            item.danger ? "ui-profile-menu__item--danger" : ""
           }`.trim()}
           onClick={() => {
             setOpen(false);

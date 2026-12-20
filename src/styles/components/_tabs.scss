@@ -89,8 +89,10 @@
       border: 0;
       background: transparent;
       color: var(--ui-ink-muted);
-      padding: 4px;
+      padding: 6px;
       margin-inline-end: 4px;
+      min-width: 28px;
+      min-height: 28px;
       border-radius: var(--ui-radius-sm);
       cursor: pointer;
       display: inline-flex;

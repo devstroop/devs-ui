@@ -166,8 +166,8 @@ export function ContextMenu({
                       closeMenu(true);
                       item.onClick?.();
                     }}
-                    className={`ui-split__item ui-context-menu__item ${
-                      item.danger ? "ui-split__item--danger" : ""
+                    className={`ui-context-menu__item ${
+                      item.danger ? "ui-context-menu__item--danger" : ""
                     }`.trim()}
                   >
                     <span className="ui-context-menu__label">

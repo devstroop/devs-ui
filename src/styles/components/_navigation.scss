@@ -348,6 +348,20 @@
       align-items: center;
       gap: var(--ui-space-2);
       width: 100%;
+      padding: 6px 10px;
+      min-height: 28px;
+      border-radius: var(--ui-radius-sm);
+      transition: var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+      }
+
+      @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-sm));
+
+      &--danger {
+        color: var(--ui-err-text);
+      }
     }
   }
 
@@ -377,9 +391,20 @@
       justify-content: space-between;
       gap: var(--ui-space-3);
       width: 100%;
+      padding: 6px 10px;
+      min-height: 28px;
+      border-radius: var(--ui-radius-sm);
       transition: var(--ui-transition-colors);
 
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+      }
+
       @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-sm));
+
+      &--danger {
+        color: var(--ui-err-text);
+      }
     }
 
     &__label {

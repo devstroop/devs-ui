@@ -111,7 +111,7 @@ export function Toc({
               const targetEl = document.getElementById(item.id);
               if (targetEl) {
                 e.preventDefault();
-                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                targetEl.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
                 if (!isControlled) setInternalActiveId(item.id);
               }
             }}
