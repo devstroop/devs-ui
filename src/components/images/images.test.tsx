@@ -12,7 +12,7 @@ describe("Avatar & AvatarGroup", () => {
     expect(screen.getByText("AK")).toBeInTheDocument();
     expect(container.querySelector(".ui-avatar--square")).toBeInTheDocument();
     expect(container.querySelector(".ui-avatar--lg")).toBeInTheDocument();
-    expect(screen.getByLabelText("online")).toBeInTheDocument();
+    expect(screen.getByLabelText("Online")).toBeInTheDocument();
     expect(screen.getByText("3")).toBeInTheDocument();
   });
 
