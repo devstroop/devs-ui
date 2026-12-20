@@ -47,7 +47,8 @@ export function AiPrompt({
         }
       }
       if (models.length > 0 && !models.includes(prev)) {
-        return defaultModel ?? models[0] ?? "";
+        if (defaultModel && models.includes(defaultModel)) return defaultModel;
+        return models[0] ?? "";
       }
       return prev;
     });
