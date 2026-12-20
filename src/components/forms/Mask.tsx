@@ -47,8 +47,12 @@ export function Mask({
   const handleChange = (raw: string) => {
     let next = applyMask(raw, mask);
     if (raw.length < value.length && next === value) {
+      let diffIdx = 0;
+      while (diffIdx < raw.length && raw[diffIdx] === value[diffIdx]) diffIdx += 1;
+      const charIdx = raw.slice(0, diffIdx).replace(/[^a-zA-Z0-9]/g, "").length;
       const stripped = raw.replace(/[^a-zA-Z0-9]/g, "");
-      next = applyMask(stripped.slice(0, -1), mask);
+      const removeIdx = charIdx > 0 ? charIdx - 1 : 0;
+      next = applyMask(stripped.slice(0, removeIdx) + stripped.slice(removeIdx + 1), mask);
     }
     onChange?.(next);
   };
