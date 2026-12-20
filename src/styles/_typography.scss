@@ -7,17 +7,17 @@
     color: var(--ui-ink-primary);
 
     &--display1 {
-      font-size: 2.75rem;
+      font-size: var(--ui-text-display-1);
       font-weight: var(--ui-weight-bold);
-      line-height: 1.1;
+      line-height: var(--ui-leading-display-1);
       letter-spacing: var(--ui-tracking-tighter);
       color: var(--ui-ink-heading);
     }
 
     &--display2 {
-      font-size: 2.25rem;
+      font-size: var(--ui-text-display-2);
       font-weight: var(--ui-weight-bold);
-      line-height: 1.15;
+      line-height: var(--ui-leading-display-2);
       letter-spacing: var(--ui-tracking-tighter);
       color: var(--ui-ink-heading);
     }
