@@ -51,7 +51,11 @@ jobs:
         run: pnpm build:preview
 
       - name: Verify package contents
-        run: pnpm pack --dry-run
+        shell: bash
+        run: |
+          TARBALL="$(pnpm pack --pack-destination "$RUNNER_TEMP" --json | node -e 'const path = require("path"); const raw = JSON.parse(require("fs").readFileSync(0, "utf8")); const entry = Array.isArray(raw) ? raw[0] : raw; if (typeof entry?.filename !== "string" || !entry.filename) { console.error("Invalid pnpm pack --json output"); process.exit(1); } console.log(path.resolve(process.env.RUNNER_TEMP, entry.filename));')"
+          test -f "$TARBALL"
+          tar -tzf "$TARBALL" | head -n 40
 
       - name: Run tests with coverage
         run: pnpm test:coverage

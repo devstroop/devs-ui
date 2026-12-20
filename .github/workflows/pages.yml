@@ -35,7 +35,7 @@ jobs:
 
       - name: Build preview catalog & embedded Diátaxis docs
         env:
-          PREVIEW_BASE_PATH: /ui/
+          PREVIEW_BASE_PATH: /devs-ui/
         run: |
           pnpm build:preview
           cp preview/dist/index.html preview/dist/404.html
