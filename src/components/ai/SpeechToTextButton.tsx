@@ -80,6 +80,19 @@ export function SpeechToTextButton({
     }
   }, [lang, continuous]);
 
+  // Stop recognition if the button becomes disabled while listening.
+  useEffect(() => {
+    if (disabled && listening) {
+      try {
+        recRef.current?.stop();
+      } catch {
+        // ignore
+      }
+      recRef.current = null;
+      setListening(false);
+    }
+  }, [disabled, listening]);
+
   useEffect(() => {
     setSupported(Boolean(getSpeechCtor()));
   }, []);
