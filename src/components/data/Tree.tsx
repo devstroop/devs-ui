@@ -29,6 +29,7 @@ function TreeBranch({
   node,
   depth,
   selectedId,
+  tabStopId,
   expanded,
   loadingIds,
   checkable,
@@ -42,6 +43,7 @@ function TreeBranch({
   node: TreeNode;
   depth: number;
   selectedId?: string;
+  tabStopId?: string;
   expanded: Set<string>;
   loadingIds: Set<string>;
   checkable: boolean;
@@ -100,13 +102,15 @@ function TreeBranch({
             onClick={() => onToggleCheck(node)}
             className={`ui-tree__checkbox ${isChecked ? "ui-tree__checkbox--checked" : ""}`.trim()}
           >
-            {isChecked ? <Check size={10} /> : null}
+            <span className="ui-tree__checkbox-box" aria-hidden="true">
+              {isChecked ? <Check size={10} /> : null}
+            </span>
           </button>
         ) : null}
         <button
           type="button"
           disabled={node.disabled}
-          tabIndex={selectedId === node.id ? 0 : -1}
+          tabIndex={!node.disabled && node.id === tabStopId ? 0 : -1}
           onClick={() => onSelect?.(node)}
           onKeyDown={(e) => onNavigate(e, node, hasChildren, isOpen)}
           className="ui-tree__label"
@@ -123,6 +127,7 @@ function TreeBranch({
               node={child}
               depth={depth + 1}
               selectedId={selectedId}
+              tabStopId={tabStopId}
               expanded={expanded}
               loadingIds={loadingIds}
               checkable={checkable}
@@ -138,6 +143,30 @@ function TreeBranch({
       ) : null}
     </div>
   );
+}
+
+function resolveTabStopId(
+  nodes: TreeNode[],
+  expanded: Set<string>,
+  selectedId?: string,
+): string | undefined {
+  let firstEnabled: string | undefined;
+  let selectedRendered = false;
+
+  const walk = (list: TreeNode[]) => {
+    for (const node of list) {
+      if (!node.disabled) {
+        if (firstEnabled === undefined) firstEnabled = node.id;
+        if (node.id === selectedId) selectedRendered = true;
+      }
+      if (expanded.has(node.id) && node.children && node.children.length > 0) {
+        walk(node.children);
+      }
+    }
+  };
+
+  walk(nodes);
+  return selectedRendered ? selectedId : firstEnabled;
 }
 
 export function Tree({
@@ -168,6 +197,7 @@ export function Tree({
   expandedRef.current = activeExpandedIds;
   const activeCheckedIds = checkedIds ?? internalChecked;
   const checked = new Set(activeCheckedIds);
+  const tabStopId = resolveTabStopId(nodes, expanded, selectedId);
 
   const setExpandedIds = (next: string[]) => {
     if (expandedIds === undefined) setInternalExpanded(next);
@@ -251,6 +281,7 @@ export function Tree({
           node={node}
           depth={0}
           selectedId={selectedId}
+          tabStopId={tabStopId}
           expanded={expanded}
           loadingIds={loadingIds}
           checkable={checkable}
