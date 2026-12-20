@@ -66,21 +66,24 @@ export async function fetchJson<T>(
 /**
  * Builds a `ws://` or `wss://` URL matching `window.location`.
  *
- * Security note: browsers' native `WebSocket` API cannot send custom
- * `Authorization` headers, so `token` is appended as a query parameter when
- * provided. Prefer `Sec-WebSocket-Protocol` or first-message authentication
- * when your server supports it, since query strings can appear in proxy or
- * server access logs.
+ * Credentials are intentionally excluded from the URL query string to avoid
+ * leaking tokens into proxy or server logs; pass `wsAuthProtocols(token)` as
+ * the WebSocket subprotocol argument or authenticate in the first message.
  */
-export function wsUrlForPath(path: string, token?: string): string {
+export function wsUrlForPath(path: string): string {
   if (typeof window === "undefined") {
     throw new Error("wsUrlForPath requires a browser environment with window.location");
   }
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
   const url = new URL(path, `${proto}//${window.location.host}`);
   url.protocol = proto;
-  if (token) {
-    url.searchParams.set("token", token);
-  }
   return url.toString();
+}
+
+/**
+ * Builds a `Sec-WebSocket-Protocol` list carrying an optional bearer token
+ * subprotocol (`bearer.<token>`) alongside any application protocols.
+ */
+export function wsAuthProtocols(token?: string, protocols: string[] = []): string[] {
+  return token ? [...protocols, `bearer.${token}`] : [...protocols];
 }
