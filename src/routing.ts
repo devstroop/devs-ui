@@ -56,8 +56,16 @@ export function usePathnameRoute<T extends string>(
 
   const navigate = useCallback(
     (next: T) => {
+      if (typeof window === "undefined") {
+        return;
+      }
       const targetPath = pathFor(next);
-      if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
+      const target = new URL(targetPath, window.location.origin);
+      const sameRoute =
+        normalizePath(window.location.pathname) === normalizePath(target.pathname) &&
+        window.location.search === target.search &&
+        window.location.hash === target.hash;
+      if (!sameRoute) {
         window.history.pushState(null, "", targetPath);
         navListeners.forEach((listener) => listener());
       }
