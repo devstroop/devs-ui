@@ -114,7 +114,7 @@ export function App() {
 
 ## 3. Run the local preview catalog
 
-To explore all 125 components interactively in this repository:
+To explore all 128 components interactively in this repository:
 
 ```bash
 pnpm install

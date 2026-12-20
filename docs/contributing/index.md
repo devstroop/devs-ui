@@ -8,10 +8,10 @@ This guide covers the component contract, styling conventions, and verification 
 | :--- | :--- |
 | `src/styles/_tokens-default.scss` | Single source of truth for all 183 `--ui-*` CSS custom properties (Tier 1 semantic + Tier 2 component tokens, light & dark) |
 | `src/styles/_layers.scss` | Fixed CSS cascade layer declaration (`@layer ui.tokens, ui.base, ui.components, ui.theme;`) |
-| `src/styles/mixins/` | Shared Sass mixins (`focus-ring`, `disabled`, `icon-action`, `popover-surface`) |
-| `src/styles/components/_*.scss` | Modular component stylesheets (21 partials, forwarded via `_index.scss` into `base.scss`) |
-| `src/styles/themes/*.scss` | Swappable theme stylesheets (`devstroop`, `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`) in `@layer ui.theme` |
-| `src/components/<category>/` | React 19 TypeScript components (`fundamentals`, `layout`, `navigation`, `forms`, `data`, `feedback`, `validators`, `images`, `visualization`) |
+| `src/styles/mixins/` | Shared Sass mixins (`focus-ring`, `disabled`, `icon-action`, `popover-surface`, `theme`) |
+| `src/styles/components/_*.scss` | Modular component stylesheets (27 partials, forwarded via `_index.scss` into `base.scss`) |
+| `src/styles/themes/*.scss` | Swappable theme stylesheets (`devstroop`, `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`) plus composable `wcag` AAA overlay in `@layer ui.theme` |
+| `src/components/<category>/` | React 19 TypeScript components (`fundamentals`, `layout`, `navigation`, `forms`, `data`, `feedback`, `validators`, `images`, `visualization`, `ai`) |
 | `preview/` | Interactive Vite catalog showcasing all components and live theme switching |
 | `scripts/audit-tokens.mjs` | Automated CSS token and inline-style hygiene audit |
 | `docs/` | Diátaxis documentation built with mdBook (`book.toml`) |

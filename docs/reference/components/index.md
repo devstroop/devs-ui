@@ -1,6 +1,6 @@
 # Components Reference
 
-`@devstroop/ui` exports **125** components across 9 categories from `@devstroop/ui` (`src/components/index.ts`). Every component accepts `className` and `style` (plus native `HTMLAttributes` where applicable) and styles itself exclusively with `--ui-*` tokens and `.ui-*` CSS classes.
+`@devstroop/ui` exports **128** components across 10 categories from `@devstroop/ui` (`src/components/index.ts`). Every component accepts `className` and `style` (plus native `HTMLAttributes` where applicable) and styles itself exclusively with `--ui-*` tokens and `.ui-*` CSS classes.
 
 | Category | Page | Highlights |
 | :--- | :--- | :--- |
@@ -13,3 +13,4 @@
 | **Navigation** | [Navigation](navigation.md) | `PanelMenu`, `NavMenu`, `Breadcrumb`, `Tabs`, `Accordion`, `Steps`, `Toc`, `ContextMenu`, `ProfileMenu` |
 | **Feedback** | [Feedback](feedback.md) | `Alert`, `Badge`, `EmptyState`, `Notification`, `Overlay`, `OverlayPanel`, `Popup`, `ProgressBar`, `Tooltip` |
 | **Visualization** | [Visualization](visualization.md) | `Chart`, `Sparkline`, `ArcGauge`, `RadialGauge`, `RangeNavigator`, `Sankey`, `Spider` |
+| **AI** | [AI](ai.md) | `Chat`, `AiPrompt`, `SpeechToTextButton` |

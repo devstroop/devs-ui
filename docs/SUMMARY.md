@@ -32,6 +32,7 @@
   - [Navigation](reference/components/navigation.md)
   - [Feedback](reference/components/feedback.md)
   - [Visualization](reference/components/visualization.md)
+  - [AI](reference/components/ai.md)
 
 # Explanation
 
