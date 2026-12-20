@@ -63,26 +63,35 @@
 }
 
 @layer ui.theme {
-  [data-contrast="high"] {
+  [data-contrast="high"],
+  [data-contrast="high"] [data-ui-theme],
+  [data-ui-theme][data-contrast="high"] {
     @include _wcag-light;
   }
 
   [data-contrast="high"][data-theme="dark"],
-  [data-theme="dark"] [data-contrast="high"] {
+  [data-theme="dark"] [data-contrast="high"],
+  [data-contrast="high"] [data-ui-theme][data-theme="dark"],
+  [data-ui-theme][data-contrast="high"][data-theme="dark"],
+  [data-theme="dark"] [data-contrast="high"] [data-ui-theme],
+  [data-contrast="high"] [data-theme="dark"] [data-ui-theme] {
     @include _wcag-dark;
   }
 
   @media (prefers-contrast: more) {
-    :root:not([data-contrast="normal"]) {
+    :root:not([data-contrast="normal"]),
+    [data-ui-theme]:not([data-contrast="normal"]) {
       @include _wcag-light;
     }
 
-    [data-theme="dark"]:not([data-contrast="normal"]) {
+    [data-theme="dark"]:not([data-contrast="normal"]),
+    [data-ui-theme][data-theme="dark"]:not([data-contrast="normal"]) {
       @include _wcag-dark;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]):not([data-contrast="normal"]) {
+      :root:not([data-theme="light"]):not([data-contrast="normal"]),
+      [data-ui-theme][data-theme="dark"]:not([data-contrast="normal"]) {
         @include _wcag-dark;
       }
     }
