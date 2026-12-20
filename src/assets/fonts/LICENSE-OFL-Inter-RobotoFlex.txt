@@ -1,0 +1,9 @@
+Inter Variable Font (InterVariable.woff2)
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+Roboto Flex Variable Font (RobotoFlex.woff2)
+Copyright 2022 The Roboto Flex Project Authors (https://github.com/googlefonts/roboto-flex)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+Full license text: https://openfontlicense.org/open-font-license-official-text/
