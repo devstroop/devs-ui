@@ -845,20 +845,32 @@
 
     &__dots {
       display: flex;
-      gap: 6px;
+      gap: 2px;
     }
 
     &__dot {
-      width: 8px;
-      height: 8px;
+      appearance: none;
+      width: 24px;
+      height: 24px;
       border-radius: var(--ui-radius-pill);
       border: 0;
       padding: 0;
       cursor: pointer;
-      background: var(--ui-border-hairline);
-      transition: var(--ui-transition-colors);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
 
-      &--active {
+      &::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: var(--ui-radius-pill);
+        background: var(--ui-border-hairline);
+        transition: var(--ui-transition-colors);
+      }
+
+      &--active::before {
         background: var(--ui-brand);
       }
 
