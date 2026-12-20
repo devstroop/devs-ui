@@ -747,6 +747,22 @@
       border-bottom: 1px solid var(--ui-border-hairline);
     }
 
+    &--pager-overlay .ui-carousel__controls {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: var(--ui-z-sticky);
+      border-top: 0;
+      background: var(--ui-surface-card);
+      opacity: 0.92;
+    }
+
+    &--pager-overlay.ui-carousel--pager-top .ui-carousel__controls {
+      top: 0;
+      bottom: auto;
+      border-bottom: 0;
+    }
+
     &__dots {
       display: flex;
       gap: 6px;
