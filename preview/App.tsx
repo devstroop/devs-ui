@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { EmptyLayout } from "./layouts/EmptyLayout";
 import { MainLayout } from "./layouts/MainLayout";
 import { DEFAULT_EXPANDED_KEYS, PREVIEW_MENU, PREVIEW_ROUTES } from "./routes";
@@ -141,7 +141,11 @@ export function App() {
     );
   }, [loc.dark, loc.style, loc.minimal, loc.page]);
 
-  const content = activeRoute.render({ onAction: setLastAction, onNavigate: navigate });
+  const content = (
+    <Suspense fallback={<div style={{ padding: 24 }}>Loading…</div>}>
+      {activeRoute.render({ onAction: setLastAction, onNavigate: navigate })}
+    </Suspense>
+  );
 
   if (loc.minimal) {
     return (
