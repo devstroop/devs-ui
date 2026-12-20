@@ -83,6 +83,7 @@ export * from "./layout/CardGroup.js";
 export * from "./layout/Carousel.js";
 export * from "./layout/Column.js";
 export * from "./layout/Dialog.js";
+export * from "./layout/DialogProvider.js";
 export * from "./layout/Divider.js";
 export * from "./layout/Drawer.js";
 export * from "./layout/DropZone.js";
