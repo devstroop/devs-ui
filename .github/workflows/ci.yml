@@ -55,7 +55,22 @@ jobs:
         run: |
           TARBALL="$(pnpm pack --pack-destination "$RUNNER_TEMP" --json | node -e 'const path = require("path"); const raw = JSON.parse(require("fs").readFileSync(0, "utf8")); const entry = Array.isArray(raw) ? raw[0] : raw; if (typeof entry?.filename !== "string" || !entry.filename) { console.error("Invalid pnpm pack --json output"); process.exit(1); } console.log(path.resolve(process.env.RUNNER_TEMP, entry.filename));')"
           test -f "$TARBALL"
-          tar -tzf "$TARBALL" | head -n 40
+          CONTENTS="$(tar -tzf "$TARBALL")"
+          COUNT="$(printf '%s\n' "$CONTENTS" | wc -l | tr -d ' ')"
+          echo "Packed $TARBALL ($COUNT files)"
+          for required in \
+            "package/dist/index.js" \
+            "package/dist/index.d.ts" \
+            "package/dist/api.js" \
+            "package/dist/base.css" \
+            "package/dist/themes/devstroop.css" \
+            "package/dist/themes/wcag.css"
+          do
+            if ! grep -qx "$required" <<< "$CONTENTS"; then
+              echo "::error::Missing required artifact in tarball: $required"
+              exit 1
+            fi
+          done
 
       - name: Run tests with coverage
         run: pnpm test:coverage
