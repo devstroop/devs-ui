@@ -38,17 +38,6 @@
     border: 1px solid var(--ui-alert-border);
     font-size: var(--ui-text-base);
 
-    button {
-      border-radius: var(--ui-radius-sm);
-      transition: var(--ui-transition-colors);
-
-      &:hover {
-        background: var(--ui-surface-hover);
-      }
-
-      @include mx.focus-ring;
-    }
-
     &--info {
       background: var(--ui-info-bg);
       color: var(--ui-info-text);
@@ -145,7 +134,15 @@
       color: inherit;
       cursor: pointer;
       padding: 2px;
+      border-radius: var(--ui-radius-sm);
       display: inline-flex;
+      transition: var(--ui-transition-colors);
+
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+
+      @include mx.focus-ring;
     }
   }
 
