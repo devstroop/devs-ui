@@ -16,9 +16,15 @@ const FEATURED_KEYS = [
   "data/scheduler",
 ];
 
+function collectLeafItems(items: PanelMenuItemData[] = []): PanelMenuItemData[] {
+  return items.flatMap((item) =>
+    item.items && item.items.length > 0 ? collectLeafItems(item.items) : [item],
+  );
+}
+
 export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
   const categories = menuItems.filter((item) => item.items && item.items.length > 0);
-  const allComponents = categories.flatMap((group) => group.items ?? []);
+  const allComponents = categories.flatMap((group) => collectLeafItems(group.items));
   const componentMap = new Map(allComponents.map((item) => [item.key, item]));
   const featured = FEATURED_KEYS.map((key) => componentMap.get(key)).filter(
     (item): item is PanelMenuItemData => Boolean(item),
@@ -115,7 +121,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
         </Text>
         <Row minColumnWidth={280} gap={16}>
           {categories.map((group) => {
-            const items = group.items ?? [];
+            const items = collectLeafItems(group.items);
             return (
               <Card key={group.key} variant="outlined">
                 <Stack gap={12}>
