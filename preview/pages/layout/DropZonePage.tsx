@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import {
   Badge,
   Breadcrumb,
@@ -98,6 +98,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
   const [kanbanTasks, setKanbanTasks] = useState<DemoTask[]>(createInitialTasks);
   const [styledTasks, setStyledTasks] = useState<DemoTask[]>(createInitialTasks);
   const [footerTasks, setFooterTasks] = useState<DemoTask[]>(createInitialTasks);
+  const nextFooterTaskIdRef = useRef(5);
   const [activeStyledDrag, setActiveStyledDrag] = useState<DemoTask | null>(null);
   const [droppedFiles, setDroppedFiles] = useState<DroppedFileInfo[]>([]);
 
@@ -130,7 +131,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
   });
 
   const handleDrop = (
-    setter: React.Dispatch<React.SetStateAction<DemoTask[]>>,
+    setter: Dispatch<SetStateAction<DemoTask[]>>,
     args: DropZoneItemEventArgs<DemoTask, TaskStatus>,
   ) => {
     setter((prev) => applyTaskDrop(prev, args));
@@ -145,7 +146,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
   };
 
   const addFooterTask = () => {
-    const nextId = footerTasks.reduce((max, t) => Math.max(max, t.id), -1) + 1;
+    const nextId = nextFooterTaskIdRef.current++;
     setFooterTasks((prev) => [
       ...prev,
       { id: nextId, name: `Task ${nextId}`, status: TaskStatus.NotStarted },
@@ -333,6 +334,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                 <Button
                   size="sm"
                   onClick={() => {
+                    nextFooterTaskIdRef.current = 5;
                     setFooterTasks(createInitialTasks());
                     onAction("Reset footer board");
                   }}
