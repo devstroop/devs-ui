@@ -49,17 +49,16 @@ setDirection("rtl");                    // switches document dir for logical CSS
 
 | Command | Purpose |
 | :--- | :--- |
-| `pnpm dev` | Build CSS and start the interactive component preview catalog (`preview/`) |
+| `pnpm dev` | Build CSS and start the interactive component preview & embedded docs (`preview/`) |
 | `pnpm build:css` | Compile `src/styles/base.scss` and `src/styles/themes/*.scss` into `dist/` |
 | `pnpm build:js` | Emit ESM JavaScript and TypeScript declarations into `dist/` |
 | `pnpm watch:css` | Watch SCSS partials and recompile `dist/` on change |
 | `pnpm build` | Compile CSS, build JS/declarations, and run `tsc --noEmit` |
-| `pnpm build:preview` | Compile CSS and build the production preview catalog |
+| `pnpm build:preview` | Compile CSS and build the production preview catalog & embedded docs |
 | `pnpm typecheck` | Run `tsc --noEmit` across `src/` and `preview/` |
 | `pnpm test` | Run Vitest unit and component test suites |
+| `pnpm test:coverage` | Run Vitest test suites with V8 coverage (`coverage/lcov.info`) |
 | `pnpm lint:tokens` | Audit all `--ui-*` tokens, theme contracts, and component files for styling violations |
-| `pnpm docs:serve` | Serve the mdBook documentation locally |
-| `pnpm docs:build` | Build the static documentation site into `book/` |
 
 ## Documentation
 

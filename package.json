@@ -38,9 +38,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "build": "pnpm build:css && pnpm build:js && tsc --noEmit",
-    "lint:tokens": "node scripts/audit-tokens.mjs",
-    "docs:build": "mdbook build",
-    "docs:serve": "mdbook serve --open"
+    "lint:tokens": "node scripts/audit-tokens.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
