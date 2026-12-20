@@ -37,10 +37,23 @@ export function Chat({
   ...rest
 }: ChatProps) {
   const [draft, setDraft] = useState("");
+  const messagesRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const initialRef = useRef(true);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "auto", block: "end" });
+    const container = messagesRef.current;
+    if (!container) return;
+    if (initialRef.current) {
+      initialRef.current = false;
+      container.scrollTop = container.scrollHeight;
+      return;
+    }
+    const nearBottom =
+      container.scrollHeight - container.scrollTop - container.clientHeight < 80;
+    if (nearBottom) {
+      container.scrollTop = container.scrollHeight;
+    }
   }, [messages, loading]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -54,11 +67,14 @@ export function Chat({
   return (
     <div className={`ui-chat ${className}`.trim()} style={style} {...rest}>
       <div
+        ref={messagesRef}
         className="ui-chat__messages"
         style={{ maxHeight }}
         role="log"
         aria-live="polite"
         aria-busy={loading || undefined}
+        tabIndex={0}
+        aria-label="Chat messages"
       >
         {messages.length === 0 ? (
           <div className="ui-chat__empty">{emptyLabel}</div>
