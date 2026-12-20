@@ -484,6 +484,8 @@ export function Chart({
                         fill={slice.color}
                         opacity={hoveredSlice === null || isHovered ? 0.94 : 0.55}
                         className="ui-chart__slice"
+                        role="button"
+                        tabIndex={0}
                         onMouseEnter={() => updateHover(slice.syncIdx)}
                         onClick={() =>
                           onSeriesClick?.({
@@ -494,6 +496,18 @@ export function Chart({
                             value: slice.value,
                           })
                         }
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onSeriesClick?.({
+                              seriesIndex: slice.seriesIndex,
+                              seriesName: slice.seriesName,
+                              categoryIndex: slice.categoryIndex,
+                              category: slice.label,
+                              value: slice.value,
+                            });
+                          }
+                        }}
                       />
                     );
                   })}

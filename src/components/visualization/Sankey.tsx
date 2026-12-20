@@ -195,7 +195,11 @@ export function Sankey({
             strokeWidth={l.strokeW}
             strokeOpacity={hoverLink === null || hoverLink === l.idx ? 0.36 : 0.12}
             className="ui-sankey__link"
+            role="button"
+            tabIndex={0}
             onMouseEnter={() => setHoverLink(l.idx)}
+            onFocus={() => setHoverLink(l.idx)}
+            onBlur={() => setHoverLink(null)}
           />
         ))}
         {Array.from(layout.nodeRects.entries()).map(([id, n]) => {
