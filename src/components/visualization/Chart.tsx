@@ -299,6 +299,7 @@ export function Chart({
   const pieSlices = useMemo(() => {
     if (!isRadial) return [];
     const singleSeriesMode = series.length === 1;
+    if (singleSeriesMode && hiddenSeries[0]) return [];
     const rawItems = singleSeriesMode
       ? categories.map((cat, idx) => ({
           label: cat,

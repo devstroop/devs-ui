@@ -94,14 +94,19 @@ export function Sankey({
       { x: number; y: number; h: number; color: string; label: string; value: number }
     >();
 
+    const maxColTotal = Math.max(
+      1,
+      ...[...cols.values()].map((colNodes) =>
+        colNodes.reduce(
+          (sum, { node }) => sum + Math.max(1, incoming.get(node.id) ?? 0, outgoing.get(node.id) ?? 0),
+          0,
+        ),
+      ),
+    );
     for (const [d, colNodes] of cols) {
-      const colTotal = colNodes.reduce(
-        (sum, { node }) => sum + Math.max(1, incoming.get(node.id) ?? 0, outgoing.get(node.id) ?? 0),
-        0,
-      );
       const scale = Math.max(
         0.1,
-        (usableH - nodePadding * Math.max(0, colNodes.length - 1)) / colTotal,
+        (usableH - nodePadding * Math.max(0, colNodes.length - 1)) / maxColTotal,
       );
       const x = padX + (d / maxDepth) * usableW;
       let yCursor = padY;
