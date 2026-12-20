@@ -15,7 +15,7 @@ import {
   ToggleButton,
   type PanelMenuItemData,
 } from "../../src";
-import { Link } from "../../src/components/navigation/Link";
+import { NavLink as Link } from "../../src";
 import { PREVIEW_THEMES } from "../themes";
 
 export interface MainLayoutProps {
