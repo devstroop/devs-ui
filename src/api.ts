@@ -3,6 +3,20 @@ export interface ApiClientOptions<T = unknown> {
   validate?: (data: unknown) => data is T;
 }
 
+export class ApiError extends Error {
+  readonly status: number;
+  readonly path: string;
+  readonly body: string;
+
+  constructor(status: number, path: string, body = "") {
+    super(body ? `HTTP ${status} (${path}): ${body}` : `HTTP ${status} (${path})`);
+    this.name = "ApiError";
+    this.status = status;
+    this.path = path;
+    this.body = body;
+  }
+}
+
 export async function fetchJson<T>(
   path: string,
   init: RequestInit = {},
@@ -26,7 +40,7 @@ export async function fetchJson<T>(
   }
   if (!resp.ok) {
     const text = await resp.text().catch(() => "");
-    throw new Error(text || `HTTP ${resp.status}`);
+    throw new ApiError(resp.status, path, text);
   }
   if (resp.status === 204 || resp.status === 205) {
     throw new Error(`Expected JSON body from ${path} (HTTP ${resp.status})`);
