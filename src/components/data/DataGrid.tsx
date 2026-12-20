@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { EmptyState } from "../feedback/EmptyState.js";
 import { ProgressBarCircular } from "../feedback/ProgressBarCircular.js";
 import { Button } from "../forms/Button.js";
@@ -291,12 +291,26 @@ export function DataGrid<T>({
     });
   };
 
-  const handleResizeStart = (colKey: string, startX: number, thEl: HTMLElement | null) => {
+  const getColBounds = (col: DataGridColumn<T>) => {
+    const parsePx = (v?: number | string) =>
+      typeof v === "number"
+        ? v
+        : typeof v === "string" && /^\d+(\.\d+)?(px)?$/.test(v.trim())
+          ? Number.parseFloat(v)
+          : undefined;
+    const minW = Math.max(64, parsePx(col.minWidth) ?? 64);
+    const maxW = Math.max(minW, parsePx(col.maxWidth) ?? 800);
+    const fallbackW = parsePx(col.width) ?? 140;
+    return { minW, maxW, fallbackW };
+  };
+
+  const handleResizeStart = (col: DataGridColumn<T>, startX: number, thEl: HTMLElement | null) => {
     resizeCleanupRef.current?.();
-    const initialWidth = colWidths[colKey] ?? thEl?.getBoundingClientRect().width ?? 140;
+    const { minW, maxW, fallbackW } = getColBounds(col);
+    const initialWidth = colWidths[col.key] ?? thEl?.getBoundingClientRect().width ?? fallbackW;
     const onMove = (ev: PointerEvent) => {
-      const nextWidth = Math.max(64, Math.round(initialWidth + (ev.clientX - startX)));
-      setColWidths((prev) => ({ ...prev, [colKey]: nextWidth }));
+      const nextWidth = Math.min(maxW, Math.max(minW, Math.round(initialWidth + (ev.clientX - startX))));
+      setColWidths((prev) => ({ ...prev, [col.key]: nextWidth }));
     };
     const cleanup = () => {
       window.removeEventListener("pointermove", onMove);
@@ -310,6 +324,26 @@ export function DataGrid<T>({
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", cleanup);
     window.addEventListener("pointercancel", cleanup);
+  };
+
+  const handleResizeKeyDown = (
+    col: DataGridColumn<T>,
+    e: KeyboardEvent<HTMLSpanElement>,
+    thEl: HTMLElement | null,
+  ) => {
+    const { minW, maxW, fallbackW } = getColBounds(col);
+    const measured = thEl?.getBoundingClientRect().width;
+    const current = Math.round(colWidths[col.key] ?? (measured && measured > 0 ? measured : fallbackW));
+    const step = e.shiftKey ? 40 : 12;
+    let next: number | null = null;
+    if (e.key === "ArrowLeft") next = current - step;
+    else if (e.key === "ArrowRight") next = current + step;
+    else if (e.key === "Home") next = minW;
+    else if (e.key === "End") next = maxW;
+    if (next === null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setColWidths((prev) => ({ ...prev, [col.key]: Math.min(maxW, Math.max(minW, next)) }));
   };
 
   const handleColumnDrop = (targetKey: string) => {
@@ -801,19 +835,28 @@ export function DataGrid<T>({
                       ) : (
                         col.header
                       )}
-                      {canResize ? (
-                        <span
-                          role="separator"
-                          aria-orientation="vertical"
-                          aria-label={`Resize ${typeof col.header === "string" ? col.header : col.key} column`}
-                          className="ui-datagrid__resizer"
-                          onPointerDown={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleResizeStart(col.key, e.clientX, e.currentTarget.parentElement);
-                          }}
-                        />
-                      ) : null}
+                      {canResize ? (() => {
+                        const { minW, maxW, fallbackW } = getColBounds(col);
+                        const currentW = Math.round(colWidths[col.key] ?? fallbackW);
+                        return (
+                          <span
+                            role="separator"
+                            tabIndex={0}
+                            aria-orientation="vertical"
+                            aria-valuemin={minW}
+                            aria-valuemax={maxW}
+                            aria-valuenow={currentW}
+                            aria-label={`Resize ${typeof col.header === "string" ? col.header : col.key} column`}
+                            className="ui-datagrid__resizer"
+                            onPointerDown={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleResizeStart(col, e.clientX, e.currentTarget.parentElement);
+                            }}
+                            onKeyDown={(e) => handleResizeKeyDown(col, e, e.currentTarget.parentElement)}
+                          />
+                        );
+                      })() : null}
                     </th>
                   );
                 })}

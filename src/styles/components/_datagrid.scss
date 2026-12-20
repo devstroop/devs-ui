@@ -77,14 +77,28 @@
       position: absolute;
       inset-block: 0;
       inset-inline-end: 0;
-      width: 6px;
+      width: 24px;
       cursor: col-resize;
       user-select: none;
       touch-action: none;
+      outline: none;
 
-      &:hover {
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 3px;
+        background: transparent;
+        transition: var(--ui-transition-colors);
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
         background: var(--ui-brand);
       }
+
+      @include mx.focus-ring(-2px);
     }
 
     &__scroll--sticky {
