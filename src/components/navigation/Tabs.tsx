@@ -76,16 +76,16 @@ export function Tabs({
     const nextKey = isVertical ? "ArrowDown" : "ArrowRight";
     const prevKey = isVertical ? "ArrowUp" : "ArrowLeft";
 
-    if (allowReorder && (e.altKey || e.ctrlKey) && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    if (allowReorder && (e.altKey || e.ctrlKey) && (e.key === nextKey || e.key === prevKey)) {
       e.preventDefault();
-      const dir = e.key === "ArrowRight" ? 1 : -1;
+      const dir = e.key === nextKey ? 1 : -1;
       const targetIdx = idx + dir;
       if (targetIdx < 0 || targetIdx >= tabs.length) return;
       const next = [...tabs];
       const [moved] = next.splice(idx, 1);
       next.splice(targetIdx, 0, moved);
       onReorder?.(next);
-      requestAnimationFrame(() => focusTab(targetIdx));
+      requestAnimationFrame(() => tabRefs.current[targetIdx]?.focus());
       return;
     }
 
