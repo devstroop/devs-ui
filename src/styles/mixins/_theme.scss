@@ -12,16 +12,17 @@
 }
 
 @mixin dark($name) {
+  :root[data-theme="dark"],
   [data-theme="dark"],
   [data-ui-theme="#{$name}"][data-theme="dark"],
-  [data-theme="dark"] [data-ui-theme="#{$name}"] {
+  [data-theme="dark"] [data-ui-theme="#{$name}"]:not([data-theme="light"]) {
     color-scheme: dark;
     @content;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]),
-    [data-ui-theme="#{$name}"]:not([data-theme="light"]) {
+    [data-ui-theme="#{$name}"]:not([data-theme="light"]):not(:root[data-theme="light"] [data-ui-theme="#{$name}"]) {
       color-scheme: dark;
       @content;
     }
