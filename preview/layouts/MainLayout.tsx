@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  Badge,
   Body,
   Button,
   DropDown,
@@ -36,7 +35,6 @@ export interface MainLayoutProps {
   onToggleTheme: () => void;
   themeStyle: string;
   onChangeThemeStyle: (styleId: string) => void;
-  extraActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -94,12 +92,11 @@ export function MainLayout({
   defaultExpandedKeys = [],
   activeId,
   onSelect,
-  lastAction,
+  lastAction: _lastAction,
   dark,
   onToggleTheme,
   themeStyle,
   onChangeThemeStyle,
-  extraActions,
   children,
 }: MainLayoutProps) {
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
@@ -165,7 +162,7 @@ export function MainLayout({
   return (
     <Layout>
       <Header>
-        <Stack orientation="horizontal" align="center" gap={12}>
+        <Stack orientation="horizontal" align="center" gap={12} className="ui-preview-header-left">
           <Button
             type="button"
             size="sm"
@@ -178,6 +175,7 @@ export function MainLayout({
           </Button>
           <a
             href={BASE_URL}
+            aria-label="Devs UI"
             className="ui-brand ui-preview-brand"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -187,7 +185,7 @@ export function MainLayout({
           >
             <img
               src={`${BASE_URL}logo.svg`}
-              alt="Devs UI"
+              alt=""
               className="ui-brand-logo"
               width={20}
               height={20}
@@ -196,11 +194,10 @@ export function MainLayout({
             <span className="ui-brand-subtitle">Component Library</span>
           </a>
         </Stack>
-        <Stack orientation="horizontal" align="center" gap={8} wrap>
-          <span className="ui-preview-header-action">
+        <Stack orientation="horizontal" align="center" gap={8} className="ui-preview-header-controls">
+          {/* <span className="ui-preview-header-action">
             <Badge tone="info">Action: {lastAction}</Badge>
-          </span>
-          {extraActions}
+          </span> */}
           <DropDown
             className="ui-preview-version-picker"
             options={versionOptions}
