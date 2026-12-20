@@ -1,0 +1,211 @@
+/* @devstroop/ui — AI Components (Chat, AiPrompt, SpeechToTextButton) */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  /* Chat */
+  .ui-chat {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-card);
+    overflow: hidden;
+
+    &__messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: var(--ui-space-4);
+      overflow-y: auto;
+    }
+
+    &__empty {
+      padding: var(--ui-space-6);
+      text-align: center;
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+
+    &__msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      max-width: 82%;
+
+      &--user {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+
+        .ui-chat__bubble {
+          background: var(--ui-brand);
+          color: var(--ui-on-brand);
+        }
+
+        .ui-chat__time {
+          color: var(--ui-on-brand);
+        }
+      }
+
+      &--assistant {
+        align-self: flex-start;
+
+        .ui-chat__bubble {
+          background: var(--ui-surface-band);
+          color: var(--ui-ink-primary);
+        }
+      }
+
+      &--system {
+        align-self: center;
+        max-width: 90%;
+
+        .ui-chat__bubble {
+          background: var(--ui-surface-subtle);
+          color: var(--ui-ink-muted);
+          font-size: var(--ui-text-sm);
+        }
+      }
+    }
+
+    &__bubble {
+      padding: 8px 12px;
+      border-radius: var(--ui-radius-md);
+      font-size: var(--ui-text-base);
+      line-height: var(--ui-leading-normal);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    &__meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+      font-size: var(--ui-text-xs);
+    }
+
+    &__author {
+      font-weight: var(--ui-weight-semibold);
+    }
+
+    &__time {
+      color: var(--ui-ink-muted);
+    }
+
+    &__typing {
+      display: inline-flex;
+      gap: 4px;
+      padding: 10px 14px;
+
+      span {
+        width: 6px;
+        height: 6px;
+        border-radius: var(--ui-radius-pill);
+        background: var(--ui-ink-muted);
+        animation: ui-skeleton-pulse 1.2s var(--ui-ease) infinite;
+
+        &:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+      }
+    }
+
+    &__composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: var(--ui-space-2) var(--ui-space-3);
+      border-top: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-page);
+    }
+
+    &__input {
+      flex: 1;
+    }
+  }
+
+  /* AiPrompt */
+  .ui-ai-prompt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &__suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    &__chip {
+      appearance: none;
+      border: 1px solid var(--ui-border-strong);
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-surface-page);
+      color: var(--ui-ink-secondary);
+      padding: 4px 10px;
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-xs);
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink-primary);
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__box {
+      border: 1px solid var(--ui-border-strong);
+      border-radius: var(--ui-radius-md);
+      background: var(--ui-surface-page);
+      overflow: hidden;
+
+      &:focus-within {
+        border-color: var(--ui-brand);
+      }
+    }
+
+    &__textarea {
+      width: 100%;
+      border: 0;
+      padding: 10px 12px 6px;
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-base);
+      line-height: var(--ui-leading-normal);
+      resize: vertical;
+      outline: none;
+    }
+
+    &__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-top: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-subtle);
+    }
+
+    &__model {
+      height: var(--ui-control-sm);
+      font-size: var(--ui-text-sm);
+    }
+  }
+
+  /* SpeechToTextButton */
+  .ui-speech-btn {
+    &--listening {
+      background: var(--ui-err-bg);
+      border-color: var(--ui-err-dot);
+      color: var(--ui-err-text);
+    }
+  }
+}

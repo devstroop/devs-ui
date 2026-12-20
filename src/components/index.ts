@@ -125,3 +125,6 @@ export * from "./navigation/ProfileMenu.js";
 export * from "./navigation/Steps.js";
 export * from "./navigation/Tabs.js";
 export * from "./navigation/Toc.js";
+export * from "./ai/AiPrompt.js";
+export * from "./ai/Chat.js";
+export * from "./ai/SpeechToTextButton.js";
