@@ -204,12 +204,14 @@ export function Scheduler({
               const k = dateKey(day);
               const slotDate = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0);
               const lastHour = hours[hours.length - 1];
-              const slotEvents = (eventsByDay.get(k) ?? []).filter(
-                (ev) =>
+              const slotEvents = (eventsByDay.get(k) ?? []).filter((ev) => {
+                if (ev.start.toDateString() !== day.toDateString()) return false;
+                return (
                   ev.start.getHours() === hour ||
                   (hour === hours[0] && ev.start.getHours() < hours[0]) ||
-                  (hour === lastHour && ev.start.getHours() > lastHour),
-              );
+                  (hour === lastHour && ev.start.getHours() > lastHour)
+                );
+              });
               return (
                 <div
                   key={`${k}-${hour}`}

@@ -163,6 +163,8 @@ export function Tree({
 
   const activeExpandedIds = expandedIds ?? internalExpanded;
   const expanded = new Set(activeExpandedIds);
+  const expandedRef = useRef(activeExpandedIds);
+  expandedRef.current = activeExpandedIds;
   const activeCheckedIds = checkedIds ?? internalChecked;
   const checked = new Set(activeCheckedIds);
 
@@ -174,7 +176,7 @@ export function Tree({
   const toggle = async (node: TreeNode) => {
     const isCurrentlyOpen = expanded.has(node.id);
     if (isCurrentlyOpen) {
-      setExpandedIds(activeExpandedIds.filter((id) => id !== node.id));
+      setExpandedIds(expandedRef.current.filter((id) => id !== node.id));
       return;
     }
 
@@ -194,8 +196,8 @@ export function Tree({
       }
     }
 
-    if (!activeExpandedIds.includes(node.id)) {
-      setExpandedIds([...activeExpandedIds, node.id]);
+    if (!expandedRef.current.includes(node.id)) {
+      setExpandedIds([...expandedRef.current, node.id]);
     }
   };
 

@@ -51,6 +51,7 @@ function evaluateCell(
         const nextVisited = new Set(visited);
         nextVisited.add(key);
         const cellVal = evaluateCell(data, data[r]?.[c] ?? "", nextVisited);
+        if (cellVal === "" || cellVal === null || cellVal === undefined) continue;
         const num = Number(cellVal);
         if (Number.isFinite(num)) vals.push(num);
       }
@@ -110,16 +111,25 @@ export function Spreadsheet({
     [data, onChange, readOnly],
   );
 
+  const focusCell = (r: number, c: number) => {
+    requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLInputElement>(`input[data-cell="${r}:${c}"]`);
+      el?.focus();
+    });
+  };
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>, r: number, c: number) => {
     if (e.key === "ArrowDown" && r + 1 < rowCount) {
       e.preventDefault();
       setActive({ r: r + 1, c });
+      focusCell(r + 1, c);
     } else if (e.key === "ArrowUp" && r > 0) {
       e.preventDefault();
       setActive({ r: r - 1, c });
+      focusCell(r - 1, c);
     } else if (e.key === "Enter" && r + 1 < rowCount) {
       e.preventDefault();
       setActive({ r: r + 1, c });
+      focusCell(r + 1, c);
     }
   };
 
@@ -179,6 +189,7 @@ export function Spreadsheet({
                         onFocus={() => setActive({ r, c })}
                         onChange={(e) => updateCell(r, c, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(e, r, c)}
+                        data-cell={`${r}:${c}`}
                         aria-label={`Cell ${colIndexToLetter(c)}${r + 1}`}
                         className="ui-spreadsheet__input"
                       />

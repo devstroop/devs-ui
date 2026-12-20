@@ -1,4 +1,4 @@
-import { useMemo, useState, type HTMLAttributes } from "react";
+import { useEffect, useMemo, useState, type HTMLAttributes } from "react";
 import { EmptyState } from "../feedback/EmptyState.js";
 
 export type PivotAggregate = "sum" | "avg" | "count" | "min" | "max";
@@ -50,6 +50,9 @@ export function Pivot<T extends Record<string, unknown>>({
   ...rest
 }: PivotProps<T>) {
   const [agg, setAgg] = useState<PivotAggregate>(initialAggregate);
+  useEffect(() => {
+    setAgg(initialAggregate);
+  }, [initialAggregate]);
 
   const { rowKeys, colKeys, cells, rowTotals, colTotals, grandTotal } = useMemo(() => {
     const rSet = new Set<string>();
@@ -63,7 +66,8 @@ export function Pivot<T extends Record<string, unknown>>({
       const rk = String(item[rowField] ?? "(Empty)");
       const ck = String(item[columnField] ?? "(Empty)");
       const num = Number(item[valueField]);
-      const val = Number.isFinite(num) ? num : 0;
+      if (!Number.isFinite(num)) continue;
+      const val = num;
 
       rSet.add(rk);
       cSet.add(ck);
