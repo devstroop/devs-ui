@@ -537,6 +537,16 @@ export function DataGrid<T>({
           className={rowClasses || undefined}
           style={useVirtualWindow ? { height: rowHeight } : undefined}
           aria-selected={selectionMode !== "none" ? isSelected : undefined}
+          tabIndex={onRowClick || allowRowSelectOnClick ? 0 : undefined}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (allowRowSelectOnClick && selectionMode !== "none") {
+                toggleRow(key);
+              }
+              onRowClick?.(row);
+            }
+          }}
           onClick={(e) => {
             if (isInteractiveTarget(e.target)) return;
             if (allowRowSelectOnClick && selectionMode !== "none") {
