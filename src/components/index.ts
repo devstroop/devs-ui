@@ -7,6 +7,7 @@ export * from "./feedback/OverlayPanel.js";
 export * from "./feedback/Popup.js";
 export * from "./feedback/ProgressBar.js";
 export * from "./feedback/ProgressBarCircular.js";
+export * from "./feedback/ToastProvider.js";
 export * from "./feedback/Tooltip.js";
 export * from "./forms/AutoComplete.js";
 export * from "./forms/Button.js";
