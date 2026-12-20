@@ -989,13 +989,13 @@
     border: 0;
 
     &--horizontal {
-      border-top: 1px solid var(--ui-border-hairline);
+      border-top: var(--_divider-thickness, 1px) solid var(--_divider-color, var(--ui-border-hairline));
       margin: 12px 0;
       width: 100%;
     }
 
     &--vertical {
-      border-inline-start: 1px solid var(--ui-border-hairline);
+      border-inline-start: var(--_divider-thickness, 1px) solid var(--_divider-color, var(--ui-border-hairline));
       margin: 0;
       align-self: stretch;
     }
@@ -1029,7 +1029,7 @@
       &::after {
         content: "";
         flex: 1 1 auto;
-        border-top: 1px solid var(--ui-border-hairline);
+        border-top: var(--_divider-thickness, 1px) solid var(--_divider-color, var(--ui-border-hairline));
       }
 
       &.ui-divider--dashed::before,
