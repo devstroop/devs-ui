@@ -274,6 +274,11 @@ export function Chart({
 
   const handlePanStart = (e: PointerEvent<SVGSVGElement>) => {
     if (!allowZoom || !zoomRange || isRadial) return;
+    try {
+      (e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
     panStartXRef.current = e.clientX;
     panStartRangeRef.current = zoomRange;
   };
@@ -290,7 +295,14 @@ export function Chart({
     setZoomRange([nextStart, nextStart + windowSize]);
   };
 
-  const handlePanEnd = () => {
+  const handlePanEnd = (e?: PointerEvent<SVGSVGElement>) => {
+    if (e) {
+      try {
+        (e.currentTarget as SVGSVGElement).releasePointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
     panStartXRef.current = null;
     panStartRangeRef.current = null;
   };
@@ -439,7 +451,7 @@ export function Chart({
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className="ui-chart__svg"
-          style={{ height }}
+          style={{ height, touchAction: "none" }}
           role="img"
           aria-label={`Chart (${type})`}
           onMouseLeave={() => updateHover(null)}
@@ -447,6 +459,7 @@ export function Chart({
           onPointerMove={handlePanMove}
           onPointerUp={handlePanEnd}
           onPointerCancel={handlePanEnd}
+          onLostPointerCapture={handlePanEnd}
         >
           {isRadial ? (
             (() => {

@@ -104,9 +104,10 @@ export function Sankey({
       ),
     );
     for (const [d, colNodes] of cols) {
+      const padding = colNodes.length > 12 ? 4 : nodePadding;
       const scale = Math.max(
         0.1,
-        (usableH - nodePadding * Math.max(0, colNodes.length - 1)) / maxColTotal,
+        (usableH - padding * Math.max(0, colNodes.length - 1)) / maxColTotal,
       );
       const x = padX + (d / maxDepth) * usableW;
       let yCursor = padY;
@@ -121,7 +122,7 @@ export function Sankey({
           label: node.label,
           value: rawVal,
         });
-        yCursor += h + nodePadding;
+        yCursor += h + padding;
       }
     }
 
