@@ -883,7 +883,7 @@ export function DataGrid<T>({
                   Columns
                 </Button>
                 {pickerOpen ? (
-                  <div className="ui-datagrid__picker-menu" role="menu">
+                  <div className="ui-datagrid__picker-menu" role="group" aria-label="Columns">
                     {orderedColumns.map((col) => {
                       const checked = !hiddenCols.has(col.key);
                       const label = typeof col.header === "string" ? col.header : col.key;
