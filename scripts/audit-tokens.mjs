@@ -42,18 +42,37 @@ const scanRoots = [
 ];
 const allSourceFiles = scanRoots.flatMap((d) => walk(d, [".ts", ".tsx", ".css", ".scss"]));
 
+function findVarCalls(line) {
+  const calls = [];
+  const re = /var\(\s*(--ui-[a-z0-9-]+)\s*(?=[,)])/g;
+  let m;
+  while ((m = re.exec(line)) !== null) {
+    let depth = 1;
+    let i = m.index + 4;
+    while (i < line.length && depth > 0) {
+      if (line[i] === "(") depth++;
+      else if (line[i] === ")") depth--;
+      i++;
+    }
+    if (depth !== 0) continue;
+    const inner = line.slice(m.index + 4, i - 1);
+    const commaIdx = inner.indexOf(",");
+    const fallback = commaIdx === -1 ? "" : inner.slice(commaIdx + 1).trim();
+    calls.push({ token: m[1], fallback });
+  }
+  return calls;
+}
+
 for (const file of allSourceFiles) {
   const rel = relative(repoRoot, file);
   const lines = readFileSync(file, "utf8").split("\n");
   lines.forEach((line, idx) => {
-    for (const m of line.matchAll(/var\((--ui-[a-z0-9-]+)(?:,\s*([^)]+))?\)/g)) {
-      const token = m[1];
-      const fallback = m[2];
+    for (const { token, fallback } of findVarCalls(line)) {
       if (!definedTokens.has(token)) {
         errors.push(`${rel}:${idx + 1}: undefined token ${token}`);
       }
       if (fallback && file.startsWith(componentsRoot)) {
-        errors.push(`${rel}:${idx + 1}: unnecessary var() fallback for ${token} (${fallback.trim()})`);
+        errors.push(`${rel}:${idx + 1}: unnecessary var() fallback for ${token} (${fallback})`);
       }
     }
   });
@@ -99,7 +118,7 @@ for (const file of componentScssFiles) {
       errors.push(`${rel}:${idx + 1}: hardcoded ${rgbaMatch[0]} in component SCSS (use --ui-* token)`);
     }
 
-    const zMatch = trimmed.match(/\bz-index\s*:\s*([1-9]\d*)\b/);
+    const zMatch = trimmed.match(/\bz-index\s*:\s*(-?\d+)\b/);
     if (zMatch) {
       errors.push(`${rel}:${idx + 1}: raw numeric z-index ${zMatch[1]} in component SCSS (use var(--ui-z-*))`);
     }
@@ -138,11 +157,16 @@ for (const file of componentFiles) {
     }
 
     const shadowMatch = trimmed.match(/boxShadow\s*:\s*["']([^"']+)["']/);
-    if (shadowMatch && !shadowMatch[1].includes("var(--ui-shadow")) {
+    if (
+      shadowMatch &&
+      !/^(?:none|inherit|initial|unset|var\(--ui-shadow-[a-z0-9-]+\)(?:\s*,\s*var\(--ui-shadow-[a-z0-9-]+\))*)$/.test(
+        shadowMatch[1].trim(),
+      )
+    ) {
       errors.push(`${fullRel}:${idx + 1}: hardcoded boxShadow "${shadowMatch[1]}" (use --ui-shadow-*)`);
     }
 
-    const zMatch = trimmed.match(/zIndex\s*:\s*(\d+)/);
+    const zMatch = trimmed.match(/zIndex\s*:\s*(?:["']\s*)?(-?\d+)(?:\s*["'])?/);
     if (zMatch) {
       errors.push(`${fullRel}:${idx + 1}: raw numeric zIndex ${zMatch[1]} (use var(--ui-z-*))`);
     }
