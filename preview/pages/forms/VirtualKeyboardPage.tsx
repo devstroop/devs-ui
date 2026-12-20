@@ -22,7 +22,7 @@ export function VirtualKeyboardPage({ onAction }: { onAction: (msg: string) => v
       </Stack>
       <DemoSection>
         <Stack gap={12}>
-          <TextBox value={kbVal} onChange={setKbVal} placeholder="VirtualKeyboard output…" mono />
+          <TextBox value={kbVal} onChange={setKbVal} placeholder="VirtualKeyboard output…" mono aria-label="VirtualKeyboard output" />
           <VirtualKeyboard
             layout="numeric"
             onKey={(k) => setKbVal((v) => v + k)}

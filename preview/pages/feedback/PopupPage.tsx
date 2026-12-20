@@ -52,12 +52,13 @@ export function PopupPage() {
               <Stack orientation="horizontal" gap={12} align="center" wrap>
                 <Popup
                   content={({ close }) => (
-                    <Stack gap={10} style={{ width: 320 }}>
+                    <Stack gap={10} style={{ maxWidth: 320, width: "100%" }}>
                       <TextBox
                         size="sm"
                         value={query}
                         onChange={setQuery}
                         placeholder="Search edge nodes…"
+                        aria-label="Search edge nodes"
                       />
                       <Stack gap={6}>
                         {filtered.map((node) => (

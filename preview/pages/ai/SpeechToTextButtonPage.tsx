@@ -36,6 +36,7 @@ export function SpeechToTextButtonPage({ onAction }: { onAction: (msg: string) =
             onChange={setTranscript}
             rows={3}
             placeholder="Spoken transcript appears here…"
+            aria-label="Spoken transcript"
           />
         </Stack>
       </DemoSection>

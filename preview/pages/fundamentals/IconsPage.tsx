@@ -253,6 +253,7 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
                     onChange={setFilter}
                     placeholder="Filter symbols…"
                     size="sm"
+                    aria-label="Filter symbols"
                   />
                 </div>
               }
