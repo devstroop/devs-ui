@@ -175,6 +175,10 @@
         opacity: 1;
         color: var(--ui-brand);
       }
+
+      @media (hover: none), (pointer: coarse) {
+        opacity: 1;
+      }
     }
 
     &:hover > &__anchor {
