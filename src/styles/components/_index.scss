@@ -1,3 +1,7 @@
 /* @devstroop/ui — Component Stylesheets Index */
 
-@use "primitives";
+@forward "primitives";
+@forward "card";
+@forward "dialog";
+@forward "layout";
+@forward "shell";
