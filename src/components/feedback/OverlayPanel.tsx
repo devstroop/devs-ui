@@ -1,10 +1,14 @@
 import {
+  cloneElement,
+  isValidElement,
   useEffect,
   useId,
   useLayoutEffect,
   useRef,
   useState,
   type HTMLAttributes,
+  type MouseEvent as ReactMouseEvent,
+  type ReactElement,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -91,6 +95,16 @@ export function OverlayPanel({
 
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocused =
+      typeof document !== "undefined" ? (document.activeElement as HTMLElement | null) : null;
+    const panel = panelRef.current;
+    if (panel) {
+      const focusable = panel.querySelector<HTMLElement>(
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      );
+      (focusable ?? panel).focus();
+    }
+    let restoreFocus = true;
     const onMouseDown = (e: MouseEvent) => {
       if (!dismissible) return;
       const target = e.target as Node;
@@ -100,6 +114,7 @@ export function OverlayPanel({
         panelRef.current &&
         !panelRef.current.contains(target)
       ) {
+        restoreFocus = false;
         setOpen(false);
       }
     };
@@ -113,6 +128,16 @@ export function OverlayPanel({
     return () => {
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("keydown", onKeyDown);
+      if (
+        restoreFocus &&
+        previouslyFocused &&
+        previouslyFocused.isConnected &&
+        (!document.activeElement ||
+          document.activeElement === document.body ||
+          panel?.contains(document.activeElement))
+      ) {
+        previouslyFocused.focus();
+      }
     };
   }, [isOpen, dismissible, closeOnEscape]);
 
@@ -121,6 +146,7 @@ export function OverlayPanel({
       ref={panelRef}
       id={panelId}
       role="dialog"
+      tabIndex={-1}
       className={`ui-overlay-panel ${className}`.trim()}
       style={{
         ...(pos
@@ -150,18 +176,50 @@ export function OverlayPanel({
     </div>
   );
 
+  const triggerEl = isValidElement<Record<string, unknown>>(trigger)
+    ? (() => {
+        const existingProps = trigger.props;
+        const existingOnClick = existingProps.onClick as
+          | ((e: ReactMouseEvent) => void)
+          | undefined;
+        return cloneElement(trigger as ReactElement<Record<string, unknown>>, {
+          "aria-haspopup": existingProps["aria-haspopup"] ?? "dialog",
+          "aria-expanded": existingProps["aria-expanded"] ?? isOpen,
+          "aria-controls": existingProps["aria-controls"] ?? (isOpen ? panelId : undefined),
+          onClick: (e: ReactMouseEvent) => {
+            existingOnClick?.(e);
+            if (!e.defaultPrevented) setOpen(!isOpen);
+          },
+        });
+      })()
+    : null;
+
   return (
     <span className="ui-overlay-panel-anchor">
-      <span
-        ref={triggerRef}
-        className="ui-overlay-panel-anchor__trigger"
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? panelId : undefined}
-        onClick={() => setOpen(!isOpen)}
-      >
-        {trigger}
-      </span>
+      {triggerEl ? (
+        <span ref={triggerRef} className="ui-overlay-panel-anchor__trigger">
+          {triggerEl}
+        </span>
+      ) : (
+        <span
+          ref={triggerRef}
+          role="button"
+          tabIndex={0}
+          className="ui-overlay-panel-anchor__trigger"
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? panelId : undefined}
+          onClick={() => setOpen(!isOpen)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setOpen(!isOpen);
+            }
+          }}
+        >
+          {trigger}
+        </span>
+      )}
       {isOpen && typeof document !== "undefined" && document.body
         ? createPortal(panelNode, document.body)
         : null}
