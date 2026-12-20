@@ -1,0 +1,29 @@
+/* @devstroop/ui — Theme Scoping & System Dark-Mode Mixins
+ * Emits both global (:root) and subtree-scoped ([data-ui-theme="<name>"]) selectors,
+ * plus zero-FOUC @media (prefers-color-scheme: dark) support when data-theme != "light".
+ */
+
+@mixin light($name) {
+  :root,
+  [data-ui-theme="#{$name}"] {
+    color-scheme: light;
+    @content;
+  }
+}
+
+@mixin dark($name) {
+  [data-theme="dark"],
+  [data-ui-theme="#{$name}"][data-theme="dark"],
+  [data-theme="dark"] [data-ui-theme="#{$name}"] {
+    color-scheme: dark;
+    @content;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]),
+    [data-ui-theme="#{$name}"]:not([data-theme="light"]) {
+      color-scheme: dark;
+      @content;
+    }
+  }
+}

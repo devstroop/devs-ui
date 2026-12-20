@@ -3,13 +3,10 @@
  */
 
 @use "../layers";
+@use "../mixins/theme" as theme;
 
 @layer ui.theme {
-  :root {
-    color-scheme: light;
-  }
+  @include theme.light("default") {}
 
-  [data-theme="dark"] {
-    color-scheme: dark;
-  }
+  @include theme.dark("default") {}
 }
