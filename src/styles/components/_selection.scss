@@ -383,3 +383,35 @@
     }
   }
 }
+
+
+  /* SelectBar */
+  .ui-selectbar {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .ui-selectbar__option {
+    padding: 6px 12px;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-surface-band);
+    color: var(--ui-ink-primary);
+    cursor: pointer;
+    transition: var(--ui-transition-colors);
+
+    &:hover:not(:disabled) {
+      border-color: var(--ui-ink-muted);
+    }
+
+    &--active {
+      border-color: var(--ui-brand);
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+    }
+
+    &:disabled {
+      @include mx.disabled;
+    }
+  }

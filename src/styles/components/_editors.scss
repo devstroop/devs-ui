@@ -49,6 +49,11 @@
       line-height: 1.6;
       resize: vertical;
       outline: none;
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-brand);
+        outline-offset: -2px;
+      }
     }
 
     &__preview {

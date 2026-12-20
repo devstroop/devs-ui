@@ -80,8 +80,15 @@ export function SignaturePad({
     >
       <canvas
         ref={canvasRef}
-        role="img"
+        role="application"
         aria-label="Signature pad"
+        tabIndex={disabled ? -1 : 0}
+        onKeyDown={(e) => {
+          if (!disabled && (e.key === "Delete" || e.key === "Backspace")) {
+            e.preventDefault();
+            clear();
+          }
+        }}
         width={width}
         height={height}
         onPointerDown={handleDown}

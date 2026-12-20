@@ -155,7 +155,8 @@
     }
 
     &__key {
-      min-width: 34px;
+      min-width: 24px;
+      flex: 1 1 auto;
       font-family: var(--ui-mono);
     }
 

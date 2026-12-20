@@ -44,7 +44,7 @@ export function SelectBar<T = string>({
     <div
       role="group"
       aria-readonly={readOnly || undefined}
-      className={`ui-tabs ui-selectbar ${className}`.trim()}
+      className={`ui-selectbar ${className}`.trim()}
       style={style}
       {...rest}
     >
@@ -58,7 +58,7 @@ export function SelectBar<T = string>({
             aria-pressed={active}
             disabled={itemDisabled}
             onClick={() => toggle(opt.value)}
-            className={`ui-tab ${active ? "ui-tab--active" : ""}`.trim()}
+            className={`ui-selectbar__option ${active ? "ui-selectbar__option--active" : ""}`.trim()}
           >
             {opt.label}
           </button>
