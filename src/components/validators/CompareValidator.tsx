@@ -1,5 +1,5 @@
 import { useEffect, useId, type HTMLAttributes } from "react";
-import { useTemplateForm } from "../forms/TemplateForm.js";
+import { useTemplateForm } from "./formContext.js";
 
 export type CompareOperator =
   | "equal"

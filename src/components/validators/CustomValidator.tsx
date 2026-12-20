@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type HTMLAttributes } from "react";
-import { useTemplateForm } from "../forms/TemplateForm.js";
+import { useTemplateForm } from "./formContext.js";
 
 export interface CustomValidatorProps extends HTMLAttributes<HTMLSpanElement> {
   validate: () => boolean;
