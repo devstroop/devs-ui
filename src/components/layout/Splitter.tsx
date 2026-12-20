@@ -20,6 +20,8 @@ export interface SplitterPaneConfig {
   collapsible?: boolean;
   defaultCollapsed?: boolean;
   resizable?: boolean;
+  /** Show the separator bar after this pane (setting `false` also hides its inline collapse/expand controls). */
+  barVisible?: boolean;
   label?: string;
 }
 
@@ -30,6 +32,12 @@ export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   maxSize?: number;
   height?: number | string;
   collapsible?: boolean;
+  /** Custom ARIA label for resize bars (defaults to `"Resize <pane.label>"` or `"Resize panes"`). */
+  resizeAriaLabel?: string;
+  /** Custom ARIA label prefix for collapse buttons (defaults to `"Collapse <pane.label | previous/next pane>"`). */
+  collapseAriaLabel?: string;
+  /** Custom ARIA label prefix for expand buttons (defaults to `"Expand <pane.label | previous/next pane>"`). */
+  expandAriaLabel?: string;
   onResize?: (firstPercent: number) => void;
   onPaneResize?: (percents: number[]) => void;
   onPaneCollapse?: (paneIndex: number, collapsed: boolean) => void;
@@ -162,6 +170,9 @@ export function Splitter({
   maxSize = 90,
   height,
   collapsible = false,
+  resizeAriaLabel,
+  collapseAriaLabel,
+  expandAriaLabel,
   onResize,
   onPaneResize,
   onPaneCollapse,
@@ -360,6 +371,8 @@ export function Splitter({
         const nextPane = resolvedPanes[index + 1];
         const canCollapsePrev = Boolean(pane.collapsible ?? collapsible);
         const canCollapseNext = Boolean(nextPane?.collapsible ?? collapsible);
+        const showBar = !isLast && pane.barVisible !== false;
+        const isBarResizable = pane.resizable !== false && nextPane?.resizable !== false;
 
         return (
           <div key={index} style={{ display: "contents" }}>
@@ -370,28 +383,40 @@ export function Splitter({
             >
               {pane.content}
             </div>
-            {!isLast ? (
+            {showBar ? (
               <div
                 role="separator"
-                tabIndex={0}
+                tabIndex={isBarResizable ? 0 : undefined}
                 aria-orientation={isHorizontal ? "vertical" : "horizontal"}
                 aria-valuenow={Math.round(cumulativePct)}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-label={pane.label ? `Resize ${pane.label}` : "Resize panes"}
-                className="ui-splitter__bar"
-                onPointerDown={(e) => handlePointerDown(index, e)}
-                onPointerMove={(e) => handlePointerMove(index, e)}
-                onPointerUp={(e) => handlePointerUp(index, e)}
-                onPointerCancel={(e) => handlePointerUp(index, e)}
-                onDoubleClick={() => emitResize(computeResetPercents())}
-                onKeyDown={(e) => handleKeyDown(index, e)}
+                aria-label={
+                  resizeAriaLabel ?? (pane.label ? `Resize ${pane.label}` : "Resize panes")
+                }
+                className={`ui-splitter__bar ${!isBarResizable ? "ui-splitter__bar--static" : ""}`.trim()}
+                onPointerDown={isBarResizable ? (e) => handlePointerDown(index, e) : undefined}
+                onPointerMove={isBarResizable ? (e) => handlePointerMove(index, e) : undefined}
+                onPointerUp={isBarResizable ? (e) => handlePointerUp(index, e) : undefined}
+                onPointerCancel={isBarResizable ? (e) => handlePointerUp(index, e) : undefined}
+                onDoubleClick={
+                  isBarResizable ? () => emitResize(computeResetPercents()) : undefined
+                }
+                onKeyDown={isBarResizable ? (e) => handleKeyDown(index, e) : undefined}
               >
                 {canCollapsePrev ? (
                   <button
                     type="button"
                     className="ui-splitter__collapse"
-                    aria-label={isCollapsed ? "Expand previous pane" : "Collapse previous pane"}
+                    aria-label={
+                      isCollapsed
+                        ? expandAriaLabel
+                          ? `${expandAriaLabel} (${pane.label ?? "previous pane"})`
+                          : `Expand ${pane.label ?? "previous pane"}`
+                        : collapseAriaLabel
+                          ? `${collapseAriaLabel} (${pane.label ?? "previous pane"})`
+                          : `Collapse ${pane.label ?? "previous pane"}`
+                    }
                     onPointerDown={(e) => e.stopPropagation()}
                     onClick={() => toggleCollapse(index, index + 1)}
                   >
@@ -409,7 +434,15 @@ export function Splitter({
                   <button
                     type="button"
                     className="ui-splitter__collapse"
-                    aria-label={collapsed[index + 1] ? "Expand next pane" : "Collapse next pane"}
+                    aria-label={
+                      collapsed[index + 1]
+                        ? expandAriaLabel
+                          ? `${expandAriaLabel} (${nextPane?.label ?? "next pane"})`
+                          : `Expand ${nextPane?.label ?? "next pane"}`
+                        : collapseAriaLabel
+                          ? `${collapseAriaLabel} (${nextPane?.label ?? "next pane"})`
+                          : `Collapse ${nextPane?.label ?? "next pane"}`
+                    }
                     onPointerDown={(e) => e.stopPropagation()}
                     onClick={() => toggleCollapse(index + 1, index)}
                   >

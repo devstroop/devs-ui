@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 
 export type DividerAlignment = "start" | "center" | "end";
 export type DividerLineType = "solid" | "dashed" | "dotted";
@@ -10,7 +10,15 @@ export interface DividerProps extends HTMLAttributes<HTMLElement> {
   alignment?: DividerAlignment;
   lineType?: DividerLineType;
   inset?: boolean;
+  decorative?: boolean;
+  thickness?: number | string;
+  color?: string;
 }
+
+type DividerStyleVars = CSSProperties & {
+  "--_divider-thickness"?: string;
+  "--_divider-color"?: string;
+};
 
 export function Divider({
   orientation = "horizontal",
@@ -19,6 +27,9 @@ export function Divider({
   alignment = "center",
   lineType = "solid",
   inset = false,
+  decorative = false,
+  thickness,
+  color,
   className = "",
   style,
   ...rest
@@ -36,13 +47,27 @@ export function Divider({
     .filter(Boolean)
     .join(" ");
 
+  const mergedStyle: DividerStyleVars | undefined =
+    thickness !== undefined || color !== undefined || style
+      ? {
+          ...(thickness !== undefined
+            ? { "--_divider-thickness": typeof thickness === "number" ? `${thickness}px` : thickness }
+            : {}),
+          ...(color !== undefined ? { "--_divider-color": color } : {}),
+          ...style,
+        }
+      : undefined;
+
+  const a11yProps = decorative
+    ? { "aria-hidden": true as const }
+    : { role: "separator" as const, "aria-orientation": orientation };
+
   if (hasContent) {
     return (
       <div
-        role="separator"
-        aria-orientation={orientation}
+        {...a11yProps}
         className={classes}
-        style={style}
+        style={mergedStyle}
         {...rest}
       >
         <span className="ui-divider__content">
@@ -55,10 +80,9 @@ export function Divider({
 
   return (
     <hr
-      role="separator"
-      aria-orientation={orientation}
+      {...a11yProps}
       className={classes}
-      style={style}
+      style={mergedStyle}
       {...rest}
     />
   );
