@@ -44,7 +44,7 @@ function contrastColor(color: string): string {
   const g = parseInt(hex.slice(2, 4), 16);
   const b = parseInt(hex.slice(4, 6), 16);
   const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return lum > 0.6 ? "#1a1a1a" : "#ffffff";
+  return lum > 0.6 ? "var(--ui-ink-primary)" : "var(--ui-on-brand)";
 }
 
 export function Scheduler({
