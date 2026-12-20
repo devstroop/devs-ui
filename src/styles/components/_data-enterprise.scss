@@ -7,7 +7,8 @@
     border: 1px solid var(--ui-datagrid-border);
     border-radius: var(--ui-radius-md);
     background: var(--ui-datagrid-bg);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
 
     &__toolbar {
       display: flex;
@@ -53,12 +54,13 @@
     border: 1px solid var(--ui-border-hairline);
     border-radius: var(--ui-radius-md);
     background: var(--ui-surface-card);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
 
     &__header,
     &__row {
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: minmax(120px, max-content) 1fr;
       align-items: center;
     }
 
@@ -98,7 +100,8 @@
       font-weight: var(--ui-weight-medium);
       color: var(--ui-ink-primary);
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: auto;
+    overflow-y: hidden;
       text-overflow: ellipsis;
     }
 
@@ -124,7 +127,8 @@
       padding: 0 8px;
       display: inline-flex;
       align-items: center;
-      overflow: hidden;
+      overflow-x: auto;
+    overflow-y: hidden;
       cursor: pointer;
 
       @include mx.focus-ring;
@@ -144,7 +148,8 @@
       font-size: var(--ui-text-xs);
       font-weight: var(--ui-weight-medium);
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: auto;
+    overflow-y: hidden;
       text-overflow: ellipsis;
     }
   }
@@ -154,7 +159,8 @@
     border: 1px solid var(--ui-border-hairline);
     border-radius: var(--ui-radius-md);
     background: var(--ui-surface-card);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
 
     &__formula-bar {
       display: flex;

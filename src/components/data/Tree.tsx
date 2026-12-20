@@ -106,6 +106,7 @@ function TreeBranch({
         <button
           type="button"
           disabled={node.disabled}
+          tabIndex={selectedId === node.id ? 0 : -1}
           onClick={() => onSelect?.(node)}
           onKeyDown={(e) => onNavigate(e, node, hasChildren, isOpen)}
           className="ui-tree__label"
