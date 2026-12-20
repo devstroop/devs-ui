@@ -11,6 +11,8 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   collapsible?: boolean;
   collapsed?: boolean;
   defaultCollapsed?: boolean;
+  collapseAriaLabel?: string;
+  expandAriaLabel?: string;
   onCollapsedChange?: (collapsed: boolean) => void;
   children?: ReactNode;
 }
@@ -25,6 +27,8 @@ export function Panel({
   collapsible = false,
   collapsed: controlledCollapsed,
   defaultCollapsed = false,
+  collapseAriaLabel = "Collapse panel",
+  expandAriaLabel = "Expand panel",
   onCollapsedChange,
   children,
   className = "",
@@ -67,7 +71,7 @@ export function Panel({
                 className="ui-panel__toggle"
                 aria-expanded={!isCollapsed}
                 aria-controls={contentId}
-                aria-label={isCollapsed ? "Expand panel" : "Collapse panel"}
+                aria-label={isCollapsed ? expandAriaLabel : collapseAriaLabel}
                 onClick={toggle}
               >
                 {isCollapsed ? <ChevronRight size={15} /> : <ChevronDown size={15} />}
