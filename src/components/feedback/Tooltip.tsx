@@ -56,6 +56,8 @@ export function Tooltip({
   const [visible, setVisible] = useState(false);
   const [coords, setCoords] = useState<{ top: number; left: number } | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
   const delayTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const durationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tooltipId = useId();
@@ -168,10 +170,22 @@ export function Tooltip({
       ref={triggerRef}
       className="ui-tooltip-wrap"
       aria-describedby={!isValidElement(children) ? describedBy : undefined}
-      onMouseEnter={show}
-      onMouseLeave={hide}
-      onFocus={show}
-      onBlur={hide}
+      onMouseEnter={() => {
+        hoveredRef.current = true;
+        show();
+      }}
+      onMouseLeave={() => {
+        hoveredRef.current = false;
+        if (!focusedRef.current) hide();
+      }}
+      onFocus={() => {
+        focusedRef.current = true;
+        show();
+      }}
+      onBlur={() => {
+        focusedRef.current = false;
+        if (!hoveredRef.current) hide();
+      }}
       onClick={closeOnClick ? hide : undefined}
     >
       {triggerNode}
