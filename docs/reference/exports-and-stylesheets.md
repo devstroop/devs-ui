@@ -1,0 +1,63 @@
+# Exports and Stylesheets
+
+`@devstroop/ui` ships compiled ESM JavaScript and TypeScript declarations (`"type": "module"`) targeting React 19 (`react: "^19.0.0"`, `react-dom: "^19.0.0"`) alongside pre-compiled, compressed, Sass-free CSS stylesheets in `dist/`.
+
+## Package entrypoints
+
+Declared in `package.json`:
+
+| Subpath | Target | Purpose |
+| :--- | :--- | :--- |
+| `@devstroop/ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, API helpers, and routing helpers (no CSS side-effect imports) |
+| `@devstroop/ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer ui.tokens, ui.base, ui.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
+| `@devstroop/ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `default.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) in `@layer ui.theme` |
+| `@devstroop/ui/tokens.css` | `./dist/base.css` | Deprecated compatibility alias mapped to `dist/base.css` (prefer `@devstroop/ui/base.css`) |
+
+## Loading styles in an application
+
+Because `@devstroop/ui` does not auto-import CSS from its JS entrypoint, import `base.css` and your chosen theme stylesheet once in your app entry point:
+
+```ts
+import "@devstroop/ui/base.css";
+import "@devstroop/ui/themes/devstroop.css"; // or default.css, material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
+```
+
+### Cascade layer order
+
+Every compiled stylesheet declares:
+
+```css
+@layer ui.tokens, ui.base, ui.components, ui.theme;
+```
+
+Unlayered styles in consuming applications always take precedence over all four library layers.
+
+## Aliased component exports
+
+Three components are re-exported from `@devstroop/ui` under disambiguated names to avoid collisions with HTML elements or browser APIs:
+
+| Exported name | Source file | Type export |
+| :--- | :--- | :--- |
+| `FileUpload` | `src/components/forms/Upload.tsx` | `UploadProps` |
+| `NavLink` | `src/components/navigation/Link.tsx` | `LinkProps` |
+| `NavMenu` | `src/components/navigation/Menu.tsx` | `MenuProps` |
+
+## API helpers (`src/api.ts`)
+
+Re-exported from `@devstroop/ui`:
+
+| Symbol | Signature | Behavior |
+| :--- | :--- | :--- |
+| `ApiClientOptions` | `{ token?: string }` | Optional bearer token configuration for `fetchJson`. |
+| `fetchJson<T>` | `(path: string, init?: RequestInit, opts?: ApiClientOptions) => Promise<T>` | Sets `Accept: application/json`, sets `Content-Type: application/json` when `init.body` is provided, attaches `Authorization: Bearer <token>` when `opts.token` is set, throws `Error` with response body or `HTTP <status>` on non-2xx responses, and parses JSON. |
+| `wsUrlForPath` | `(path: string, token?: string) => string` | Builds a `ws://` or `wss://` URL matching `window.location.protocol` and `window.location.host`, appending `?token=...` (or `&token=...`) when `token` is provided. |
+
+## Routing helpers (`src/routing.ts`)
+
+Re-exported from `@devstroop/ui`:
+
+| Symbol | Signature | Behavior |
+| :--- | :--- | :--- |
+| `routeFromPathname<T extends string>` | `(pathname: string, routes: Record<string, T>, defaultRoute: T) => T` | Strips trailing slashes (defaulting empty paths to `"/"`) and returns the matched route key or `defaultRoute`. |
+| `usePathnameRoute<T extends string>` | `(routes: Record<string, T>, defaultRoute: T, pathFor: (route: T) => string) => [T, (next: T) => void]` | React hook backed by `window.history.pushState` and `popstate` listeners; returns `[route, navigate]`. |
