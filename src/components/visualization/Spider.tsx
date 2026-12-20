@@ -123,7 +123,8 @@ export function Spider({
         {series.map((s, sIdx) => {
           const color = s.color ?? PALETTE[sIdx % PALETTE.length];
           const pts = displayAxes.map((_, i) => {
-            const val = Math.max(0, s.values[i] ?? 0);
+            const rawVal = s.values[i] ?? 0;
+            const val = Number.isFinite(rawVal) ? Math.max(0, rawVal) : 0;
             return pointAt(i, Math.min(1, val / resolvedMax));
           });
           const polyPts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
