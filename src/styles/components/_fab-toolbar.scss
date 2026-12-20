@@ -1,0 +1,167 @@
+/* @devstroop/ui — FAB, FabMenu, Toolbar & VirtualKeyboard */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  .ui-fab {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-brand);
+    color: var(--ui-on-brand);
+    box-shadow: var(--ui-shadow-elevated);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--ui-font);
+    font-size: var(--ui-text-base);
+    font-weight: var(--ui-weight-semibold);
+    cursor: pointer;
+    transition: var(--ui-transition-colors), var(--ui-transition-transform);
+
+    &--sm {
+      height: 36px;
+      min-width: 36px;
+    }
+
+    &--md {
+      height: 44px;
+      min-width: 44px;
+    }
+
+    &--lg {
+      height: 56px;
+      min-width: 56px;
+    }
+
+    &--extended {
+      padding: 0 16px;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--ui-brand-hover);
+    }
+
+    &:disabled {
+      @include mx.disabled;
+    }
+
+    @include mx.focus-ring(2px);
+  }
+
+  .ui-button-group {
+    display: inline-flex;
+    gap: 6px;
+
+    &--horizontal {
+      flex-direction: row;
+    }
+
+    &--vertical {
+      flex-direction: column;
+    }
+  }
+
+  .ui-fab-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    &--up {
+      flex-direction: column-reverse;
+    }
+
+    &--down {
+      flex-direction: column;
+    }
+
+    &--left {
+      flex-direction: row-reverse;
+    }
+
+    &--right {
+      flex-direction: row;
+    }
+
+    &__item {
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-shadow-elevated);
+    }
+  }
+
+  .ui-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-page);
+
+    &--scroll {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    &__sep {
+      width: 1px;
+      height: 20px;
+      background: var(--ui-border-hairline);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    &__spacer {
+      flex: 1;
+    }
+  }
+
+  .ui-virtual-keyboard {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-band);
+
+    button {
+      transition: var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+      }
+
+      &:active:not(:disabled) {
+        background: var(--ui-surface-active);
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    &__actions {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    &__key {
+      min-width: 24px;
+      flex: 1 1 auto;
+      font-family: var(--ui-mono);
+    }
+
+    &__space {
+      min-width: 120px;
+    }
+  }
+}

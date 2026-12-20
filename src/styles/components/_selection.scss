@@ -1,0 +1,417 @@
+/* @devstroop/ui — Chip, CheckBox, RadioButtonList, Switch, Slider & Rating */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  /* Chip */
+  .ui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--ui-chip-radius);
+    border: 1px solid var(--ui-border-strong);
+    background: var(--ui-surface-band);
+    color: var(--ui-ink-primary);
+    font-size: var(--ui-text-sm);
+    font-weight: 500;
+    cursor: default;
+    transition: var(--ui-transition-colors);
+
+    &:hover:not([aria-disabled="true"]) {
+      border-color: var(--ui-ink-muted);
+    }
+
+    &--selected {
+      border-color: var(--ui-brand);
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+
+      &:hover:not([aria-disabled="true"]) {
+        border-color: var(--ui-brand);
+      }
+    }
+
+    &--clickable {
+      cursor: pointer;
+    }
+
+    &--disabled {
+      @include mx.disabled;
+    }
+
+    button {
+      @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-pill));
+    }
+
+    &__remove {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      display: inline-flex;
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* CheckBox */
+  .ui-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--ui-text-base);
+    color: var(--ui-ink-primary);
+    cursor: pointer;
+    user-select: none;
+
+    &--disabled {
+      @include mx.disabled;
+    }
+
+    input {
+      @include mx.focus-ring;
+    }
+
+    &__input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--ui-brand);
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* CheckBoxList */
+  .ui-checkbox-list {
+    display: flex;
+
+    &--vertical {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &--horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  }
+
+  /* ChipList */
+  .ui-chip-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* RadioButtonList */
+  .ui-radio-list {
+    display: flex;
+
+    &--vertical {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &--horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    input {
+      @include mx.focus-ring;
+    }
+
+    &__option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--ui-text-base);
+      color: var(--ui-ink-primary);
+      cursor: pointer;
+      user-select: none;
+
+      &--disabled {
+        @include mx.disabled;
+      }
+    }
+
+    &__input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--ui-brand);
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* Switch */
+  .ui-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: var(--ui-text-base);
+    color: var(--ui-ink-primary);
+
+    &--disabled {
+      @include mx.disabled;
+    }
+
+    button {
+      @include mx.focus-ring;
+    }
+
+    &__track {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-border-strong);
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+      flex-shrink: 0;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+
+      &--checked {
+        background: var(--ui-brand);
+
+        .ui-switch__thumb {
+          left: 18px;
+        }
+      }
+    }
+
+    &__thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-surface-page);
+      box-shadow: var(--ui-shadow-card);
+      transition: left var(--ui-duration-fast) var(--ui-ease);
+    }
+  }
+
+  /* Slider */
+  .ui-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+
+    input {
+      @include mx.focus-ring;
+    }
+
+    &--vertical {
+      flex-direction: column;
+      width: auto;
+      height: 140px;
+
+      .ui-slider__input {
+        writing-mode: vertical-lr;
+        direction: rtl;
+        height: 100%;
+        width: 24px;
+      }
+
+      .ui-slider__range-track {
+        width: 24px;
+        height: 100%;
+      }
+    }
+
+    &__range-track {
+      position: relative;
+      flex: 1;
+      height: 24px;
+      display: flex;
+      align-items: center;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        height: 4px;
+        border-radius: var(--ui-radius-pill);
+        background: var(--ui-surface-band);
+      }
+    }
+
+    &__range-fill {
+      position: absolute;
+      height: 4px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-brand);
+      pointer-events: none;
+    }
+
+    &__input {
+      flex: 1;
+      accent-color: var(--ui-brand);
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+
+      &--thumb {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        margin: 0;
+        background: transparent;
+        pointer-events: none;
+        appearance: none;
+
+        &::-webkit-slider-thumb {
+          pointer-events: auto;
+          appearance: none;
+          width: 14px;
+          height: 14px;
+          border-radius: var(--ui-radius-pill);
+          background: var(--ui-brand);
+          border: 2px solid var(--ui-surface-page);
+          box-shadow: var(--ui-shadow-card);
+          cursor: pointer;
+        }
+
+        &::-moz-range-thumb {
+          pointer-events: auto;
+          width: 14px;
+          height: 14px;
+          border-radius: var(--ui-radius-pill);
+          background: var(--ui-brand);
+          border: 2px solid var(--ui-surface-page);
+          box-shadow: var(--ui-shadow-card);
+          cursor: pointer;
+        }
+      }
+    }
+
+    &__value {
+      min-width: 36px;
+      text-align: end;
+      font-family: var(--ui-mono);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-secondary);
+    }
+  }
+
+  /* Rating */
+  .ui-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &--disabled {
+      opacity: var(--ui-disabled-opacity);
+    }
+
+    button {
+      border-radius: var(--ui-radius-sm);
+      transition: var(--ui-transition-transform), var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        transform: scale(1.1);
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__cancel {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ui-ink-muted);
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        color: var(--ui-err-text);
+      }
+
+      &:disabled {
+        opacity: var(--ui-disabled-opacity);
+        cursor: default;
+      }
+    }
+
+    &__star {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 2px;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--ui-border-strong);
+      cursor: pointer;
+
+      &:disabled {
+        cursor: default;
+      }
+
+      &--filled {
+        color: var(--ui-warn-dot);
+      }
+    }
+  }
+}
+
+
+  /* SelectBar */
+  .ui-selectbar {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .ui-selectbar__option {
+    padding: 6px 12px;
+    border: 1px solid var(--ui-border-strong);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-surface-band);
+    color: var(--ui-ink-primary);
+    cursor: pointer;
+    transition: var(--ui-transition-colors);
+
+    &:hover:not(:disabled) {
+      border-color: var(--ui-ink-muted);
+    }
+
+    &--active {
+      border-color: var(--ui-brand);
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+    }
+
+    &:disabled {
+      @include mx.disabled;
+    }
+  }
