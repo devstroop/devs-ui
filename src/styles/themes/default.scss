@@ -1,0 +1,15 @@
+/* @devstroop/ui — Default Theme (Light & Night-Shift Dark)
+ * Explicit theme entry point; inherits baseline --ui-* tokens from base.css.
+ */
+
+@use "../layers";
+
+@layer ui.theme {
+  :root {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

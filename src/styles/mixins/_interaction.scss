@@ -1,0 +1,60 @@
+/* @devstroop/ui — Shared Interaction & Surface Mixins */
+
+@mixin hover-state {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin focus-ring($offset: var(--ui-focus-offset), $radius: null) {
+  &:focus-visible {
+    outline: var(--ui-focus-ring);
+    outline-offset: $offset;
+    @if $radius != null {
+      border-radius: $radius;
+    }
+  }
+}
+
+@mixin disabled($bg: null) {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+  @if $bg != null {
+    background: $bg;
+  }
+}
+
+@mixin icon-action($padding: 2px, $hover-bg: var(--ui-surface-hover)) {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink-muted);
+  cursor: pointer;
+  min-width: var(--ui-control-sm);
+  min-height: var(--ui-control-sm);
+  padding: $padding;
+  border-radius: var(--ui-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--ui-transition-colors);
+
+  @include hover-state {
+    @if $hover-bg != null {
+      background: $hover-bg;
+    }
+    color: var(--ui-ink-primary);
+  }
+
+  @include focus-ring;
+}
+
+@mixin popover-surface($z: var(--ui-z-dropdown), $radius: var(--ui-radius-md)) {
+  z-index: $z;
+  background: var(--ui-surface-page);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: $radius;
+  box-shadow: var(--ui-shadow-elevated);
+}
