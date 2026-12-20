@@ -1,0 +1,249 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  Badge,
+  Body,
+  Button,
+  Footer,
+  Header,
+  Icon,
+  Layout,
+  PanelMenu,
+  Sidebar,
+  Stack,
+  Text,
+  TextBox,
+  ToggleButton,
+  type PanelMenuItemData,
+} from "../../src";
+import { Link } from "../../src/components/navigation/Link";
+import { PREVIEW_THEMES } from "../themes";
+
+export interface MainLayoutProps {
+  menuItems: PanelMenuItemData[];
+  defaultExpandedKeys?: string[];
+  activeId: string;
+  onSelect: (id: string) => void;
+  lastAction: string;
+  dark: boolean;
+  onToggleTheme: () => void;
+  themeStyle: string;
+  onChangeThemeStyle: (styleId: string) => void;
+  extraActions?: ReactNode;
+  children: ReactNode;
+}
+
+function findMenuPath(
+  items: PanelMenuItemData[],
+  targetKey: string,
+): PanelMenuItemData[] {
+  for (const item of items) {
+    if (item.key === targetKey) return [item];
+    if (item.items && item.items.length > 0) {
+      const childPath = findMenuPath(item.items, targetKey);
+      if (childPath.length > 0) return [item, ...childPath];
+    }
+  }
+  return [];
+}
+
+function filterMenuItems(
+  items: PanelMenuItemData[],
+  query: string,
+): PanelMenuItemData[] {
+  const result: PanelMenuItemData[] = [];
+  for (const item of items) {
+    const labelMatch =
+      item.label.toLowerCase().includes(query) ||
+      item.key.toLowerCase().includes(query);
+    if (item.items && item.items.length > 0) {
+      if (labelMatch) {
+        result.push(item);
+      } else {
+        const matchedChildren = filterMenuItems(item.items, query);
+        if (matchedChildren.length > 0) {
+          result.push({ ...item, items: matchedChildren });
+        }
+      }
+    } else if (labelMatch) {
+      result.push(item);
+    }
+  }
+  return result;
+}
+
+function collectParentKeys(items: PanelMenuItemData[]): string[] {
+  const keys: string[] = [];
+  for (const item of items) {
+    if (item.items && item.items.length > 0) {
+      keys.push(item.key, ...collectParentKeys(item.items));
+    }
+  }
+  return keys;
+}
+
+export function MainLayout({
+  menuItems,
+  defaultExpandedKeys = [],
+  activeId,
+  onSelect,
+  lastAction,
+  dark,
+  onToggleTheme,
+  themeStyle,
+  onChangeThemeStyle,
+  extraActions,
+  children,
+}: MainLayoutProps) {
+  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const bodyRef = useRef<HTMLElement | null>(null);
+
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const filteredMenuItems = useMemo(
+    () => (trimmedQuery ? filterMenuItems(menuItems, trimmedQuery) : menuItems),
+    [menuItems, trimmedQuery],
+  );
+  const searchExpandedKeys = useMemo(
+    () => (trimmedQuery ? collectParentKeys(filteredMenuItems) : undefined),
+    [filteredMenuItems, trimmedQuery],
+  );
+
+  const activeAncestorKeys = useMemo(
+    () => findMenuPath(menuItems, activeId).slice(0, -1).map((item) => item.key),
+    [menuItems, activeId],
+  );
+  // Compute the initial expanded keys directly from findMenuPath so that
+  // initialization does not depend on the useMemo above being declared first.
+  const [expandedKeys, setExpandedKeys] = useState<string[]>(() => {
+    const initialAncestors = findMenuPath(menuItems, activeId)
+      .slice(0, -1)
+      .map((item) => item.key);
+    return Array.from(new Set([...defaultExpandedKeys, ...initialAncestors]));
+  });
+
+  useEffect(() => {
+    if (activeAncestorKeys.length === 0) return;
+    setExpandedKeys((prev) => {
+      const missing = activeAncestorKeys.filter((k) => !prev.includes(k));
+      return missing.length > 0 ? [...prev, ...missing] : prev;
+    });
+  }, [activeAncestorKeys]);
+
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [activeId]);
+
+  return (
+    <Layout>
+      <Header>
+        <Stack orientation="horizontal" align="center" gap={12}>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => setSidebarExpanded((prev) => !prev)}
+            aria-expanded={sidebarExpanded}
+            aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
+            title={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
+          >
+            <Icon name="menu" size={16} />
+          </Button>
+          <div className="ui-brand ui-preview-brand">
+            <img
+              src="/logo.svg"
+              alt="Devstroop UI"
+              className="ui-brand-logo"
+              width={20}
+              height={20}
+            />
+            <span className="ui-brand-name">Devstroop UI</span>
+            <span className="ui-brand-subtitle">Component Library</span>
+          </div>
+        </Stack>
+        <Stack orientation="horizontal" align="center" gap={8} wrap>
+          <span className="ui-preview-header-action">
+            <Badge tone="info">Action: {lastAction}</Badge>
+          </span>
+          {extraActions}
+          <select
+            className="ui-pager__select"
+            value={themeStyle}
+            onChange={(e) => onChangeThemeStyle(e.target.value)}
+            aria-label="Theme stylesheet"
+            title="Theme stylesheet"
+          >
+            {PREVIEW_THEMES.map((theme) => (
+              <option key={theme.id} value={theme.id}>
+                Theme: {theme.label}
+              </option>
+            ))}
+          </select>
+          <ToggleButton
+            pressed={dark}
+            onPressedChange={onToggleTheme}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            title={dark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            <Icon name={dark ? "light_mode" : "dark_mode"} size={16} />
+          </ToggleButton>
+        </Stack>
+      </Header>
+
+      <Sidebar
+        expanded={sidebarExpanded}
+        onExpandedChange={setSidebarExpanded}
+        width={264}
+        header={
+          <TextBox
+            size="sm"
+            role="searchbox"
+            leadingIcon="search"
+            clearable
+            clearLabel="Clear search"
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Find component..."
+            aria-label="Find component"
+          />
+        }
+      >
+        {filteredMenuItems.length > 0 ? (
+          <PanelMenu
+            items={filteredMenuItems}
+            activeKey={activeId}
+            expandedKeys={searchExpandedKeys ?? expandedKeys}
+            onExpandedKeysChange={searchExpandedKeys ? undefined : setExpandedKeys}
+            onSelectItem={(item) => {
+              onSelect(item.key);
+              if (window.matchMedia("(max-width: 768px)").matches) {
+                setSidebarExpanded(false);
+              }
+            }}
+          />
+        ) : (
+          <Text variant="body2" muted as="p" className="ui-preview-sidebar-empty">
+            No matching components
+          </Text>
+        )}
+      </Sidebar>
+
+      <Body
+        ref={bodyRef}
+        footer={
+          <Footer>
+            <span>@devstroop/ui · v0.1.0</span>
+            <span>
+              Powered by{" "}
+              <Link href="https://devstroop.com" target="_blank" rel="noopener noreferrer">
+                Devstroop
+              </Link>
+            </span>
+          </Footer>
+        }
+      >
+        <div className="ui-preview-page-wrap">{children}</div>
+      </Body>
+    </Layout>
+  );
+}
