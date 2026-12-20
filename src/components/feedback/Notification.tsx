@@ -1,0 +1,111 @@
+import { useEffect, useRef, type HTMLAttributes } from "react";
+import { Alert, type AlertSeverity } from "./Alert.js";
+
+export type NotificationPosition =
+  | "top-right"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-left"
+  | "top-center"
+  | "bottom-center";
+
+export interface NotificationItem {
+  id: string;
+  severity?: AlertSeverity;
+  summary?: string;
+  detail: string;
+  duration?: number;
+}
+
+export interface NotificationProps extends HTMLAttributes<HTMLDivElement> {
+  items: NotificationItem[];
+  position?: NotificationPosition;
+  /** Default auto-dismiss delay in ms (requires `onDismiss`). */
+  duration?: number;
+  /** Called when a notification is dismissed manually or after its `duration` elapses. */
+  onDismiss?: (id: string) => void;
+}
+
+export function Notification({
+  items,
+  position = "top-right",
+  duration,
+  onDismiss,
+  className = "",
+  style,
+  ...rest
+}: NotificationProps) {
+  const onDismissRef = useRef(onDismiss);
+  const timersRef = useRef<Map<string, { timer: ReturnType<typeof setTimeout>; ms: number }>>(
+    new Map(),
+  );
+
+  useEffect(() => {
+    onDismissRef.current = onDismiss;
+  }, [onDismiss]);
+
+  useEffect(() => {
+    return () => {
+      for (const entry of timersRef.current.values()) clearTimeout(entry.timer);
+      timersRef.current.clear();
+    };
+  }, []);
+
+  const hasOnDismiss = Boolean(onDismiss);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    if (!hasOnDismiss) {
+      for (const entry of timers.values()) clearTimeout(entry.timer);
+      timers.clear();
+      return;
+    }
+
+    const activeIds = new Set(items.map((item) => item.id));
+    for (const [id, entry] of timers) {
+      if (!activeIds.has(id)) {
+        clearTimeout(entry.timer);
+        timers.delete(id);
+      }
+    }
+
+    for (const item of items) {
+      const ms = item.duration ?? duration;
+      const existing = timers.get(item.id);
+      if (existing) {
+        if (ms !== undefined && ms > 0 && existing.ms === ms) continue;
+        clearTimeout(existing.timer);
+        timers.delete(item.id);
+      }
+      if (ms !== undefined && ms > 0) {
+        const timer = setTimeout(() => {
+          timers.delete(item.id);
+          onDismissRef.current?.(item.id);
+        }, ms);
+        timers.set(item.id, { timer, ms });
+      }
+    }
+  }, [items, duration, hasOnDismiss]);
+
+  if (items.length === 0) return null;
+  return (
+    <div
+      className={`ui-notifications ui-notifications--${position} ${className}`.trim()}
+      aria-live="polite"
+      style={style}
+      {...rest}
+    >
+      {items.map((item) => (
+        <Alert
+          key={item.id}
+          severity={item.severity ?? "info"}
+          title={item.summary}
+          allowClose={Boolean(onDismiss)}
+          onClose={() => onDismiss?.(item.id)}
+        >
+          {item.detail}
+        </Alert>
+      ))}
+    </div>
+  );
+}
