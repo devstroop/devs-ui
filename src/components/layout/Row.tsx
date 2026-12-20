@@ -7,6 +7,7 @@ export interface RowProps extends HTMLAttributes<HTMLDivElement> {
   columnsMD?: number;
   columnsLG?: number;
   columnsXL?: number;
+  columnsXX?: number;
   minColumnWidth?: number;
   gap?: number | string;
   rowGap?: number | string;
@@ -21,6 +22,7 @@ type RowStyleVars = CSSProperties & {
   "--_row-cols-md"?: number;
   "--_row-cols-lg"?: number;
   "--_row-cols-xl"?: number;
+  "--_row-cols-xx"?: number;
 };
 
 export function Row({
@@ -30,6 +32,7 @@ export function Row({
   columnsMD,
   columnsLG,
   columnsXL,
+  columnsXX,
   minColumnWidth,
   gap = 12,
   rowGap,
@@ -46,6 +49,7 @@ export function Row({
     ...(columnsMD !== undefined ? { "--_row-cols-md": columnsMD } : {}),
     ...(columnsLG !== undefined ? { "--_row-cols-lg": columnsLG } : {}),
     ...(columnsXL !== undefined ? { "--_row-cols-xl": columnsXL } : {}),
+    ...(columnsXX !== undefined ? { "--_row-cols-xx": columnsXX } : {}),
     ...(minColumnWidth
       ? {
           gridTemplateColumns: `repeat(auto-fit, minmax(min(${minColumnWidth}px, 100%), 1fr))`,
