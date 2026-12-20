@@ -76,6 +76,13 @@
     --ui-duration-base: 140ms;
     --ui-duration-slow: 200ms;
     --ui-ease: cubic-bezier(0.3, 0, 0.5, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
 
     /* Data visualization series (12-color Primer) */
     --ui-series-1: #0969da;

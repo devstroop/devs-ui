@@ -86,6 +86,13 @@
     --ui-duration-base: 200ms;
     --ui-duration-slow: 280ms;
     --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
 
     /* Data visualization series (12-color M3 harmonized) */
     --ui-series-1: #6750a4;

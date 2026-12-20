@@ -75,6 +75,13 @@
     --ui-duration-base: 220ms;
     --ui-duration-slow: 300ms;
     --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
 
     /* Data visualization series (12-color Zen natural) */
     --ui-series-1: #2f6f5e;
