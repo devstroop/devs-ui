@@ -8,10 +8,11 @@ Declared in `package.json`:
 
 | Subpath | Target | Purpose |
 | :--- | :--- | :--- |
-| `@devstroop/ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, API helpers, and routing helpers (no CSS side-effect imports) |
+| `@devstroop/ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
+| `@devstroop/ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
 | `@devstroop/ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer ui.tokens, ui.base, ui.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
 | `@devstroop/ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
-| `@devstroop/ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `default.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) in `@layer ui.theme` |
+| `@devstroop/ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `default.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer ui.theme` |
 | `@devstroop/ui/tokens.css` | `./dist/base.css` | Deprecated compatibility alias mapped to `dist/base.css` (prefer `@devstroop/ui/base.css`) |
 
 ## Loading styles in an application
@@ -52,6 +53,20 @@ Re-exported from `@devstroop/ui`:
 | `ApiClientOptions` | `{ token?: string }` | Optional bearer token configuration for `fetchJson`. |
 | `fetchJson<T>` | `(path: string, init?: RequestInit, opts?: ApiClientOptions) => Promise<T>` | Sets `Accept: application/json`, sets `Content-Type: application/json` when `init.body` is provided, attaches `Authorization: Bearer <token>` when `opts.token` is set, throws `Error` with response body or `HTTP <status>` on non-2xx responses, and parses JSON. |
 | `wsUrlForPath` | `(path: string, token?: string) => string` | Builds a `ws://` or `wss://` URL matching `window.location.protocol` and `window.location.host`, appending `?token=...` (or `&token=...`) when `token` is provided. |
+
+## Theme helpers (`src/theme.ts`)
+
+Re-exported from `@devstroop/ui`:
+
+| Symbol | Signature | Behavior |
+| :--- | :--- | :--- |
+| `UI_THEMES` | `readonly ThemeMeta[]` | Metadata list for all 7 built-in themes (`id`, `label`, `description`, `stylesheet`). |
+| `getThemeMeta` | `(id: ThemeId) => ThemeMeta` | Looks up a theme's metadata entry by ID. |
+| `resolveColorMode` | `(mode: ColorMode) => "light" \| "dark"` | Resolves `"system"` against `matchMedia("(prefers-color-scheme: dark)")`. |
+| `setColorMode` | `(mode: ColorMode, target?: HTMLElement) => void` | Sets `data-theme="light" \| "dark"` (or removes `data-theme` for `"system"` zero-FOUC media query mode). |
+| `setContrast` | `(contrast: ContrastMode, target?: HTMLElement) => void` | Sets `data-contrast="high"` (for `wcag.css`) or removes it for `"normal"`. |
+| `setDirection` | `(dir: TextDirection, target?: HTMLElement) => void` | Sets `dir="ltr" \| "rtl"` on the target element (`document.documentElement` by default). |
+| `useColorMode` | `(initial?: ColorMode) => [ColorMode, (next: ColorMode) => void, "light" \| "dark"]` | React hook managing color mode, syncing `data-theme`, and reacting to OS `prefers-color-scheme` changes. |
 
 ## Routing helpers (`src/routing.ts`)
 
