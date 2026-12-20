@@ -260,7 +260,7 @@
     font-size: var(--ui-text-sm);
   }
 
-  /* Responsive mobile push-over (Radzen <= 768px pattern) */
+  /* Responsive mobile push-over (<= 768px) */
   @media (max-width: 768px) {
     body:has(.ui-layout) {
       overflow-x: hidden;

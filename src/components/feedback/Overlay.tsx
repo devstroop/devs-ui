@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ProgressBarCircular } from "./ProgressBarCircular.js";
 
 export interface OverlayProps extends HTMLAttributes<HTMLDivElement> {
-  /** Whether the overlay is active (Radzen-aligned primary prop). */
+  /** Whether the overlay is active. */
   isBusy?: boolean;
   /** Alias for `isBusy` for backwards compatibility. */
   open?: boolean;

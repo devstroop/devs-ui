@@ -9,7 +9,7 @@ export interface IconProps extends Omit<HTMLAttributes<HTMLSpanElement>, "childr
   name: string;
   size?: IconSize;
   variant?: IconVariant;
-  /** Custom foreground color override (equivalent to Radzen IconColor). */
+  /** Custom foreground color override. */
   color?: string;
   /** Render the filled variation (FILL = 1). */
   filled?: boolean;

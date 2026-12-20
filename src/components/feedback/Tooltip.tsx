@@ -20,7 +20,7 @@ export interface TooltipProps {
   text?: string;
   /** Rich ReactNode tooltip content (takes precedence over `text`). */
   content?: ReactNode;
-  /** Preferred side relative to the trigger (Radzen-aligned). */
+  /** Preferred side relative to the trigger. */
   position?: TooltipPosition;
   /** Alias for `position`. */
   placement?: TooltipPosition;
