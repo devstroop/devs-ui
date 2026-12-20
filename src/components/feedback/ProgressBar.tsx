@@ -24,6 +24,10 @@ export function ProgressBar({
   height = 8,
   className = "",
   style,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-valuetext": ariaValueText,
   ...rest
 }: ProgressBarProps) {
   const span = max - min;
@@ -40,6 +44,10 @@ export function ProgressBar({
     <div className={`ui-progress ${className}`.trim()} style={style} {...rest}>
       <div
         role="progressbar"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-describedby={ariaDescribedBy}
+        aria-valuetext={ariaValueText}
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={isIndeterminate ? undefined : clampedValue}
