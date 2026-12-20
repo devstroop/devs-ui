@@ -1,4 +1,5 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
+import { Overlay } from "../src";
 import { EmptyLayout } from "./layouts/EmptyLayout";
 import { MainLayout } from "./layouts/MainLayout";
 import { stripBasePath, withBasePath } from "./basePath";
@@ -144,14 +145,20 @@ export function App() {
   }, [loc.dark, loc.style, loc.minimal, loc.page]);
 
   const content = (
-    <Suspense fallback={<div style={{ padding: 24 }}>Loading…</div>}>
+    <Suspense
+      fallback={
+        <Overlay isBusy blur text="Loading…" className="ui-preview-loading">
+          <div className="ui-preview-loading__stage" />
+        </Overlay>
+      }
+    >
       {activeRoute.render({ onAction: setLastAction, onNavigate: navigate })}
     </Suspense>
   );
 
   if (loc.minimal) {
     return (
-      <EmptyLayout header={<strong>Devstroop UI — {activeRoute.title}</strong>}>
+      <EmptyLayout header={<strong>Devs UI — {activeRoute.title}</strong>}>
         {content}
       </EmptyLayout>
     );
