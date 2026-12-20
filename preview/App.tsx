@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { EmptyLayout } from "./layouts/EmptyLayout";
 import { MainLayout } from "./layouts/MainLayout";
+import { stripBasePath, withBasePath } from "./basePath";
 import { DEFAULT_EXPANDED_KEYS, PREVIEW_MENU, PREVIEW_ROUTES } from "./routes";
 import { DEFAULT_THEME_ID, getPreviewTheme } from "./themes";
 
@@ -17,7 +18,8 @@ interface LocationState {
 
 function readLocationState(): LocationState {
   const params = new URLSearchParams(window.location.search);
-  const pathKey = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  const relativePath = stripBasePath(window.location.pathname);
+  const pathKey = relativePath.replace(/^\/+|\/+$/g, "");
   const queryRoute = params.get("route");
   const resolvedTheme = getPreviewTheme(params.get("style"));
 
@@ -31,7 +33,7 @@ function readLocationState(): LocationState {
     page = queryRoute;
     needsCanonicalUrl = true;
   } else {
-    needsCanonicalUrl = window.location.pathname !== `/${DEFAULT_ROUTE}`;
+    needsCanonicalUrl = relativePath !== `/${DEFAULT_ROUTE}`;
   }
 
   return {
@@ -54,7 +56,7 @@ function buildRouteUrl(
   if (style && style !== DEFAULT_THEME_ID) params.set("style", style);
   if (minimal) params.set("layout", "empty");
   const search = params.toString();
-  return `/${page}${search ? `?${search}` : ""}`;
+  return `${withBasePath(page)}${search ? `?${search}` : ""}`;
 }
 
 export function App() {

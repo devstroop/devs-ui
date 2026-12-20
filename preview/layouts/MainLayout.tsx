@@ -16,6 +16,7 @@ import {
   type PanelMenuItemData,
 } from "../../src";
 import { NavLink as Link } from "../../src";
+import { BASE_URL } from "../basePath";
 import { PREVIEW_THEMES } from "../themes";
 
 export interface MainLayoutProps {
@@ -149,9 +150,17 @@ export function MainLayout({
           >
             <Icon name="menu" size={16} />
           </Button>
-          <div className="ui-brand ui-preview-brand">
+          <a
+            href={BASE_URL}
+            className="ui-brand ui-preview-brand"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onSelect("overview");
+            }}
+          >
             <img
-              src="/logo.svg"
+              src={`${BASE_URL}logo.svg`}
               alt="Devstroop UI"
               className="ui-brand-logo"
               width={20}
