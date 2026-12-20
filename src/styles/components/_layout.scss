@@ -294,6 +294,7 @@
     grid-column:
       var(--_col-start-xs, var(--_col-start, auto)) /
       span var(--_col-span-xs, var(--_col-span, 1));
+    order: var(--_col-order-xs, var(--_col-order, 0));
   }
 
   @media (min-width: 576px) {
@@ -308,6 +309,7 @@
       grid-column:
         var(--_col-start-sm, var(--_col-start-xs, var(--_col-start, auto))) /
         span var(--_col-span-sm, var(--_col-span-xs, var(--_col-span, 1)));
+      order: var(--_col-order-sm, var(--_col-order-xs, var(--_col-order, 0)));
     }
   }
 
@@ -329,6 +331,10 @@
           --_col-span-md,
           var(--_col-span-sm, var(--_col-span-xs, var(--_col-span, 1)))
         );
+      order: var(
+        --_col-order-md,
+        var(--_col-order-sm, var(--_col-order-xs, var(--_col-order, 0)))
+      );
     }
   }
 
@@ -356,6 +362,10 @@
           --_col-span-lg,
           var(--_col-span-md, var(--_col-span-sm, var(--_col-span-xs, var(--_col-span, 1))))
         );
+      order: var(
+        --_col-order-lg,
+        var(--_col-order-md, var(--_col-order-sm, var(--_col-order-xs, var(--_col-order, 0))))
+      );
     }
   }
 
@@ -392,6 +402,68 @@
             var(--_col-span-md, var(--_col-span-sm, var(--_col-span-xs, var(--_col-span, 1))))
           )
         );
+      order: var(
+        --_col-order-xl,
+        var(
+          --_col-order-lg,
+          var(--_col-order-md, var(--_col-order-sm, var(--_col-order-xs, var(--_col-order, 0))))
+        )
+      );
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .ui-row {
+      grid-template-columns: repeat(
+        var(
+          --_row-cols-xx,
+          var(
+            --_row-cols-xl,
+            var(
+              --_row-cols-lg,
+              var(--_row-cols-md, var(--_row-cols-sm, var(--_row-cols-xs, var(--_row-cols, 12))))
+            )
+          )
+        ),
+        minmax(0, 1fr)
+      );
+    }
+
+    .ui-col {
+      grid-column:
+        var(
+          --_col-start-xx,
+          var(
+            --_col-start-xl,
+            var(
+              --_col-start-lg,
+              var(
+                --_col-start-md,
+                var(--_col-start-sm, var(--_col-start-xs, var(--_col-start, auto)))
+              )
+            )
+          )
+        ) /
+        span var(
+          --_col-span-xx,
+          var(
+            --_col-span-xl,
+            var(
+              --_col-span-lg,
+              var(--_col-span-md, var(--_col-span-sm, var(--_col-span-xs, var(--_col-span, 1))))
+            )
+          )
+        );
+      order: var(
+        --_col-order-xx,
+        var(
+          --_col-order-xl,
+          var(
+            --_col-order-lg,
+            var(--_col-order-md, var(--_col-order-sm, var(--_col-order-xs, var(--_col-order, 0))))
+          )
+        )
+      );
     }
   }
 
