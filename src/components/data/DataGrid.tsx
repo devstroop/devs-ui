@@ -78,9 +78,44 @@ export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "
   virtualize?: boolean;
   rowHeight?: number;
   overscan?: number;
+  exportable?: boolean;
+  exportFilename?: string;
+  exportLabel?: string;
+  onExportCsv?: (csv: string, rows: T[]) => void;
   emptyLabel?: string;
   emptyContent?: ReactNode;
   ariaLabel?: string;
+}
+
+function escapeCsvCell(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  const raw = value instanceof Date ? value.toISOString() : String(value);
+  if (/[",\r\n]/.test(raw)) {
+    return `"${raw.replace(/"/g, '""')}"`;
+  }
+  return raw;
+}
+
+export function formatDataGridCsv<T>(rows: T[], columns: DataGridColumn<T>[]): string {
+  const exportCols = columns.filter((col) => col.exportable !== false);
+  const headerLine = exportCols
+    .map((col) => escapeCsvCell(typeof col.header === "string" ? col.header : col.key))
+    .join(",");
+  const bodyLines = rows.map((row) =>
+    exportCols
+      .map((col) => {
+        const val = col.exportValue
+          ? col.exportValue(row)
+          : col.filterValue
+            ? col.filterValue(row)
+            : col.sortValue
+              ? col.sortValue(row)
+              : (row as Record<string, unknown>)[col.key];
+        return escapeCsvCell(val);
+      })
+      .join(","),
+  );
+  return [headerLine, ...bodyLines].join("\r\n");
 }
 
 function compareSortValues(a: unknown, b: unknown): number {
@@ -166,6 +201,10 @@ export function DataGrid<T>({
   virtualize = false,
   rowHeight = 40,
   overscan = 5,
+  exportable = false,
+  exportFilename = "export.csv",
+  exportLabel = "Export CSV",
+  onExportCsv,
   emptyLabel = "No matching records",
   emptyContent,
   ariaLabel,
@@ -740,7 +779,7 @@ export function DataGrid<T>({
     <div className={gridClasses} style={style} aria-busy={loading || undefined} {...rest}>
       {header ? <div className="ui-datagrid__header">{header}</div> : null}
 
-      {searchable || allowColumnPicking ? (
+      {searchable || allowColumnPicking || exportable ? (
         <div className="ui-filter-bar ui-datagrid__toolbar">
           {searchable ? (
             <div className="ui-search-field">
@@ -760,36 +799,64 @@ export function DataGrid<T>({
           ) : (
             <span />
           )}
-          {allowColumnPicking ? (
-            <div className="ui-datagrid__picker">
+          <div className="ui-datagrid__toolbar-actions">
+            {exportable ? (
               <Button
                 size="sm"
-                aria-expanded={pickerOpen}
-                onClick={() => setPickerOpen((v) => !v)}
+                onClick={() => {
+                  const csv = formatDataGridCsv(sortedRows, visibleColumns);
+                  if (onExportCsv) {
+                    onExportCsv(csv, sortedRows);
+                    return;
+                  }
+                  if (typeof document !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = exportFilename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    URL.revokeObjectURL(url);
+                  }
+                }}
               >
-                <Icon name="view_column" size={14} />
-                Columns
+                <Icon name="download" size={14} />
+                {exportLabel}
               </Button>
-              {pickerOpen ? (
-                <div className="ui-datagrid__picker-menu" role="menu">
-                  {orderedColumns.map((col) => {
-                    const checked = !hiddenCols.has(col.key);
-                    const label = typeof col.header === "string" ? col.header : col.key;
-                    return (
-                      <label key={col.key} className="ui-datagrid__picker-item">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleColumnVisibility(col.key)}
-                        />
-                        <span>{label}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
+            ) : null}
+            {allowColumnPicking ? (
+              <div className="ui-datagrid__picker">
+                <Button
+                  size="sm"
+                  aria-expanded={pickerOpen}
+                  onClick={() => setPickerOpen((v) => !v)}
+                >
+                  <Icon name="view_column" size={14} />
+                  Columns
+                </Button>
+                {pickerOpen ? (
+                  <div className="ui-datagrid__picker-menu" role="menu">
+                    {orderedColumns.map((col) => {
+                      const checked = !hiddenCols.has(col.key);
+                      const label = typeof col.header === "string" ? col.header : col.key;
+                      return (
+                        <label key={col.key} className="ui-datagrid__picker-item">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleColumnVisibility(col.key)}
+                          />
+                          <span>{label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       ) : null}
 

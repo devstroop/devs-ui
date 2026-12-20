@@ -26,6 +26,12 @@
       gap: var(--ui-space-3);
     }
 
+    &__toolbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ui-space-2);
+    }
+
     &__picker {
       position: relative;
     }
