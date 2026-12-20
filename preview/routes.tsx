@@ -1,5 +1,8 @@
 import { lazy, type ReactNode } from "react";
 import type { PanelMenuItemData } from "../src";
+import { withBasePath } from "./basePath";
+import { DOCS_MENU_GROUP, DOC_ENTRIES } from "./pages/docs/docsRegistry";
+const DocPage = lazy(() => import("./pages/docs/DocPage").then((m) => ({ default: m.DocPage })));
 const OverviewPage = lazy(() => import("./pages/OverviewPage").then((m) => ({ default: m.OverviewPage })));
 const AiPromptPage = lazy(() => import("./pages/ai/AiPromptPage").then((m) => ({ default: m.AiPromptPage })));
 const ChatPage = lazy(() => import("./pages/ai/ChatPage").then((m) => ({ default: m.ChatPage })));
@@ -122,12 +125,13 @@ function attachRouteHrefs(items: PanelMenuItemData[]): PanelMenuItemData[] {
   return items.map((item) =>
     item.items && item.items.length > 0
       ? { ...item, items: attachRouteHrefs(item.items) }
-      : { ...item, href: `/${item.key}` },
+      : { ...item, href: withBasePath(item.key) },
   );
 }
 
 const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
   { key: "overview", label: "Overview", icon: "home" },
+  DOCS_MENU_GROUP,
   {
     key: "group-fundamentals",
     label: "Fundamentals",
@@ -835,4 +839,16 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "SpeechToTextButton",
     render: ({ onAction }) => <SpeechToTextButtonPage onAction={onAction} />,
   },
+  ...Object.fromEntries(
+    DOC_ENTRIES.map((entry) => [
+      entry.key,
+      {
+        key: entry.key,
+        title: entry.title,
+        render: ({ onNavigate }: PreviewRouteContext) => (
+          <DocPage entry={entry} onNavigate={onNavigate} />
+        ),
+      },
+    ]),
+  ),
 };
