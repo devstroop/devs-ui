@@ -1,0 +1,8 @@
+/* @devstroop/ui — Form Validators */
+
+@layer ui.components {
+  .ui-validator {
+    font-size: var(--ui-text-sm);
+    color: var(--ui-err-text);
+  }
+}
