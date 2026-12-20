@@ -2,7 +2,8 @@ name: Deploy Preview & Docs
 
 on:
   push:
-    branches: [main, develop]
+    tags:
+      - "v*.*.*"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
 
       - name: Build preview catalog & embedded Diátaxis docs
         env:
-          PREVIEW_BASE_PATH: /devs-ui/
+          PREVIEW_BASE_PATH: /${{ github.event.repository.name }}/
         run: |
           pnpm build:preview
           cp preview/dist/index.html preview/dist/404.html
