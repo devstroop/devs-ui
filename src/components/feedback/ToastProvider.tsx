@@ -48,6 +48,7 @@ export function ToastProvider({
 }: ToastProviderProps) {
   const [items, setItems] = useState<NotificationItem[]>([]);
   const seqRef = useRef(0);
+  const instanceRef = useRef(0);
 
   const dismiss = useCallback((id: string) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
@@ -66,6 +67,7 @@ export function ToastProvider({
         summary: options.summary,
         detail: options.detail,
         duration: options.duration,
+         nonce: ++instanceRef.current,
       };
       setItems((prev) => {
         const filtered = prev.filter((item) => item.id !== id);
