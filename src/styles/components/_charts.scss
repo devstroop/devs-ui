@@ -1,0 +1,206 @@
+/* @devstroop/ui — Chart & ArcGauge */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  @keyframes ui-chart-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .ui-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &--animated {
+      .ui-chart__line,
+      .ui-chart__bar,
+      .ui-chart__slice,
+      .ui-chart__point {
+        animation: ui-chart-fade-in var(--ui-duration-slow) var(--ui-ease) both;
+      }
+    }
+
+    &__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--ui-space-1);
+    }
+
+    &__canvas {
+      position: relative;
+      width: 100%;
+    }
+
+    &__svg {
+      width: 100%;
+      display: block;
+    }
+
+    &__crosshair {
+      stroke: var(--ui-border-strong);
+      stroke-width: 1;
+      stroke-dasharray: 4 3;
+      pointer-events: none;
+    }
+
+    &__bar,
+    &__slice,
+    &__point {
+      cursor: pointer;
+      transition: opacity var(--ui-duration-fast) var(--ui-ease);
+    }
+
+    &__tooltip {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 12px;
+      padding: 6px 10px;
+      border-radius: var(--ui-radius-sm);
+      border: 1px solid var(--ui-border-strong);
+      background: var(--ui-surface-page);
+      font-size: var(--ui-text-sm);
+      box-shadow: var(--ui-shadow-elevated);
+      pointer-events: none;
+    }
+
+    &__tooltip-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    &__tooltip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--ui-text-xs);
+    }
+
+    &__tooltip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--ui-radius-pill);
+    }
+
+    &__tooltip-val {
+      font-family: var(--ui-mono);
+    }
+
+    &__legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: var(--ui-text-sm);
+    }
+
+    &__legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 2px 4px;
+      border-radius: var(--ui-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--ui-font);
+      font-size: inherit;
+      color: var(--ui-ink-secondary);
+      cursor: pointer;
+      transition: var(--ui-transition-colors), opacity var(--ui-duration-fast) var(--ui-ease);
+
+      &:hover {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink-primary);
+      }
+
+      &--hidden {
+        opacity: 0.45;
+        text-decoration: line-through;
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--ui-radius-pill);
+    }
+
+    &__table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-secondary);
+
+      caption {
+        text-align: start;
+        font-weight: var(--ui-weight-semibold);
+        color: var(--ui-ink-primary);
+        margin-bottom: var(--ui-space-1);
+      }
+
+      th,
+      td {
+        padding: 4px 8px;
+        border: 1px solid var(--ui-border-hairline);
+        text-align: start;
+      }
+
+      th {
+        background: var(--ui-surface-band);
+        font-weight: var(--ui-weight-medium);
+      }
+    }
+  }
+
+  .ui-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ArcGauge & RadialGauge */
+  .ui-arc-gauge,
+  .ui-radial-gauge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+
+    &__label {
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+  }
+
+  .ui-arc-gauge {
+    &__progress {
+      transition: stroke-dashoffset var(--ui-duration-slow) var(--ui-ease);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chart--animated {
+      .ui-chart__line,
+      .ui-chart__bar,
+      .ui-chart__slice,
+      .ui-chart__point {
+        animation: none;
+      }
+    }
+  }
+}
