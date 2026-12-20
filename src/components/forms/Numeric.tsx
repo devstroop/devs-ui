@@ -64,6 +64,7 @@ export function Numeric({
   ...rest
 }: NumericProps) {
   const [focused, setFocused] = useState(false);
+  const [text, setText] = useState("");
 
   const clamp = (n: number) => {
     let out = n;
@@ -80,9 +81,11 @@ export function Numeric({
 
   const isFormatted = format !== "decimal";
   const displayValue =
-    isFormatted && !focused
-      ? formatNumeric(value, format, currency, locale)
-      : value ?? "";
+    focused
+      ? text
+      : isFormatted
+        ? formatNumeric(value, format, currency, locale)
+        : value ?? "";
 
   return (
     <div className="ui-numeric">
@@ -98,13 +101,15 @@ export function Numeric({
         aria-invalid={invalid || undefined}
         onFocus={(e) => {
           setFocused(true);
+          setText(value === null || value === undefined || Number.isNaN(value) ? "" : String(value));
           onFocus?.(e);
         }}
         onChange={(e) => {
           if (readOnly) return;
           const raw = e.target.value.replace(/[^0-9eE.+-]/g, "");
+          setText(raw);
           if (raw === "" || raw === "-" || raw === ".") {
-            if (e.target.value.trim() === "") onChange?.(null);
+            if (raw === "") onChange?.(null);
             return;
           }
           const parsed = Number(raw);
