@@ -25,7 +25,7 @@
   "scripts": {
     "dev": "pnpm build:css && vite --config preview/vite.config.ts",
     "preview": "pnpm build:css && vite --config preview/vite.config.ts",
-    "build:css": "sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/MaterialSymbolsOutlined.woff2 dist/fonts/",
+    "build:css": "sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/*.woff2 src/assets/fonts/LICENSE-*.txt dist/fonts/",
     "watch:css": "sass --watch --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes",
     "build:js": "tsc -p tsconfig.build.json",
     "build:preview": "pnpm build:css && vite build --config preview/vite.config.ts",
