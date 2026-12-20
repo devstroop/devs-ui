@@ -8,11 +8,11 @@ Defined in `package.json` (`pnpm@10.24.0`):
 | :--- | :--- | :--- |
 | `pnpm dev` | `pnpm build:css && vite --config preview/vite.config.ts` | Build CSS and start the interactive preview catalog with HMR |
 | `pnpm preview` | `pnpm build:css && vite --config preview/vite.config.ts` | Alias for `pnpm dev` |
-| `pnpm build:css` | `sass --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/MaterialSymbolsOutlined.woff2 dist/fonts/` | Compile `base.css`, all theme stylesheets, and copy the icon font into `dist/` |
+| `pnpm build:css` | `sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/*.woff2 src/assets/fonts/LICENSE-*.txt dist/fonts/` | Compile `base.css`, all theme stylesheets, and copy the icon font and license files into `dist/` |
 | `pnpm watch:css` | `sass --watch --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes` | Watch SCSS partials and recompile `dist/` on change |
 | `pnpm build:preview` | `pnpm build:css && vite build --config preview/vite.config.ts` | Compile CSS and build the static preview bundle |
 | `pnpm typecheck` | `tsc --noEmit` | Run strict TypeScript type-checking across `src/` and `preview/` |
-| `pnpm build` | `pnpm build:css && tsc --noEmit` | Compile CSS and verify library TypeScript compilation |
+| `pnpm build` | `pnpm build:css && pnpm build:js && tsc --noEmit` | Compile CSS and JS, then verify library TypeScript compilation |
 | `pnpm lint:tokens` | `node scripts/audit-tokens.mjs` | Run the design-system token and guardrail audit |
 | `pnpm docs:build` | `mdbook build` | Build the Diátaxis documentation book into `book/` |
 | `pnpm docs:serve` | `mdbook serve --open` | Serve the documentation book locally with live reload |
@@ -28,7 +28,7 @@ Defined in `package.json` (`pnpm@10.24.0`):
 | **Undefined tokens** | `src/` and `preview/` (`.ts`, `.tsx`, `.css`, `.scss`) | Every `var(--ui-*)` reference must exist in `src/styles/_tokens-default.scss`. |
 | **No `var()` fallbacks in components** | `src/components/` | `var(--ui-token, fallback)` is disallowed inside component files because `dist/base.css` provides baseline tokens in `@layer ui.tokens`. |
 | **No mixed border shorthands** | `src/components/**/*.tsx` | Do not mix `border:` and `borderLeft`/`borderRight`/`borderTop`/`borderBottom` in the same inline style object. |
-| **No hardcoded hex colors** | `src/components/**/*.tsx` | Hex literals (`#rgb`–`#rrggbbaa`) are forbidden outside the allowlist (`forms/ColorPicker.tsx`). |
-| **No hardcoded `rgb()` / `rgba()`** | `src/components/**/*.tsx` | Use semantic `--ui-*` color tokens instead of raw `rgb()`/`rgba()`. |
+| **No hardcoded hex colors** | `src/components/**/*.tsx`, `src/styles/components/**/*.scss` | Hex literals (`#rgb`–`#rrggbbaa`) are forbidden outside the allowlist (`forms/ColorPicker.tsx`). |
+| **No hardcoded `rgb()` / `rgba()`** | `src/components/**/*.tsx`, `src/styles/components/**/*.scss` | Use semantic `--ui-*` color tokens instead of raw `rgb()`/`rgba()`. |
 | **No hardcoded `boxShadow`** | `src/components/**/*.tsx` | `boxShadow` values must reference `var(--ui-shadow-*)`. |
-| **No raw numeric `zIndex`** | `src/components/**/*.tsx` | Numeric `zIndex` values are forbidden; use `var(--ui-z-*)`. |
+| **No raw numeric `zIndex`** | `src/components/**/*.tsx`, `src/styles/components/**/*.scss` | Numeric `zIndex` values are forbidden; use `var(--ui-z-*)`. |

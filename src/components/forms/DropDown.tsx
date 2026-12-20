@@ -51,6 +51,7 @@ export function DropDown<T = string>({
   onValuesChange,
   className = "",
   style,
+  id,
   ...rest
 }: DropDownProps<T>) {
   const [open, setOpen] = useState(false);
@@ -238,6 +239,7 @@ export function DropDown<T = string>({
       <div className="ui-dropdown__control">
         <button
           ref={triggerRef}
+          id={id}
           type="button"
           disabled={disabled}
           aria-readonly={readOnly || undefined}

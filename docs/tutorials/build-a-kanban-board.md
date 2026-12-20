@@ -14,6 +14,7 @@ Create `src/KanbanBoard.tsx` and define the task shape, column statuses, and ini
 import { useState } from "react";
 import {
   Badge,
+  Button,
   DropZone,
   DropZoneContainer,
   Stack,
@@ -75,6 +76,15 @@ export function KanbanBoard() {
     );
     setLastMove(`Moved "${item.title}" from ${fromZone.value} to ${nextStatus}.`);
   };
+
+  const moveTask = (task: TaskCard, nextStatus: ColumnStatus) => {
+    if (task.status === nextStatus) return;
+    if (!canDrop({ item: task, fromZone: { value: task.status }, toZone: { value: nextStatus } })) return;
+    setTasks((prev) =>
+      prev.map((t) => (t.id === task.id ? { ...t, status: nextStatus } : t)),
+    );
+    setLastMove(`Moved "${task.title}" from ${task.status} to ${nextStatus}.`);
+  };
 ```
 
 ## Step 3: Render `DropZoneContainer` and `DropZone` columns
@@ -107,6 +117,19 @@ Pass `data`, `itemSelector`, `getItemKey`, and `renderItem` to `DropZoneContaine
               <Badge tone={task.priority === "high" ? "err" : "neutral"}>
                 {task.priority}
               </Badge>
+            </Stack>
+            <Stack orientation="horizontal" gap={4} wrap>
+              {COLUMNS.filter((col) => col.value !== task.status).map((col) => (
+                <Button
+                  key={col.value}
+                  size="sm"
+                  variant="secondary"
+                  disabled={!canDrop({ item: task, fromZone: { value: task.status }, toZone: { value: col.value } })}
+                  onClick={() => moveTask(task, col.value)}
+                >
+                  Move to {col.title}
+                </Button>
+              ))}
             </Stack>
           </Stack>
         )}
@@ -156,6 +179,7 @@ Pass `data`, `itemSelector`, `getItemKey`, and `renderItem` to `DropZoneContaine
 - A 4-column drag-and-drop board powered by **`DropZoneContainer`** and **`DropZone`**.
 - Semantic column tones (`neutral`, `info`, `warn`, `ok`) driven by `--ui-*` tokens.
 - Declarative transition validation via `canDrop` and state updates via `onDrop`.
+- Move-to buttons inside `renderItem` give touch and keyboard users an equivalent path that respects the same `canDrop` rules; `DropZone` cards themselves are HTML5 draggable list items without built-in touch or keyboard handlers.
 
 ## Next steps
 

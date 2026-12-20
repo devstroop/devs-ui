@@ -87,15 +87,22 @@ const TOC_ITEMS: TocItem[] = [
 
 export function DocPageWithToc() {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 220px", gap: "var(--ui-space-6)", alignItems: "start" }}>
-      <article>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "var(--ui-space-6)",
+        alignItems: "start",
+      }}
+    >
+      <article style={{ flex: "1 1 320px", minWidth: 0 }}>
         <section id="overview"><h2>Overview</h2></section>
         <section id="installation"><h2>Installation</h2></section>
         <section id="examples"><h3>Examples</h3></section>
         <section id="api"><h2>API</h2></section>
       </article>
 
-      <aside style={{ position: "sticky", top: "var(--ui-space-6)" }}>
+      <aside style={{ flex: "0 1 220px", position: "sticky", top: "var(--ui-space-6)" }}>
         <Toc items={TOC_ITEMS} scrollContainer=".ui-body" />
       </aside>
     </div>
