@@ -307,8 +307,11 @@ export function Menu({
               onMouseEnter={() => {
                 if (trigger === "hover" && !item.disabled) setOpenKey(item.key);
               }}
-              onMouseLeave={() => {
-                if (trigger === "hover" && openKey === item.key) setOpenKey(null);
+              onMouseLeave={(e) => {
+                if (trigger !== "hover" || openKey !== item.key) return;
+                const target = e.currentTarget as HTMLElement;
+                if (target.contains(document.activeElement)) return;
+                setOpenKey(null);
               }}
             >
               <button
@@ -323,7 +326,10 @@ export function Menu({
                 tabIndex={rovingTabIndex}
                 onFocus={() => setFocusedIndex(idx)}
                 onKeyDown={(e) => handleTopKeyDown(e, idx, item)}
-                onClick={() => setOpenKey(isOpen ? null : item.key)}
+                onClick={() => {
+                  if (trigger === "hover") return;
+                  setOpenKey(isOpen ? null : item.key);
+                }}
                 className={`ui-menu__trigger ${
                   isOpen || isActive ? "ui-menu__trigger--active" : ""
                 }`.trim()}

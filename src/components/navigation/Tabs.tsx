@@ -168,7 +168,15 @@ export function Tabs({
             aria-selected={active}
             aria-controls={panelIdPrefix ? `${panelIdPrefix}-${tab.id}` : undefined}
             disabled={tab.disabled}
-            tabIndex={active ? 0 : -1}
+            tabIndex={
+              active && !tab.disabled
+                ? 0
+                : !tabs.some((t) => t.id === activeId && !t.disabled) &&
+                    !tab.disabled &&
+                    idx === tabs.findIndex((t) => !t.disabled)
+                  ? 0
+                  : -1
+            }
             draggable={!isClosable && allowReorder && !tab.disabled}
             className={`ui-tab ${active ? "ui-tab--active" : ""} ${
               isDragOver && !isClosable ? "ui-tab--drag-over" : ""
