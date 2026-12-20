@@ -9,18 +9,24 @@ import { Panel } from "./Panel.js";
 import { Splitter } from "./Splitter.js";
 
 describe("Dialog & ConfirmDialog", () => {
-  it("opens, traps Escape key, and closes on backdrop click", () => {
+  it("opens, closes on Escape, and closes on backdrop click", () => {
     const onClose = vi.fn();
     render(
       <Dialog open onClose={onClose} title="Edit Item" subtitle="Sub">
         Dialog body
       </Dialog>,
     );
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
     expect(screen.getByText("Dialog body")).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(1);
+
+    const backdrop = dialog.parentElement;
+    expect(backdrop).not.toBeNull();
+    fireEvent.mouseDown(backdrop!);
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 
   it("fires onConfirm and onClose in ConfirmDialog", () => {
@@ -55,6 +61,9 @@ describe("Drawer", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close drawer" }));
     expect(onClose).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -151,6 +160,27 @@ describe("DropZone", () => {
 
     expect(screen.getByText("Ship UI")).toBeInTheDocument();
     expect(screen.getByText("Nothing done")).toBeInTheDocument();
+
+    const itemEl = screen.getByRole("listitem");
+    const [, doneZone] = screen.getAllByRole("list");
+    const dataTransfer = {
+      effectAllowed: "",
+      dropEffect: "",
+      setData: vi.fn(),
+      files: [],
+      types: [],
+    };
+    fireEvent.dragStart(itemEl, { dataTransfer });
+    fireEvent.dragOver(doneZone, { dataTransfer });
+    fireEvent.drop(doneZone, { dataTransfer });
+    expect(onDrop).toHaveBeenCalledTimes(1);
+    expect(onDrop).toHaveBeenCalledWith(
+      expect.objectContaining({
+        item: items[0],
+        fromZone: { value: "todo" },
+        toZone: { value: "done" },
+      }),
+    );
 
     unmount();
 
