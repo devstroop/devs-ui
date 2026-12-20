@@ -20,20 +20,26 @@ function stripDiacritics(str: string): string {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-function buildNormalizedMap(text: string): { normalized: string; map: number[] } {
+function buildNormalizedMap(text: string): {
+  normalized: string;
+  starts: number[];
+  ends: number[];
+} {
   let normalized = "";
-  const map: number[] = [];
+  const starts: number[] = [];
+  const ends: number[] = [];
   let i = 0;
   for (const ch of text) {
     const clean = stripDiacritics(ch);
+    const nextI = i + ch.length;
     for (let j = 0; j < clean.length; j += 1) {
       normalized += clean[j];
-      map.push(i);
+      starts.push(i);
+      ends.push(nextI);
     }
-    i += ch.length;
+    i = nextI;
   }
-  map.push(text.length);
-  return { normalized, map };
+  return { normalized, starts, ends };
 }
 
 export function Highlighter({
@@ -72,9 +78,9 @@ export function Highlighter({
     const wrapped = wholeWord ? `\\b(?:${pattern})\\b` : `(?:${pattern})`;
     const regex = new RegExp(`(${wrapped})`, caseSensitive ? "g" : "gi");
 
-    const { normalized, map } = ignoreDiacritics
+    const { normalized, starts, ends } = ignoreDiacritics
       ? buildNormalizedMap(text)
-      : { normalized: text, map: null };
+      : { normalized: text, starts: null, ends: null };
 
     const chunks: Array<{ text: string; match: boolean; matchIndex: number }> = [];
     let lastOrigIndex = 0;
@@ -82,10 +88,12 @@ export function Highlighter({
 
     for (const m of normalized.matchAll(regex)) {
       if (maxMatches !== undefined && matchCount >= maxMatches) break;
+      if (m[0].length === 0) continue;
       const normStart = m.index ?? 0;
       const normEnd = normStart + m[0].length;
-      const origStart = map ? map[normStart] : normStart;
-      const origEnd = map ? map[normEnd] : normEnd;
+      const origStart = Math.max(lastOrigIndex, starts ? starts[normStart] : normStart);
+      const origEnd = ends ? ends[normEnd - 1] : normEnd;
+      if (origEnd <= origStart) continue;
 
       if (origStart > lastOrigIndex) {
         chunks.push({ text: text.slice(lastOrigIndex, origStart), match: false, matchIndex: -1 });
