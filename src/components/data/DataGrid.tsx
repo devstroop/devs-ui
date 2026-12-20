@@ -89,7 +89,23 @@ export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "
 
 function escapeCsvCell(value: unknown): string {
   if (value === null || value === undefined) return "";
-  const raw = value instanceof Date ? value.toISOString() : String(value);
+  let raw = value instanceof Date ? value.toISOString() : String(value);
+  const leading = raw.match(/^\s*/)?.[0] ?? "";
+  const rest = raw.slice(leading.length);
+  const firstSignificant = rest.charAt(0);
+  let dangerous = false;
+  if (firstSignificant === "=" || firstSignificant === "@") {
+    dangerous = true;
+  } else if (firstSignificant === "+" || firstSignificant === "-") {
+    const afterOp = rest.slice(1);
+    const isPlainNumber =
+      /^\d+(\.\d+)?([eE][+-]?\d+)?$/.test(afterOp) ||
+      /^\.\d+([eE][+-]?\d+)?$/.test(afterOp);
+    if (!isPlainNumber) dangerous = true;
+  }
+  if (dangerous) {
+    raw = `'${raw}`;
+  }
   if (/[",\r\n]/.test(raw)) {
     return `"${raw.replace(/"/g, '""')}"`;
   }
