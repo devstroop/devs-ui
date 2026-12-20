@@ -781,18 +781,8 @@ export function Chart({
                         width={Math.max(1, bandRight - bandLeft)}
                         height={plotH}
                         fill="transparent"
+                        style={{ pointerEvents: "none" }}
                         onMouseEnter={() => updateHover(catIdx)}
-                        onClick={() => {
-                          const firstVisible = visibleEntries[0];
-                          if (!firstVisible) return;
-                          onSeriesClick?.({
-                            seriesIndex: firstVisible.originalIndex,
-                            seriesName: firstVisible.series.name,
-                            categoryIndex: catIdx,
-                            category: cat,
-                            value: firstVisible.series.data[catIdx] ?? 0,
-                          });
-                        }}
                       />
                     );
                   })
