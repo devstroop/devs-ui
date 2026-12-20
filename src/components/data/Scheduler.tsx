@@ -35,6 +35,18 @@ function formatHour(hour: number): string {
   return `${String(hour).padStart(2, "0")}:00`;
 }
 
+function contrastColor(color: string): string {
+  const m = color.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!m) return "var(--ui-on-brand)";
+  let hex = m[1];
+  if (hex.length === 3) hex = hex.split("").map((c) => c + c).join("");
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.6 ? "#1a1a1a" : "#ffffff";
+}
+
 export function Scheduler({
   events,
   initialDate,
@@ -171,7 +183,7 @@ export function Scheduler({
       }}
       className="ui-scheduler__event"
       style={
-        ev.color ? { background: ev.color, color: "var(--ui-on-brand)" } : undefined
+        ev.color ? { background: ev.color, color: contrastColor(ev.color) } : undefined
       }
     >
       {renderEvent ? renderEvent(ev) : ev.title}
@@ -215,9 +227,6 @@ export function Scheduler({
               return (
                 <div
                   key={`${k}-${hour}`}
-                  role={onSelectDate ? "button" : undefined}
-                  tabIndex={onSelectDate ? 0 : undefined}
-                  aria-label={onSelectDate ? `${day.toLocaleDateString()} ${formatHour(hour)}` : undefined}
                   onClick={() => onSelectDate?.(slotDate)}
                   onKeyDown={
                     onSelectDate
