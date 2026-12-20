@@ -250,19 +250,16 @@ export function Scheduler({
               return (
                 <div
                   key={`${k}-${hour}`}
-                  onClick={() => onSelectDate?.(slotDate)}
-                  onKeyDown={
-                    onSelectDate
-                      ? (e) => {
-                          if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) {
-                            e.preventDefault();
-                            onSelectDate(slotDate);
-                          }
-                        }
-                      : undefined
-                  }
                   className={`ui-scheduler__slot ${onSelectDate ? "ui-scheduler__cell--clickable" : ""}`.trim()}
                 >
+                  {onSelectDate ? (
+                    <button
+                      type="button"
+                      className="ui-scheduler__slot-trigger"
+                      aria-label={`${day.toLocaleDateString()} ${formatHour(hour)}`}
+                      onClick={() => onSelectDate(slotDate)}
+                    />
+                  ) : null}
                   {slotEvents.map(renderEventButton)}
                 </div>
               );
@@ -431,20 +428,21 @@ export function Scheduler({
               const isToday = k === todayKey;
               const dayEvents = eventsByDay.get(k) ?? [];
 
+              const dayClass = `ui-scheduler__day ${
+                isToday
+                  ? "ui-scheduler__day--today"
+                  : inMonth
+                    ? ""
+                    : "ui-scheduler__day--outside"
+              }`.trim();
+
               return (
                 <div
                   key={k}
-                  role={onSelectDate ? "button" : undefined}
-                  tabIndex={onSelectDate ? 0 : undefined}
-                  aria-label={onSelectDate ? day.toLocaleDateString() : undefined}
-                  onClick={() => onSelectDate?.(day)}
-                  onKeyDown={
+                  onClick={
                     onSelectDate
                       ? (e) => {
-                          if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) {
-                            e.preventDefault();
-                            onSelectDate(day);
-                          }
+                          if (e.target === e.currentTarget) onSelectDate(day);
                         }
                       : undefined
                   }
@@ -452,17 +450,21 @@ export function Scheduler({
                     onSelectDate ? "ui-scheduler__cell--clickable" : ""
                   }`.trim()}
                 >
-                  <span
-                    className={`ui-scheduler__day ${
-                      isToday
-                        ? "ui-scheduler__day--today"
-                        : inMonth
-                          ? ""
-                          : "ui-scheduler__day--outside"
-                    }`.trim()}
-                  >
-                    {day.getDate()}
-                  </span>
+                  {onSelectDate ? (
+                    <button
+                      type="button"
+                      aria-label={day.toLocaleDateString()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectDate(day);
+                      }}
+                      className={`${dayClass} ui-scheduler__day--button`}
+                    >
+                      {day.getDate()}
+                    </button>
+                  ) : (
+                    <span className={dayClass}>{day.getDate()}</span>
+                  )}
                   {dayEvents.map(renderEventButton)}
                 </div>
               );

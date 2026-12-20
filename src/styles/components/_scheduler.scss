@@ -95,6 +95,17 @@
       align-items: center;
       justify-content: center;
 
+      &--button {
+        appearance: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+
+        &:hover {
+          background: var(--ui-surface-hover);
+        }
+      }
+
       &--outside {
         color: var(--ui-ink-muted);
       }
@@ -103,10 +114,15 @@
         font-weight: 700;
         color: var(--ui-scheduler-today-color);
         background: var(--ui-scheduler-today-bg);
+
+        &.ui-scheduler__day--button:hover {
+          background: var(--ui-scheduler-today-bg);
+        }
       }
     }
 
     &__event {
+      position: relative;
       appearance: none;
       border: 0;
       border-radius: var(--ui-radius-sm);
@@ -186,11 +202,26 @@
     }
 
     &__slot {
+      position: relative;
       padding: 4px;
       border-inline-start: 1px solid var(--ui-border-hairline);
       display: flex;
       flex-direction: column;
       gap: 3px;
+    }
+
+    &__slot-trigger {
+      position: absolute;
+      inset: 0;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
     }
 
     &__year {
