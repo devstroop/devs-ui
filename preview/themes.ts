@@ -27,6 +27,8 @@ export const PREVIEW_THEMES: PreviewTheme[] = [
 
 export function getPreviewTheme(id: string | null | undefined): PreviewTheme {
   return (
-    PREVIEW_THEMES.find((theme) => theme.id === id) ?? PREVIEW_THEMES[0]
+    PREVIEW_THEMES.find((theme) => theme.id === id) ??
+    PREVIEW_THEMES.find((theme) => theme.id === DEFAULT_THEME_ID) ??
+    PREVIEW_THEMES[0]
   );
 }
