@@ -17,7 +17,8 @@ Consumers never need to install Sass—all stylesheets are pre-compiled plain CS
 | **Fluent 2** | `@devstroop/ui/themes/fluent.css` | Crisp 4px controls, layered neutral depth shadows, Communication Blue, bottom-accent inputs |
 | **Zen** | `@devstroop/ui/themes/zen.css` | Warm paper/stone palette, muted sage-pine brand, flat zero-noise elevation |
 | **GitHub** | `@devstroop/ui/themes/github.css` | GitHub Primer light & dark, 6px radii, signature green primary actions |
-| **High Contrast** | `@devstroop/ui/themes/high-contrast.css` | WCAG AAA high-contrast light & dark surfaces, strong borders, bold focus rings |
+| **High Contrast** | `@devstroop/ui/themes/high-contrast.css` | Standalone WCAG AAA high-contrast light & dark surfaces, strong borders, bold focus rings |
+| **WCAG Overlay** | `@devstroop/ui/themes/wcag.css` | Composable WCAG AAA contrast overlay layered on top of *any* theme while preserving its radii and typography |
 
 Import `base.css` once alongside whichever theme you want in your application entry point:
 
@@ -40,50 +41,55 @@ import "@devstroop/ui/themes/material3.css";
 - **`ui.theme`**: Theme overrides (both token overrides and targeted structural polish).
 - **Unlayered CSS**: Any CSS written in your app outside `@layer` automatically beats all four library layers without needing `!important`.
 
-## Toggle dark mode at runtime
+## Zero-FOUC system dark mode & runtime helpers
 
-Every built-in theme supports light mode on `:root` (`color-scheme: light`) and dark mode on `[data-theme="dark"]` (`color-scheme: dark`). Set `data-theme` on `document.documentElement` to switch immediately with zero React re-render overhead:
+Every built-in theme supports light mode on `:root`, explicit dark mode on `[data-theme="dark"]`, and **zero-FOUC automatic system dark mode** via `@media (prefers-color-scheme: dark)` whenever `data-theme` is not explicitly set to `"light"`.
+
+Use the built-in zero-dependency helpers exported from `@devstroop/ui` (`useColorMode`, `setColorMode`, `setContrast`, `setDirection`) to toggle modes at runtime:
 
 ```tsx
-import { useEffect, useState } from "react";
-import { Icon, ToggleButton } from "@devstroop/ui";
+import { Icon, ToggleButton, setContrast, setDirection, useColorMode } from "@devstroop/ui";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
-    setDark(document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && prefersDark));
-  }, []);
-
-  useEffect(() => {
-    const next = dark ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  }, [dark]);
+  const [mode, setMode, resolved] = useColorMode();
+  const isDark = resolved === "dark";
 
   return (
     <ToggleButton
-      pressed={dark}
-      onPressedChange={setDark}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      pressed={isDark}
+      onPressedChange={(next) => setMode(next ? "dark" : "light")}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Icon name={dark ? "light_mode" : "dark_mode"} size={16} />
+      <Icon name={isDark ? "light_mode" : "dark_mode"} size={16} />
     </ToggleButton>
   );
 }
+
+// Optional WCAG AAA overlay & RTL switching:
+setContrast("high"); // sets data-contrast="high" (pairs with @devstroop/ui/themes/wcag.css)
+setDirection("rtl"); // sets dir="rtl" on documentElement
 ```
 
-### Persist the user's choice
+### Composable WCAG AAA overlay (`wcag.css`)
 
-To avoid a flash of the wrong color mode on reload, read `localStorage` before React mounts (for example, in an inline script inside `index.html`):
+Import `@devstroop/ui/themes/wcag.css` after any theme stylesheet to boost inks, borders, status colors, and focus rings to WCAG AAA (`>= 7:1`) without altering the active theme's radii or font family. It activates automatically on `@media (prefers-contrast: more)` or explicitly via `data-contrast="high"` (`setContrast("high")`):
+
+```tsx
+import "@devstroop/ui/base.css";
+import "@devstroop/ui/themes/material3.css";
+import "@devstroop/ui/themes/wcag.css";
+```
+
+### Persist the user's explicit choice
+
+If your app lets users override their OS preference, restore the saved `data-theme` attribute before React mounts in `index.html` (leave it unset to follow `@media (prefers-color-scheme: dark)` automatically):
 
 ```html
 <script>
   const saved = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.dataset.theme =
-    saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+  if (saved === "dark" || saved === "light") {
+    document.documentElement.dataset.theme = saved;
+  }
 </script>
 ```
 
@@ -142,15 +148,19 @@ To create your own theme stylesheet, import `@devstroop/ui/base.css` and load yo
 
 | Tier | Token groups | Purpose |
 | :--- | :--- | :--- |
-| **Tier 1 (Semantic)** | `--ui-surface-*`, `--ui-ink-*`, `--ui-border-*`, `--ui-brand*`, `--ui-ok/warn/err-*`, `--ui-shadow-*`, `--ui-radius-*`, `--ui-font`, `--ui-series-*` | Global palette, surfaces, typography, spacing, and elevation |
+| **Tier 1 (Semantic)** | `--ui-surface-*`, `--ui-ink-*`, `--ui-border-*`, `--ui-brand*`, `--ui-info/ok/warn/err-*`, `--ui-shadow-*`, `--ui-radius-*`, `--ui-font`, `--ui-series-1..12` | Global palette, surfaces, typography, spacing, and elevation |
 | **Tier 2 (Component)** | `--ui-btn-{radius,padding-x,padding-y,font-weight,shadow,primary-shadow}`, `--ui-input-{radius,bg,border}`, `--ui-card-{radius,border,shadow}`, `--ui-dialog-{radius,shadow,foot-bg}`, `--ui-tabs-radius`, `--ui-tab-{radius,active-bg,active-color}`, `--ui-badge-radius`, `--ui-chip-radius`, `--ui-nav-item-radius`, `--ui-table-head-{bg,transform}`, `--ui-menu-radius`, `--ui-option-radius` | Component-specific geometry and surface hooks that diverge across design systems without duplicating layout CSS |
 
-## Scope dark mode to a subtree
+## Scope themes and dark mode to a subtree
 
-Because dark tokens target `[data-theme="dark"]`, you can also invert a single container (such as a dark sidebar or preview card inside a light page):
+Every built-in theme emits both `:root` and `[data-ui-theme="<name>"]` selectors (in light and dark modes), so you can preview multiple themes side by side or invert a single container inside a page:
 
 ```tsx
-<section data-theme="dark" style={{ background: "var(--ui-surface-page)", padding: "var(--ui-space-4)" }}>
-  {/* All child @devstroop/ui components render with dark tokens */}
+<section
+  data-ui-theme="material3"
+  data-theme="dark"
+  style={{ background: "var(--ui-surface-page)", padding: "var(--ui-space-4)" }}
+>
+  {/* All child @devstroop/ui components render with Material 3 dark tokens */}
 </section>
 ```
