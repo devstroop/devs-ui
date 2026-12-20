@@ -56,6 +56,7 @@ export function Tooltip({
   const [visible, setVisible] = useState(false);
   const [coords, setCoords] = useState<{ top: number; left: number } | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
+  const tooltipRef = useRef<HTMLSpanElement>(null);
   const hoveredRef = useRef(false);
   const focusedRef = useRef(false);
   const delayTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -108,20 +109,36 @@ export function Tooltip({
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const gap = 8;
+      const margin = 8;
+      const tip = tooltipRef.current;
+      const tipW = tip?.offsetWidth ?? 0;
+      const tipH = tip?.offsetHeight ?? 0;
+      let top = 0;
+      let left = 0;
       switch (side) {
         case "top":
-          setCoords({ top: rect.top - gap, left: rect.left + rect.width / 2 });
+          top = rect.top - gap;
+          left = rect.left + rect.width / 2;
           break;
         case "bottom":
-          setCoords({ top: rect.bottom + gap, left: rect.left + rect.width / 2 });
+          top = rect.bottom + gap;
+          left = rect.left + rect.width / 2;
           break;
         case "left":
-          setCoords({ top: rect.top + rect.height / 2, left: rect.left - gap });
+          top = rect.top + rect.height / 2;
+          left = rect.left - gap;
           break;
         case "right":
-          setCoords({ top: rect.top + rect.height / 2, left: rect.right + gap });
+          top = rect.top + rect.height / 2;
+          left = rect.right + gap;
           break;
       }
+      if (side === "top" || side === "bottom") {
+        left = Math.min(Math.max(left, margin + tipW / 2), window.innerWidth - margin - tipW / 2);
+      } else {
+        top = Math.min(Math.max(top, margin + tipH / 2), window.innerHeight - margin - tipH / 2);
+      }
+      setCoords({ top, left });
     };
     updatePosition();
     window.addEventListener("scroll", updatePosition, true);
@@ -154,6 +171,7 @@ export function Tooltip({
       <span
         id={tooltipId}
         role="tooltip"
+        ref={tooltipRef}
         className={`ui-tooltip ui-tooltip--${side} ${toneClass} ${className}`.trim()}
         style={
           coords
