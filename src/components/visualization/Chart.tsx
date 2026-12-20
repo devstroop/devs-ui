@@ -283,16 +283,33 @@ export function Chart({
     panStartRangeRef.current = zoomRange;
   };
 
-  const handlePanMove = (e: PointerEvent<SVGSVGElement>) => {
-    if (!allowZoom || panStartXRef.current === null || !panStartRangeRef.current) return;
-    const dx = e.clientX - panStartXRef.current;
-    const [s0, e0] = panStartRangeRef.current;
-    const windowSize = e0 - s0;
-    const stepPx = Math.max(20, (width - 60) / Math.max(1, windowSize + 1));
-    const shift = -Math.round(dx / stepPx);
-    if (shift === 0) return;
-    const nextStart = Math.max(0, Math.min(totalCats - 1 - windowSize, s0 + shift));
-    setZoomRange([nextStart, nextStart + windowSize]);
+  const handleSurfacePointerMove = (e: PointerEvent<SVGSVGElement>) => {
+    if (allowZoom && panStartXRef.current !== null && panStartRangeRef.current) {
+      const dx = e.clientX - panStartXRef.current;
+      const [s0, e0] = panStartRangeRef.current;
+      const windowSize = e0 - s0;
+      const stepPx = Math.max(20, (width - 60) / Math.max(1, windowSize + 1));
+      const shift = -Math.round(dx / stepPx);
+      if (shift === 0) return;
+      const nextStart = Math.max(0, Math.min(totalCats - 1 - windowSize, s0 + shift));
+      setZoomRange([nextStart, nextStart + windowSize]);
+      return;
+    }
+    if (isRadial || isBarLike || visibleCats.length === 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const svgX = ((e.clientX - rect.left) / rect.width) * width;
+    const svgY = ((e.clientY - rect.top) / rect.height) * height;
+    if (svgX < padLeft || svgX > padLeft + plotW || svgY < padTop || svgY > padTop + plotH) {
+      if (hoverIdx !== null) updateHover(null);
+      return;
+    }
+    const localIdx =
+      visibleCats.length <= 1
+        ? 0
+        : Math.max(0, Math.min(visibleCats.length - 1, Math.round(((svgX - padLeft) / plotW) * (visibleCats.length - 1))));
+    const catIdx = viewStart + localIdx;
+    if (hoverIdx !== catIdx) updateHover(catIdx);
   };
 
   const handlePanEnd = (e?: PointerEvent<SVGSVGElement>) => {
@@ -451,12 +468,13 @@ export function Chart({
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className="ui-chart__svg"
-          style={{ height, touchAction: "none" }}
+          style={{ height, touchAction: allowZoom && !isRadial && zoomRange !== null ? "none" : "pan-y" }}
           role="img"
           aria-label={`Chart (${type})`}
           onMouseLeave={() => updateHover(null)}
+          onPointerLeave={() => updateHover(null)}
           onPointerDown={handlePanStart}
-          onPointerMove={handlePanMove}
+          onPointerMove={handleSurfacePointerMove}
           onPointerUp={handlePanEnd}
           onPointerCancel={handlePanEnd}
           onLostPointerCapture={handlePanEnd}
@@ -790,30 +808,7 @@ export function Chart({
                         );
                       })}
 
-              {!isBarLike && visibleCats.length > 0
-                ? visibleCats.map((cat, localIdx) => {
-                    const catIdx = viewStart + localIdx;
-                    const cx = xForLocal(localIdx);
-                    const prevX = localIdx > 0 ? xForLocal(localIdx - 1) : padLeft;
-                    const nextX =
-                      localIdx < visibleCats.length - 1 ? xForLocal(localIdx + 1) : padLeft + plotW;
-                    const bandLeft = localIdx === 0 ? padLeft : (prevX + cx) / 2;
-                    const bandRight =
-                      localIdx === visibleCats.length - 1 ? padLeft + plotW : (cx + nextX) / 2;
-                    return (
-                      <rect
-                        key={`hover-${cat}-${catIdx}`}
-                        x={bandLeft}
-                        y={padTop}
-                        width={Math.max(1, bandRight - bandLeft)}
-                        height={plotH}
-                        fill="transparent"
-                        style={{ pointerEvents: "none" }}
-                        onMouseEnter={() => updateHover(catIdx)}
-                      />
-                    );
-                  })
-                : null}
+
             </>
           )}
         </svg>
