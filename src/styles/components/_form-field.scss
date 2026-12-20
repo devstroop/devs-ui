@@ -1,0 +1,277 @@
+/* @devstroop/ui — FormField, Validator, Label & Fieldset */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  .ui-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ui-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__affix {
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    &__input {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    &--filled .ui-input,
+    &--filled .ui-textarea {
+      background: var(--ui-surface-band);
+      border-color: transparent;
+      border-bottom: 1px solid var(--ui-border-strong);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    &--flat .ui-input,
+    &--flat .ui-textarea {
+      background: transparent;
+      border-color: transparent;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      border-radius: 0;
+      padding-inline: 0;
+    }
+
+    &--floating {
+      .ui-form-field__floating-label {
+        position: absolute;
+        inset-inline-start: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 0 4px;
+        background: var(--ui-surface-page);
+        color: var(--ui-ink-muted);
+        pointer-events: none;
+        transition:
+          top var(--ui-duration-fast) var(--ui-ease),
+          transform var(--ui-duration-fast) var(--ui-ease),
+          font-size var(--ui-duration-fast) var(--ui-ease),
+          color var(--ui-duration-fast) var(--ui-ease);
+      }
+
+      &:focus-within .ui-form-field__floating-label,
+      &.ui-form-field--has-value .ui-form-field__floating-label,
+      &:has(input:not(:placeholder-shown)) .ui-form-field__floating-label,
+      &:has(textarea:not(:placeholder-shown)) .ui-form-field__floating-label {
+        top: 0;
+        transform: translateY(-50%);
+        font-size: var(--ui-text-xs);
+        color: var(--ui-brand-text);
+      }
+    }
+
+    &__error {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-err-text);
+    }
+
+    &__helper {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+  }
+
+
+  .ui-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--ui-text-sm);
+    font-weight: 600;
+    color: var(--ui-ink-secondary);
+
+    &__required {
+      color: var(--ui-err-text);
+    }
+  }
+
+  .ui-fieldset {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-card);
+
+    &__legend {
+      padding: 0 8px;
+      font-size: var(--ui-text-base);
+      font-weight: 600;
+      color: var(--ui-ink-primary);
+    }
+
+    &__toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border-radius: var(--ui-radius-sm);
+
+      @include mx.focus-ring;
+    }
+
+    &__chevron {
+      display: inline-flex;
+      transform: rotate(0deg);
+      transition: var(--ui-transition-transform);
+
+      &--collapsed {
+        transform: rotate(-90deg);
+      }
+    }
+  }
+
+  /* Login */
+  .ui-login {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-3);
+    width: 100%;
+    max-width: 380px;
+    padding: var(--ui-space-6);
+    border: 1px solid var(--ui-card-border);
+    border-radius: var(--ui-card-radius);
+    background: var(--ui-surface-card);
+    box-shadow: var(--ui-card-shadow);
+
+    &__header {
+      margin-bottom: var(--ui-space-1);
+    }
+
+    &__field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    &__label {
+      font-size: var(--ui-text-sm);
+      font-weight: var(--ui-weight-medium);
+      color: var(--ui-ink-secondary);
+    }
+
+    &__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ui-space-2);
+      flex-wrap: wrap;
+    }
+
+    &__link {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-brand-text);
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        text-decoration: underline;
+      }
+
+      &:disabled {
+        opacity: var(--ui-disabled-opacity);
+        cursor: not-allowed;
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__register,
+    &__footer {
+      text-align: center;
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+  }
+
+  /* Lookup */
+  .ui-lookup {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+
+    &__input {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    &__clear {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      padding: 4px;
+      border-radius: var(--ui-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink-primary);
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__dialog-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ui-space-3);
+      min-width: 320px;
+    }
+
+    &__list {
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px;
+      border: 1px solid var(--ui-border-hairline);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-page);
+    }
+
+    &__option--selected {
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+      font-weight: var(--ui-weight-semibold);
+    }
+
+    &__empty {
+      padding: var(--ui-space-4);
+      text-align: center;
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+  }
+}
