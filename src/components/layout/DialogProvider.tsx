@@ -146,13 +146,15 @@ export function DialogProvider({ children }: DialogProviderProps) {
   return (
     <DialogContext.Provider value={value}>
       {children}
-      {entries.map((entry) => {
+      {entries.map((entry, index) => {
+        const isActive = index === entries.length - 1;
         if (entry.kind === "confirm") {
           const { options } = entry;
           return (
             <ConfirmDialog
               key={entry.id}
               open
+              active={isActive}
               title={options.title}
               description={options.description}
               confirmLabel={options.confirmLabel}
@@ -179,6 +181,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
           <Dialog
             key={entry.id}
             open
+            active={isActive}
             title={options.title}
             subtitle={options.subtitle}
             maxWidth={options.maxWidth}
