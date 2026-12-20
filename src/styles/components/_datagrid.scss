@@ -1,0 +1,482 @@
+/* @devstroop/ui — DataGrid, Pager, DataFilter & DataList */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  .ui-datagrid {
+    position: relative;
+    border: 1px solid var(--ui-datagrid-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-datagrid-bg);
+    overflow: hidden;
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ui-space-3);
+      padding: var(--ui-space-3) var(--ui-space-4);
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-page);
+    }
+
+    &__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ui-space-3);
+    }
+
+    &__picker {
+      position: relative;
+    }
+
+    &__picker-menu {
+      position: absolute;
+      inset-inline-end: 0;
+      top: calc(100% + 4px);
+      z-index: var(--ui-z-dropdown);
+      min-width: 180px;
+      padding: var(--ui-space-2);
+      border: 1px solid var(--ui-border-strong);
+      border-radius: var(--ui-radius-md);
+      background: var(--ui-surface-page);
+      box-shadow: var(--ui-shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    &__picker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      border-radius: var(--ui-radius-sm);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-primary);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+    }
+
+    .ui-table th {
+      position: relative;
+    }
+
+    &__th--reorderable {
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    &__resizer {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 6px;
+      cursor: col-resize;
+      user-select: none;
+      touch-action: none;
+
+      &:hover {
+        background: var(--ui-brand);
+      }
+    }
+
+    &__scroll--sticky {
+      overflow: auto;
+
+      .ui-table {
+        border-collapse: separate;
+        border-spacing: 0;
+
+        thead {
+          position: sticky;
+          top: 0;
+          z-index: var(--ui-z-sticky);
+        }
+
+        tfoot {
+          position: sticky;
+          bottom: 0;
+          z-index: var(--ui-z-sticky);
+        }
+      }
+    }
+
+    .ui-table th {
+      background: var(--ui-datagrid-header-bg);
+      color: var(--ui-datagrid-header-color);
+    }
+
+    tbody tr {
+      transition: var(--ui-transition-colors);
+
+      &:hover {
+        background: var(--ui-datagrid-row-hover-bg);
+      }
+
+      &.ui-datagrid__row--selected,
+      &.ui-datagrid__row--selected:hover {
+        background: var(--ui-datagrid-row-selected-bg);
+      }
+
+      &.ui-datagrid__row--clickable {
+        cursor: pointer;
+      }
+
+      &.ui-datagrid__spacer-row,
+      &.ui-datagrid__spacer-row:hover {
+        background: transparent;
+      }
+    }
+
+    &__sort-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+
+      &:hover {
+        color: var(--ui-ink-primary);
+
+        .ui-datagrid__sort-icon {
+          opacity: 0.85;
+        }
+      }
+
+      @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-sm));
+    }
+
+    &__sort-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0.45;
+      transition: var(--ui-transition-colors);
+
+      &--active {
+        opacity: 1;
+        color: var(--ui-brand);
+      }
+    }
+
+    &__sort-badge {
+      font-size: var(--ui-text-xs);
+      font-weight: var(--ui-weight-semibold);
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+    }
+
+    &__expand-col {
+      width: 34px;
+      text-align: center;
+    }
+
+    &__expand-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      padding: 2px;
+      border-radius: var(--ui-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink-primary);
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__expanded-row td {
+      background: var(--ui-surface-subtle);
+      padding: var(--ui-space-3) var(--ui-space-4);
+    }
+
+    &__group-row td {
+      background: var(--ui-datagrid-group-bg);
+      padding: 6px 12px;
+    }
+
+    &__group-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+
+      @include mx.focus-ring;
+    }
+
+    &__group-count {
+      font-size: var(--ui-text-xs);
+      font-weight: var(--ui-weight-medium);
+      color: var(--ui-ink-muted);
+      padding: 1px 6px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-surface-page);
+      border: 1px solid var(--ui-border-hairline);
+    }
+
+    &__actions-col {
+      white-space: nowrap;
+      width: 1%;
+    }
+
+    &__edit-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__edit-input {
+      min-height: var(--ui-control-sm);
+      font-size: var(--ui-text-sm);
+    }
+
+    tfoot td {
+      background: var(--ui-datagrid-footer-bg);
+      border-top: 1px solid var(--ui-datagrid-border);
+      border-bottom: 0;
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-primary);
+    }
+
+    &--compact .ui-table {
+      th,
+      td {
+        padding: 6px 10px;
+      }
+    }
+
+    &--lines-both .ui-table,
+    &--lines-vertical .ui-table {
+      th,
+      td {
+        border-inline-end: 1px solid var(--ui-border-hairline);
+
+        &:last-child {
+          border-inline-end: 0;
+        }
+      }
+    }
+
+    &--lines-vertical .ui-table tbody td,
+    &--lines-none .ui-table tbody td {
+      border-bottom: 0;
+    }
+
+    &__filter-row th {
+      padding: 6px 8px;
+      background: var(--ui-surface-page);
+      text-transform: none;
+      font-weight: var(--ui-weight-normal);
+    }
+
+    &__filter-input {
+      min-height: var(--ui-control-sm);
+      font-size: var(--ui-text-sm);
+    }
+
+    &__loading {
+      position: absolute;
+      inset: 0;
+      z-index: calc(var(--ui-z-sticky) + 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ui-surface-card);
+      background: color-mix(in srgb, var(--ui-surface-card) 72%, transparent);
+    }
+
+    &__select-col {
+      width: 36px;
+    }
+  }
+
+  /* Pager */
+  .ui-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--ui-border-hairline);
+    background: var(--ui-surface-page);
+    font-size: var(--ui-text-sm);
+    color: var(--ui-ink-muted);
+
+    &__nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &__page {
+      min-width: var(--ui-control-sm);
+    }
+
+    &__meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    &__size {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__select {
+      height: var(--ui-control-sm);
+      padding: 0 8px;
+      border-radius: var(--ui-radius-sm);
+      border: 1px solid var(--ui-border-strong);
+      background: var(--ui-surface-page);
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-sm);
+
+      @include mx.focus-ring;
+    }
+
+    &__summary {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* DataFilter */
+  .ui-datafilter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-card);
+
+    &__header,
+    &__group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    &__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      padding-inline-start: 14px;
+      border: 1px solid var(--ui-border-hairline);
+      border-inline-start: 3px solid var(--ui-brand);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-subtle);
+    }
+
+    &__logic {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__label {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+
+    &__select {
+      height: var(--ui-control-md);
+      padding: 0 8px;
+      border-radius: var(--ui-radius-sm);
+      border: 1px solid var(--ui-border-strong);
+      background: var(--ui-surface-page);
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-base);
+
+      @include mx.focus-ring;
+    }
+
+    &__row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    &__value {
+      flex: 1;
+      min-width: 140px;
+      min-height: var(--ui-control-md);
+    }
+
+    &__footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--ui-border-hairline);
+    }
+  }
+
+  /* DataList */
+  .ui-datalist {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__grid {
+      display: grid;
+    }
+
+    &__loading {
+      position: absolute;
+      inset: 0;
+      z-index: var(--ui-z-sticky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--ui-radius-md);
+      background: var(--ui-surface-card);
+      background: color-mix(in srgb, var(--ui-surface-card) 72%, transparent);
+    }
+  }
+}

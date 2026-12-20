@@ -1,0 +1,196 @@
+/* @devstroop/ui — Scheduler */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  .ui-scheduler {
+    border: 1px solid var(--ui-scheduler-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-scheduler-bg);
+    overflow: hidden;
+
+    button {
+      transition: var(--ui-transition-colors);
+      @include mx.focus-ring;
+    }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ui-scheduler-border);
+      background: var(--ui-scheduler-header-bg);
+    }
+
+    &__nav,
+    &__views {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__month {
+      font-size: var(--ui-text-md);
+      color: var(--ui-ink-primary);
+    }
+
+    &__weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+    }
+
+    &__weekday {
+      padding: 6px 8px;
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ui-ink-muted);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    &__cell {
+      min-height: 78px;
+      padding: 6px;
+      border-inline-end: 1px solid var(--ui-scheduler-border);
+      border-bottom: 1px solid var(--ui-scheduler-border);
+      background: var(--ui-scheduler-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      &:nth-child(7n) {
+        border-inline-end: 0;
+      }
+
+      &:nth-child(n + 36) {
+        border-bottom: 0;
+      }
+
+      &--outside {
+        background: var(--ui-scheduler-slot-outside-bg);
+      }
+
+      &--clickable {
+        cursor: pointer;
+      }
+    }
+
+    &__day {
+      font-size: var(--ui-text-xs);
+      font-weight: 500;
+      color: var(--ui-ink-primary);
+      background: transparent;
+      width: 20px;
+      height: 20px;
+      border-radius: var(--ui-radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &--outside {
+        color: var(--ui-ink-muted);
+      }
+
+      &--today {
+        font-weight: 700;
+        color: var(--ui-scheduler-today-color);
+        background: var(--ui-scheduler-today-bg);
+      }
+    }
+
+    &__event {
+      appearance: none;
+      border: 0;
+      border-radius: var(--ui-radius-sm);
+      padding: 2px 6px;
+      background: var(--ui-scheduler-event-bg);
+      color: var(--ui-scheduler-event-color);
+      font-size: var(--ui-text-xs);
+      font-weight: 500;
+      text-align: start;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    &__timegrid {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__timegrid-head,
+    &__timegrid-row {
+      display: grid;
+      grid-template-columns: 60px repeat(7, minmax(0, 1fr));
+    }
+
+    &__timegrid--day {
+      .ui-scheduler__timegrid-head,
+      .ui-scheduler__timegrid-row {
+        grid-template-columns: 60px 1fr;
+      }
+    }
+
+    &__timegrid-head {
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+    }
+
+    &__timegrid-colhead {
+      padding: 6px 8px;
+      border-inline-start: 1px solid var(--ui-border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+
+      strong {
+        color: var(--ui-ink-primary);
+      }
+
+      &--today strong {
+        color: var(--ui-brand-text);
+      }
+    }
+
+    &__timegrid-body {
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    &__timegrid-row {
+      min-height: 44px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    &__time-label {
+      padding: 4px 8px;
+      font-size: var(--ui-text-xs);
+      font-family: var(--ui-mono);
+      color: var(--ui-ink-muted);
+      text-align: end;
+    }
+
+    &__slot {
+      padding: 4px;
+      border-inline-start: 1px solid var(--ui-border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+  }
+}
