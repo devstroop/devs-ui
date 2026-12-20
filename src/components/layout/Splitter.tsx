@@ -1,0 +1,432 @@
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "../fundamentals/Icons.js";
+
+export interface SplitterPaneConfig {
+  content: ReactNode;
+  size?: string;
+  min?: number;
+  max?: number;
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
+  resizable?: boolean;
+  label?: string;
+}
+
+export interface SplitterProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  orientation?: "horizontal" | "vertical";
+  sizes?: [string, string];
+  minSize?: number;
+  maxSize?: number;
+  height?: number | string;
+  collapsible?: boolean;
+  onResize?: (firstPercent: number) => void;
+  onPaneResize?: (percents: number[]) => void;
+  onPaneCollapse?: (paneIndex: number, collapsed: boolean) => void;
+  first?: ReactNode;
+  second?: ReactNode;
+  panes?: SplitterPaneConfig[];
+}
+
+interface ParsedSizeToken {
+  value: number;
+  unit: string;
+}
+
+function parseSizeToken(raw?: string): ParsedSizeToken | null {
+  if (!raw) return null;
+  const match = raw.trim().match(/^(-?\d*\.?\d+)\s*(%|px|rem|em|fr)?$/i);
+  if (!match) return null;
+  const value = Number.parseFloat(match[1]);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return { value, unit: (match[2] ?? "").toLowerCase() };
+}
+
+function parseInitialPercent(sizes?: [string, string], containerSize?: number): number {
+  const first = parseSizeToken(sizes?.[0]);
+  const second = parseSizeToken(sizes?.[1]);
+
+  if (first && second && first.unit === second.unit) {
+    return (first.value / (first.value + second.value)) * 100;
+  }
+  if (first?.unit === "%") {
+    return first.value <= 100 ? first.value : 50;
+  }
+  if (second?.unit === "%") {
+    return second.value < 100 ? 100 - second.value : 50;
+  }
+  if (first?.unit === "px" && containerSize && containerSize > 0) {
+    return (first.value / containerSize) * 100;
+  }
+  if (second?.unit === "px" && containerSize && containerSize > 0) {
+    return ((containerSize - second.value) / containerSize) * 100;
+  }
+  if (first && !first.unit && first.value < 100) {
+    return first.value;
+  }
+  return 50;
+}
+
+function clampPanePercents(raw: number[], panes: SplitterPaneConfig[]): number[] {
+  if (raw.length <= 1) return raw;
+  const mins = panes.map((p) => p.min ?? 0);
+  const maxs = panes.map((p) => p.max ?? 100);
+  if (raw.length === 2) {
+    const min0 = Math.max(mins[0], 100 - maxs[1]);
+    const max0 = Math.min(maxs[0], 100 - mins[1]);
+    const p0 = Math.round(Math.min(max0, Math.max(min0, raw[0])) * 10) / 10;
+    return [p0, Math.round((100 - p0) * 10) / 10];
+  }
+  const clamped = raw.map((v, i) => Math.min(maxs[i], Math.max(mins[i], v)));
+  let diff = 100 - clamped.reduce((a, b) => a + b, 0);
+  if (Math.abs(diff) > 0.01) {
+    for (let i = 0; i < clamped.length && Math.abs(diff) > 0.01; i += 1) {
+      const room = diff > 0 ? maxs[i] - clamped[i] : clamped[i] - mins[i];
+      if (room > 0) {
+        const step = Math.sign(diff) * Math.min(Math.abs(diff), room);
+        clamped[i] = Math.round((clamped[i] + step) * 10) / 10;
+        diff -= step;
+      }
+    }
+  }
+  return clamped;
+}
+
+function computeInitialPanePercents(
+  panes: SplitterPaneConfig[],
+  fallbackSizes?: [string, string],
+  containerSize?: number,
+): number[] {
+  const count = panes.length;
+  if (count === 0) return [];
+  if (count === 1) return [100];
+  if (count === 2 && !panes[0].size && !panes[1].size && fallbackSizes) {
+    const first = parseInitialPercent(fallbackSizes, containerSize);
+    return clampPanePercents([first, 100 - first], panes);
+  }
+
+  const parsed = panes.map((p) => parseSizeToken(p.size));
+  const result: Array<number | null> = parsed.map((tok) => {
+    if (!tok) return null;
+    if (tok.unit === "%" || !tok.unit) return tok.value;
+    if (tok.unit === "px" && containerSize && containerSize > 0) {
+      return (tok.value / containerSize) * 100;
+    }
+    return null;
+  });
+
+  const assignedSum = result.reduce<number>((sum, v) => sum + (v ?? 0), 0);
+  const unassigned = result.filter((v) => v === null).length;
+  let raw: number[];
+  if (unassigned > 0) {
+    const remaining = Math.max(0, 100 - assignedSum);
+    const each = remaining / unassigned;
+    raw = result.map((v) => v ?? each);
+  } else if (assignedSum > 0) {
+    raw = result.map((v) => ((v ?? 0) / assignedSum) * 100);
+  } else {
+    raw = Array.from({ length: count }, () => 100 / count);
+  }
+  return clampPanePercents(raw, panes);
+}
+
+function getContentBoxSize(el: HTMLDivElement | null, isHorizontal: boolean): number | undefined {
+  if (!el || typeof getComputedStyle === "undefined") return undefined;
+  const cs = getComputedStyle(el);
+  if (isHorizontal) {
+    const padLeft = Number.parseFloat(cs.paddingLeft) || 0;
+    const padRight = Number.parseFloat(cs.paddingRight) || 0;
+    const w = el.clientWidth - padLeft - padRight;
+    return w > 0 ? w : undefined;
+  }
+  const padTop = Number.parseFloat(cs.paddingTop) || 0;
+  const padBottom = Number.parseFloat(cs.paddingBottom) || 0;
+  const h = el.clientHeight - padTop - padBottom;
+  return h > 0 ? h : undefined;
+}
+
+export function Splitter({
+  orientation = "horizontal",
+  sizes = ["50%", "50%"],
+  minSize = 10,
+  maxSize = 90,
+  height,
+  collapsible = false,
+  onResize,
+  onPaneResize,
+  onPaneCollapse,
+  className,
+  style,
+  first,
+  second,
+  panes,
+  ...rest
+}: SplitterProps) {
+  const isHorizontal = orientation === "horizontal";
+
+  const resolvedPanes = useMemo<SplitterPaneConfig[]>(() => {
+    if (panes && panes.length > 0) return panes;
+    return [
+      { content: first, size: sizes[0], min: minSize, max: maxSize, collapsible },
+      { content: second, size: sizes[1], min: 100 - maxSize, max: 100 - minSize, collapsible },
+    ];
+  }, [panes, first, second, sizes[0], sizes[1], minSize, maxSize, collapsible]);
+
+  const [percents, setPercents] = useState<number[]>(() =>
+    computeInitialPanePercents(resolvedPanes, sizes),
+  );
+  const [collapsed, setCollapsed] = useState<boolean[]>(() =>
+    resolvedPanes.map((p) => Boolean(p.defaultCollapsed)),
+  );
+  const prevPercentsRef = useRef<number[]>(percents);
+  const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
+  const dragStartRef = useRef<{ pos: number; startPercents: number[] } | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const paneKey = resolvedPanes.map((p) => `${p.size ?? ""}:${p.min ?? ""}:${p.max ?? ""}`).join("|");
+
+  const computeResetPercents = useCallback(() => {
+    const contentSize = getContentBoxSize(containerRef.current, isHorizontal);
+    return computeInitialPanePercents(resolvedPanes, sizes, contentSize);
+  }, [paneKey, sizes[0], sizes[1], isHorizontal]);
+
+  useEffect(() => {
+    const next = computeResetPercents();
+    setPercents(next);
+    prevPercentsRef.current = next;
+    setCollapsed((prev) =>
+      resolvedPanes.map((p, i) => prev[i] ?? Boolean(p.defaultCollapsed)),
+    );
+  }, [computeResetPercents, resolvedPanes.length]);
+
+  const emitResize = useCallback(
+    (next: number[], trackPrev = true) => {
+      setPercents(next);
+      if (trackPrev) {
+        prevPercentsRef.current = next.map((v, i) =>
+          v > 0 ? v : (prevPercentsRef.current[i] ?? v),
+        );
+      }
+      onPaneResize?.(next);
+      if (next.length >= 2) {
+        onResize?.(Math.round(next[0] * 10) / 10);
+      }
+    },
+    [onPaneResize, onResize],
+  );
+
+  const resizePair = useCallback(
+    (barIndex: number, targetLeftPct: number, basePercents: number[]) => {
+      const leftPane = resolvedPanes[barIndex];
+      const rightPane = resolvedPanes[barIndex + 1];
+      if (!leftPane || !rightPane) return;
+
+      const pairTotal = basePercents[barIndex] + basePercents[barIndex + 1];
+      const leftMin = leftPane.min ?? minSize;
+      const leftMax = leftPane.max ?? maxSize;
+      const rightMin = rightPane.min ?? 100 - maxSize;
+      const rightMax = rightPane.max ?? 100 - minSize;
+
+      const minAllowed = Math.max(leftMin, pairTotal - rightMax);
+      const maxAllowed = Math.min(leftMax, pairTotal - rightMin);
+      const clampedLeft = Math.round(Math.min(maxAllowed, Math.max(minAllowed, targetLeftPct)) * 10) / 10;
+      const clampedRight = Math.round((pairTotal - clampedLeft) * 10) / 10;
+
+      const next = [...basePercents];
+      next[barIndex] = clampedLeft;
+      next[barIndex + 1] = clampedRight;
+      emitResize(next);
+    },
+    [resolvedPanes, minSize, maxSize, emitResize],
+  );
+
+  const toggleCollapse = (paneIndex: number, neighborIndex: number) => {
+    const isCurrentlyCollapsed = collapsed[paneIndex];
+    const nextCollapsed = [...collapsed];
+    nextCollapsed[paneIndex] = !isCurrentlyCollapsed;
+    setCollapsed(nextCollapsed);
+
+    const nextPercents = [...percents];
+    if (!isCurrentlyCollapsed) {
+      prevPercentsRef.current[paneIndex] = percents[paneIndex];
+      nextPercents[neighborIndex] = Math.round((percents[neighborIndex] + percents[paneIndex]) * 10) / 10;
+      nextPercents[paneIndex] = 0;
+    } else {
+      const paneMin = resolvedPanes[paneIndex]?.min ?? minSize;
+      const paneMax = resolvedPanes[paneIndex]?.max ?? maxSize;
+      const neighborMin = resolvedPanes[neighborIndex]?.min ?? minSize;
+      const maxRestore = Math.min(paneMax, Math.max(0, percents[neighborIndex] - neighborMin));
+      const preferred = prevPercentsRef.current[paneIndex] || 100 / resolvedPanes.length;
+      const restore = Math.min(maxRestore, Math.max(Math.min(paneMin, maxRestore), preferred));
+      nextPercents[paneIndex] = Math.round(restore * 10) / 10;
+      nextPercents[neighborIndex] = Math.round((percents[neighborIndex] - restore) * 10) / 10;
+    }
+    emitResize(nextPercents, false);
+    onPaneCollapse?.(paneIndex, !isCurrentlyCollapsed);
+  };
+
+  const handlePointerDown = (barIndex: number, e: PointerEvent<HTMLDivElement>) => {
+    if (resolvedPanes[barIndex]?.resizable === false || resolvedPanes[barIndex + 1]?.resizable === false) {
+      return;
+    }
+    if (collapsed[barIndex] || collapsed[barIndex + 1]) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDraggingIndex(barIndex);
+    dragStartRef.current = {
+      pos: isHorizontal ? e.clientX : e.clientY,
+      startPercents: [...percents],
+    };
+  };
+
+  const handlePointerMove = (barIndex: number, e: PointerEvent<HTMLDivElement>) => {
+    if (draggingIndex !== barIndex || !containerRef.current || !dragStartRef.current) return;
+    const contentSize = getContentBoxSize(containerRef.current, isHorizontal);
+    if (!contentSize || contentSize <= 0) return;
+
+    const currentPos = isHorizontal ? e.clientX : e.clientY;
+    const deltaPct = ((currentPos - dragStartRef.current.pos) / contentSize) * 100;
+    const targetLeft = dragStartRef.current.startPercents[barIndex] + deltaPct;
+    resizePair(barIndex, targetLeft, dragStartRef.current.startPercents);
+  };
+
+  const handlePointerUp = (barIndex: number, e: PointerEvent<HTMLDivElement>) => {
+    if (draggingIndex !== barIndex) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setDraggingIndex(null);
+    dragStartRef.current = null;
+  };
+
+  const handleKeyDown = (barIndex: number, e: KeyboardEvent<HTMLDivElement>) => {
+    if (resolvedPanes[barIndex]?.resizable === false || resolvedPanes[barIndex + 1]?.resizable === false) {
+      return;
+    }
+    if (collapsed[barIndex] || collapsed[barIndex + 1]) return;
+    const step = e.shiftKey ? 10 : 2;
+    const leftMin = resolvedPanes[barIndex]?.min ?? minSize;
+    const leftMax = resolvedPanes[barIndex]?.max ?? maxSize;
+
+    if ((isHorizontal && e.key === "ArrowLeft") || (!isHorizontal && e.key === "ArrowUp")) {
+      e.preventDefault();
+      resizePair(barIndex, percents[barIndex] - step, percents);
+    } else if ((isHorizontal && e.key === "ArrowRight") || (!isHorizontal && e.key === "ArrowDown")) {
+      e.preventDefault();
+      resizePair(barIndex, percents[barIndex] + step, percents);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      resizePair(barIndex, leftMin, percents);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      resizePair(barIndex, leftMax, percents);
+    }
+  };
+
+  const rootClasses = [
+    "ui-splitter",
+    isHorizontal ? "ui-splitter--horizontal" : "ui-splitter--vertical",
+    draggingIndex !== null ? "ui-splitter--dragging" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const rootStyle: CSSProperties | undefined =
+    height !== undefined || style
+      ? { ...(height !== undefined ? { height } : {}), ...style }
+      : undefined;
+
+  return (
+    <div ref={containerRef} className={rootClasses} style={rootStyle} {...rest}>
+      {resolvedPanes.map((pane, index) => {
+        const isCollapsed = Boolean(collapsed[index]);
+        const isLast = index === resolvedPanes.length - 1;
+        const pct = percents[index] ?? 100 / resolvedPanes.length;
+        const cumulativePct = percents
+          .slice(0, index + 1)
+          .reduce((sum, v) => sum + v, 0);
+
+        const nextPane = resolvedPanes[index + 1];
+        const canCollapsePrev = Boolean(pane.collapsible ?? collapsible);
+        const canCollapseNext = Boolean(nextPane?.collapsible ?? collapsible);
+
+        return (
+          <div key={index} style={{ display: "contents" }}>
+            <div
+              className={`ui-splitter__pane ${isCollapsed ? "ui-splitter__pane--collapsed" : ""}`.trim()}
+              style={{ flex: isCollapsed ? "0 0 0%" : `1 1 ${pct}%` }}
+              aria-hidden={isCollapsed || undefined}
+            >
+              {pane.content}
+            </div>
+            {!isLast ? (
+              <div
+                role="separator"
+                tabIndex={0}
+                aria-orientation={isHorizontal ? "vertical" : "horizontal"}
+                aria-valuenow={Math.round(cumulativePct)}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={pane.label ? `Resize ${pane.label}` : "Resize panes"}
+                className="ui-splitter__bar"
+                onPointerDown={(e) => handlePointerDown(index, e)}
+                onPointerMove={(e) => handlePointerMove(index, e)}
+                onPointerUp={(e) => handlePointerUp(index, e)}
+                onPointerCancel={(e) => handlePointerUp(index, e)}
+                onDoubleClick={() => emitResize(computeResetPercents())}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+              >
+                {canCollapsePrev ? (
+                  <button
+                    type="button"
+                    className="ui-splitter__collapse"
+                    aria-label={isCollapsed ? "Expand previous pane" : "Collapse previous pane"}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => toggleCollapse(index, index + 1)}
+                  >
+                    {isHorizontal ? (
+                      isCollapsed ? <ChevronRight size={10} /> : <ChevronLeft size={10} />
+                    ) : isCollapsed ? (
+                      <ChevronDown size={10} />
+                    ) : (
+                      <ChevronUp size={10} />
+                    )}
+                  </button>
+                ) : null}
+                <span aria-hidden="true" className="ui-splitter__grip" />
+                {canCollapseNext ? (
+                  <button
+                    type="button"
+                    className="ui-splitter__collapse"
+                    aria-label={collapsed[index + 1] ? "Expand next pane" : "Collapse next pane"}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => toggleCollapse(index + 1, index)}
+                  >
+                    {isHorizontal ? (
+                      collapsed[index + 1] ? <ChevronLeft size={10} /> : <ChevronRight size={10} />
+                    ) : collapsed[index + 1] ? (
+                      <ChevronUp size={10} />
+                    ) : (
+                      <ChevronDown size={10} />
+                    )}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
