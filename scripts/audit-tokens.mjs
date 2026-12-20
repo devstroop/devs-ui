@@ -125,6 +125,100 @@ const REQUIRED_THEME_TOKENS = [
   "--ui-series-12",
 ];
 
+function findMatchingClose(content, startIndex, openChar, closeChar) {
+  let depth = 0;
+  let i = startIndex;
+  let state = "code";
+  let quoteChar = null;
+  while (i < content.length) {
+    const ch = content[i];
+    const next = content[i + 1];
+    if (state === "code") {
+      if (ch === "/" && next === "/") {
+        state = "lineComment";
+        i += 2;
+        continue;
+      }
+      if (ch === "/" && next === "*") {
+        state = "blockComment";
+        i += 2;
+        continue;
+      }
+      if (ch === "'" || ch === "\"") {
+        state = "string";
+        quoteChar = ch;
+        i++;
+        continue;
+      }
+      if (ch === openChar) depth++;
+      else if (ch === closeChar) {
+        depth--;
+        if (depth === 0) return i;
+      }
+      i++;
+    } else if (state === "lineComment") {
+      if (ch === "\n") state = "code";
+      i++;
+    } else if (state === "blockComment") {
+      if (ch === "*" && next === "/") {
+        state = "code";
+        i += 2;
+        continue;
+      }
+      i++;
+    } else if (state === "string") {
+      if (ch === "\\") {
+        i += 2;
+        continue;
+      }
+      if (ch === quoteChar) {
+        state = "code";
+        quoteChar = null;
+      }
+      i++;
+    }
+  }
+  return -1;
+}
+
+function skipWhitespaceAndComments(content, i) {
+  while (i < content.length) {
+    const ch = content[i];
+    const next = content[i + 1];
+    if (/\s/.test(ch)) {
+      i++;
+    } else if (ch === "/" && next === "/") {
+      while (i < content.length && content[i] !== "\n") i++;
+    } else if (ch === "/" && next === "*") {
+      i += 2;
+      while (i < content.length && !(content[i] === "*" && content[i + 1] === "/")) i++;
+      i += 2;
+    } else {
+      break;
+    }
+  }
+  return i;
+}
+
+function extractMixinBlock(content, mixinName) {
+  const results = [];
+  const escaped = mixinName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const prefixRe = new RegExp(`@include\\s+theme\\.${escaped}\\b`, "g");
+  let m;
+  while ((m = prefixRe.exec(content)) !== null) {
+    let i = skipWhitespaceAndComments(content, m.index + m[0].length);
+    if (content[i] !== "(") continue;
+    const closeParen = findMatchingClose(content, i, "(", ")");
+    if (closeParen === -1) continue;
+    i = skipWhitespaceAndComments(content, closeParen + 1);
+    if (content[i] !== "{") continue;
+    const closeBrace = findMatchingClose(content, i, "{", "}");
+    if (closeBrace === -1) continue;
+    results.push(content.slice(i + 1, closeBrace));
+  }
+  return results.join("\n");
+}
+
 for (const file of themeFiles) {
   const rel = relative(repoRoot, file);
   const fileName = basename(file);
@@ -145,11 +239,19 @@ for (const file of themeFiles) {
   });
 
   if (!NON_FULL_THEMES.has(fileName)) {
+    const lightBlock = extractMixinBlock(content, "light");
+    const darkBlock = extractMixinBlock(content, "dark");
     for (const reqToken of REQUIRED_THEME_TOKENS) {
-      const seen = counts.get(reqToken) ?? 0;
-      if (seen < 2) {
+      const esc = reqToken.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const lightCount = (lightBlock.match(new RegExp(esc + "\\s*:", "g")) || []).length;
+      const darkCount = (darkBlock.match(new RegExp(esc + "\\s*:", "g")) || []).length;
+      const intentionallyEmpty =
+      lightBlock.trim() === "" ||
+      /\/\*\s*inherit(?:\s+base(?:\s+tokens)?)?\s*\*\//i.test(lightBlock);
+    const lightRequired = !intentionallyEmpty;
+      if ((lightRequired && lightCount === 0) || darkCount === 0) {
         errors.push(
-          `${rel}: missing required theme token ${reqToken} in light and/or dark block (found ${seen} declaration(s), expected >= 2)`,
+          `${rel}: missing required theme token ${reqToken} in light and/or dark block (light: ${lightCount}, dark: ${darkCount})`,
         );
       }
     }
