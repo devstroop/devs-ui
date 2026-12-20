@@ -43,7 +43,6 @@
 
         .ui-chat__time {
           color: var(--ui-on-brand);
-          opacity: 0.8;
         }
       }
 
@@ -73,6 +72,8 @@
       border-radius: var(--ui-radius-md);
       font-size: var(--ui-text-base);
       line-height: var(--ui-leading-normal);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     &__meta {
