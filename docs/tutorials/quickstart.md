@@ -9,11 +9,11 @@ In this tutorial you will install `@devstroop/devs-ui`, render a full-viewport a
 
 ## 1. Import styles and components
 
-Import `@devstroop/ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own custom plain-CSS theme). Component imports from `@devstroop/ui` do not auto-import CSS, keeping styling cleanly decoupled from JS.
+Import `@devstroop/devs-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own custom plain-CSS theme). Component imports from `@devstroop/devs-ui` do not auto-import CSS, keeping styling cleanly decoupled from JS.
 
 ```tsx
-import "@devstroop/ui/base.css";
-import "@devstroop/ui/themes/default.css";
+import "@devstroop/devs-ui/base.css";
+import "@devstroop/devs-ui/themes/devstroop.css";
 ```
 
 ## 2. Build a layout shell

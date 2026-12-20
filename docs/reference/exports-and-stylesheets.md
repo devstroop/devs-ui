@@ -8,20 +8,20 @@ Declared in `package.json`:
 
 | Subpath | Target | Purpose |
 | :--- | :--- | :--- |
-| `@devstroop/ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
-| `@devstroop/ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
-| `@devstroop/ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer ui.tokens, ui.base, ui.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
-| `@devstroop/ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
-| `@devstroop/ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `default.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer ui.theme` |
-| `@devstroop/ui/tokens.css` | `./dist/base.css` | Deprecated compatibility alias mapped to `dist/base.css` (prefer `@devstroop/ui/base.css`) |
+| `@devstroop/devs-ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
+| `@devstroop/devs-ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
+| `@devstroop/devs-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer ui.tokens, ui.base, ui.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/devs-ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
+| `@devstroop/devs-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer ui.theme` |
+| `@devstroop/devs-ui/tokens.css` | `./dist/base.css` | Deprecated compatibility alias mapped to `dist/base.css` (prefer `@devstroop/devs-ui/base.css`) |
 
 ## Loading styles in an application
 
-Because `@devstroop/ui` does not auto-import CSS from its JS entrypoint, import `base.css` and your chosen theme stylesheet once in your app entry point:
+Because `@devstroop/devs-ui` does not auto-import CSS from its JS entrypoint, import `base.css` and your chosen theme stylesheet once in your app entry point:
 
 ```ts
-import "@devstroop/ui/base.css";
-import "@devstroop/ui/themes/devstroop.css"; // or default.css, material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
+import "@devstroop/devs-ui/base.css";
+import "@devstroop/devs-ui/themes/devstroop.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
 ```
 
 ### Cascade layer order
@@ -56,11 +56,11 @@ Re-exported from `@devstroop/devs-ui`:
 
 ## Theme helpers (`src/theme.ts`)
 
-Re-exported from `@devstroop/ui`:
+Re-exported from `@devstroop/devs-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |
-| `UI_THEMES` | `readonly ThemeMeta[]` | Metadata list for all 7 built-in themes (`id`, `label`, `description`, `stylesheet`). |
+| `UI_THEMES` | `readonly ThemeMeta[]` | Metadata list for all 6 built-in themes (`id`, `label`, `description`, `stylesheet`). |
 | `getThemeMeta` | `(id: ThemeId) => ThemeMeta` | Looks up a theme's metadata entry by ID. |
 | `resolveColorMode` | `(mode: ColorMode) => "light" \| "dark"` | Resolves `"system"` against `matchMedia("(prefers-color-scheme: dark)")`. |
 | `setColorMode` | `(mode: ColorMode, target?: HTMLElement) => void` | Sets `data-theme="light" \| "dark"` (or removes `data-theme` for `"system"` zero-FOUC media query mode). |

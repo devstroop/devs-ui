@@ -20,17 +20,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "devstroop",
     label: "Devstroop",
-    stylesheet: "@devstroop/ui/themes/devstroop.css",
-    brand: "#0051c3",
-    brandDark: "#3b82f6",
-    surface: "#ffffff",
-    surfaceDark: "#0f1115",
-    radius: "4px",
-  },
-  {
-    id: "default",
-    label: "Default",
-    stylesheet: "@devstroop/ui/themes/default.css",
+    stylesheet: "@devstroop/devs-ui/themes/devstroop.css",
     brand: "#0051c3",
     brandDark: "#3b82f6",
     surface: "#ffffff",

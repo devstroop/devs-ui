@@ -11,25 +11,24 @@ Consumers never need to install Sass—all stylesheets are pre-compiled plain CS
 
 | Theme | Import path | Visual language |
 | :--- | :--- | :--- |
-| **Devstroop** | `@devstroop/ui/themes/devstroop.css` | Signature Devstroop identity (also baked into `base.css`): neutral surfaces, cobalt brand (`#0051c3`), Night-Shift Dark, 4/8/12px radii |
-| **Default** | `@devstroop/ui/themes/default.css` | Thin baseline alias inheriting the Devstroop tokens directly from `base.css` |
-| **Material 3** | `@devstroop/ui/themes/material3.css` | M3 tonal surface ladder, pill buttons/tabs/nav, 16px cards, 28px dialogs |
-| **Fluent 2** | `@devstroop/ui/themes/fluent.css` | Crisp 4px controls, layered neutral depth shadows, Communication Blue, bottom-accent inputs |
-| **Zen** | `@devstroop/ui/themes/zen.css` | Warm paper/stone palette, muted sage-pine brand, flat zero-noise elevation |
-| **GitHub** | `@devstroop/ui/themes/github.css` | GitHub Primer light & dark, 6px radii, signature green primary actions |
-| **High Contrast** | `@devstroop/ui/themes/high-contrast.css` | Standalone WCAG AAA high-contrast light & dark surfaces, strong borders, bold focus rings |
-| **WCAG Overlay** | `@devstroop/ui/themes/wcag.css` | Composable WCAG AAA contrast overlay layered on top of *any* theme while preserving its radii and typography |
+| **Devstroop** | `@devstroop/devs-ui/themes/devstroop.css` | Signature Devstroop identity: neutral surfaces, cobalt brand (`#0051c3`), Night-Shift Dark, 4/8/12px radii |
+| **Material 3** | `@devstroop/devs-ui/themes/material3.css` | M3 tonal surface ladder, pill buttons/tabs/nav, 16px cards, 28px dialogs |
+| **Fluent 2** | `@devstroop/devs-ui/themes/fluent.css` | Crisp 4px controls, layered neutral depth shadows, Communication Blue, bottom-accent inputs |
+| **Zen** | `@devstroop/devs-ui/themes/zen.css` | Warm paper/stone palette, muted sage-pine brand, flat zero-noise elevation |
+| **GitHub** | `@devstroop/devs-ui/themes/github.css` | GitHub Primer light & dark, 6px radii, signature green primary actions |
+| **High Contrast** | `@devstroop/devs-ui/themes/high-contrast.css` | Standalone WCAG AAA high-contrast light & dark surfaces, strong borders, bold focus rings |
+| **WCAG Overlay** | `@devstroop/devs-ui/themes/wcag.css` | Composable WCAG AAA contrast overlay layered on top of *any* theme while preserving its radii and typography |
 
 Import `base.css` once alongside whichever theme you want in your application entry point:
 
 ```tsx
-import "@devstroop/ui/base.css";
-import "@devstroop/ui/themes/material3.css";
+import "@devstroop/devs-ui/base.css";
+import "@devstroop/devs-ui/themes/material3.css";
 ```
 
 ## Cascade layers
 
-`@devstroop/ui` declares a fixed CSS `@layer` order at the top of both `base.css` and every theme file:
+`@devstroop/devs-ui` declares a fixed CSS `@layer` order at the top of both `base.css` and every theme file:
 
 ```css
 @layer ui.tokens, ui.base, ui.components, ui.theme;

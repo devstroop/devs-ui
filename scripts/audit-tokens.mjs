@@ -83,7 +83,7 @@ for (const file of allSourceFiles) {
 const themesRoot = join(pkgRoot, "src/styles/themes");
 const themeFiles = walk(themesRoot, [".scss"]);
 
-const NON_FULL_THEMES = new Set(["default.scss", "wcag.scss"]);
+const NON_FULL_THEMES = new Set(["wcag.scss"]);
 const REQUIRED_THEME_TOKENS = [
   "--ui-surface-page",
   "--ui-surface-subtle",
@@ -245,11 +245,7 @@ for (const file of themeFiles) {
       const esc = reqToken.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const lightCount = (lightBlock.match(new RegExp(esc + "\\s*:", "g")) || []).length;
       const darkCount = (darkBlock.match(new RegExp(esc + "\\s*:", "g")) || []).length;
-      const intentionallyEmpty =
-      lightBlock.trim() === "" ||
-      /\/\*\s*inherit(?:\s+base(?:\s+tokens)?)?\s*\*\//i.test(lightBlock);
-    const lightRequired = !intentionallyEmpty;
-      if ((lightRequired && lightCount === 0) || darkCount === 0) {
+      if (lightCount === 0 || darkCount === 0) {
         errors.push(
           `${rel}: missing required theme token ${reqToken} in light and/or dark block (light: ${lightCount}, dark: ${darkCount})`,
         );

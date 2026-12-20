@@ -1,6 +1,6 @@
-# @devstroop/ui Documentation
+# @devstroop/devs-ui Documentation
 
-`@devstroop/ui` is a React 19 UI component library built on pure CSS custom properties (`--ui-*`) and semantic `.ui-*` stylesheets. It ships 128 components across 10 categories, 183 design tokens, 7 light/dark themes plus a composable WCAG AAA contrast overlay, and an interactive preview catalog.
+`@devstroop/devs-ui` is a React 19 UI component library built on pure CSS custom properties (`--ui-*`) and semantic `.ui-*` stylesheets. It ships 128 components across 10 categories, 183 design tokens, 6 light/dark themes plus a composable WCAG AAA contrast overlay, and an interactive preview catalog.
 
 This documentation is organized using the [Diátaxis](https://diataxis.fr/) framework so you can jump directly to what you need:
 

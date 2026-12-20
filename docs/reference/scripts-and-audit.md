@@ -31,7 +31,7 @@ Defined in `package.json` (`pnpm@10.24.0`):
 | :--- | :--- | :--- |
 | **Undefined tokens** | `src/` and `preview/` (`.ts`, `.tsx`, `.css`, `.scss`) | Every `var(--ui-*)` reference must exist in `src/styles/_tokens-default.scss`. |
 | **Unknown theme token declarations** | `src/styles/themes/*.scss` | Every `--ui-*:` declaration in a theme stylesheet must exist in `src/styles/_tokens-default.scss`. |
-| **Required theme token contract** | Full themes in `src/styles/themes/*.scss` (excluding `default.scss` & `wcag.scss`) | Every full theme must define all 38 required surface, ink, border, brand, status (`info`/`ok`/`warn`/`err`), and 12-color series tokens in both light and dark blocks. |
+| **Required theme token contract** | Full themes in `src/styles/themes/*.scss` (excluding `wcag.scss`) | Every full theme must define all 38 required surface, ink, border, brand, status (`info`/`ok`/`warn`/`err`), and 12-color series tokens in both light and dark blocks. |
 | **No `var()` fallbacks in components** | `src/components/` | `var(--ui-token, fallback)` is disallowed inside component files because `dist/base.css` provides baseline tokens in `@layer ui.tokens`. |
 | **No mixed border shorthands** | `src/components/**/*.tsx` | Do not mix `border:` and `borderLeft`/`borderRight`/`borderTop`/`borderBottom` in the same inline style object. |
 | **No hardcoded hex colors** | `src/components/**/*.tsx`, `src/styles/components/**/*.scss` | Hex literals (`#rgb`–`#rrggbbaa`) are forbidden outside the allowlist (`forms/ColorPicker.tsx`). |

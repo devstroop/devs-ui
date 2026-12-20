@@ -1,15 +1,15 @@
-# @devstroop/ui
+# @devstroop/devs-ui
 
-A token-driven, theme-agnostic React 19 UI component library (`--ui-*` CSS custom properties, `.ui-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **183** design tokens, **7** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
+A token-driven, theme-agnostic React 19 UI component library (`--ui-*` CSS custom properties, `.ui-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **183** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
 
 ## Quick start
 
-Import `@devstroop/ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own plain CSS theme—no Sass required). Optionally layer `@devstroop/ui/themes/wcag.css` on top of any theme for composable WCAG AAA high-contrast support:
+Import `@devstroop/devs-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own plain CSS theme—no Sass required). Optionally layer `@devstroop/devs-ui/themes/wcag.css` on top of any theme for composable WCAG AAA high-contrast support:
 
 ```tsx
-import "@devstroop/ui/base.css";
-import "@devstroop/ui/themes/devstroop.css";
-import { Body, Button, Card, Header, Layout, Stack, Text } from "@devstroop/ui";
+import "@devstroop/devs-ui/base.css";
+import "@devstroop/devs-ui/themes/devstroop.css";
+import { Body, Button, Card, Header, Layout, Stack, Text } from "@devstroop/devs-ui";
 
 export function App() {
   return (

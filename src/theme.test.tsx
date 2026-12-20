@@ -38,9 +38,10 @@ describe("theme helpers", () => {
   });
 
   it("exposes UI_THEMES metadata and getThemeMeta lookup", () => {
-    expect(UI_THEMES.length).toBe(7);
-    expect(getThemeMeta("devstroop")?.stylesheet).toBe("@devstroop/ui/themes/devstroop.css");
+    expect(UI_THEMES.length).toBe(6);
+    expect(getThemeMeta("devstroop")?.stylesheet).toBe("@devstroop/devs-ui/themes/devstroop.css");
     expect(getThemeMeta("material3")?.label).toBe("Material 3");
+    expect(getThemeMeta("default")).toBeUndefined();
     expect(getThemeMeta("unknown")).toBeUndefined();
     expect(getThemeMeta(null)).toBeUndefined();
   });
