@@ -3,6 +3,7 @@ import {
   Badge,
   Body,
   Button,
+  DropDown,
   Footer,
   Header,
   Icon,
@@ -99,6 +100,11 @@ export function MainLayout({
   const [searchQuery, setSearchQuery] = useState("");
   const bodyRef = useRef<HTMLElement | null>(null);
 
+  const themeOptions = useMemo(
+    () => PREVIEW_THEMES.map((theme) => ({ value: theme.id, label: `Theme: ${theme.label}` })),
+    [],
+  );
+
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const filteredMenuItems = useMemo(
     () => (trimmedQuery ? filterMenuItems(menuItems, trimmedQuery) : menuItems),
@@ -168,26 +174,22 @@ export function MainLayout({
             />
             <span className="ui-brand-name">Devstroop UI</span>
             <span className="ui-brand-subtitle">Component Library</span>
-          </div>
+          </a>
         </Stack>
         <Stack orientation="horizontal" align="center" gap={8} wrap>
           <span className="ui-preview-header-action">
             <Badge tone="info">Action: {lastAction}</Badge>
           </span>
           {extraActions}
-          <select
-            className="ui-pager__select"
+          <DropDown
+            className="ui-preview-theme-picker"
+            options={themeOptions}
             value={themeStyle}
-            onChange={(e) => onChangeThemeStyle(e.target.value)}
-            aria-label="Theme stylesheet"
+            onChange={(next) => {
+              if (next) onChangeThemeStyle(next);
+            }}
             title="Theme stylesheet"
-          >
-            {PREVIEW_THEMES.map((theme) => (
-              <option key={theme.id} value={theme.id}>
-                Theme: {theme.label}
-              </option>
-            ))}
-          </select>
+          />
           <ToggleButton
             pressed={dark}
             onPressedChange={onToggleTheme}

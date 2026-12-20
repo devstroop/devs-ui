@@ -308,7 +308,7 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
 
             <DemoSection id="custom-icon-fonts" title="Custom Icon Fonts">
               <Text variant="body2" muted>
-                Like Radzen&apos;s <code className="ui-mono">--rz-icon-font-family</code>, override{" "}
+                Override{" "}
                 <code className="ui-mono">--ui-icon-font</code> on <code className="ui-mono">:root</code>{" "}
                 or a container to swap to Material Symbols Rounded, Sharp, or another ligature font.
               </Text>
