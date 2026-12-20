@@ -40,7 +40,7 @@ Feature-rich table with sorting, search, pagination, density, and row selection.
 | `PickList<T>` | `source`, `target`, `sourceHeader?`, `targetHeader?`, `searchable?`, `onChange(nextSource, nextTarget)` | Dual-list transfer control. |
 | `Pager` | `total`, `page`, `pageSize`, `onPageChange`, `pageSizeOptions?`, `onPageSizeChange?`, `showSummary?` | Standalone pagination bar. |
 | `Tree` | `nodes: TreeNode[]`, `selectedId?`, `defaultExpandedIds?`, `onSelect?`, `renderLabel?` | Expandable hierarchical tree. |
-| `Scheduler` | `events: SchedulerEvent[]`, `initialDate?`, `view?`, `renderEvent?`, `onSelectEvent?`, `onSelectDate?` | Month, week, and day calendar event scheduler. |
+| `Scheduler` | `events: SchedulerEvent[]`, `initialDate?`, `view?`, `renderEvent?`, `onSelectEvent?`, `onSelectDate?` | Year, month, week, and day calendar event scheduler. |
 | `Pivot<T>` | `data`, `rowField`, `columnField`, `valueField`, `aggregate?`, `allowAggregateSwitch?`, `showRowTotals?`, `showColumnTotals?`, `formatValue?` | Cross-tab aggregation table (`sum`, `avg`, `count`, `min`, `max`) with row/column/grand totals. |
 | `Gantt` | `tasks: GanttTask[]`, `onTaskClick?`, `emptyLabel?` | Project timeline bar chart with progress overlays and date axis ticks. |
 | `Spreadsheet` | `data: string[][]`, `onChange?`, `readOnly?`, `showFormulaBar?` | Editable grid with formula bar supporting `=SUM`, `=AVG`, `=MIN`, `=MAX`, and cell references. |

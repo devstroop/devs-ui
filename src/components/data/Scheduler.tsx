@@ -2,7 +2,7 @@ import { useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
 import { Button } from "../forms/Button.js";
 import { ChevronLeft, ChevronRight } from "../fundamentals/Icons.js";
 
-export type SchedulerView = "month" | "week" | "day";
+export type SchedulerView = "year" | "month" | "week" | "day";
 
 export interface SchedulerEvent {
   id: string;
@@ -101,7 +101,25 @@ export function Scheduler({
     return Array.from({ length: safeEnd - safeStart + 1 }, (_, i) => safeStart + i);
   }, [startHour, endHour]);
 
+  const yearMonths = useMemo(() => {
+    return Array.from({ length: 12 }, (_, m) => {
+      const firstOfMonth = new Date(year, m, 1);
+      const startOffset = firstOfMonth.getDay();
+      const startDate = new Date(year, m, 1 - startOffset);
+      const days = Array.from({ length: 42 }, (_, idx) => {
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + idx);
+        return d;
+      });
+      const label = firstOfMonth.toLocaleDateString(undefined, { month: "long" });
+      return { monthIndex: m, label, days };
+    });
+  }, [year]);
+
   const [rangeStart, rangeEnd] = useMemo(() => {
+    if (activeView === "year") {
+      return [new Date(year, 0, 1), new Date(year, 11, 31)] as const;
+    }
     if (activeView === "month") {
       return [monthDays[0], monthDays[monthDays.length - 1]] as const;
     }
@@ -110,7 +128,7 @@ export function Scheduler({
     }
     const dayStart = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
     return [dayStart, dayStart] as const;
-  }, [activeView, monthDays, weekDays, cursor]);
+  }, [activeView, year, monthDays, weekDays, cursor]);
 
   const eventsByDay = useMemo(() => {
     const map = new Map<string, SchedulerEvent[]>();
@@ -143,7 +161,9 @@ export function Scheduler({
   }, [events, rangeStart, rangeEnd]);
 
   const shiftCursor = (dir: -1 | 1) => {
-    if (activeView === "month") {
+    if (activeView === "year") {
+      setCursor(new Date(year + dir, month, 1));
+    } else if (activeView === "month") {
       setCursor(new Date(year, month + dir, 1));
     } else if (activeView === "week") {
       const next = new Date(cursor);
@@ -157,6 +177,9 @@ export function Scheduler({
   };
 
   const titleLabel = useMemo(() => {
+    if (activeView === "year") {
+      return String(year);
+    }
     if (activeView === "month") {
       return cursor.toLocaleDateString(undefined, { month: "long", year: "numeric" });
     }
@@ -171,7 +194,7 @@ export function Scheduler({
       day: "numeric",
       year: "numeric",
     });
-  }, [activeView, cursor, weekDays]);
+  }, [activeView, year, cursor, weekDays]);
 
   const renderEventButton = (ev: SchedulerEvent) => (
     <button
@@ -274,7 +297,7 @@ export function Scheduler({
         </div>
         <strong className="ui-scheduler__month">{titleLabel}</strong>
         <div className="ui-scheduler__views" role="group" aria-label="Calendar view">
-          {(["month", "week", "day"] as const).map((v) => (
+          {(["year", "month", "week", "day"] as const).map((v) => (
             <Button
               key={v}
               size="sm"
@@ -288,7 +311,110 @@ export function Scheduler({
         </div>
       </div>
 
-      {activeView === "month" ? (
+      {activeView === "year" ? (
+        <div className="ui-scheduler__year">
+          {yearMonths.map(({ monthIndex, label, days }) => {
+            const monthEventIds = new Set<string>();
+            for (const day of days) {
+              if (day.getMonth() !== monthIndex) continue;
+              for (const ev of eventsByDay.get(dateKey(day)) ?? []) {
+                monthEventIds.add(ev.id);
+              }
+            }
+            const monthEventCount = monthEventIds.size;
+
+            return (
+              <section key={monthIndex} className="ui-scheduler__year-month" aria-label={`${label} ${year}`}>
+                <div className="ui-scheduler__year-month-head">
+                  <button
+                    type="button"
+                    className="ui-scheduler__year-month-title"
+                    onClick={() => {
+                      setCursor(new Date(year, monthIndex, 1));
+                      setView("month");
+                    }}
+                  >
+                    {label}
+                  </button>
+                  {monthEventCount > 0 && (
+                    <span
+                      className="ui-scheduler__year-month-count"
+                      aria-label={`${monthEventCount} ${monthEventCount === 1 ? "event" : "events"}`}
+                    >
+                      {monthEventCount}
+                    </span>
+                  )}
+                </div>
+
+                <div className="ui-scheduler__year-weekdays">
+                  {WEEKDAYS.map((wd) => (
+                    <div key={wd} className="ui-scheduler__year-weekday" title={wd}>
+                      {wd[0]}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="ui-scheduler__year-days">
+                  {days.map((day) => {
+                    const k = dateKey(day);
+                    const inMonth = day.getMonth() === monthIndex;
+                    const isToday = inMonth && k === todayKey;
+                    const dayEvents = inMonth ? (eventsByDay.get(k) ?? []) : [];
+                    const firstEvent = dayEvents[0];
+
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        disabled={!inMonth}
+                        title={
+                          dayEvents.length > 0
+                            ? `${day.toLocaleDateString()}: ${dayEvents.map((e) => e.title).join(", ")}`
+                            : undefined
+                        }
+                        aria-label={
+                          inMonth
+                            ? dayEvents.length > 0
+                              ? `${day.toLocaleDateString()}, ${dayEvents.length} ${dayEvents.length === 1 ? "event" : "events"}`
+                              : day.toLocaleDateString()
+                            : undefined
+                        }
+                        onClick={() => {
+                          if (!inMonth) return;
+                          if (onSelectDate) {
+                            onSelectDate(day);
+                          } else {
+                            setCursor(day);
+                            setView("day");
+                          }
+                        }}
+                        className={`ui-scheduler__year-day ${
+                          !inMonth
+                            ? "ui-scheduler__year-day--outside"
+                            : isToday
+                              ? "ui-scheduler__year-day--today"
+                              : dayEvents.length > 0
+                                ? "ui-scheduler__year-day--has-events"
+                                : ""
+                        }`.trim()}
+                      >
+                        <span>{day.getDate()}</span>
+                        {dayEvents.length > 0 && (
+                          <span
+                            className="ui-scheduler__year-dot"
+                            style={firstEvent?.color ? { background: firstEvent.color } : undefined}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      ) : activeView === "month" ? (
         <>
           <div className="ui-scheduler__weekdays">
             {WEEKDAYS.map((day) => (

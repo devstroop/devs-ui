@@ -18,7 +18,7 @@ export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => voi
           Scheduler
         </Text>
       </Stack>
-          <Scheduler
+      <Scheduler
         initialDate={now}
         onSelectEvent={(ev) => onAction(`Event: ${ev.title}`)}
         events={[
@@ -28,6 +28,17 @@ export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => voi
             title: "Edge maintenance",
             start: new Date(now.getFullYear(), now.getMonth(), Math.min(28, now.getDate() + 2)),
             color: "var(--ui-warn-dot)",
+          },
+          {
+            id: "e3",
+            title: "Quarterly audit",
+            start: new Date(now.getFullYear(), (now.getMonth() + 2) % 12, 14),
+          },
+          {
+            id: "e4",
+            title: "Annual failover drill",
+            start: new Date(now.getFullYear(), (now.getMonth() + 5) % 12, 10),
+            color: "var(--ui-ok-dot)",
           },
         ]}
       />

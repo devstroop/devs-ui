@@ -192,5 +192,130 @@
       flex-direction: column;
       gap: 3px;
     }
+
+    &__year {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding: 12px;
+      background: var(--ui-scheduler-bg);
+    }
+
+    &__year-month {
+      border: 1px solid var(--ui-scheduler-border);
+      border-radius: var(--ui-radius-sm);
+      padding: 10px;
+      background: var(--ui-scheduler-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    &__year-month-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    &__year-month-title {
+      appearance: none;
+      border: 0;
+      padding: 2px 4px;
+      margin-inline-start: -4px;
+      border-radius: var(--ui-radius-sm);
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-sm);
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-subtle);
+        color: var(--ui-brand-text);
+      }
+    }
+
+    &__year-month-count {
+      padding: 1px 6px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-scheduler-event-bg);
+      color: var(--ui-scheduler-event-color);
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    &__year-weekdays,
+    &__year-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    &__year-weekday {
+      text-align: center;
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      color: var(--ui-ink-muted);
+      padding-block: 2px;
+    }
+
+    &__year-day {
+      position: relative;
+      appearance: none;
+      border: 0;
+      border-radius: var(--ui-radius-sm);
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-xs);
+      font-weight: 500;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-subtle);
+      }
+
+      &--outside {
+        color: var(--ui-ink-muted);
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      &--has-events {
+        font-weight: 700;
+        background: var(--ui-scheduler-event-bg);
+        color: var(--ui-scheduler-event-color);
+      }
+
+      &--today {
+        font-weight: 700;
+        color: var(--ui-scheduler-today-color);
+        background: var(--ui-scheduler-today-bg);
+
+        &:hover:not(:disabled) {
+          background: var(--ui-scheduler-today-bg);
+        }
+
+        .ui-scheduler__year-dot {
+          background: var(--ui-scheduler-today-color);
+        }
+      }
+    }
+
+    &__year-dot {
+      position: absolute;
+      bottom: 2px;
+      width: 4px;
+      height: 4px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-scheduler-event-color);
+    }
   }
 }
