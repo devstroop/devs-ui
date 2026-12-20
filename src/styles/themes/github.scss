@@ -1,0 +1,224 @@
+/* @devstroop/ui — GitHub Primer Theme (Light & Dark)
+ * Inspired by GitHub Primer: crisp 6px radii, high-contrast ink & borders,
+ * Primer blue links/focus, and signature Primer green primary actions.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@layer ui.theme {
+  @include theme.light("github") {
+
+    /* Primer Light surfaces */
+    --ui-surface-page: #ffffff;
+    --ui-surface-subtle: #f6f8fa;
+    --ui-surface-band: #f6f8fa;
+    --ui-surface-card: #ffffff;
+    --ui-surface-hover: #f3f4f6;
+    --ui-surface-active: #ebedf0;
+
+    /* Typography inks */
+    --ui-ink-primary: #1f2328;
+    --ui-ink-heading: #1f2328;
+    --ui-ink-secondary: #59636e;
+    --ui-ink-muted: #656d76;
+
+    /* Primer borders */
+    --ui-border-hairline: #d1d9e0;
+    --ui-border-strong: #d0d7de;
+
+    /* Primer Brand (Accent Blue) */
+    --ui-brand: #0969da;
+    --ui-brand-hover: #0550ae;
+    --ui-brand-soft: #ddf4ff;
+    --ui-brand-text: #0969da;
+    --ui-on-brand: #ffffff;
+
+    /* Status tokens */
+    --ui-info-bg: #ddf4ff;
+    --ui-info-text: #0969da;
+    --ui-info-dot: #0969da;
+
+    --ui-ok-bg: #dafbe1;
+    --ui-ok-text: #116329;
+    --ui-ok-dot: #1a7f37;
+
+    --ui-warn-bg: #fff8c5;
+    --ui-warn-text: #9a6700;
+    --ui-warn-dot: #bf8700;
+
+    --ui-err-bg: #ffebe9;
+    --ui-err-text: #cf222e;
+    --ui-err-dot: #d1242f;
+
+    /* Focus & selection */
+    --ui-focus-ring: 2px solid var(--ui-brand);
+    --ui-focus-offset: 1px;
+    --ui-selection-bg: var(--ui-brand-soft);
+    --ui-selection-text: var(--ui-ink-primary);
+
+    /* Typography */
+    --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --ui-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Radius scale */
+    --ui-radius-sm: 6px;
+    --ui-radius-md: 6px;
+    --ui-radius-lg: 12px;
+    --ui-radius-pill: 9999px;
+
+    /* Primer Shadows */
+    --ui-shadow-card: 0 1px 0 rgba(31, 35, 40, 0.04);
+    --ui-shadow-elevated: 0 8px 24px rgba(140, 149, 159, 0.2);
+
+    /* Motion */
+    --ui-duration-fast: 80ms;
+    --ui-duration-base: 140ms;
+    --ui-duration-slow: 200ms;
+    --ui-ease: cubic-bezier(0.3, 0, 0.5, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series (12-color Primer) */
+    --ui-series-1: #0969da;
+    --ui-series-2: #1a7f37;
+    --ui-series-3: #bf8700;
+    --ui-series-4: #cf222e;
+    --ui-series-5: #656d76;
+    --ui-series-6: #8250df;
+    --ui-series-7: #1b7c83;
+    --ui-series-8: #bf3989;
+    --ui-series-9: #527a1d;
+    --ui-series-10: #bc4c00;
+    --ui-series-11: #6639ba;
+    --ui-series-12: #0550ae;
+
+    /* Tier 2 — GitHub Primer Component Tokens */
+    --ui-btn-radius: 6px;
+    --ui-btn-padding-x: 12px;
+    --ui-btn-padding-y: 5px;
+    --ui-btn-font-weight: var(--ui-weight-semibold);
+    --ui-btn-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+    --ui-btn-primary-shadow: 0 1px 0 rgba(31, 35, 40, 0.1);
+    --ui-btn-primary-bg: #1f883d;
+    --ui-btn-primary-hover-bg: #1a7f37;
+    --ui-btn-primary-border: rgba(31, 35, 40, 0.15);
+    --ui-btn-primary-hover-border: rgba(31, 35, 40, 0.15);
+    --ui-btn-primary-color: #ffffff;
+
+    --ui-input-radius: 6px;
+    --ui-input-bg: var(--ui-surface-subtle);
+    --ui-input-border: var(--ui-border-strong);
+
+    --ui-card-radius: 6px;
+    --ui-card-border: var(--ui-border-hairline);
+    --ui-card-shadow: none;
+
+    --ui-dialog-radius: 12px;
+    --ui-dialog-shadow: 0 12px 32px rgba(31, 35, 40, 0.2);
+    --ui-dialog-foot-bg: var(--ui-surface-subtle);
+
+    --ui-tabs-radius: 6px;
+    --ui-tab-radius: 6px;
+    --ui-tab-active-bg: var(--ui-surface-page);
+    --ui-tab-active-color: var(--ui-ink-primary);
+
+    --ui-badge-radius: var(--ui-radius-pill);
+    --ui-chip-radius: var(--ui-radius-pill);
+    --ui-nav-item-radius: 6px;
+
+    --ui-table-head-bg: var(--ui-surface-subtle);
+    --ui-table-head-transform: none;
+
+    --ui-menu-radius: 6px;
+    --ui-option-radius: 6px;
+  }
+
+  @include theme.dark("github") {
+
+    /* Primer Dark Default surfaces */
+    --ui-surface-page: #0d1117;
+    --ui-surface-subtle: #010409;
+    --ui-surface-band: #161b22;
+    --ui-surface-card: #0d1117;
+    --ui-surface-hover: #1f242c;
+    --ui-surface-active: #262c36;
+
+    /* Typography inks */
+    --ui-ink-primary: #e6edf3;
+    --ui-ink-heading: #f0f6fc;
+    --ui-ink-secondary: #9198a1;
+    --ui-ink-muted: #7d8590;
+
+    /* Primer borders */
+    --ui-border-hairline: #30363d;
+    --ui-border-strong: #3d444d;
+
+    /* Primer Brand (Dark Blue) */
+    --ui-brand: #4493f8;
+    --ui-brand-hover: #58a6ff;
+    --ui-brand-soft: rgba(56, 139, 253, 0.15);
+    --ui-brand-text: #58a6ff;
+    --ui-on-brand: #0d1117;
+
+    --ui-btn-primary-bg: #238636;
+    --ui-btn-primary-hover-bg: #2ea043;
+    --ui-btn-primary-border: rgba(240, 246, 252, 0.1);
+    --ui-btn-primary-hover-border: rgba(240, 246, 252, 0.15);
+    --ui-btn-primary-color: #ffffff;
+
+    /* Status tokens */
+    --ui-info-bg: rgba(56, 139, 253, 0.15);
+    --ui-info-text: #58a6ff;
+    --ui-info-dot: #4493f8;
+
+    --ui-ok-bg: rgba(46, 160, 67, 0.15);
+    --ui-ok-text: #3fb950;
+    --ui-ok-dot: #2ea043;
+
+    --ui-warn-bg: rgba(187, 128, 9, 0.15);
+    --ui-warn-text: #d29922;
+    --ui-warn-dot: #bb8009;
+
+    --ui-err-bg: rgba(248, 81, 73, 0.15);
+    --ui-err-text: #f85149;
+    --ui-err-dot: #da3633;
+
+    --ui-backdrop: rgba(1, 4, 9, 0.72);
+    --ui-shadow-card: none;
+    --ui-shadow-elevated: 0 8px 24px rgba(1, 4, 9, 0.65);
+    --ui-dialog-shadow: 0 16px 40px rgba(1, 4, 9, 0.75);
+
+    --ui-input-bg: var(--ui-surface-page);
+
+    --ui-series-1: #58a6ff;
+    --ui-series-2: #3fb950;
+    --ui-series-3: #d29922;
+    --ui-series-4: #f85149;
+    --ui-series-5: #8b949e;
+    --ui-series-6: #a371f7;
+    --ui-series-7: #39c5cf;
+    --ui-series-8: #db61a2;
+    --ui-series-9: #7ee787;
+    --ui-series-10: #f0883e;
+    --ui-series-11: #bc8cff;
+    --ui-series-12: #79c0ff;
+
+    --ui-scrollbar-thumb: rgba(125, 133, 144, 0.3);
+    --ui-scrollbar-thumb-hover: rgba(125, 133, 144, 0.5);
+  }
+
+  /* Primer subtle surface default button (unvarianted only) */
+  .ui-btn:not(.ui-btn--primary):not(.ui-btn--danger):not(.ui-btn--outlined):not(.ui-btn--flat):not(.ui-btn--active) {
+    background: var(--ui-surface-subtle);
+
+    &:hover:not(:disabled) {
+      background: var(--ui-surface-hover);
+    }
+  }
+}
