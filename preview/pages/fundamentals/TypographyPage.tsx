@@ -40,7 +40,7 @@ export function TypographyPage() {
               <Stack gap={8}>
                 {TEXT_VARIANTS.map((v) => (
                   <Text key={v} variant={v}>
-                    {v} — Devstroop UI Design System
+                    {v} — Devs UI Design System
                   </Text>
                 ))}
               </Stack>

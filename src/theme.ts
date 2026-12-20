@@ -40,7 +40,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "material3",
     label: "Material 3",
-    stylesheet: "@devstroop/ui/themes/material3.css",
+    stylesheet: "@devstroop/devs-ui/themes/material3.css",
     brand: "#6750a4",
     brandDark: "#d0bcff",
     surface: "#fef7ff",
@@ -50,7 +50,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "fluent",
     label: "Fluent 2",
-    stylesheet: "@devstroop/ui/themes/fluent.css",
+    stylesheet: "@devstroop/devs-ui/themes/fluent.css",
     brand: "#0f6cbd",
     brandDark: "#479ef5",
     surface: "#ffffff",
@@ -60,7 +60,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "zen",
     label: "Zen",
-    stylesheet: "@devstroop/ui/themes/zen.css",
+    stylesheet: "@devstroop/devs-ui/themes/zen.css",
     brand: "#2f6f5e",
     brandDark: "#68b59e",
     surface: "#fbfaf8",
@@ -70,7 +70,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "github",
     label: "GitHub",
-    stylesheet: "@devstroop/ui/themes/github.css",
+    stylesheet: "@devstroop/devs-ui/themes/github.css",
     brand: "#0969da",
     brandDark: "#4493f8",
     surface: "#ffffff",
@@ -80,7 +80,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "high-contrast",
     label: "High Contrast",
-    stylesheet: "@devstroop/ui/themes/high-contrast.css",
+    stylesheet: "@devstroop/devs-ui/themes/high-contrast.css",
     brand: "#0038a8",
     brandDark: "#70b8ff",
     surface: "#ffffff",

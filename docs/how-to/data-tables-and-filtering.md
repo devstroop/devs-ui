@@ -1,6 +1,6 @@
 # Data Tables and Filtering
 
-`@devstroop/ui` provides `DataGrid` for sortable, searchable, paginated, and selectable tables, and `DataFilter` (plus `applyDataFilters`) for multi-rule `AND`/`OR` query builders.
+`@devstroop/devs-ui` provides `DataGrid` for sortable, searchable, paginated, and selectable tables, and `DataFilter` (plus `applyDataFilters`) for multi-rule `AND`/`OR` query builders.
 
 ## Configure sorting, pagination, and selection in `DataGrid`
 
@@ -8,7 +8,7 @@ Pass typed `rows`, `columns`, and `getRowKey`. Enable built-in features with boo
 
 ```tsx
 import { useState } from "react";
-import { Badge, DataGrid, type DataGridColumn } from "@devstroop/ui";
+import { Badge, DataGrid, type DataGridColumn } from "@devstroop/devs-ui";
 
 interface Invoice {
   id: string;
@@ -78,7 +78,7 @@ import {
   Stack,
   type DataFilterField,
   type DataFilterRule,
-} from "@devstroop/ui";
+} from "@devstroop/devs-ui";
 
 const FILTER_FIELDS: DataFilterField[] = [
   { key: "customer", label: "Customer", type: "string" },

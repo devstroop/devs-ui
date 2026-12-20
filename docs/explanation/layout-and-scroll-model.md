@@ -1,6 +1,6 @@
 # Layout and Scroll Model
 
-`@devstroop/ui` supports two primary application shells: a document-scrolling single-column shell (`AppShell`) and a fixed-viewport workspace shell (`Layout` + `Header` + `Sidebar` + `Body`). Understanding which element actually scrolls is essential for sticky headers, sidebars, and scroll-spy navigation.
+`@devstroop/devs-ui` supports two primary application shells: a document-scrolling single-column shell (`AppShell`) and a fixed-viewport workspace shell (`Layout` + `Header` + `Sidebar` + `Body`). Understanding which element actually scrolls is essential for sticky headers, sidebars, and scroll-spy navigation.
 
 ## Why `Layout` scrolls inside `.ui-body`
 

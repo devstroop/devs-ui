@@ -1,6 +1,6 @@
 # Exports and Stylesheets
 
-`@devstroop/ui` ships compiled ESM JavaScript and TypeScript declarations (`"type": "module"`) targeting React 19 (`react: "^19.0.0"`, `react-dom: "^19.0.0"`) alongside pre-compiled, compressed, Sass-free CSS stylesheets in `dist/`.
+`@devstroop/devs-ui` ships compiled ESM JavaScript and TypeScript declarations (`"type": "module"`) targeting React 19 (`react: "^19.0.0"`, `react-dom: "^19.0.0"`) alongside pre-compiled, compressed, Sass-free CSS stylesheets in `dist/`.
 
 ## Package entrypoints
 
@@ -36,7 +36,7 @@ Unlayered styles in consuming applications always take precedence over all four 
 
 ## Aliased component exports
 
-Three components are re-exported from `@devstroop/ui` under disambiguated names to avoid collisions with HTML elements or browser APIs:
+Three components are re-exported from `@devstroop/devs-ui` under disambiguated names to avoid collisions with HTML elements or browser APIs:
 
 | Exported name | Source file | Type export |
 | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ Three components are re-exported from `@devstroop/ui` under disambiguated names 
 
 ## API helpers (`src/api.ts`)
 
-Re-exported from `@devstroop/ui`:
+Re-exported from `@devstroop/devs-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |
@@ -70,7 +70,7 @@ Re-exported from `@devstroop/ui`:
 
 ## Routing helpers (`src/routing.ts`)
 
-Re-exported from `@devstroop/ui`:
+Re-exported from `@devstroop/devs-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |

@@ -167,12 +167,12 @@ export function MainLayout({
           >
             <img
               src={`${BASE_URL}logo.svg`}
-              alt="Devstroop UI"
+              alt="Devs UI"
               className="ui-brand-logo"
               width={20}
               height={20}
             />
-            <span className="ui-brand-name">Devstroop UI</span>
+            <span className="ui-brand-name">Devs UI</span>
             <span className="ui-brand-subtitle">Component Library</span>
           </a>
         </Stack>

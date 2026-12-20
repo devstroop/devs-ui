@@ -1,6 +1,6 @@
-# Contributing to `@devstroop/ui`
+# Contributing to `@devstroop/devs-ui`
 
-Thank you for contributing to `@devstroop/ui`. Please review our [Code of Conduct](CODE_OF_CONDUCT.md) before opening an issue or pull request.
+Thank you for contributing to `@devstroop/devs-ui`. Please review our [Code of Conduct](CODE_OF_CONDUCT.md) before opening an issue or pull request.
 
 ## Prerequisites
 

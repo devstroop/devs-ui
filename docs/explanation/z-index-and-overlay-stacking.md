@@ -1,6 +1,6 @@
 # Z-Index and Overlay Stacking
 
-Overlay bugs—such as a tooltip hidden behind a modal, or a dropdown clipped by a drawer—almost always come from ad-hoc numeric `z-index` values (`999`, `9999`, `10000`). `@devstroop/ui` replaces ad-hoc numbers with a single 7-tier scale in `src/styles/_tokens-default.scss`.
+Overlay bugs—such as a tooltip hidden behind a modal, or a dropdown clipped by a drawer—almost always come from ad-hoc numeric `z-index` values (`999`, `9999`, `10000`). `@devstroop/devs-ui` replaces ad-hoc numbers with a single 7-tier scale in `src/styles/_tokens-default.scss`.
 
 ## The 7-tier stack
 

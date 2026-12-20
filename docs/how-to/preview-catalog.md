@@ -4,7 +4,7 @@ The interactive preview app (`pnpm dev`) lives under `preview/` and exercises ev
 
 ## 1. Create the preview page
 
-Add a page file under `preview/pages/<category>/<ComponentName>Page.tsx`. Compose only `@devstroop/ui` components and `--ui-*` tokens—do not add component overrides to `preview/preview.css`.
+Add a page file under `preview/pages/<category>/<ComponentName>Page.tsx`. Compose only `@devstroop/devs-ui` components and `--ui-*` tokens—do not add component overrides to `preview/preview.css`.
 
 ```tsx
 // preview/pages/feedback/MyWidgetPage.tsx

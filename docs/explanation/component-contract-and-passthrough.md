@@ -1,6 +1,6 @@
 # Component Contract and Composition
 
-Every component in `@devstroop/ui` follows a consistent contract designed to keep composition ergonomic in React 19 and prevent styling leaks between the library and host applications.
+Every component in `@devstroop/devs-ui` follows a consistent contract designed to keep composition ergonomic in React 19 and prevent styling leaks between the library and host applications.
 
 ## Standard passthrough props
 
@@ -14,11 +14,11 @@ This guarantees that host apps can attach layout helpers, `data-*` test attribut
 
 ## Zero component overrides in `preview/preview.css`
 
-The preview catalog (`preview/`) is treated as a real consumer of `@devstroop/ui`. `preview/preview.css` contains only preview-shell layout styles (such as the catalog header layout and sticky ToC rail)—never `.ui-*` component overrides. If a component looks wrong in the preview, the fix belongs in `src/styles/components/_*.scss` or `src/styles/_tokens-default.scss`, not in a preview workaround.
+The preview catalog (`preview/`) is treated as a real consumer of `@devstroop/devs-ui`. `preview/preview.css` contains only preview-shell layout styles (such as the catalog header layout and sticky ToC rail)—never `.ui-*` component overrides. If a component looks wrong in the preview, the fix belongs in `src/styles/components/_*.scss` or `src/styles/_tokens-default.scss`, not in a preview workaround.
 
 ## Coordinated form validation via `TemplateFormContext`
 
-Instead of coupling every input control to a monolithic form library, `@devstroop/ui` separates inputs from validation:
+Instead of coupling every input control to a monolithic form library, `@devstroop/devs-ui` separates inputs from validation:
 
 - Inputs (`TextBox`, `DropDown`, `Password`, `DatePicker`, etc.) stay controlled, stateless React primitives (`value` + `onChange`).
 - Validator components (`RequiredValidator`, `EmailValidator`, `LengthValidator`, `RegexValidator`, `CompareValidator`, etc.) register themselves with `TemplateForm` through `useTemplateForm()`.
@@ -28,7 +28,7 @@ This keeps simple inputs lightweight while letting complex forms compose arbitra
 
 ## Disambiguated root exports
 
-Because `@devstroop/ui` re-exports all components from a single barrel (`src/components/index.ts`), three names are aliased at the package boundary to prevent collisions with native HTML elements or common router primitives:
+Because `@devstroop/devs-ui` re-exports all components from a single barrel (`src/components/index.ts`), three names are aliased at the package boundary to prevent collisions with native HTML elements or common router primitives:
 
 - `Upload` → exported as `FileUpload`
 - `Link` → exported as `NavLink`

@@ -3,7 +3,7 @@ import { Breadcrumb, CheckBox, Highlighter, Stack, Text, TextBox } from "../../.
 import { DemoSection } from "../../components/DemoSection";
 
 const SAMPLE_TEXT =
-  "Devstroop UI pairs semantic --ui-* tokens with accessible React primitives. Search terms like tokens, React, or UI highlight inline without losing surrounding typography.";
+  "Devs UI pairs semantic --ui-* tokens with accessible React primitives. Search terms like tokens, React, or UI highlight inline without losing surrounding typography.";
 
 export function HighlighterPage() {
   const [query, setQuery] = useState("tokens");

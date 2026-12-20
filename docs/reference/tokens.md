@@ -1,6 +1,6 @@
 # Design Tokens (`--ui-*`)
 
-`@devstroop/ui` defines **183** CSS custom properties in `src/styles/_tokens-default.scss` (compiled into `dist/base.css` inside `@layer ui.tokens`). Light theme values live on `:root` (`color-scheme: light`) and dark theme overrides activate on `[data-theme="dark"]` (`color-scheme: dark`). Built-in and custom themes override these tokens in `@layer ui.theme`.
+`@devstroop/devs-ui` defines **183** CSS custom properties in `src/styles/_tokens-default.scss` (compiled into `dist/base.css` inside `@layer ui.tokens`). Built-in and custom theme stylesheets define light (`:root`) and dark (`[data-theme="dark"]` / system dark) palettes inside `@layer ui.theme`.
 
 ## Semantic surfaces
 

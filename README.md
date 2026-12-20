@@ -35,10 +35,10 @@ export function App() {
 
 ### Runtime theming, contrast & RTL helpers
 
-`@devstroop/ui` exports zero-dependency runtime helpers for color mode (`"light" | "dark" | "system"`), WCAG contrast (`"normal" | "high"`), and text direction (`"ltr" | "rtl"`):
+`@devstroop/devs-ui` exports zero-dependency runtime helpers for color mode (`"light" | "dark" | "system"`), WCAG contrast (`"normal" | "high"`), and text direction (`"ltr" | "rtl"`):
 
 ```tsx
-import { setContrast, setDirection, useColorMode } from "@devstroop/ui";
+import { setContrast, setDirection, useColorMode } from "@devstroop/devs-ui";
 
 const [mode, setMode] = useColorMode(); // syncs data-theme & prefers-color-scheme
 setContrast("high");                    // activates wcag.css AAA overlay
@@ -72,7 +72,7 @@ Full documentation follows the [Diátaxis](https://diataxis.fr/) framework and l
 
 ## Browser support
 
-`@devstroop/ui` targets modern evergreen browsers supporting CSS Cascade Layers (`@layer`), `:has()`, container queries (`@container`), `100dvh` (with `100vh` fallback), and `color-mix()` (with solid/RGBA fallbacks):
+`@devstroop/devs-ui` targets modern evergreen browsers supporting CSS Cascade Layers (`@layer`), `:has()`, container queries (`@container`), `100dvh` (with `100vh` fallback), and `color-mix()` (with solid/RGBA fallbacks):
 
 - **Chrome / Edge**: 111+
 - **Firefox**: 121+

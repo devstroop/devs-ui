@@ -1,6 +1,6 @@
 # Overlays and Feedback
 
-`@devstroop/ui` ships a layered set of overlay and feedback primitives (`Dialog`, `ConfirmDialog`, `Drawer`, `Popup`, `Tooltip`, `Overlay`, and `Notification`) aligned to a shared z-index scale in `src/styles/_tokens-default.scss`.
+`@devstroop/devs-ui` ships a layered set of overlay and feedback primitives (`Dialog`, `ConfirmDialog`, `Drawer`, `Popup`, `Tooltip`, `Overlay`, and `Notification`) aligned to a shared z-index scale in `src/styles/_tokens-default.scss`.
 
 ## Choose the right layer
 
@@ -19,7 +19,7 @@ Use `Dialog` for custom forms or rich content, and `ConfirmDialog` for quick yes
 
 ```tsx
 import { useState } from "react";
-import { Button, ConfirmDialog, Dialog, Stack } from "@devstroop/ui";
+import { Button, ConfirmDialog, Dialog, Stack } from "@devstroop/devs-ui";
 
 export function ModalExamples() {
   const [infoOpen, setInfoOpen] = useState(false);
@@ -67,7 +67,7 @@ export function ModalExamples() {
 `Popup` accepts either static `ReactNode` content or a render function `({ close }) => ReactNode` so actions inside the popover can dismiss it cleanly.
 
 ```tsx
-import { Button, Popup, Stack, Tooltip } from "@devstroop/ui";
+import { Button, Popup, Stack, Tooltip } from "@devstroop/devs-ui";
 
 export function PopoverAndTooltip() {
   return (
@@ -101,7 +101,7 @@ export function PopoverAndTooltip() {
 Wrap a region (such as a `Card` or table container) in `Overlay` to block interaction while loading. Set `delay` to avoid flashing the spinner on fast requests and `minimumDuration` to prevent jarring flicker.
 
 ```tsx
-import { Card, Overlay } from "@devstroop/ui";
+import { Card, Overlay } from "@devstroop/devs-ui";
 
 export function BusyCard({ saving }: { saving: boolean }) {
   return (
@@ -128,7 +128,7 @@ Keep an array of `NotificationItem` objects in state and pass `items` + `onDismi
 
 ```tsx
 import { useState } from "react";
-import { Button, Notification, type NotificationItem } from "@devstroop/ui";
+import { Button, Notification, type NotificationItem } from "@devstroop/devs-ui";
 
 export function ToastDemo() {
   const [items, setItems] = useState<NotificationItem[]>([]);

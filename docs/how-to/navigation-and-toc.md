@@ -1,6 +1,6 @@
 # Navigation and Table of Contents (`Toc`)
 
-`@devstroop/ui` provides layout-agnostic navigation components—`PanelMenu`, `Tabs`, `Breadcrumb`, and `Toc`—that pair cleanly with `Layout` / `Sidebar` / `Body` or `AppShell`.
+`@devstroop/devs-ui` provides layout-agnostic navigation components—`PanelMenu`, `Tabs`, `Breadcrumb`, and `Toc`—that pair cleanly with `Layout` / `Sidebar` / `Body` or `AppShell`.
 
 ## Build a collapsible sidebar with `PanelMenu`
 
@@ -8,7 +8,7 @@
 
 ```tsx
 import { useState } from "react";
-import { PanelMenu, type PanelMenuItemData } from "@devstroop/ui";
+import { PanelMenu, type PanelMenuItemData } from "@devstroop/devs-ui";
 
 const MENU_ITEMS: PanelMenuItemData[] = [
   { key: "overview", label: "Overview", icon: "home" },
@@ -43,7 +43,7 @@ To implement sidebar search (as used in `preview/layouts/MainLayout.tsx`), pass 
 
 ```tsx
 import { useState } from "react";
-import { Breadcrumb, Stack, Tabs } from "@devstroop/ui";
+import { Breadcrumb, Stack, Tabs } from "@devstroop/devs-ui";
 
 export function SectionHeader() {
   const [tab, setTab] = useState("overview");
@@ -76,7 +76,7 @@ export function SectionHeader() {
 `Toc` tracks heading visibility and highlights the active section as the user scrolls. When your page scrolls inside a container other than `window` (for example, `.ui-body` inside `Layout`), pass its CSS selector to `scrollContainer`.
 
 ```tsx
-import { Toc, type TocItem } from "@devstroop/ui";
+import { Toc, type TocItem } from "@devstroop/devs-ui";
 
 const TOC_ITEMS: TocItem[] = [
   { id: "overview", label: "Overview" },

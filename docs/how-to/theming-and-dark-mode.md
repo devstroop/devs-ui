@@ -1,9 +1,9 @@
 # Theming and Dark Mode
 
-`@devstroop/ui` separates component structure from visual appearance using a two-file CSS architecture:
+`@devstroop/devs-ui` separates component structure from visual appearance using a two-file CSS architecture:
 
-1. **`@devstroop/ui/base.css`** — theme-agnostic layout, component structure, reset, icons, typography, and baseline `--ui-*` fallback tokens.
-2. **`@devstroop/ui/themes/<name>.css`** — a thin, swappable theme stylesheet that overrides `--ui-*` tokens (both light and dark) and optional surface polish.
+1. **`@devstroop/devs-ui/base.css`** — theme-agnostic layout, component structure, reset, icons, typography, and baseline `--ui-*` fallback tokens.
+2. **`@devstroop/devs-ui/themes/<name>.css`** — a thin, swappable theme stylesheet that overrides `--ui-*` tokens (both light and dark) and optional surface polish.
 
 Consumers never need to install Sass—all stylesheets are pre-compiled plain CSS.
 
@@ -45,10 +45,10 @@ import "@devstroop/ui/themes/material3.css";
 
 Every built-in theme supports light mode on `:root`, explicit dark mode on `[data-theme="dark"]`, and **zero-FOUC automatic system dark mode** via `@media (prefers-color-scheme: dark)` whenever `data-theme` is not explicitly set to `"light"`.
 
-Use the built-in zero-dependency helpers exported from `@devstroop/ui` (`useColorMode`, `setColorMode`, `setContrast`, `setDirection`) to toggle modes at runtime:
+Use the built-in zero-dependency helpers exported from `@devstroop/devs-ui` (`useColorMode`, `setColorMode`, `setContrast`, `setDirection`) to toggle modes at runtime:
 
 ```tsx
-import { Icon, ToggleButton, setContrast, setDirection, useColorMode } from "@devstroop/ui";
+import { Icon, ToggleButton, setContrast, setDirection, useColorMode } from "@devstroop/devs-ui";
 
 export function ThemeToggle() {
   const [mode, setMode, resolved] = useColorMode();
@@ -66,18 +66,18 @@ export function ThemeToggle() {
 }
 
 // Optional WCAG AAA overlay & RTL switching:
-setContrast("high"); // sets data-contrast="high" (pairs with @devstroop/ui/themes/wcag.css)
+setContrast("high"); // sets data-contrast="high" (pairs with @devstroop/devs-ui/themes/wcag.css)
 setDirection("rtl"); // sets dir="rtl" on documentElement
 ```
 
 ### Composable WCAG AAA overlay (`wcag.css`)
 
-Import `@devstroop/ui/themes/wcag.css` after any theme stylesheet to boost inks, borders, status colors, and focus rings to WCAG AAA (`>= 7:1`) without altering the active theme's radii or font family. It activates automatically on `@media (prefers-contrast: more)` or explicitly via `data-contrast="high"` (`setContrast("high")`):
+Import `@devstroop/devs-ui/themes/wcag.css` after any theme stylesheet to boost inks, borders, status colors, and focus rings to WCAG AAA (`>= 7:1`) without altering the active theme's radii or font family. It activates automatically on `@media (prefers-contrast: more)` or explicitly via `data-contrast="high"` (`setContrast("high")`):
 
 ```tsx
-import "@devstroop/ui/base.css";
-import "@devstroop/ui/themes/material3.css";
-import "@devstroop/ui/themes/wcag.css";
+import "@devstroop/devs-ui/base.css";
+import "@devstroop/devs-ui/themes/material3.css";
+import "@devstroop/devs-ui/themes/wcag.css";
 ```
 
 ### Persist the user's explicit choice
@@ -95,10 +95,10 @@ If your app lets users override their OS preference, restore the saved `data-the
 
 ## Author a custom theme (plain CSS, no Sass)
 
-To create your own theme stylesheet, import `@devstroop/ui/base.css` and load your custom CSS file after it. Wrap your custom theme in `@layer ui.theme` so app-level unlayered overrides still win cleanly:
+To create your own theme stylesheet, import `@devstroop/devs-ui/base.css` and load your custom CSS file after it. Wrap your custom theme in `@layer ui.theme` so app-level unlayered overrides still win cleanly:
 
 ```css
-/* my-brand-theme.css — imported AFTER @devstroop/ui/base.css */
+/* my-brand-theme.css — imported AFTER @devstroop/devs-ui/base.css */
 @layer ui.theme {
   :root {
     color-scheme: light;
@@ -161,6 +161,6 @@ Every built-in theme emits both `:root` and `[data-ui-theme="<name>"]` selectors
   data-theme="dark"
   style={{ background: "var(--ui-surface-page)", padding: "var(--ui-space-4)" }}
 >
-  {/* All child @devstroop/ui components render with Material 3 dark tokens */}
+  {/* All child @devstroop/devs-ui components render with Material 3 dark tokens */}
 </section>
 ```

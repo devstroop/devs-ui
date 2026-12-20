@@ -1,6 +1,6 @@
-# Contributing to @devstroop/ui
+# Contributing to @devstroop/devs-ui
 
-This guide covers the component contract, styling conventions, and verification steps required for changes in `@devstroop/ui`.
+This guide covers the component contract, styling conventions, and verification steps required for changes in `@devstroop/devs-ui`.
 
 ## Repository layout
 
@@ -28,7 +28,7 @@ Every component in `src/components/` should follow these rules:
    - Raw hex colors (`#...`), `rgb()`, or `rgba()` values
    - Non-token `boxShadow` strings or raw numeric `zIndex` values
 4. **Exports**: Re-export new components and their public prop/event types from `src/components/index.ts`.
-5. **Preview demo**: Add or update a demo page under `preview/pages/<category>/` using `@devstroop/ui` components directly without custom wrapper overrides.
+5. **Preview demo**: Add or update a demo page under `preview/pages/<category>/` using `@devstroop/devs-ui` components directly without custom wrapper overrides.
 
 ## Verification checklist
 

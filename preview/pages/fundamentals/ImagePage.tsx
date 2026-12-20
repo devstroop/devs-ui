@@ -2,7 +2,7 @@ import { Breadcrumb, Image, Stack, Text, Toc } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
 const SAMPLE_BANNER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Crect width='320' height='120' fill='%230051c3'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'%3EDevstroop UI Banner%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Crect width='320' height='120' fill='%230051c3'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'%3EDevs UI Banner%3C/text%3E%3C/svg%3E";
 
 export function ImagePage() {
   return (
@@ -26,7 +26,7 @@ export function ImagePage() {
             <DemoSection id="image-default" title="Image (Default)">
               <Image
                 src={SAMPLE_BANNER}
-                alt="Devstroop UI Banner"
+                alt="Devs UI Banner"
                 width={320}
                 height={120}
               />
@@ -35,7 +35,7 @@ export function ImagePage() {
             <DemoSection id="image-rounded" title="Image (Rounded)">
               <Image
                 src={SAMPLE_BANNER}
-                alt="Devstroop UI Banner rounded"
+                alt="Devs UI Banner rounded"
                 width={320}
                 height={120}
                 rounded

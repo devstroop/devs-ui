@@ -1,7 +1,24 @@
 {
-  "name": "@devstroop/ui",
+  "name": "@devstroop/devs-ui",
   "version": "0.1.0",
-  "private": true,
+  "description": "Token-driven, theme-agnostic React 19 UI component library with decoupled CSS themes, composable WCAG AAA contrast, and native RTL support.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "css-variables",
+    "themes",
+    "rtl",
+    "wcag",
+    "accessibility",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "packageManager": "pnpm@10.24.0",
   "main": "./dist/index.js",

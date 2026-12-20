@@ -1,6 +1,6 @@
 # Token and CSS Architecture
 
-`@devstroop/ui` deliberately avoids CSS-in-JS runtimes and utility-class generators in favor of plain CSS custom properties (`--ui-*`), CSS Cascade Layers (`@layer`), and modular SCSS partials compiled at build time into zero-Sass plain CSS.
+`@devstroop/devs-ui` deliberately avoids CSS-in-JS runtimes and utility-class generators in favor of plain CSS custom properties (`--ui-*`), CSS Cascade Layers (`@layer`), and modular SCSS partials compiled at build time into zero-Sass plain CSS.
 
 ## Why CSS custom properties + `@layer` over CSS-in-JS
 

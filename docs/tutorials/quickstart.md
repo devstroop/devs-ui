@@ -1,6 +1,6 @@
 # Quickstart
 
-In this tutorial you will install `@devstroop/ui`, render a full-viewport application shell with a collapsible sidebar, and toggle between light and dark themes.
+In this tutorial you will install `@devstroop/devs-ui`, render a full-viewport application shell with a collapsible sidebar, and toggle between light and dark themes.
 
 ## Prerequisites
 
@@ -36,7 +36,7 @@ import {
   Text,
   ToggleButton,
   type PanelMenuItemData,
-} from "@devstroop/ui";
+} from "@devstroop/devs-ui";
 
 const NAV_ITEMS: PanelMenuItemData[] = [
   { key: "overview", label: "Overview", icon: "dashboard" },
@@ -92,7 +92,7 @@ export function App() {
         footer={
           <Footer>
             <span>Acme Console</span>
-            <span>Built with @devstroop/ui</span>
+            <span>Built with @devstroop/devs-ui</span>
           </Footer>
         }
       >

@@ -97,7 +97,7 @@ export function App() {
   }, [loc.style]);
 
   useEffect(() => {
-    document.title = `${activeRoute.title} — Devstroop UI`;
+    document.title = `${activeRoute.title} — Devs UI`;
   }, [activeRoute.title]);
 
   useEffect(() => {

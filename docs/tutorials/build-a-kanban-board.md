@@ -4,7 +4,7 @@ In this tutorial, you will build an interactive multi-column Kanban board using 
 
 ## Prerequisites
 
-- A React 19 project with `@devstroop/ui` installed (see [Quickstart](quickstart.md)).
+- A React 19 project with `@devstroop/devs-ui` installed (see [Quickstart](quickstart.md)).
 
 ## Step 1: Model tasks and columns
 
@@ -20,7 +20,7 @@ import {
   Stack,
   Text,
   type DropZoneItemEventArgs,
-} from "@devstroop/ui";
+} from "@devstroop/devs-ui";
 
 type ColumnStatus = "backlog" | "in-progress" | "review" | "done";
 

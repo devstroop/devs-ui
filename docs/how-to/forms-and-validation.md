@@ -8,7 +8,7 @@ Use `FormField` for consistent labels, required markers, helper text, and adornm
 
 ```tsx
 import { useState } from "react";
-import { FormField, TextBox } from "@devstroop/ui";
+import { FormField, TextBox } from "@devstroop/devs-ui";
 
 export function SlugField() {
   const [slug, setSlug] = useState("");
@@ -51,7 +51,7 @@ import {
   Stack,
   TemplateForm,
   TextBox,
-} from "@devstroop/ui";
+} from "@devstroop/devs-ui";
 
 export function SignupForm({ onSuccess }: { onSuccess: () => void }) {
   const [username, setUsername] = useState("");

@@ -4,7 +4,7 @@ In this tutorial, you will build a complete team-member directory using `DataGri
 
 ## Prerequisites
 
-- A React 19 project with `@devstroop/ui` installed (see [Quickstart](quickstart.md)).
+- A React 19 project with `@devstroop/devs-ui` installed (see [Quickstart](quickstart.md)).
 
 ## Step 1: Define the data model and initial state
 
@@ -29,7 +29,7 @@ import {
   TextBox,
   type DataGridColumn,
   type NotificationItem,
-} from "@devstroop/ui";
+} from "@devstroop/devs-ui";
 
 interface Member {
   id: string;
