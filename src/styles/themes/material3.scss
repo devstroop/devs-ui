@@ -1,0 +1,234 @@
+/* @devstroop/devs-ui — Material 3 Theme (Light & Dark)
+ * Inspired by Google Material Design 3 (M3): tonal surface ladder,
+ * pill actions/navigation indicators, generous container radii, and soft elevation.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src:
+    url("../fonts/RobotoFlex.woff2") format("woff2 supports variations"),
+    url("../fonts/RobotoFlex.woff2") format("woff2-variations"),
+    url("../fonts/RobotoFlex.woff2") format("woff2");
+}
+
+@layer ui.theme {
+  @include theme.light("material3") {
+
+    /* Tonal surfaces (M3 Light) */
+    --ui-surface-page: #fef7ff;
+    --ui-surface-subtle: #f7f2fa;
+    --ui-surface-band: #f3edf7;
+    --ui-surface-card: #ffffff;
+    --ui-surface-hover: #ece6f0;
+    --ui-surface-active: #e6e0e9;
+
+    /* Typography inks */
+    --ui-ink-primary: #1d1b20;
+    --ui-ink-heading: #1d1b20;
+    --ui-ink-secondary: #49454f;
+    --ui-ink-muted: #625b71;
+
+    /* Outlines */
+    --ui-border-hairline: #e7e0ec;
+    --ui-border-strong: #79747e;
+
+    /* M3 Primary Palette */
+    --ui-brand: #6750a4;
+    --ui-brand-hover: #574190;
+    --ui-brand-soft: #eaddff;
+    --ui-brand-text: #21005d;
+    --ui-on-brand: #ffffff;
+
+    /* Status tokens (M3 harmonized tones) */
+    --ui-info-bg: #e8f0fe;
+    --ui-info-text: #174ea6;
+    --ui-info-dot: #1a73e8;
+
+    --ui-ok-bg: #e6f4ea;
+    --ui-ok-text: #137333;
+    --ui-ok-dot: #1e8e3e;
+
+    --ui-warn-bg: #fef7e0;
+    --ui-warn-text: #9a5200;
+    --ui-warn-dot: #e37400;
+
+    --ui-err-bg: #f9dedc;
+    --ui-err-text: #8c1d18;
+    --ui-err-dot: #b3261e;
+
+    /* Focus & selection */
+    --ui-focus-ring: 2px solid var(--ui-brand);
+    --ui-focus-offset: 2px;
+    --ui-selection-bg: var(--ui-brand-soft);
+    --ui-selection-text: var(--ui-brand-text);
+
+    /* Typography */
+    --ui-font: "Roboto", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Radius scale */
+    --ui-radius-sm: 8px;
+    --ui-radius-md: 12px;
+    --ui-radius-lg: 16px;
+    --ui-radius-pill: 9999px;
+
+    /* M3 Elevation */
+    --ui-shadow-card: 0 1px 2px rgba(29, 27, 32, 0.08), 0 1px 3px 1px rgba(29, 27, 32, 0.06);
+    --ui-shadow-elevated: 0 2px 6px 2px rgba(29, 27, 32, 0.12), 0 1px 2px rgba(29, 27, 32, 0.18);
+
+    /* Motion (M3 Standard Emphasized) */
+    --ui-duration-fast: 150ms;
+    --ui-duration-base: 200ms;
+    --ui-duration-slow: 280ms;
+    --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series (12-color M3 harmonized) */
+    --ui-series-1: #6750a4;
+    --ui-series-2: #1e8e3e;
+    --ui-series-3: #e37400;
+    --ui-series-4: #b3261e;
+    --ui-series-5: #625b71;
+    --ui-series-6: #7d5260;
+    --ui-series-7: #006a6a;
+    --ui-series-8: #984061;
+    --ui-series-9: #4e6629;
+    --ui-series-10: #9a4522;
+    --ui-series-11: #5256a9;
+    --ui-series-12: #006494;
+
+    /* Tier 2 — Material 3 Component Geometry & Surfaces */
+    --ui-btn-radius: var(--ui-radius-pill);
+    --ui-btn-padding-x: 18px;
+    --ui-btn-padding-y: 7px;
+    --ui-btn-font-weight: var(--ui-weight-medium);
+    --ui-btn-shadow: none;
+    --ui-btn-primary-shadow: 0 1px 2px rgba(103, 80, 164, 0.28);
+    --ui-btn-primary-shadow: 0 1px 2px color-mix(in srgb, var(--ui-brand) 28%, transparent);
+
+    --ui-input-radius: 8px;
+    --ui-input-bg: var(--ui-surface-card);
+    --ui-input-border: var(--ui-border-strong);
+
+    --ui-card-radius: 16px;
+    --ui-card-border: var(--ui-border-hairline);
+    --ui-card-shadow: var(--ui-shadow-card);
+
+    --ui-dialog-radius: 28px;
+    --ui-dialog-shadow: 0 8px 24px 4px rgba(29, 27, 32, 0.16), 0 4px 8px rgba(29, 27, 32, 0.14);
+    --ui-dialog-foot-bg: transparent;
+
+    --ui-tabs-radius: var(--ui-radius-pill);
+    --ui-tab-radius: var(--ui-radius-pill);
+    --ui-tab-active-bg: var(--ui-brand-soft);
+    --ui-tab-active-color: var(--ui-brand-text);
+
+    --ui-badge-radius: var(--ui-radius-pill);
+    --ui-chip-radius: 8px;
+    --ui-nav-item-radius: var(--ui-radius-pill);
+
+    --ui-table-head-bg: var(--ui-surface-band);
+    --ui-table-head-transform: none;
+    --ui-alert-radius: var(--ui-radius-md);
+    --ui-tooltip-radius: var(--ui-radius-sm);
+    --ui-progress-track-bg: var(--ui-brand-soft);
+
+    --ui-menu-radius: 12px;
+    --ui-option-radius: 8px;
+  }
+
+  @include theme.dark("material3") {
+
+    /* Tonal surfaces (M3 Dark) */
+    --ui-surface-page: #141218;
+    --ui-surface-subtle: #1d1b20;
+    --ui-surface-band: #211f26;
+    --ui-surface-card: #211f26;
+    --ui-surface-hover: #2b2930;
+    --ui-surface-active: #36343b;
+
+    /* Typography inks */
+    --ui-ink-primary: #e6e0e9;
+    --ui-ink-heading: #f5eff7;
+    --ui-ink-secondary: #cac4d0;
+    --ui-ink-muted: #938f99;
+
+    /* Outlines */
+    --ui-border-hairline: #36343b;
+    --ui-border-strong: #938f99;
+
+    /* M3 Primary Palette (Dark) */
+    --ui-brand: #d0bcff;
+    --ui-brand-hover: #eaddff;
+    --ui-brand-soft: #4f378b;
+    --ui-brand-text: #eaddff;
+    --ui-on-brand: #381e72;
+
+    /* Status tokens (Dark) */
+    --ui-info-bg: rgba(138, 180, 248, 0.16);
+    --ui-info-text: #aecbfa;
+    --ui-info-dot: #8ab4f8;
+
+    --ui-ok-bg: rgba(129, 201, 149, 0.16);
+    --ui-ok-text: #a8dab5;
+    --ui-ok-dot: #81c995;
+
+    --ui-warn-bg: rgba(253, 214, 99, 0.16);
+    --ui-warn-text: #fde293;
+    --ui-warn-dot: #fdd663;
+
+    --ui-err-bg: rgba(242, 184, 181, 0.16);
+    --ui-err-text: #f9dedc;
+    --ui-err-dot: #f2b8b5;
+
+    --ui-backdrop: rgba(0, 0, 0, 0.72);
+
+    --ui-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36);
+    --ui-shadow-elevated: 0 4px 12px 3px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.32);
+    --ui-btn-primary-shadow: 0 1px 3px rgba(0, 0, 0, 0.36);
+    --ui-dialog-shadow: 0 12px 32px 6px rgba(0, 0, 0, 0.48);
+
+    --ui-series-1: #d0bcff;
+    --ui-series-2: #81c995;
+    --ui-series-3: #fdd663;
+    --ui-series-4: #f2b8b5;
+    --ui-series-5: #cac4d0;
+    --ui-series-6: #efb8c8;
+    --ui-series-7: #4fd8d8;
+    --ui-series-8: #ffb0c9;
+    --ui-series-9: #b5d287;
+    --ui-series-10: #ffb599;
+    --ui-series-11: #bec2ff;
+    --ui-series-12: #8dcdff;
+
+    --ui-scrollbar-thumb: rgba(202, 196, 208, 0.28);
+    --ui-scrollbar-thumb-hover: rgba(202, 196, 208, 0.48);
+  }
+
+  /* Material 3 subtle structural polish */
+  .ui-btn--primary:hover:not(:disabled) {
+    box-shadow: 0 2px 6px rgba(103, 80, 164, 0.32);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--ui-brand) 32%, transparent);
+  }
+
+  .ui-dialog-foot {
+    border-top: 0;
+    padding-top: var(--ui-space-2);
+    padding-bottom: var(--ui-space-4);
+  }
+
+  .ui-nav-item--active {
+    color: var(--ui-brand-text);
+  }
+}

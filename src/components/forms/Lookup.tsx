@@ -1,0 +1,166 @@
+import { useEffect, useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
+import { Icon } from "../fundamentals/Icon.js";
+import { Dialog } from "../layout/Dialog.js";
+import { Button } from "./Button.js";
+
+export interface LookupProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
+  items: T[];
+  value: T | null;
+  getItemKey: (item: T) => string;
+  getItemLabel: (item: T) => string;
+  renderItem?: (item: T, selected: boolean) => ReactNode;
+  searchFilter?: (item: T, query: string) => boolean;
+  title?: string;
+  placeholder?: string;
+  searchPlaceholder?: string;
+  emptyLabel?: string;
+  clearable?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+  onChange: (item: T | null) => void;
+}
+
+export function Lookup<T>({
+  items,
+  value,
+  getItemKey,
+  getItemLabel,
+  renderItem,
+  searchFilter,
+  title = "Select record",
+  placeholder = "Choose…",
+  searchPlaceholder = "Search…",
+  emptyLabel = "No matching records",
+  clearable = true,
+  disabled = false,
+  readOnly = false,
+  onChange,
+  className = "",
+  style,
+  ...rest
+}: LookupProps<T>) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [pending, setPending] = useState<T | null>(value);
+
+  useEffect(() => {
+    if (!open) setPending(value);
+  }, [value, open]);
+
+  const selectedKey = value ? getItemKey(value) : null;
+  const pendingKey = pending ? getItemKey(pending) : null;
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter((item) =>
+      searchFilter
+        ? searchFilter(item, q)
+        : getItemLabel(item).toLowerCase().includes(q),
+    );
+  }, [items, query, searchFilter, getItemLabel]);
+
+  const openModal = () => {
+    if (disabled || readOnly) return;
+    setPending(value);
+    setQuery("");
+    setOpen(true);
+  };
+
+  return (
+    <div className={`ui-lookup ${className}`.trim()} style={style} {...rest}>
+      <input
+        type="text"
+        readOnly
+        disabled={disabled}
+        value={value ? getItemLabel(value) : ""}
+        placeholder={placeholder}
+        onClick={openModal}
+        className="ui-input ui-lookup__input"
+      />
+      {clearable && value && !disabled && !readOnly ? (
+        <button
+          type="button"
+          className="ui-lookup__clear"
+          aria-label="Clear selection"
+          onClick={() => onChange(null)}
+        >
+          <Icon name="close" size={13} />
+        </button>
+      ) : null}
+      <Button
+        size="sm"
+        disabled={disabled || readOnly}
+        onClick={openModal}
+        aria-label={title}
+        className="ui-lookup__trigger"
+      >
+        <Icon name="search" size={14} />
+      </Button>
+
+      <Dialog
+        open={open}
+        title={title}
+        onClose={() => setOpen(false)}
+        footer={
+          <>
+            <Button size="sm" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              size="sm"
+              variant="primary"
+              disabled={!pending && selectedKey === null}
+              onClick={() => {
+                onChange(pending);
+                setOpen(false);
+              }}
+            >
+              Select
+            </Button>
+          </>
+        }
+      >
+        <div className="ui-lookup__dialog-body">
+          <div className="ui-search-field">
+            <Icon name="search" size={15} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
+              className="ui-search-field__input"
+            />
+          </div>
+          <div className="ui-lookup__list" role="listbox" aria-label={title}>
+            {filtered.length === 0 ? (
+              <div className="ui-lookup__empty">{emptyLabel}</div>
+            ) : (
+              filtered.map((item) => {
+                const key = getItemKey(item);
+                const isSelected = key === pendingKey;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => setPending(item)}
+                    onDoubleClick={() => {
+                      onChange(item);
+                      setOpen(false);
+                    }}
+                    className={`ui-option ${isSelected ? "ui-lookup__option--selected" : ""}`.trim()}
+                  >
+                    {renderItem ? renderItem(item, isSelected) : getItemLabel(item)}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </Dialog>
+    </div>
+  );
+}

@@ -1,0 +1,115 @@
+/* @devstroop/devs-ui — Tabs & SelectBar Segmented Controls */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  .ui-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--ui-tabs-radius);
+    background: var(--ui-surface-band);
+    border: 1px solid var(--ui-border-hairline);
+
+    &--scrollable {
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    &--left,
+    &--right {
+      flex-direction: column;
+      align-items: stretch;
+      overflow-x: visible;
+      overflow-y: auto;
+
+      .ui-tab {
+        text-align: start;
+      }
+    }
+  }
+
+  .ui-tab-item {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--ui-tab-radius);
+    flex-shrink: 0;
+
+    &--active {
+      background: var(--ui-tab-active-bg);
+      box-shadow: var(--ui-shadow-card);
+
+      .ui-tab {
+        background: transparent;
+        box-shadow: none;
+      }
+    }
+  }
+
+  .ui-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: var(--ui-tab-radius);
+    font-family: var(--ui-font);
+    font-size: var(--ui-text-base);
+    font-weight: 500;
+    color: var(--ui-ink-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: var(--ui-transition-colors);
+
+    &:hover:not(:disabled):not(.ui-tab--active) {
+      background: var(--ui-surface-hover);
+      color: var(--ui-ink-primary);
+    }
+
+    @include mx.focus-ring;
+
+    &:disabled {
+      @include mx.disabled;
+    }
+
+    &--active {
+      background: var(--ui-tab-active-bg);
+      color: var(--ui-tab-active-color);
+      box-shadow: var(--ui-shadow-card);
+    }
+
+    &--drag-over {
+      outline: 2px dashed var(--ui-brand);
+      outline-offset: -2px;
+    }
+
+    &__close {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      padding: 6px;
+      margin-inline-end: 4px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: var(--ui-radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+        color: var(--ui-ink-primary);
+      }
+
+      &:disabled {
+        @include mx.disabled;
+      }
+
+      @include mx.focus-ring;
+    }
+  }
+}

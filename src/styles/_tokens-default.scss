@@ -1,0 +1,256 @@
+/* @devstroop/devs-ui — Default Token Contract (Tier 1 Semantic Tokens) */
+
+@layer ui.tokens {
+  :root {
+    color-scheme: light;
+
+    /* Semantic surfaces (Light — default) */
+    --ui-surface-page: #ffffff;
+    --ui-surface-subtle: #f9fafb;
+    --ui-surface-band: #f7f7f8;
+    --ui-surface-card: #ffffff;
+    --ui-surface-hover: #f3f4f6;
+    --ui-surface-active: #e5e7eb;
+
+    /* Typography inks (WCAG AA verified >= 4.5:1) */
+    --ui-ink-primary: #1d1f20;
+    --ui-ink-heading: #313538;
+    --ui-ink-secondary: #4b5563;
+    --ui-ink-muted: #5c6470;
+
+    /* Borders */
+    --ui-border-hairline: #e5e7eb;
+    --ui-border-strong: #d1d5db;
+
+    /* Brand */
+    --ui-brand: #0051c3;
+    --ui-brand-hover: #003d99;
+    --ui-brand-soft: #eff6ff;
+    --ui-brand-text: #0051c3;
+    --ui-on-brand: #ffffff;
+
+    /* Status tokens */
+    --ui-info-bg: #eff6ff;
+    --ui-info-text: #1d4ed8;
+    --ui-info-dot: #2563eb;
+
+    --ui-ok-bg: #ecfdf5;
+    --ui-ok-text: #047857;
+    --ui-ok-dot: #059669;
+
+    --ui-warn-bg: #fffbeb;
+    --ui-warn-text: #b45309;
+    --ui-warn-dot: #d97706;
+
+    --ui-err-bg: #fef2f2;
+    --ui-err-text: #b91c1c;
+    --ui-err-dot: #dc2626;
+
+    /* Interaction & Focus */
+    --ui-focus-ring: 2px solid var(--ui-brand);
+    --ui-focus-offset: 1px;
+    --ui-disabled-opacity: 0.5;
+    --ui-selection-bg: var(--ui-brand-soft);
+    --ui-selection-text: var(--ui-ink-primary);
+
+    /* Overlay & Z-Index Stack */
+    --ui-backdrop: rgba(15, 17, 21, 0.56);
+    --ui-z-sticky: 20;
+    --ui-z-dropdown: 60;
+    --ui-z-drawer: 80;
+    --ui-z-modal: 100;
+    --ui-z-popover: 120;
+    --ui-z-toast: 200;
+    --ui-z-tooltip: 250;
+
+    /* Spacing scale (4px grid) */
+    --ui-space-1: 4px;
+    --ui-space-2: 8px;
+    --ui-space-3: 12px;
+    --ui-space-4: 16px;
+    --ui-space-6: 24px;
+
+    /* Control sizing */
+    --ui-control-sm: 28px;
+    --ui-control-md: 32px;
+    --ui-control-lg: 38px;
+    --ui-sidebar-width: 240px;
+
+    /* Radius scale (unified Foundations + Edge Tokens) */
+    --ui-radius-sm: 4px;
+    --ui-radius-md: 8px;
+    --ui-radius-lg: 12px;
+    --ui-radius-pill: 9999px;
+
+    /* Elevation */
+    --ui-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --ui-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+    --ui-shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --ui-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+
+    /* Motion */
+    --ui-duration-fast: 120ms;
+    --ui-duration-base: 160ms;
+    --ui-duration-slow: 220ms;
+    --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+    --ui-transition-colors: background-color var(--ui-duration-fast) var(--ui-ease), border-color var(--ui-duration-fast) var(--ui-ease), color var(--ui-duration-fast) var(--ui-ease);
+    --ui-transition-transform: transform var(--ui-duration-base) var(--ui-ease);
+
+    /* Typography */
+    --ui-font: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ui-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Font size scale (rem, 16px root) */
+    --ui-text-xs: 0.6875rem;
+    --ui-text-sm: 0.75rem;
+    --ui-text-base: 0.8125rem;
+    --ui-text-md: 0.875rem;
+    --ui-text-lg: 1rem;
+    --ui-text-xl: 1.125rem;
+    --ui-text-2xl: 1.5rem;
+    --ui-text-3xl: 1.75rem;
+    --ui-text-display-2: 2.25rem;
+    --ui-text-display-1: 2.75rem;
+
+    /* Font weights */
+    --ui-weight-normal: 400;
+    --ui-weight-medium: 500;
+    --ui-weight-semibold: 600;
+    --ui-weight-bold: 700;
+
+    /* Line heights */
+    --ui-leading-display-1: 1.1;
+    --ui-leading-display-2: 1.15;
+    --ui-leading-tight: 1.25;
+    --ui-leading-snug: 1.35;
+    --ui-leading-normal: 1.5;
+    --ui-leading-relaxed: 1.6;
+
+    /* Letter spacing */
+    --ui-tracking-tighter: -0.03em;
+    --ui-tracking-tight: -0.02em;
+    --ui-tracking-normal: 0;
+    --ui-tracking-wide: 0.04em;
+    --ui-tracking-wider: 0.08em;
+
+    /* Data visualization series palette (12-color) */
+    --ui-series-1: #0051c3;
+    --ui-series-2: #059669;
+    --ui-series-3: #d97706;
+    --ui-series-4: #dc2626;
+    --ui-series-5: #4b5563;
+    --ui-series-6: #4f46e5;
+    --ui-series-7: #0891b2;
+    --ui-series-8: #db2777;
+    --ui-series-9: #65a30d;
+    --ui-series-10: #ea580c;
+    --ui-series-11: #7c3aed;
+    --ui-series-12: #0284c7;
+
+    /* Scrollbars */
+    --ui-scrollbar-size: 10px;
+    --ui-scrollbar-track: transparent;
+    --ui-scrollbar-thumb: rgba(75, 85, 99, 0.65);
+    --ui-scrollbar-thumb-hover: rgba(75, 85, 99, 0.8);
+    --ui-scrollbar-radius: var(--ui-radius-pill);
+
+    /* Icons (Material Symbols Outlined) */
+    --ui-icon-font: "Material Symbols Outlined";
+    --ui-icon-size: 1.125rem;
+    --ui-icon-size-sm: 1rem;
+    --ui-icon-size-md: 1.125rem;
+    --ui-icon-size-lg: 1.25rem;
+    --ui-icon-fill: 0;
+    --ui-icon-weight: 400;
+    --ui-icon-grade: 0;
+    --ui-icon-opsz: 24;
+
+    /* Tier 2 — Component Tokens (overridable per theme without changing layout) */
+    --ui-btn-radius: var(--ui-radius-sm);
+    --ui-btn-padding-x: 12px;
+    --ui-btn-padding-y: 6px;
+    --ui-btn-font-weight: var(--ui-weight-medium);
+    --ui-btn-shadow: none;
+    --ui-btn-primary-shadow: none;
+    --ui-btn-primary-bg: var(--ui-brand);
+    --ui-btn-primary-hover-bg: var(--ui-brand-hover);
+    --ui-btn-primary-border: var(--ui-brand);
+    --ui-btn-primary-hover-border: var(--ui-brand-hover);
+    --ui-btn-primary-color: var(--ui-on-brand);
+
+    --ui-input-radius: var(--ui-radius-sm);
+    --ui-input-bg: var(--ui-surface-page);
+    --ui-input-border: var(--ui-border-strong);
+
+    --ui-card-radius: var(--ui-radius-md);
+    --ui-card-border: var(--ui-border-hairline);
+    --ui-card-shadow: var(--ui-shadow-card);
+
+    --ui-dialog-radius: var(--ui-radius-lg);
+    --ui-dialog-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
+    --ui-dialog-foot-bg: var(--ui-surface-band);
+
+    --ui-tabs-radius: var(--ui-radius-md);
+    --ui-tab-radius: var(--ui-radius-sm);
+    --ui-tab-active-bg: var(--ui-surface-page);
+    --ui-tab-active-color: var(--ui-ink-primary);
+
+    --ui-badge-radius: var(--ui-radius-pill);
+    --ui-chip-radius: var(--ui-radius-pill);
+    --ui-nav-item-radius: var(--ui-radius-sm);
+
+    --ui-table-head-bg: var(--ui-surface-band);
+    --ui-table-head-transform: uppercase;
+
+    --ui-datagrid-bg: var(--ui-surface-card);
+    --ui-datagrid-border: var(--ui-border-hairline);
+    --ui-datagrid-header-bg: var(--ui-table-head-bg);
+    --ui-datagrid-header-color: var(--ui-ink-muted);
+    --ui-datagrid-row-hover-bg: var(--ui-surface-hover);
+    --ui-datagrid-row-selected-bg: var(--ui-brand-soft);
+    --ui-datagrid-row-stripe-bg: var(--ui-surface-subtle);
+    --ui-datagrid-group-bg: var(--ui-surface-band);
+    --ui-datagrid-footer-bg: var(--ui-surface-band);
+
+    --ui-scheduler-bg: var(--ui-surface-card);
+    --ui-scheduler-border: var(--ui-border-hairline);
+    --ui-scheduler-header-bg: var(--ui-surface-page);
+    --ui-scheduler-slot-outside-bg: var(--ui-surface-subtle);
+    --ui-scheduler-today-bg: var(--ui-brand);
+    --ui-scheduler-today-color: var(--ui-on-brand);
+    --ui-scheduler-event-bg: var(--ui-brand-soft);
+    --ui-scheduler-event-color: var(--ui-brand-text);
+
+    --ui-tooltip-bg: var(--ui-ink-primary);
+    --ui-tooltip-color: var(--ui-surface-card);
+    --ui-tooltip-radius: var(--ui-radius-sm);
+    --ui-tooltip-shadow: var(--ui-shadow-elevated);
+
+    --ui-alert-radius: var(--ui-radius-sm);
+    --ui-alert-border: var(--ui-border-hairline);
+    --ui-alert-info-border: var(--ui-info-dot);
+    --ui-alert-success-border: var(--ui-ok-dot);
+    --ui-alert-warning-border: var(--ui-warn-dot);
+    --ui-alert-error-border: var(--ui-err-dot);
+
+    --ui-progress-track-bg: var(--ui-surface-band);
+    --ui-progress-fill-bg: var(--ui-brand);
+    --ui-progress-radius: var(--ui-radius-pill);
+
+    --ui-menu-radius: var(--ui-radius-md);
+    --ui-option-radius: var(--ui-radius-sm);
+
+    --ui-logs-bg: #0f1115;
+    --ui-logs-color: #e5e7eb;
+    --ui-logs-scrollbar-thumb: rgba(156, 163, 175, 0.6);
+    --ui-logs-scrollbar-thumb-hover: rgba(156, 163, 175, 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --ui-duration-fast: 0ms;
+      --ui-duration-base: 0ms;
+      --ui-duration-slow: 0ms;
+    }
+  }
+}

@@ -1,0 +1,188 @@
+import { useCallback, useEffect, useState } from "react";
+
+export type ColorMode = "light" | "dark" | "system";
+export type ResolvedColorMode = "light" | "dark";
+export type TextDirection = "ltr" | "rtl";
+export type ContrastMode = "normal" | "high";
+
+export interface UiThemeMeta {
+  readonly id: string;
+  readonly label: string;
+  readonly stylesheet: string;
+  readonly brand: string;
+  readonly brandDark: string;
+  readonly surface: string;
+  readonly surfaceDark: string;
+  readonly radius: string;
+}
+
+export const UI_THEMES: readonly UiThemeMeta[] = [
+  {
+    id: "devstroop",
+    label: "Devstroop",
+    stylesheet: "@devstroop/devs-ui/themes/devstroop.css",
+    brand: "#0051c3",
+    brandDark: "#3b82f6",
+    surface: "#ffffff",
+    surfaceDark: "#0f1115",
+    radius: "4px",
+  },
+  {
+    id: "material3",
+    label: "Material 3",
+    stylesheet: "@devstroop/devs-ui/themes/material3.css",
+    brand: "#6750a4",
+    brandDark: "#d0bcff",
+    surface: "#fef7ff",
+    surfaceDark: "#141218",
+    radius: "12px",
+  },
+  {
+    id: "fluent",
+    label: "Fluent 2",
+    stylesheet: "@devstroop/devs-ui/themes/fluent.css",
+    brand: "#0f6cbd",
+    brandDark: "#479ef5",
+    surface: "#ffffff",
+    surfaceDark: "#1f1f1f",
+    radius: "4px",
+  },
+  {
+    id: "zen",
+    label: "Zen",
+    stylesheet: "@devstroop/devs-ui/themes/zen.css",
+    brand: "#2f6f5e",
+    brandDark: "#68b59e",
+    surface: "#fbfaf8",
+    surfaceDark: "#171614",
+    radius: "8px",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    stylesheet: "@devstroop/devs-ui/themes/github.css",
+    brand: "#0969da",
+    brandDark: "#4493f8",
+    surface: "#ffffff",
+    surfaceDark: "#0d1117",
+    radius: "6px",
+  },
+  {
+    id: "high-contrast",
+    label: "High Contrast",
+    stylesheet: "@devstroop/devs-ui/themes/high-contrast.css",
+    brand: "#0038a8",
+    brandDark: "#70b8ff",
+    surface: "#ffffff",
+    surfaceDark: "#000000",
+    radius: "4px",
+  },
+] as const;
+
+export function getThemeMeta(id: string | null | undefined): UiThemeMeta | undefined {
+  if (!id) return undefined;
+  return UI_THEMES.find((theme) => theme.id === id);
+}
+
+function getSystemColorMode(): ResolvedColorMode {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  return "light";
+}
+
+export function resolveColorMode(mode: ColorMode): ResolvedColorMode {
+  return mode === "system" ? getSystemColorMode() : mode;
+}
+
+/** Sets `data-theme` (`light` | `dark` | `system`) and `data-resolved-theme` (`light` | `dark`) on the target element. */
+export function setColorMode(mode: ColorMode, target?: HTMLElement): void {
+  const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
+  if (!el) return;
+  el.dataset.theme = mode;
+  el.dataset.resolvedTheme = resolveColorMode(mode);
+}
+
+export function setDirection(dir: TextDirection, target?: HTMLElement): void {
+  const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
+  if (!el) return;
+  el.dir = dir;
+}
+
+export function setContrast(contrast: ContrastMode, target?: HTMLElement): void {
+  const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
+  if (!el) return;
+  if (contrast === "high") {
+    el.dataset.contrast = "high";
+  } else {
+    el.dataset.contrast = "normal";
+  }
+}
+
+export interface UseColorModeOptions {
+  defaultMode?: ColorMode;
+  storageKey?: string;
+}
+
+export interface UseColorModeResult {
+  mode: ColorMode;
+  resolvedMode: ResolvedColorMode;
+  setMode: (next: ColorMode) => void;
+  toggle: () => void;
+}
+
+function readStoredMode(storageKey: string | undefined): ColorMode | null {
+  if (!storageKey || typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (raw === "light" || raw === "dark" || raw === "system") return raw;
+  } catch {
+    // Ignore storage access errors (private mode / SSR)
+  }
+  return null;
+}
+
+export function useColorMode(options: UseColorModeOptions = {}): UseColorModeResult {
+  const { defaultMode = "system", storageKey } = options;
+
+  const [mode, setModeState] = useState<ColorMode>(() => readStoredMode(storageKey) ?? defaultMode);
+  const [systemMode, setSystemMode] = useState<ResolvedColorMode>(() => getSystemColorMode());
+
+  useEffect(() => {
+    setColorMode(mode);
+    if (storageKey && typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(storageKey, mode);
+      } catch {
+        // Ignore storage write errors
+      }
+    }
+  }, [mode, systemMode, storageKey]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const update = () => setSystemMode(mq.matches ? "dark" : "light");
+    update();
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", update);
+      return () => mq.removeEventListener("change", update);
+    }
+    return undefined;
+  }, []);
+
+  const resolvedMode: ResolvedColorMode = mode === "system" ? systemMode : mode;
+
+  const setMode = useCallback((next: ColorMode) => {
+    setModeState(next);
+  }, []);
+
+  const toggle = useCallback(() => {
+    setModeState((prev) => {
+      const current = prev === "system" ? getSystemColorMode() : prev;
+      return current === "dark" ? "light" : "dark";
+    });
+  }, []);
+
+  return { mode, resolvedMode, setMode, toggle };
+}

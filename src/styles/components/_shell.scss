@@ -1,0 +1,272 @@
+/* @devstroop/devs-ui — Application Shells (Single-Column, Sidebar Workspace, Trace Footer) */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  /* Single-column shell (Origin & focused views) */
+  .ui-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ui-surface-subtle);
+  }
+
+  .ui-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-4);
+    min-height: 60px;
+    padding: 0 var(--ui-space-6);
+    border-bottom: 1px solid var(--ui-border-hairline);
+    background: var(--ui-surface-page);
+  }
+
+  .ui-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .ui-brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--ui-brand);
+    color: var(--ui-on-brand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--ui-text-sm);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .ui-brand-subtitle {
+    color: var(--ui-ink-muted);
+    font-weight: 500;
+    font-size: var(--ui-text-sm);
+  }
+
+  .ui-main {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--ui-space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+    flex: 1;
+  }
+
+  /* Sidebar shell (Control & Client consoles) */
+  .ui-workspace {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: var(--ui-sidebar-width) 1fr;
+    background: var(--ui-surface-subtle);
+  }
+
+  .ui-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--ui-surface-page);
+    border-inline-end: 1px solid var(--ui-border-hairline);
+    padding: var(--ui-space-4);
+    gap: var(--ui-space-4);
+  }
+
+  .ui-sidebar-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+  }
+
+  .ui-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ui-nav-label {
+    font-size: var(--ui-text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ui-ink-muted);
+    padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-1);
+  }
+
+  .ui-nav-item {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border-radius: var(--ui-nav-item-radius);
+    color: var(--ui-ink-secondary);
+    font-family: var(--ui-font);
+    font-size: var(--ui-text-base);
+    font-weight: 500;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--ui-transition-colors);
+
+    &:hover {
+      background: var(--ui-surface-band);
+      color: var(--ui-ink-primary);
+    }
+
+    @include mx.focus-ring;
+
+    &--active {
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand);
+      font-weight: 600;
+
+      .ui-nav-count {
+        background: var(--ui-surface-page);
+        color: var(--ui-brand);
+      }
+    }
+  }
+
+  .ui-nav-count {
+    font-family: var(--ui-mono);
+    font-size: var(--ui-text-sm);
+    padding: 1px 6px;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-surface-band);
+    color: var(--ui-ink-muted);
+  }
+
+  .ui-sidebar-footer {
+    border-top: 1px solid var(--ui-border-hairline);
+    padding-top: var(--ui-space-3);
+    font-size: var(--ui-text-sm);
+    color: var(--ui-ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+  }
+
+  .ui-workspace-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-topbar {
+    min-height: 60px;
+    padding: 0 var(--ui-space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-4);
+    background: var(--ui-surface-page);
+    border-bottom: 1px solid var(--ui-border-hairline);
+  }
+
+  .ui-topbar-title {
+    margin: 0;
+    font-size: var(--ui-text-lg);
+    font-weight: 600;
+    color: var(--ui-ink-primary);
+  }
+
+  .ui-content {
+    padding: var(--ui-space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+    flex: 1;
+  }
+
+  /* SidebarShell helpers */
+  .ui-sidebar-shell {
+    &__brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    &__brand-title {
+      font-size: var(--ui-text-md);
+      font-weight: 600;
+    }
+
+    &__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  /* Trace footer (Edge & status surfaces) */
+  .ui-trace-footer {
+    min-height: 48px;
+    padding: 0 var(--ui-space-6);
+    border-top: 1px solid var(--ui-border-hairline);
+    background: var(--ui-surface-band);
+    color: var(--ui-ink-muted);
+    font-size: var(--ui-text-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-4);
+    flex-wrap: wrap;
+  }
+
+  .ui-trace-items {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-4);
+    font-family: var(--ui-mono);
+  }
+
+  /* Responsive */
+  @media (max-width: 840px) {
+    .ui-workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .ui-sidebar {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--ui-border-hairline);
+    }
+
+    .ui-header,
+    .ui-topbar,
+    .ui-content,
+    .ui-main,
+    .ui-trace-footer {
+      padding-inline-start: var(--ui-space-4);
+      padding-inline-end: var(--ui-space-4);
+    }
+
+    .ui-topbar {
+      flex-wrap: wrap;
+      padding-top: var(--ui-space-3);
+      padding-bottom: var(--ui-space-3);
+    }
+
+    .ui-topbar-actions,
+    .ui-sidebar-shell__topbar-right {
+      flex-wrap: wrap;
+    }
+  }
+}

@@ -1,0 +1,201 @@
+/* @devstroop/devs-ui — Zen Theme (Light & Dark)
+ * Calm editorial minimalism: warm paper/stone surfaces, muted pine-sage accent,
+ * flat low-noise elevation, and generous breathable radii.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@layer ui.theme {
+  @include theme.light("zen") {
+
+    /* Warm paper & stone surfaces (Zen Light) */
+    --ui-surface-page: #fbfaf8;
+    --ui-surface-subtle: #f5f3ef;
+    --ui-surface-band: #eeebe5;
+    --ui-surface-card: #ffffff;
+    --ui-surface-hover: #eae6de;
+    --ui-surface-active: #e1dcd2;
+
+    /* Typography inks */
+    --ui-ink-primary: #262420;
+    --ui-ink-heading: #1c1a17;
+    --ui-ink-secondary: #524e46;
+    --ui-ink-muted: #666157;
+
+    /* Hairline stone borders */
+    --ui-border-hairline: #e6e1d8;
+    --ui-border-strong: #cfc9be;
+
+    /* Muted Pine / Sage Brand */
+    --ui-brand: #2f6f5e;
+    --ui-brand-hover: #245749;
+    --ui-brand-soft: #eaf3ef;
+    --ui-brand-text: #225447;
+    --ui-on-brand: #fbfaf8;
+
+    /* Soft natural status tones */
+    --ui-info-bg: #edf3f8;
+    --ui-info-text: #2e5370;
+    --ui-info-dot: #47789e;
+
+    --ui-ok-bg: #edf5ef;
+    --ui-ok-text: #276342;
+    --ui-ok-dot: #3a855b;
+
+    --ui-warn-bg: #faf4e6;
+    --ui-warn-text: #8c5a14;
+    --ui-warn-dot: #c28223;
+
+    --ui-err-bg: #faeef0;
+    --ui-err-text: #99333a;
+    --ui-err-dot: #c2464e;
+
+    /* Focus & selection */
+    --ui-focus-ring: 2px solid var(--ui-brand);
+    --ui-focus-offset: 2px;
+    --ui-selection-bg: var(--ui-brand-soft);
+    --ui-selection-text: var(--ui-ink-primary);
+
+    /* Typography */
+    --ui-font: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Calm radius scale */
+    --ui-radius-sm: 6px;
+    --ui-radius-md: 10px;
+    --ui-radius-lg: 14px;
+    --ui-radius-pill: 9999px;
+
+    /* Flat, low-noise elevation */
+    --ui-shadow-card: none;
+    --ui-shadow-elevated: 0 6px 20px rgba(38, 36, 32, 0.08);
+
+    /* Gentle motion */
+    --ui-duration-fast: 150ms;
+    --ui-duration-base: 220ms;
+    --ui-duration-slow: 300ms;
+    --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series (12-color Zen natural) */
+    --ui-series-1: #2f6f5e;
+    --ui-series-2: #5b8c5a;
+    --ui-series-3: #c28223;
+    --ui-series-4: #c2464e;
+    --ui-series-5: #706b61;
+    --ui-series-6: #5c6f8c;
+    --ui-series-7: #3f7c85;
+    --ui-series-8: #a15c76;
+    --ui-series-9: #7a8a3e;
+    --ui-series-10: #b8663d;
+    --ui-series-11: #75638f;
+    --ui-series-12: #47789e;
+
+    /* Tier 2 — Zen Component Tokens */
+    --ui-btn-radius: 8px;
+    --ui-btn-padding-x: 14px;
+    --ui-btn-padding-y: 6px;
+    --ui-btn-font-weight: var(--ui-weight-medium);
+    --ui-btn-shadow: none;
+    --ui-btn-primary-shadow: none;
+
+    --ui-input-radius: 8px;
+    --ui-input-bg: var(--ui-surface-card);
+    --ui-input-border: var(--ui-border-strong);
+
+    --ui-card-radius: 12px;
+    --ui-card-border: var(--ui-border-hairline);
+    --ui-card-shadow: none;
+
+    --ui-dialog-radius: 16px;
+    --ui-dialog-shadow: 0 16px 40px rgba(38, 36, 32, 0.14);
+    --ui-dialog-foot-bg: var(--ui-surface-subtle);
+
+    --ui-tabs-radius: 10px;
+    --ui-tab-radius: 8px;
+    --ui-tab-active-bg: var(--ui-surface-card);
+    --ui-tab-active-color: var(--ui-ink-primary);
+
+    --ui-badge-radius: var(--ui-radius-pill);
+    --ui-chip-radius: var(--ui-radius-pill);
+    --ui-nav-item-radius: 8px;
+
+    --ui-table-head-bg: var(--ui-surface-subtle);
+    --ui-table-head-transform: none;
+
+    --ui-menu-radius: 10px;
+    --ui-option-radius: 6px;
+  }
+
+  @include theme.dark("zen") {
+
+    /* Warm charcoal surfaces (Zen Dark) */
+    --ui-surface-page: #171614;
+    --ui-surface-subtle: #121110;
+    --ui-surface-band: #1f1d1a;
+    --ui-surface-card: #1c1a17;
+    --ui-surface-hover: #26231f;
+    --ui-surface-active: #302c27;
+
+    /* Typography inks */
+    --ui-ink-primary: #ece8e1;
+    --ui-ink-heading: #f5f2ec;
+    --ui-ink-secondary: #c4beb4;
+    --ui-ink-muted: #969086;
+
+    /* Borders */
+    --ui-border-hairline: #2d2a25;
+    --ui-border-strong: #423e37;
+
+    /* Sage brand (Dark) */
+    --ui-brand: #68b59e;
+    --ui-brand-hover: #82c6b2;
+    --ui-brand-soft: rgba(104, 181, 158, 0.15);
+    --ui-brand-text: #9ad4c2;
+    --ui-on-brand: #111f1b;
+
+    /* Status tokens */
+    --ui-info-bg: rgba(122, 168, 204, 0.16);
+    --ui-info-text: #a5cbe8;
+    --ui-info-dot: #7aa8cc;
+
+    --ui-ok-bg: rgba(104, 181, 130, 0.15);
+    --ui-ok-text: #9ad4ad;
+    --ui-ok-dot: #68b582;
+
+    --ui-warn-bg: rgba(217, 169, 91, 0.15);
+    --ui-warn-text: #ebca8f;
+    --ui-warn-dot: #d9a95b;
+
+    --ui-err-bg: rgba(217, 108, 114, 0.16);
+    --ui-err-text: #f0a3a8;
+    --ui-err-dot: #d96c72;
+
+    --ui-backdrop: rgba(10, 9, 8, 0.7);
+    --ui-shadow-card: none;
+    --ui-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --ui-dialog-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+
+    --ui-series-1: #68b59e;
+    --ui-series-2: #87bd85;
+    --ui-series-3: #d9a95b;
+    --ui-series-4: #d96c72;
+    --ui-series-5: #969086;
+    --ui-series-6: #8aa3c7;
+    --ui-series-7: #6fb3bd;
+    --ui-series-8: #cf8da7;
+    --ui-series-9: #aebd75;
+    --ui-series-10: #db946f;
+    --ui-series-11: #a997c4;
+    --ui-series-12: #7aa8cc;
+
+    --ui-scrollbar-thumb: rgba(150, 144, 134, 0.28);
+    --ui-scrollbar-thumb-hover: rgba(150, 144, 134, 0.48);
+  }
+}

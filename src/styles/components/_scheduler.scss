@@ -1,0 +1,352 @@
+/* @devstroop/devs-ui — Scheduler */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  .ui-scheduler {
+    border: 1px solid var(--ui-scheduler-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-scheduler-bg);
+    overflow: hidden;
+
+    button {
+      transition: var(--ui-transition-colors);
+      @include mx.focus-ring;
+    }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ui-scheduler-border);
+      background: var(--ui-scheduler-header-bg);
+    }
+
+    &__nav,
+    &__views {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__month {
+      font-size: var(--ui-text-md);
+      color: var(--ui-ink-primary);
+    }
+
+    &__weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+    }
+
+    &__weekday {
+      padding: 6px 8px;
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ui-ink-muted);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    &__cell {
+      min-height: 78px;
+      padding: 6px;
+      border-inline-end: 1px solid var(--ui-scheduler-border);
+      border-bottom: 1px solid var(--ui-scheduler-border);
+      background: var(--ui-scheduler-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      &:nth-child(7n) {
+        border-inline-end: 0;
+      }
+
+      &:nth-child(n + 36) {
+        border-bottom: 0;
+      }
+
+      &--outside {
+        background: var(--ui-scheduler-slot-outside-bg);
+      }
+
+      &--clickable {
+        cursor: pointer;
+      }
+    }
+
+    &__day {
+      font-size: var(--ui-text-xs);
+      font-weight: 500;
+      color: var(--ui-ink-primary);
+      background: transparent;
+      width: 20px;
+      height: 20px;
+      border-radius: var(--ui-radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &--button {
+        appearance: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+
+        &:hover {
+          background: var(--ui-surface-hover);
+        }
+      }
+
+      &--outside {
+        color: var(--ui-ink-muted);
+      }
+
+      &--today {
+        font-weight: 700;
+        color: var(--ui-scheduler-today-color);
+        background: var(--ui-scheduler-today-bg);
+
+        &.ui-scheduler__day--button:hover {
+          background: var(--ui-scheduler-today-bg);
+        }
+      }
+    }
+
+    &__event {
+      position: relative;
+      appearance: none;
+      border: 0;
+      border-radius: var(--ui-radius-sm);
+      padding: 2px 6px;
+      background: var(--ui-scheduler-event-bg);
+      color: var(--ui-scheduler-event-color);
+      font-size: var(--ui-text-xs);
+      font-weight: 500;
+      text-align: start;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    &__timegrid {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__timegrid-head,
+    &__timegrid-row {
+      display: grid;
+      grid-template-columns: 60px repeat(7, minmax(0, 1fr));
+    }
+
+    &__timegrid--day {
+      .ui-scheduler__timegrid-head,
+      .ui-scheduler__timegrid-row {
+        grid-template-columns: 60px 1fr;
+      }
+    }
+
+    &__timegrid-head {
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+    }
+
+    &__timegrid-colhead {
+      padding: 6px 8px;
+      border-inline-start: 1px solid var(--ui-border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+
+      strong {
+        color: var(--ui-ink-primary);
+      }
+
+      &--today strong {
+        color: var(--ui-brand-text);
+      }
+    }
+
+    &__timegrid-body {
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    &__timegrid-row {
+      min-height: 44px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    &__time-label {
+      padding: 4px 8px;
+      font-size: var(--ui-text-xs);
+      font-family: var(--ui-mono);
+      color: var(--ui-ink-muted);
+      text-align: end;
+    }
+
+    &__slot {
+      position: relative;
+      padding: 4px;
+      border-inline-start: 1px solid var(--ui-border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    &__slot-trigger {
+      position: absolute;
+      inset: 0;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+    }
+
+    &__year {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding: 12px;
+      background: var(--ui-scheduler-bg);
+    }
+
+    &__year-month {
+      border: 1px solid var(--ui-scheduler-border);
+      border-radius: var(--ui-radius-sm);
+      padding: 10px;
+      background: var(--ui-scheduler-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    &__year-month-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    &__year-month-title {
+      appearance: none;
+      border: 0;
+      padding: 2px 4px;
+      margin-inline-start: -4px;
+      border-radius: var(--ui-radius-sm);
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-sm);
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-surface-subtle);
+        color: var(--ui-brand-text);
+      }
+    }
+
+    &__year-month-count {
+      padding: 1px 6px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-scheduler-event-bg);
+      color: var(--ui-scheduler-event-color);
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    &__year-weekdays,
+    &__year-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    &__year-weekday {
+      text-align: center;
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      color: var(--ui-ink-muted);
+      padding-block: 2px;
+    }
+
+    &__year-day {
+      position: relative;
+      appearance: none;
+      border: 0;
+      border-radius: var(--ui-radius-sm);
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-xs);
+      font-weight: 500;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-subtle);
+      }
+
+      &--outside {
+        color: var(--ui-ink-muted);
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      &--has-events {
+        font-weight: 700;
+        background: var(--ui-scheduler-event-bg);
+        color: var(--ui-scheduler-event-color);
+      }
+
+      &--today {
+        font-weight: 700;
+        color: var(--ui-scheduler-today-color);
+        background: var(--ui-scheduler-today-bg);
+
+        &:hover:not(:disabled) {
+          background: var(--ui-scheduler-today-bg);
+        }
+
+        .ui-scheduler__year-dot {
+          background: var(--ui-scheduler-today-color);
+        }
+      }
+    }
+
+    &__year-dot {
+      position: absolute;
+      bottom: 2px;
+      width: 4px;
+      height: 4px;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-scheduler-event-color);
+    }
+  }
+}

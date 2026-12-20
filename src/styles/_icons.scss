@@ -1,0 +1,80 @@
+/* @devstroop/devs-ui — Material Symbols Icons (variable font) */
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("./fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+}
+
+@layer ui.base {
+  .ui-icon {
+    box-sizing: border-box;
+    font-family: var(--ui-icon-font);
+    font-weight: var(--ui-icon-weight);
+    font-style: normal;
+    font-size: var(--ui-icon-size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    user-select: none;
+    flex-shrink: 0;
+    font-variation-settings:
+      "FILL" var(--ui-icon-fill),
+      "wght" var(--ui-icon-weight),
+      "GRAD" var(--ui-icon-grade),
+      "opsz" var(--ui-icon-opsz);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "liga";
+
+    &--sm {
+      font-size: var(--ui-icon-size-sm);
+    }
+
+    &--md {
+      font-size: var(--ui-icon-size-md);
+    }
+
+    &--lg {
+      font-size: var(--ui-icon-size-lg);
+    }
+
+    &--filled {
+      --ui-icon-fill: 1;
+    }
+
+    &--primary {
+      color: var(--ui-ink-primary);
+    }
+
+    &--muted {
+      color: var(--ui-ink-muted);
+    }
+
+    &--brand {
+      color: var(--ui-brand);
+    }
+
+    &--ok {
+      color: var(--ui-ok-text);
+    }
+
+    &--warn {
+      color: var(--ui-warn-text);
+    }
+
+    &--err {
+      color: var(--ui-err-text);
+    }
+  }
+}

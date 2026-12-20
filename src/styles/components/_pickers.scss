@@ -1,0 +1,331 @@
+/* @devstroop/devs-ui — ColorPicker, DateRangePicker, TimeSpanPicker, Upload & FileInput */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  /* ColorPicker */
+  .ui-colorpicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    &__input {
+      width: 34px;
+      height: 32px;
+      padding: 2px;
+      border-radius: var(--ui-radius-sm);
+      border: 1px solid var(--ui-border-strong);
+      background: var(--ui-surface-page);
+      cursor: pointer;
+
+      &:disabled {
+        @include mx.disabled;
+      }
+    }
+
+    &__value {
+      font-family: var(--ui-mono);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-secondary);
+    }
+
+    &__swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &__swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--ui-radius-sm);
+      border: 1px solid var(--ui-border-strong);
+      padding: 0;
+      cursor: pointer;
+
+      &--active {
+        border: 2px solid var(--ui-ink-primary);
+      }
+
+      &:disabled {
+        @include mx.disabled;
+      }
+
+      @include mx.focus-ring;
+    }
+  }
+
+  /* DatePicker */
+  .ui-datepicker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+
+    &__input {
+      padding-inline-end: 32px;
+    }
+
+    &__toggle {
+      position: absolute;
+      inset-inline-end: 6px;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--ui-radius-sm);
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        color: var(--ui-ink-primary);
+        background: var(--ui-surface-hover);
+      }
+
+      &:disabled {
+        @include mx.disabled;
+      }
+
+      @include mx.focus-ring;
+    }
+
+    &__popup {
+      @include mx.popover-surface(var(--ui-z-popover), var(--ui-radius-md));
+      position: fixed;
+      width: 260px;
+      padding: var(--ui-space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ui-space-2);
+    }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ui-space-2);
+    }
+
+    &__month {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-primary);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+    }
+
+    &__weekday {
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+      padding: 2px 0;
+    }
+
+    &__day {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-sm);
+      padding: 5px 0;
+      border-radius: var(--ui-radius-sm);
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+      }
+
+      &--selected,
+      &--selected:hover:not(:disabled) {
+        background: var(--ui-brand);
+        color: var(--ui-on-brand);
+        font-weight: var(--ui-weight-semibold);
+      }
+
+      &:disabled {
+        @include mx.disabled;
+      }
+
+      @include mx.focus-ring;
+    }
+  }
+
+  /* DateRangePicker */
+  .ui-daterange {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+
+    &__sep {
+      color: var(--ui-ink-muted);
+      font-size: var(--ui-text-sm);
+    }
+  }
+
+  /* TimeSpanPicker */
+  .ui-timespan-picker {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 6px;
+
+    &__field {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+    }
+
+    &__input {
+      width: 64px;
+      min-height: var(--ui-control-md);
+      text-align: center;
+    }
+
+    &__sep {
+      padding-bottom: 8px;
+      color: var(--ui-ink-muted);
+    }
+  }
+
+  /* Upload */
+  .ui-upload {
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-card);
+    overflow: hidden;
+    transition: var(--ui-transition-colors);
+
+    &--drag-over {
+      border-color: var(--ui-brand);
+      background: var(--ui-brand-soft);
+    }
+
+    &__toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--ui-surface-band);
+
+      &--has-files {
+        border-bottom: 1px solid var(--ui-border-hairline);
+      }
+    }
+
+    &__hint {
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+    }
+
+    &__error {
+      padding: 6px 12px;
+      font-size: var(--ui-text-xs);
+      color: var(--ui-err-text);
+      background: var(--ui-err-bg);
+      border-bottom: 1px solid var(--ui-border-hairline);
+    }
+
+    &__progress {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+    }
+
+    &__input {
+      display: none;
+    }
+
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    &__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--ui-text-sm);
+    }
+
+    &__file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    &__thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--ui-radius-sm);
+      object-fit: cover;
+      border: 1px solid var(--ui-border-hairline);
+      flex-shrink: 0;
+    }
+
+    &__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ui-ink-muted);
+    }
+
+    &__remove {
+      @include mx.icon-action;
+    }
+  }
+
+  /* FileInput */
+  .ui-file-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 4px;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid transparent;
+    transition: var(--ui-transition-colors);
+
+    &--drag-over {
+      border-color: var(--ui-brand);
+      background: var(--ui-brand-soft);
+    }
+
+    &__native {
+      display: none;
+    }
+
+    &__selected {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-secondary);
+    }
+
+    &__clear {
+      @include mx.icon-action;
+    }
+
+    &__empty {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+  }
+}

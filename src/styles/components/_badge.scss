@@ -1,0 +1,66 @@
+/* @devstroop/devs-ui — Badges & Status Pills */
+
+@layer ui.components {
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: var(--ui-badge-radius);
+    font-size: var(--ui-text-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid transparent;
+    background: var(--ui-surface-band);
+    color: var(--ui-ink-secondary);
+
+    &--ok {
+      background: var(--ui-ok-bg);
+      color: var(--ui-ok-text);
+
+      .ui-status-dot {
+        background: var(--ui-ok-dot);
+      }
+    }
+
+    &--warn {
+      background: var(--ui-warn-bg);
+      color: var(--ui-warn-text);
+
+      .ui-status-dot {
+        background: var(--ui-warn-dot);
+      }
+    }
+
+    &--err {
+      background: var(--ui-err-bg);
+      color: var(--ui-err-text);
+
+      .ui-status-dot {
+        background: var(--ui-err-dot);
+      }
+    }
+
+    &--info {
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+
+      .ui-status-dot {
+        background: var(--ui-brand);
+      }
+    }
+
+    &--neutral {
+      .ui-status-dot {
+        background: var(--ui-ink-muted);
+      }
+    }
+  }
+
+  .ui-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--ui-radius-pill);
+    flex-shrink: 0;
+  }
+}

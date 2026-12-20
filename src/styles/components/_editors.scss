@@ -1,0 +1,129 @@
+/* @devstroop/devs-ui — MarkdownEditor, HtmlEditor & SignaturePad */
+
+@layer ui.components {
+  /* MarkdownEditor */
+  .ui-md-editor {
+    border: 1px solid var(--ui-border-strong);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-page);
+    overflow: hidden;
+
+    &__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+      flex-wrap: wrap;
+    }
+
+    &__group {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    &__body {
+      display: grid;
+      grid-template-columns: 1fr;
+
+      &--split {
+        grid-template-columns: 1fr 1fr;
+
+        .ui-md-editor__textarea {
+          border-inline-end: 1px solid var(--ui-border-hairline);
+        }
+      }
+    }
+
+    &__textarea {
+      width: 100%;
+      min-height: inherit;
+      border: 0;
+      padding: 12px;
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-family: var(--ui-mono);
+      font-size: var(--ui-text-sm);
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-brand);
+        outline-offset: -2px;
+      }
+    }
+
+    &__preview {
+      padding: 12px;
+      overflow-y: auto;
+    }
+  }
+
+  /* HtmlEditor */
+  .ui-html-editor {
+    border: 1px solid var(--ui-border-strong);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-page);
+    overflow: hidden;
+
+    &__toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+      flex-wrap: wrap;
+    }
+
+    &__select {
+      width: auto;
+      min-height: var(--ui-control-sm);
+      padding: 2px 8px;
+      font-size: var(--ui-text-sm);
+    }
+
+    &__content {
+      padding: 12px;
+      font-size: var(--ui-text-base);
+      line-height: 1.6;
+      color: var(--ui-ink-primary);
+      outline: none;
+    }
+
+    &__source {
+      border: 0;
+      border-radius: 0;
+      padding: 12px;
+      resize: vertical;
+    }
+  }
+
+  /* SignaturePad */
+  .ui-signature-pad {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__canvas {
+      border: 1px solid var(--ui-border-strong);
+      border-radius: var(--ui-radius-md);
+      background: var(--ui-surface-page);
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    &--disabled .ui-signature-pad__canvas {
+      cursor: not-allowed;
+      opacity: var(--ui-disabled-opacity);
+    }
+
+    &__actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+}

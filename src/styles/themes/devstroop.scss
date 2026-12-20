@@ -1,0 +1,208 @@
+/* @devstroop/devs-ui — Devstroop Theme (Light & Night-Shift Dark)
+ * Signature Devstroop visual identity (also baked into base.css as the default
+ * token baseline): crisp neutral surfaces, WCAG AA slate inks, cobalt brand
+ * (#0051c3 / #3b82f6), Inter + JetBrains Mono, and sharp 4/8/12px radii.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@layer ui.theme {
+  @include theme.light("devstroop") {
+
+    /* Semantic surfaces (Devstroop Light) */
+    --ui-surface-page: #ffffff;
+    --ui-surface-subtle: #f9fafb;
+    --ui-surface-band: #f7f7f8;
+    --ui-surface-card: #ffffff;
+    --ui-surface-hover: #f3f4f6;
+    --ui-surface-active: #e5e7eb;
+
+    /* Typography inks (WCAG AA verified >= 4.5:1) */
+    --ui-ink-primary: #1d1f20;
+    --ui-ink-heading: #313538;
+    --ui-ink-secondary: #4b5563;
+    --ui-ink-muted: #5c6470;
+
+    /* Borders */
+    --ui-border-hairline: #e5e7eb;
+    --ui-border-strong: #d1d5db;
+
+    /* Devstroop Cobalt Brand */
+    --ui-brand: #0051c3;
+    --ui-brand-hover: #003d99;
+    --ui-brand-soft: #eff6ff;
+    --ui-brand-text: #0051c3;
+    --ui-on-brand: #ffffff;
+
+    /* Status tokens */
+    --ui-info-bg: #eff6ff;
+    --ui-info-text: #1d4ed8;
+    --ui-info-dot: #2563eb;
+
+    --ui-ok-bg: #ecfdf5;
+    --ui-ok-text: #047857;
+    --ui-ok-dot: #059669;
+
+    --ui-warn-bg: #fffbeb;
+    --ui-warn-text: #b45309;
+    --ui-warn-dot: #d97706;
+
+    --ui-err-bg: #fef2f2;
+    --ui-err-text: #b91c1c;
+    --ui-err-dot: #dc2626;
+
+    /* Interaction & Focus */
+    --ui-focus-ring: 2px solid var(--ui-brand);
+    --ui-focus-offset: 1px;
+    --ui-selection-bg: var(--ui-brand-soft);
+    --ui-selection-text: var(--ui-ink-primary);
+
+    /* Typography */
+    --ui-font: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ui-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Radius scale */
+    --ui-radius-sm: 4px;
+    --ui-radius-md: 8px;
+    --ui-radius-lg: 12px;
+    --ui-radius-pill: 9999px;
+
+    /* Elevation */
+    --ui-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --ui-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+    --ui-shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --ui-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+
+    /* Motion */
+    --ui-duration-fast: 120ms;
+    --ui-duration-base: 160ms;
+    --ui-duration-slow: 220ms;
+    --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --ui-duration-fast: 0ms;
+        --ui-duration-base: 0ms;
+        --ui-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series palette (12-color) */
+    --ui-series-1: #0051c3;
+    --ui-series-2: #059669;
+    --ui-series-3: #d97706;
+    --ui-series-4: #dc2626;
+    --ui-series-5: #4b5563;
+    --ui-series-6: #4f46e5;
+    --ui-series-7: #0891b2;
+    --ui-series-8: #db2777;
+    --ui-series-9: #65a30d;
+    --ui-series-10: #ea580c;
+    --ui-series-11: #7c3aed;
+    --ui-series-12: #0284c7;
+
+    /* Scrollbars */
+    --ui-scrollbar-thumb: rgba(75, 85, 99, 0.65);
+    --ui-scrollbar-thumb-hover: rgba(75, 85, 99, 0.8);
+
+    /* Tier 2 — Devstroop Component Tokens */
+    --ui-btn-radius: var(--ui-radius-sm);
+    --ui-btn-padding-x: 12px;
+    --ui-btn-padding-y: 6px;
+    --ui-btn-font-weight: var(--ui-weight-medium);
+    --ui-btn-shadow: none;
+    --ui-btn-primary-shadow: none;
+
+    --ui-input-radius: var(--ui-radius-sm);
+    --ui-input-bg: var(--ui-surface-page);
+    --ui-input-border: var(--ui-border-strong);
+
+    --ui-card-radius: var(--ui-radius-md);
+    --ui-card-border: var(--ui-border-hairline);
+    --ui-card-shadow: var(--ui-shadow-card);
+
+    --ui-dialog-radius: var(--ui-radius-lg);
+    --ui-dialog-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
+    --ui-dialog-foot-bg: var(--ui-surface-band);
+
+    --ui-tabs-radius: var(--ui-radius-md);
+    --ui-tab-radius: var(--ui-radius-sm);
+    --ui-tab-active-bg: var(--ui-surface-page);
+    --ui-tab-active-color: var(--ui-ink-primary);
+
+    --ui-badge-radius: var(--ui-radius-pill);
+    --ui-chip-radius: var(--ui-radius-pill);
+    --ui-nav-item-radius: var(--ui-radius-sm);
+
+    --ui-table-head-bg: var(--ui-surface-band);
+    --ui-table-head-transform: uppercase;
+
+    --ui-menu-radius: var(--ui-radius-md);
+    --ui-option-radius: var(--ui-radius-sm);
+  }
+
+  /* Night-Shift Dark Mode (Devstroop Dark) */
+  @include theme.dark("devstroop") {
+
+    --ui-surface-page: #0f1115;
+    --ui-surface-subtle: #14171d;
+    --ui-surface-band: #1a1e26;
+    --ui-surface-card: #161920;
+    --ui-surface-hover: #222732;
+    --ui-surface-active: #2c3342;
+
+    --ui-ink-primary: #f3f4f6;
+    --ui-ink-heading: #f9fafb;
+    --ui-ink-secondary: #d1d5db;
+    --ui-ink-muted: #9ca3af;
+
+    --ui-border-hairline: #272c36;
+    --ui-border-strong: #3a4150;
+
+    --ui-brand: #3b82f6;
+    --ui-brand-hover: #60a5fa;
+    --ui-brand-soft: rgba(59, 130, 246, 0.14);
+    --ui-brand-text: #93c5fd;
+    --ui-on-brand: #0b1120;
+
+    --ui-info-bg: rgba(59, 130, 246, 0.16);
+    --ui-info-text: #93c5fd;
+    --ui-info-dot: #3b82f6;
+
+    --ui-ok-bg: rgba(16, 185, 129, 0.14);
+    --ui-ok-text: #34d399;
+    --ui-ok-dot: #10b981;
+
+    --ui-warn-bg: rgba(245, 158, 11, 0.14);
+    --ui-warn-text: #fbbf24;
+    --ui-warn-dot: #f59e0b;
+
+    --ui-err-bg: rgba(239, 68, 68, 0.14);
+    --ui-err-text: #f87171;
+    --ui-err-dot: #ef4444;
+
+    --ui-backdrop: rgba(0, 0, 0, 0.68);
+
+    --ui-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --ui-shadow-card: none;
+    --ui-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --ui-shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.48);
+    --ui-dialog-shadow: 0 20px 48px rgba(0, 0, 0, 0.56);
+
+    --ui-series-1: #60a5fa;
+    --ui-series-2: #34d399;
+    --ui-series-3: #fbbf24;
+    --ui-series-4: #f87171;
+    --ui-series-5: #9ca3af;
+    --ui-series-6: #818cf8;
+    --ui-series-7: #22d3ee;
+    --ui-series-8: #f472b6;
+    --ui-series-9: #a3e635;
+    --ui-series-10: #fb923c;
+    --ui-series-11: #a78bfa;
+    --ui-series-12: #38bdf8;
+
+    --ui-scrollbar-thumb: rgba(156, 163, 175, 0.6);
+    --ui-scrollbar-thumb-hover: rgba(156, 163, 175, 0.75);
+  }
+}

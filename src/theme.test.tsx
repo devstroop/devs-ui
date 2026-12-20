@@ -1,0 +1,80 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+import {
+  UI_THEMES,
+  getThemeMeta,
+  resolveColorMode,
+  setColorMode,
+  setContrast,
+  setDirection,
+  useColorMode,
+} from "./theme.js";
+
+function ModeHarness({ storageKey }: { storageKey?: string }) {
+  const { mode, resolvedMode, setMode, toggle } = useColorMode({
+    defaultMode: "light",
+    storageKey,
+  });
+  return (
+    <div>
+      <span data-testid="mode">{mode}</span>
+      <span data-testid="resolved">{resolvedMode}</span>
+      <button type="button" onClick={toggle}>
+        Toggle
+      </button>
+      <button type="button" onClick={() => setMode("system")}>
+        System
+      </button>
+    </div>
+  );
+}
+
+describe("theme helpers", () => {
+  beforeEach(() => {
+    delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.contrast;
+    document.documentElement.dir = "";
+    window.localStorage.clear();
+  });
+
+  it("exposes UI_THEMES metadata and getThemeMeta lookup", () => {
+    expect(UI_THEMES.length).toBe(6);
+    expect(getThemeMeta("devstroop")?.stylesheet).toBe("@devstroop/devs-ui/themes/devstroop.css");
+    expect(getThemeMeta("material3")?.label).toBe("Material 3");
+    expect(getThemeMeta("default")).toBeUndefined();
+    expect(getThemeMeta("unknown")).toBeUndefined();
+    expect(getThemeMeta(null)).toBeUndefined();
+  });
+
+  it("applies color mode, direction, and contrast attributes on target elements", () => {
+    setColorMode("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(resolveColorMode("dark")).toBe("dark");
+
+    setColorMode("system");
+    expect(document.documentElement.dataset.theme).toBe("system");
+
+    setDirection("rtl");
+    expect(document.documentElement.dir).toBe("rtl");
+
+    setContrast("high");
+    expect(document.documentElement.dataset.contrast).toBe("high");
+    setContrast("normal");
+    expect(document.documentElement.dataset.contrast).toBe("normal");
+  });
+
+  it("manages and persists color mode via useColorMode", () => {
+    render(<ModeHarness storageKey="ui-test-mode" />);
+    expect(screen.getByTestId("mode")).toHaveTextContent("light");
+    expect(document.documentElement.dataset.theme).toBe("light");
+
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
+    expect(screen.getByTestId("mode")).toHaveTextContent("dark");
+    expect(screen.getByTestId("resolved")).toHaveTextContent("dark");
+    expect(window.localStorage.getItem("ui-test-mode")).toBe("dark");
+
+    fireEvent.click(screen.getByRole("button", { name: "System" }));
+    expect(screen.getByTestId("mode")).toHaveTextContent("system");
+    expect(document.documentElement.dataset.theme).toBe("system");
+  });
+});

@@ -1,0 +1,74 @@
+# Forms Components
+
+41 input, action, selection, editor, and form-layout components (`src/components/forms/`).
+
+## Actions and toolbars
+
+| Component | Key props |
+| :--- | :--- |
+| `Button` | `variant?: "default" \| "primary" \| "danger"`, `size?: "md" \| "sm"`, `iconOnly?`, `icon?`, `endIcon?` |
+| `ButtonGroup` | `orientation?: "horizontal" \| "vertical"`, `children` |
+| `SplitButton` | `label`, `onClick`, `disabled?`, `variant?: "default" \| "primary" \| "danger"`, `size?: "md" \| "sm"`, `items: SplitButtonItem[]`, `menuLabel?` |
+| `ToggleButton` | `pressed`, `onPressedChange?`, `size?: "md" \| "sm"`, `variant?: "default" \| "primary"`, `iconOnly?`, `children` |
+| `Fab` | `icon`, `label?`, `size?: "sm" \| "md" \| "lg"` |
+| `FabMenu` | `items: FabMenuItem[]`, `icon?`, `direction?: "up" \| "down" \| "left" \| "right"` |
+| `Toolbar` | `children` (paired with `ToolbarSeparator` and `ToolbarSpacer`) |
+
+## Text, numeric, and masked inputs
+
+| Component | Key props |
+| :--- | :--- |
+| `TextBox` | `value?`, `mono?`, `invalid?`, `size?: "sm" \| "md" \| "lg"`, `leadingIcon?`, `trailing?`, `clearable?`, `clearLabel?`, `onClear?`, `onChange?` |
+| `TextArea` | `value?`, `mono?`, `invalid?`, `onChange?` |
+| `Password` | `value?`, `allowReveal?`, `invalid?`, `onChange?` |
+| `Numeric` | `value?`, `min?`, `max?`, `step?`, `showUpDown?`, `invalid?`, `onChange?` |
+| `Mask` | `mask`, `value?`, `invalid?`, `onChange?` |
+| `SecurityCode` | `value`, `count?`, `type?: "numeric" \| "alphanumeric"`, `disabled?`, `onChange` |
+| `AutoComplete` | `options: string[]`, `value`, `placeholder?`, `disabled?`, `maxResults?`, `onChange` |
+| `VirtualKeyboard` | `layout?: "qwerty" \| "numeric"`, `onKey`, `onBackspace?`, `onEnter?` |
+
+## Dropdowns, chips, and choices
+
+| Component | Key props |
+| :--- | :--- |
+| `DropDown<T>` | `options`, `value`, `placeholder?`, `searchable?`, `clearable?`, `disabled?`, `onChange` |
+| `DropDownDataGrid<T>` | `rows`, `columns`, `getRowKey`, `getRowLabel`, `value`, `placeholder?`, `disabled?`, `onChange(key, row)` |
+| `CheckBox` | `checked?`, `indeterminate?`, `label?`, `onChange?` |
+| `CheckBoxList<T>` | `options`, `value: T[]`, `orientation?: "horizontal" \| "vertical"`, `disabled?`, `onChange` |
+| `RadioButtonList<T>` | `name?`, `options`, `value`, `orientation?: "horizontal" \| "vertical"`, `disabled?`, `onChange` |
+| `Switch` | `checked`, `onChange`, `label?`, `disabled?`, `"aria-label"?` |
+| `SelectBar<T>` | `options`, `value: T \| T[]`, `multiple?`, `onChange` |
+| `Chip` | `label`, `icon?`, `selected?`, `disabled?`, `removable?`, `onRemove?` |
+| `ChipList<T>` | `items`, `selectedValues?`, `multiple?`, `removable?`, `onSelectChange?`, `onRemove?` |
+
+## Pickers, sliders, and ratings
+
+| Component | Key props |
+| :--- | :--- |
+| `DatePicker` | `value`, `min?`, `max?`, `showTime?`, `disabled?`, `invalid?`, `onChange` |
+| `DateRangePicker` | `value: DateRangeValue`, `min?`, `max?`, `disabled?`, `onChange` |
+| `TimeSpanPicker` | `value: TimeSpanValue`, `showSeconds?`, `disabled?`, `onChange` |
+| `ColorPicker` | `value`, `swatches?`, `disabled?`, `onChange` |
+| `Slider` | `value`, `min?`, `max?`, `step?`, `disabled?`, `showValue?`, `onChange` |
+| `Rating` | `value`, `stars?`, `readOnly?`, `disabled?`, `onChange` |
+
+## Rich editors, signatures, and file uploads
+
+| Component | Key props |
+| :--- | :--- |
+| `HtmlEditor` | `value`, `onChange(html)`, `minHeight?`, `disabled?` |
+| `MarkdownEditor` | `value`, `onChange`, `placeholder?`, `minHeight?`, `disabled?` |
+| `SignaturePad` | `width?`, `height?`, `strokeColor?`, `strokeWidth?`, `disabled?`, `onChange?(dataUrl)` |
+| `FileInput` | `value?: File \| null`, `accept?`, `disabled?`, `chooseLabel?`, `onChange` |
+| `FileUpload` (`Upload.tsx`) | `multiple?`, `accept?`, `disabled?`, `chooseLabel?`, `uploadLabel?`, `onSelect?`, `onUpload?` |
+
+## Form layout and coordination
+
+| Component | Key props |
+| :--- | :--- |
+| `Login` | `defaultUsername?`, `usernameLabel?`, `passwordLabel?`, `allowRememberMe?`, `allowRegister?`, `allowResetPassword?`, `loading?`, `error?`, `header?`, `footer?`, `onLogin`, `onRegister?`, `onResetPassword?` |
+| `Lookup<T>` | `items`, `value`, `getItemKey`, `getItemLabel`, `renderItem?`, `searchFilter?`, `title?`, `placeholder?`, `clearable?`, `disabled?`, `onChange` |
+| `TemplateForm` | `onValidSubmit?`, `onInvalidSubmit?`, `children` (exposes `useTemplateForm()` context hook) |
+| `FormField` | `label?`, `htmlFor?`, `required?`, `helperText?`, `error?`, `start?`, `end?`, `children` |
+| `Fieldset` | `legend?`, `collapsible?`, `defaultCollapsed?`, `children` |
+| `Label` | `required?`, `children` |

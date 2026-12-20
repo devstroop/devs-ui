@@ -1,0 +1,99 @@
+/* @devstroop/devs-ui — Composable WCAG Contrast Overlay (Light & Dark)
+ * Import after any theme stylesheet to boost text, border, status, and focus-ring
+ * contrast to WCAG AAA levels while preserving the active theme's radii, fonts,
+ * and component geometry. Activates on [data-contrast="high"] or prefers-contrast: more.
+ */
+
+@use "../layers";
+
+@mixin _wcag-light {
+  --ui-ink-primary: #000000;
+  --ui-ink-heading: #000000;
+  --ui-ink-secondary: #1a1a1a;
+  --ui-ink-muted: #2e2e2e;
+
+  --ui-border-hairline: #595959;
+  --ui-border-strong: #000000;
+
+  --ui-info-text: #00308f;
+  --ui-info-dot: #0038a8;
+  --ui-ok-text: #004d25;
+  --ui-ok-dot: #006633;
+  --ui-warn-text: #663c00;
+  --ui-warn-dot: #8a5200;
+  --ui-err-text: #8c0000;
+  --ui-err-dot: #b30000;
+
+  --ui-focus-ring: 3px solid var(--ui-brand);
+  --ui-focus-offset: 2px;
+
+  --ui-card-border: var(--ui-border-strong);
+  --ui-input-border: var(--ui-border-strong);
+  --ui-datagrid-border: var(--ui-border-strong);
+  --ui-scheduler-border: var(--ui-border-strong);
+  --ui-alert-border: var(--ui-border-strong);
+}
+
+@mixin _wcag-dark {
+  --ui-ink-primary: #ffffff;
+  --ui-ink-heading: #ffffff;
+  --ui-ink-secondary: #f0f0f0;
+  --ui-ink-muted: #d1d1d1;
+
+  --ui-border-hairline: #8c8c8c;
+  --ui-border-strong: #ffffff;
+
+  --ui-info-text: #a8d4ff;
+  --ui-info-dot: #70b8ff;
+  --ui-ok-text: #80ffb8;
+  --ui-ok-dot: #4dff9e;
+  --ui-warn-text: #ffe080;
+  --ui-warn-dot: #ffcc33;
+  --ui-err-text: #ffb3b3;
+  --ui-err-dot: #ff6666;
+
+  --ui-focus-ring: 3px solid var(--ui-brand);
+  --ui-focus-offset: 2px;
+
+  --ui-card-border: var(--ui-border-strong);
+  --ui-input-border: var(--ui-border-strong);
+  --ui-datagrid-border: var(--ui-border-strong);
+  --ui-scheduler-border: var(--ui-border-strong);
+  --ui-alert-border: var(--ui-border-strong);
+}
+
+@layer ui.theme {
+  [data-contrast="high"],
+  [data-contrast="high"] [data-ui-theme],
+  [data-ui-theme][data-contrast="high"] {
+    @include _wcag-light;
+  }
+
+  [data-contrast="high"][data-theme="dark"],
+  [data-theme="dark"] [data-contrast="high"],
+  [data-contrast="high"] [data-ui-theme][data-theme="dark"],
+  [data-ui-theme][data-contrast="high"][data-theme="dark"],
+  [data-theme="dark"] [data-contrast="high"] [data-ui-theme],
+  [data-contrast="high"] [data-theme="dark"] [data-ui-theme] {
+    @include _wcag-dark;
+  }
+
+  @media (prefers-contrast: more) {
+    :root:not([data-contrast="normal"]),
+    [data-ui-theme]:not([data-contrast="normal"]) {
+      @include _wcag-light;
+    }
+
+    [data-theme="dark"]:not([data-contrast="normal"]),
+    [data-ui-theme][data-theme="dark"]:not([data-contrast="normal"]) {
+      @include _wcag-dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]):not([data-contrast="normal"]),
+      [data-ui-theme][data-theme="dark"]:not([data-contrast="normal"]) {
+        @include _wcag-dark;
+      }
+    }
+  }
+}

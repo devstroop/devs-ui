@@ -1,0 +1,65 @@
+/* @devstroop/devs-ui — Scrollbars (floating pill inside transparent track + Firefox fallback) */
+
+@layer ui.base {
+  body:not(.ui-default-scrollbars)::-webkit-scrollbar,
+  body:not(.ui-default-scrollbars) ::-webkit-scrollbar,
+  .ui-scrollbars::-webkit-scrollbar,
+  .ui-scrollbars ::-webkit-scrollbar {
+    width: var(--ui-scrollbar-size);
+    height: var(--ui-scrollbar-size);
+    background-color: var(--ui-scrollbar-track);
+  }
+
+  body:not(.ui-default-scrollbars)::-webkit-scrollbar-track,
+  body:not(.ui-default-scrollbars) ::-webkit-scrollbar-track,
+  .ui-scrollbars::-webkit-scrollbar-track,
+  .ui-scrollbars ::-webkit-scrollbar-track {
+    background-color: var(--ui-scrollbar-track);
+  }
+
+  body:not(.ui-default-scrollbars)::-webkit-scrollbar-thumb,
+  body:not(.ui-default-scrollbars) ::-webkit-scrollbar-thumb,
+  .ui-scrollbars::-webkit-scrollbar-thumb,
+  .ui-scrollbars ::-webkit-scrollbar-thumb {
+    background-color: var(--ui-scrollbar-thumb);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: var(--ui-scrollbar-radius);
+    min-width: var(--ui-scrollbar-size);
+    min-height: var(--ui-scrollbar-size);
+  }
+
+  body:not(.ui-default-scrollbars)::-webkit-scrollbar-thumb:hover,
+  body:not(.ui-default-scrollbars) ::-webkit-scrollbar-thumb:hover,
+  .ui-scrollbars::-webkit-scrollbar-thumb:hover,
+  .ui-scrollbars ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ui-scrollbar-thumb-hover);
+  }
+
+  body:not(.ui-default-scrollbars)::-webkit-scrollbar-corner,
+  body:not(.ui-default-scrollbars) ::-webkit-scrollbar-corner,
+  .ui-scrollbars::-webkit-scrollbar-corner,
+  .ui-scrollbars ::-webkit-scrollbar-corner {
+    background-color: var(--ui-scrollbar-track);
+  }
+
+  /* Standard scrollbar properties for browsers without ::-webkit-scrollbar (e.g. Firefox) */
+  @supports not selector(::-webkit-scrollbar) {
+    body:not(.ui-default-scrollbars),
+    body:not(.ui-default-scrollbars) *,
+    .ui-scrollbars,
+    .ui-scrollbars * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
+    }
+  }
+
+  /* Utility to hide scrollbars on horizontal strips / carousels / tabs */
+  .ui-scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
