@@ -24,6 +24,9 @@ export interface DataGridColumn<T> {
   filterRender?: (value: string, onChange: (value: string) => void) => ReactNode;
   visible?: boolean;
   resizable?: boolean;
+  pinned?: "left" | "right";
+  exportable?: boolean;
+  exportValue?: (row: T) => string | number | boolean | Date | null | undefined;
   editable?: boolean;
   renderEdit?: (row: T, value: unknown, onChange: (value: unknown) => void) => ReactNode;
   width?: number | string;
@@ -265,6 +268,62 @@ export function DataGrid<T>({
   const hasColumnFilters = visibleColumns.some((c) => c.filterable);
   const hasFooter = visibleColumns.some((c) => c.footer !== undefined);
   const showExpandCol = expandable && Boolean(renderExpandedRow);
+
+  const pinMeta = useMemo(() => {
+    const parsePx = (v?: number | string) =>
+      typeof v === "number"
+        ? v
+        : typeof v === "string" && /^\d+(\.\d+)?(px)?$/.test(v.trim())
+          ? Number.parseFloat(v)
+          : undefined;
+    const widths = new Map<string, number>();
+    for (const col of visibleColumns) {
+      widths.set(col.key, colWidths[col.key] ?? parsePx(col.width) ?? 140);
+    }
+
+    const leftOffsets = new Map<string, number>();
+    let leftCursor = (showExpandCol ? 34 : 0) + (selectionMode !== "none" ? 36 : 0);
+    let lastLeftKey: string | null = null;
+    for (const col of visibleColumns) {
+      if (col.pinned === "left") {
+        leftOffsets.set(col.key, leftCursor);
+        leftCursor += widths.get(col.key) ?? 140;
+        lastLeftKey = col.key;
+      }
+    }
+
+    const rightOffsets = new Map<string, number>();
+    let rightCursor = editable ? 120 : 0;
+    let firstRightKey: string | null = null;
+    for (let i = visibleColumns.length - 1; i >= 0; i -= 1) {
+      const col = visibleColumns[i];
+      if (col.pinned === "right") {
+        rightOffsets.set(col.key, rightCursor);
+        rightCursor += widths.get(col.key) ?? 140;
+        firstRightKey = col.key;
+      }
+    }
+
+    return { leftOffsets, rightOffsets, lastLeftKey, firstRightKey };
+  }, [visibleColumns, colWidths, showExpandCol, selectionMode, editable]);
+
+  const getPinnedCellProps = (col: DataGridColumn<T>) => {
+    if (col.pinned === "left") {
+      const isEdge = pinMeta.lastLeftKey === col.key;
+      return {
+        className: `ui-datagrid__cell--pinned-left ${isEdge ? "ui-datagrid__cell--pinned-left-edge" : ""}`.trim(),
+        style: { insetInlineStart: pinMeta.leftOffsets.get(col.key) ?? 0 },
+      };
+    }
+    if (col.pinned === "right") {
+      const isEdge = pinMeta.firstRightKey === col.key;
+      return {
+        className: `ui-datagrid__cell--pinned-right ${isEdge ? "ui-datagrid__cell--pinned-right-edge" : ""}`.trim(),
+        style: { insetInlineEnd: pinMeta.rightOffsets.get(col.key) ?? 0 },
+      };
+    }
+    return { className: "", style: undefined };
+  };
 
   const setSelected = (next: string[]) => {
     if (selectedKeys === undefined) setInternalSelected(next);
@@ -615,14 +674,16 @@ export function DataGrid<T>({
           {visibleColumns.map((col) => {
             const canEditCell = isEditing && col.editable !== false;
             const cellVal = editDraft[col.key];
+            const pinned = getPinnedCellProps(col);
             return (
               <td
                 key={col.key}
-                className={col.className}
+                className={`${col.className ?? ""} ${pinned.className}`.trim() || undefined}
                 style={{
                   minWidth: col.minWidth,
                   maxWidth: col.maxWidth,
                   textAlign: col.align,
+                  ...pinned.style,
                 }}
               >
                 {canEditCell ? (
@@ -779,6 +840,7 @@ export function DataGrid<T>({
                       ? "arrow_upward"
                       : "arrow_downward";
                   const canResize = allowColumnResize && col.resizable !== false;
+                  const pinned = getPinnedCellProps(col);
 
                   return (
                     <th
@@ -791,12 +853,13 @@ export function DataGrid<T>({
                       onDrop={allowColumnReorder ? () => handleColumnDrop(col.key) : undefined}
                       className={`${col.headerClassName ?? ""} ${
                         allowColumnReorder ? "ui-datagrid__th--reorderable" : ""
-                      }`.trim()}
+                      } ${pinned.className}`.trim()}
                       style={{
                         width: colWidths[col.key] ?? col.width,
                         minWidth: col.minWidth,
                         maxWidth: col.maxWidth,
                         textAlign: col.align,
+                        ...pinned.style,
                       }}
                     >
                       {col.sortable ? (
@@ -875,8 +938,13 @@ export function DataGrid<T>({
                       setPage(1);
                     };
 
+                    const pinned = getPinnedCellProps(col);
                     return (
-                      <th key={`filter-${col.key}`}>
+                      <th
+                        key={`filter-${col.key}`}
+                        className={pinned.className || undefined}
+                        style={pinned.style}
+                      >
                         {col.filterable ? (
                           col.filterRender ? (
                             col.filterRender(value, handleChange)
@@ -959,15 +1027,18 @@ export function DataGrid<T>({
                 <tr>
                   {showExpandCol ? <td /> : null}
                   {selectionMode !== "none" ? <td /> : null}
-                  {visibleColumns.map((col) => (
-                    <td
-                      key={`footer-${col.key}`}
-                      className={col.className}
-                      style={{ textAlign: col.align }}
-                    >
-                      {col.footer ?? null}
-                    </td>
-                  ))}
+                  {visibleColumns.map((col) => {
+                    const pinned = getPinnedCellProps(col);
+                    return (
+                      <td
+                        key={`footer-${col.key}`}
+                        className={`${col.className ?? ""} ${pinned.className}`.trim() || undefined}
+                        style={{ textAlign: col.align, ...pinned.style }}
+                      >
+                        {col.footer ?? null}
+                      </td>
+                    );
+                  })}
                   {editable ? <td /> : null}
                 </tr>
               </tfoot>
