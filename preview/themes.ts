@@ -1,3 +1,4 @@
+// Requires the library CSS build (pnpm build:css) to have run first.
 import defaultThemeCss from "../dist/themes/default.css?inline";
 import devstroopThemeCss from "../dist/themes/devstroop.css?inline";
 import fluentThemeCss from "../dist/themes/fluent.css?inline";
