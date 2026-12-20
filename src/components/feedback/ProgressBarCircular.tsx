@@ -34,25 +34,25 @@ export function ProgressBarCircular({
       aria-valuemax={indeterminate ? undefined : max}
       aria-valuenow={indeterminate ? undefined : clampedValue}
       className={`ui-progress-circular ${className}`.trim()}
-      style={{ width: size, height: size, ...style }}
+      style={{ width: safeSize, height: safeSize, ...style }}
       {...rest}
     >
       <svg
-        width={size}
-        height={size}
+        width={safeSize}
+        height={safeSize}
         className={indeterminate ? "ui-spinner" : "ui-progress-circular__svg"}
       >
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={safeSize / 2}
+          cy={safeSize / 2}
           r={r}
           fill="none"
           stroke="var(--ui-surface-band)"
           strokeWidth={strokeWidth}
         />
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={safeSize / 2}
+          cy={safeSize / 2}
           r={r}
           fill="none"
           stroke="var(--ui-brand)"
