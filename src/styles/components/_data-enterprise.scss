@@ -1,0 +1,231 @@
+/* @devstroop/ui — Enterprise Data Components (Pivot, Gantt, Spreadsheet) */
+@use "../mixins" as mx;
+
+@layer ui.components {
+  /* Pivot */
+  .ui-pivot {
+    border: 1px solid var(--ui-datagrid-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-datagrid-bg);
+    overflow: hidden;
+
+    &__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ui-space-3);
+      padding: var(--ui-space-2) var(--ui-space-3);
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-page);
+    }
+
+    &__meta {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
+    }
+
+    &__num {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &__row-head {
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-primary);
+      background: var(--ui-surface-subtle);
+    }
+
+    &__total,
+    &__total-head {
+      font-weight: var(--ui-weight-semibold);
+      background: var(--ui-surface-band);
+    }
+
+    &__grand-total {
+      font-weight: var(--ui-weight-bold);
+      background: var(--ui-brand-soft);
+      color: var(--ui-brand-text);
+    }
+  }
+
+  /* Gantt */
+  .ui-gantt {
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-card);
+    overflow: hidden;
+
+    &__header,
+    &__row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+    }
+
+    &__header {
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+      font-size: var(--ui-text-xs);
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-muted);
+    }
+
+    &__label-col {
+      padding: 8px 12px;
+      border-inline-end: 1px solid var(--ui-border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    &__timeline-head {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+    }
+
+    &__row {
+      border-bottom: 1px solid var(--ui-border-hairline);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    &__task-title {
+      font-size: var(--ui-text-sm);
+      font-weight: var(--ui-weight-medium);
+      color: var(--ui-ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &__task-group {
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-muted);
+    }
+
+    &__track {
+      position: relative;
+      height: 36px;
+      margin-inline: 8px;
+    }
+
+    &__bar {
+      position: absolute;
+      top: 6px;
+      height: 24px;
+      border: 0;
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-brand);
+      color: var(--ui-on-brand);
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+
+      @include mx.focus-ring;
+    }
+
+    &__progress {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      background: var(--ui-brand-hover);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    &__bar-label {
+      position: relative;
+      font-size: var(--ui-text-xs);
+      font-weight: var(--ui-weight-medium);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  /* Spreadsheet */
+  .ui-spreadsheet {
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-card);
+    overflow: hidden;
+
+    &__formula-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+    }
+
+    &__cell-ref {
+      min-width: 44px;
+      text-align: center;
+      font-family: var(--ui-mono);
+      font-size: var(--ui-text-sm);
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-secondary);
+      padding: 2px 6px;
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-page);
+      border: 1px solid var(--ui-border-hairline);
+    }
+
+    &__formula-input {
+      flex: 1;
+      font-family: var(--ui-mono);
+      min-height: var(--ui-control-sm);
+    }
+
+    &__table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--ui-text-sm);
+    }
+
+    &__corner,
+    &__col-head,
+    &__row-head {
+      background: var(--ui-surface-band);
+      color: var(--ui-ink-muted);
+      font-weight: var(--ui-weight-semibold);
+      font-size: var(--ui-text-xs);
+      border: 1px solid var(--ui-border-hairline);
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    &__row-head {
+      width: 36px;
+    }
+
+    &__cell {
+      border: 1px solid var(--ui-border-hairline);
+      padding: 0;
+      min-width: 96px;
+
+      &--active {
+        outline: 2px solid var(--ui-brand);
+        outline-offset: -2px;
+      }
+    }
+
+    &__input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-primary);
+      padding: 6px 8px;
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-sm);
+      outline: none;
+    }
+  }
+}
