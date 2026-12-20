@@ -487,6 +487,14 @@
       }
     }
 
+    & &__bar--static {
+      cursor: default;
+
+      &:hover {
+        background: var(--ui-surface-subtle);
+      }
+    }
+
     &__collapse {
       appearance: none;
       border: 0;
