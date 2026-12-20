@@ -32,6 +32,8 @@
   background: transparent;
   color: var(--ui-ink-muted);
   cursor: pointer;
+  min-width: var(--ui-control-sm);
+  min-height: var(--ui-control-sm);
   padding: $padding;
   border-radius: var(--ui-radius-sm);
   display: inline-flex;
