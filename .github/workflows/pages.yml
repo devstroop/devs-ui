@@ -1,9 +1,7 @@
 name: Deploy Preview & Docs
 
 on:
-  push:
-    tags:
-      - "v*.*.*"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
