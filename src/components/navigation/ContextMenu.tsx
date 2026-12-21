@@ -176,7 +176,15 @@ function ContextMenuPopup({
 
   useEffect(() => {
     const currentItems = itemsRef.current;
-    if (currentItems && currentItems.length > 0 && contentRef.current === undefined) {
+    if (contentRef.current !== undefined) {
+      const container = menuRef.current;
+      const focusable = container?.querySelector<HTMLElement>(
+        'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      );
+      (focusable ?? container)?.focus();
+      return;
+    }
+    if (currentItems && currentItems.length > 0) {
       const firstIdx = findEdgeActionable(currentItems, false);
       if (firstIdx >= 0 && currentItems[firstIdx]) {
         itemRefs.current[currentItems[firstIdx].key]?.focus();
@@ -406,7 +414,8 @@ function ContextMenuPopup({
     <div
       ref={menuRef}
       role={content !== undefined ? "dialog" : "menu"}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? (content !== undefined ? "Context menu" : undefined)}
+      tabIndex={content !== undefined ? -1 : undefined}
       className={`ui-context-menu ${
         content !== undefined ? "ui-context-menu--custom" : ""
       } ${className}`.trim()}
