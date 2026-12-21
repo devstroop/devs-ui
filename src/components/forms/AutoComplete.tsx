@@ -320,10 +320,10 @@ function AutoCompleteInner<T = string>(
       } else if (matches.length > 0) {
         setActiveIdx((prev) => (prev <= 0 ? matches.length - 1 : prev - 1));
       }
-    } else if (e.key === "Home" && isExpanded && matches.length > 0) {
+    } else if (e.key === "Home" && isExpanded && matches.length > 0 && (!multiline || activeIdx >= 0)) {
       e.preventDefault();
       setActiveIdx(0);
-    } else if (e.key === "End" && isExpanded && matches.length > 0) {
+    } else if (e.key === "End" && isExpanded && matches.length > 0 && (!multiline || activeIdx >= 0)) {
       e.preventDefault();
       setActiveIdx(matches.length - 1);
     } else if (
