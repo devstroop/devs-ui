@@ -26,6 +26,12 @@
       gap: var(--ui-space-3);
     }
 
+    &__toolbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ui-space-2);
+    }
+
     &__picker {
       position: relative;
     }
@@ -125,6 +131,49 @@
     .ui-table th {
       background: var(--ui-datagrid-header-bg);
       color: var(--ui-datagrid-header-color);
+    }
+
+    &__cell--pinned-left,
+    &__cell--pinned-right {
+      position: sticky;
+      z-index: calc(var(--ui-z-sticky) - 1);
+      background: var(--ui-datagrid-bg);
+    }
+
+    // Pinned header cells must win over the generic `th { position: relative }` rule.
+    .ui-table th.ui-datagrid__cell--pinned-left,
+    .ui-table th.ui-datagrid__cell--pinned-right {
+      position: sticky;
+    }
+
+    & thead &__cell--pinned-left,
+    & thead &__cell--pinned-right {
+      z-index: calc(var(--ui-z-sticky) + 1);
+      background: var(--ui-datagrid-header-bg);
+    }
+
+    & tfoot &__cell--pinned-left,
+    & tfoot &__cell--pinned-right {
+      z-index: calc(var(--ui-z-sticky) + 1);
+      background: var(--ui-datagrid-footer-bg);
+    }
+
+    & tbody tr:hover &__cell--pinned-left,
+    & tbody tr:hover &__cell--pinned-right {
+      background: var(--ui-datagrid-row-hover-bg);
+    }
+
+    & tbody tr.ui-datagrid__row--selected &__cell--pinned-left,
+    & tbody tr.ui-datagrid__row--selected &__cell--pinned-right {
+      background: var(--ui-datagrid-row-selected-bg);
+    }
+
+    &__cell--pinned-left-edge {
+      border-inline-end: 1px solid var(--ui-border-strong);
+    }
+
+    &__cell--pinned-right-edge {
+      border-inline-start: 1px solid var(--ui-border-strong);
     }
 
     tbody tr {

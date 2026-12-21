@@ -15,6 +15,8 @@ export interface NotificationItem {
   summary?: string;
   detail: string;
   duration?: number;
+  /** Stable identity for timer reuse; changes when the toast is re-shown. */
+  nonce?: number;
 }
 
 export interface NotificationProps extends HTMLAttributes<HTMLDivElement> {
@@ -36,7 +38,7 @@ export function Notification({
   ...rest
 }: NotificationProps) {
   const onDismissRef = useRef(onDismiss);
-  const timersRef = useRef<Map<string, { timer: ReturnType<typeof setTimeout>; ms: number }>>(
+  const timersRef = useRef<Map<string, { timer: ReturnType<typeof setTimeout>; ms: number; item: NotificationItem }>>(
     new Map(),
   );
 
@@ -73,7 +75,13 @@ export function Notification({
       const ms = item.duration ?? duration;
       const existing = timers.get(item.id);
       if (existing) {
-        if (ms !== undefined && ms > 0 && existing.ms === ms) continue;
+        // Reuse tiers: (1) exact item identity, (2) matching nonce, or
+        // (3) both nonce-less (legacy id+duration reuse) for direct callers.
+        const sameInstance =
+          existing.item === item ||
+          (item.nonce !== undefined && existing.item.nonce === item.nonce) ||
+          (item.nonce === undefined && existing.item.nonce === undefined);
+        if (ms !== undefined && ms > 0 && existing.ms === ms && sameInstance) continue;
         clearTimeout(existing.timer);
         timers.delete(item.id);
       }
@@ -82,7 +90,7 @@ export function Notification({
           timers.delete(item.id);
           onDismissRef.current?.(item.id);
         }, ms);
-        timers.set(item.id, { timer, ms });
+        timers.set(item.id, { timer, ms, item });
       }
     }
   }, [items, duration, hasOnDismiss]);

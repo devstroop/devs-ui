@@ -24,6 +24,9 @@ export interface DataGridColumn<T> {
   filterRender?: (value: string, onChange: (value: string) => void) => ReactNode;
   visible?: boolean;
   resizable?: boolean;
+  pinned?: "left" | "right";
+  exportable?: boolean;
+  exportValue?: (row: T) => string | number | boolean | Date | null | undefined;
   editable?: boolean;
   renderEdit?: (row: T, value: unknown, onChange: (value: unknown) => void) => ReactNode;
   width?: number | string;
@@ -75,9 +78,60 @@ export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "
   virtualize?: boolean;
   rowHeight?: number;
   overscan?: number;
+  exportable?: boolean;
+  exportFilename?: string;
+  exportLabel?: string;
+  onExportCsv?: (csv: string, rows: T[]) => void;
   emptyLabel?: string;
   emptyContent?: ReactNode;
   ariaLabel?: string;
+}
+
+function escapeCsvCell(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  let raw = value instanceof Date ? value.toISOString() : String(value);
+  const leading = raw.match(/^\s*/)?.[0] ?? "";
+  const rest = raw.slice(leading.length);
+  const firstSignificant = rest.charAt(0);
+  let dangerous = false;
+  if (firstSignificant === "=" || firstSignificant === "@") {
+    dangerous = true;
+  } else if (firstSignificant === "+" || firstSignificant === "-") {
+    const afterOp = rest.slice(1);
+    const isPlainNumber =
+      /^\d+(\.\d+)?([eE][+-]?\d+)?$/.test(afterOp) ||
+      /^\.\d+([eE][+-]?\d+)?$/.test(afterOp);
+    if (!isPlainNumber) dangerous = true;
+  }
+  if (dangerous) {
+    raw = `'${raw}`;
+  }
+  if (/[",\r\n]/.test(raw)) {
+    return `"${raw.replace(/"/g, '""')}"`;
+  }
+  return raw;
+}
+
+export function formatDataGridCsv<T>(rows: T[], columns: DataGridColumn<T>[]): string {
+  const exportCols = columns.filter((col) => col.exportable !== false);
+  const headerLine = exportCols
+    .map((col) => escapeCsvCell(typeof col.header === "string" ? col.header : col.key))
+    .join(",");
+  const bodyLines = rows.map((row) =>
+    exportCols
+      .map((col) => {
+        const val = col.exportValue
+          ? col.exportValue(row)
+          : col.filterValue
+            ? col.filterValue(row)
+            : col.sortValue
+              ? col.sortValue(row)
+              : (row as Record<string, unknown>)[col.key];
+        return escapeCsvCell(val);
+      })
+      .join(","),
+  );
+  return [headerLine, ...bodyLines].join("\r\n");
 }
 
 function compareSortValues(a: unknown, b: unknown): number {
@@ -125,6 +179,33 @@ function matchesDefaultSearch(row: unknown, query: string): boolean {
   return false;
 }
 
+const DATA_GRID_EXPAND_COL_WIDTH = 34;
+const DATA_GRID_SELECT_COL_WIDTH = 36;
+const DATA_GRID_ACTIONS_COL_WIDTH = 120;
+
+function getRootFontSize(): number {
+  if (typeof document !== "undefined" && document.documentElement) {
+    const computed =
+      typeof getComputedStyle === "function"
+        ? getComputedStyle(document.documentElement).fontSize
+        : "";
+    const parsed = Number.parseFloat(computed);
+    if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+  }
+  return 16;
+}
+
+function parseDataGridPx(v?: number | string): number | undefined {
+  if (typeof v === "number") return v;
+  if (typeof v !== "string") return undefined;
+  const m = v.trim().match(/^(\d+(?:\.\d+)?)(px|rem|em)?$/);
+  if (!m) return undefined;
+  const num = Number.parseFloat(m[1]);
+  const unit = m[2] ?? "px";
+  if (unit === "rem" || unit === "em") return num * getRootFontSize();
+  return num;
+}
+
 export function DataGrid<T>({
   rows,
   columns,
@@ -163,6 +244,10 @@ export function DataGrid<T>({
   virtualize = false,
   rowHeight = 40,
   overscan = 5,
+  exportable = false,
+  exportFilename = "export.csv",
+  exportLabel = "Export CSV",
+  onExportCsv,
   emptyLabel = "No matching records",
   emptyContent,
   ariaLabel,
@@ -266,6 +351,59 @@ export function DataGrid<T>({
   const hasFooter = visibleColumns.some((c) => c.footer !== undefined);
   const showExpandCol = expandable && Boolean(renderExpandedRow);
 
+  const pinMeta = useMemo(() => {
+    const widths = new Map<string, number>();
+    for (const col of visibleColumns) {
+      const widthPx = parseDataGridPx(col.width);
+      const minPx = parseDataGridPx(col.minWidth);
+      const resolved = colWidths[col.key] ?? Math.max(widthPx ?? 140, minPx ?? 0);
+      widths.set(col.key, resolved > 0 ? resolved : 140);
+    }
+
+    const leftOffsets = new Map<string, number>();
+    let leftCursor = (showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0) + (selectionMode !== "none" ? DATA_GRID_SELECT_COL_WIDTH : 0);
+    let lastLeftKey: string | null = null;
+    for (const col of visibleColumns) {
+      if (col.pinned === "left") {
+        leftOffsets.set(col.key, leftCursor);
+        leftCursor += widths.get(col.key) ?? 140;
+        lastLeftKey = col.key;
+      }
+    }
+
+    const rightOffsets = new Map<string, number>();
+    let rightCursor = editable ? DATA_GRID_ACTIONS_COL_WIDTH : 0;
+    let firstRightKey: string | null = null;
+    for (let i = visibleColumns.length - 1; i >= 0; i -= 1) {
+      const col = visibleColumns[i];
+      if (col.pinned === "right") {
+        rightOffsets.set(col.key, rightCursor);
+        rightCursor += widths.get(col.key) ?? 140;
+        firstRightKey = col.key;
+      }
+    }
+
+    return { leftOffsets, rightOffsets, lastLeftKey, firstRightKey };
+  }, [visibleColumns, colWidths, showExpandCol, selectionMode, editable]);
+
+  const getPinnedCellProps = (col: DataGridColumn<T>) => {
+    if (col.pinned === "left") {
+      const isEdge = pinMeta.lastLeftKey === col.key;
+      return {
+        className: `ui-datagrid__cell--pinned-left ${isEdge ? "ui-datagrid__cell--pinned-left-edge" : ""}`.trim(),
+        style: { insetInlineStart: pinMeta.leftOffsets.get(col.key) ?? 0 },
+      };
+    }
+    if (col.pinned === "right") {
+      const isEdge = pinMeta.firstRightKey === col.key;
+      return {
+        className: `ui-datagrid__cell--pinned-right ${isEdge ? "ui-datagrid__cell--pinned-right-edge" : ""}`.trim(),
+        style: { insetInlineEnd: pinMeta.rightOffsets.get(col.key) ?? 0 },
+      };
+    }
+    return { className: "", style: undefined };
+  };
+
   const setSelected = (next: string[]) => {
     if (selectedKeys === undefined) setInternalSelected(next);
     onSelectionChange?.(next);
@@ -292,15 +430,9 @@ export function DataGrid<T>({
   };
 
   const getColBounds = (col: DataGridColumn<T>) => {
-    const parsePx = (v?: number | string) =>
-      typeof v === "number"
-        ? v
-        : typeof v === "string" && /^\d+(\.\d+)?(px)?$/.test(v.trim())
-          ? Number.parseFloat(v)
-          : undefined;
-    const minW = Math.max(64, parsePx(col.minWidth) ?? 64);
-    const maxW = Math.max(minW, parsePx(col.maxWidth) ?? 800);
-    const fallbackW = parsePx(col.width) ?? 140;
+    const minW = Math.max(64, parseDataGridPx(col.minWidth) ?? 64);
+    const maxW = Math.max(minW, parseDataGridPx(col.maxWidth) ?? 800);
+    const fallbackW = Math.max(parseDataGridPx(col.width) ?? 140, parseDataGridPx(col.minWidth) ?? 0);
     return { minW, maxW, fallbackW };
   };
 
@@ -590,7 +722,11 @@ export function DataGrid<T>({
           }}
         >
           {showExpandCol ? (
-            <td className="ui-datagrid__expand-col" onClick={(e) => e.stopPropagation()}>
+            <td
+              className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+              style={{ insetInlineStart: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
               <button
                 type="button"
                 className="ui-datagrid__expand-btn"
@@ -603,7 +739,11 @@ export function DataGrid<T>({
             </td>
           ) : null}
           {selectionMode !== "none" ? (
-            <td onClick={(e) => e.stopPropagation()}>
+            <td
+              className="ui-datagrid__cell--pinned-left"
+              style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
               <input
                 type={selectionMode === "single" ? "radio" : "checkbox"}
                 checked={isSelected}
@@ -615,14 +755,16 @@ export function DataGrid<T>({
           {visibleColumns.map((col) => {
             const canEditCell = isEditing && col.editable !== false;
             const cellVal = editDraft[col.key];
+            const pinned = getPinnedCellProps(col);
             return (
               <td
                 key={col.key}
-                className={col.className}
+                className={`${col.className ?? ""} ${pinned.className}`.trim() || undefined}
                 style={{
                   minWidth: col.minWidth,
                   maxWidth: col.maxWidth,
                   textAlign: col.align,
+                  ...pinned.style,
                 }}
               >
                 {canEditCell ? (
@@ -648,7 +790,11 @@ export function DataGrid<T>({
             );
           })}
           {editable ? (
-            <td className="ui-datagrid__actions-col" onClick={(e) => e.stopPropagation()}>
+            <td
+              className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+              style={{ insetInlineEnd: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
               {isEditing ? (
                 <div className="ui-datagrid__edit-actions">
                   <Button size="sm" variant="primary" onClick={() => saveEdit(row)}>
@@ -679,7 +825,7 @@ export function DataGrid<T>({
     <div className={gridClasses} style={style} aria-busy={loading || undefined} {...rest}>
       {header ? <div className="ui-datagrid__header">{header}</div> : null}
 
-      {searchable || allowColumnPicking ? (
+      {searchable || allowColumnPicking || exportable ? (
         <div className="ui-filter-bar ui-datagrid__toolbar">
           {searchable ? (
             <div className="ui-search-field">
@@ -699,36 +845,64 @@ export function DataGrid<T>({
           ) : (
             <span />
           )}
-          {allowColumnPicking ? (
-            <div className="ui-datagrid__picker">
+          <div className="ui-datagrid__toolbar-actions">
+            {exportable ? (
               <Button
                 size="sm"
-                aria-expanded={pickerOpen}
-                onClick={() => setPickerOpen((v) => !v)}
+                onClick={() => {
+                  const csv = formatDataGridCsv(sortedRows, visibleColumns);
+                  if (onExportCsv) {
+                    onExportCsv(csv, sortedRows);
+                    return;
+                  }
+                  if (typeof document !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = exportFilename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    URL.revokeObjectURL(url);
+                  }
+                }}
               >
-                <Icon name="view_column" size={14} />
-                Columns
+                <Icon name="download" size={14} />
+                {exportLabel}
               </Button>
-              {pickerOpen ? (
-                <div className="ui-datagrid__picker-menu" role="menu">
-                  {orderedColumns.map((col) => {
-                    const checked = !hiddenCols.has(col.key);
-                    const label = typeof col.header === "string" ? col.header : col.key;
-                    return (
-                      <label key={col.key} className="ui-datagrid__picker-item">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleColumnVisibility(col.key)}
-                        />
-                        <span>{label}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
+            ) : null}
+            {allowColumnPicking ? (
+              <div className="ui-datagrid__picker">
+                <Button
+                  size="sm"
+                  aria-expanded={pickerOpen}
+                  onClick={() => setPickerOpen((v) => !v)}
+                >
+                  <Icon name="view_column" size={14} />
+                  Columns
+                </Button>
+                {pickerOpen ? (
+                  <div className="ui-datagrid__picker-menu" role="group" aria-label="Columns">
+                    {orderedColumns.map((col) => {
+                      const checked = !hiddenCols.has(col.key);
+                      const label = typeof col.header === "string" ? col.header : col.key;
+                      return (
+                        <label key={col.key} className="ui-datagrid__picker-item">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleColumnVisibility(col.key)}
+                          />
+                          <span>{label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       ) : null}
 
@@ -748,9 +922,17 @@ export function DataGrid<T>({
           >
             <thead>
               <tr>
-                {showExpandCol ? <th className="ui-datagrid__expand-col" /> : null}
+                {showExpandCol ? (
+                  <th
+                    className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+                    style={{ insetInlineStart: 0 }}
+                  />
+                ) : null}
                 {selectionMode !== "none" ? (
-                  <th className="ui-datagrid__select-col">
+                  <th
+                    className="ui-datagrid__select-col ui-datagrid__cell--pinned-left"
+                    style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+                  >
                     {selectionMode === "multiple" ? (
                       <input
                         ref={selectAllRef}
@@ -779,6 +961,7 @@ export function DataGrid<T>({
                       ? "arrow_upward"
                       : "arrow_downward";
                   const canResize = allowColumnResize && col.resizable !== false;
+                  const pinned = getPinnedCellProps(col);
 
                   return (
                     <th
@@ -791,12 +974,13 @@ export function DataGrid<T>({
                       onDrop={allowColumnReorder ? () => handleColumnDrop(col.key) : undefined}
                       className={`${col.headerClassName ?? ""} ${
                         allowColumnReorder ? "ui-datagrid__th--reorderable" : ""
-                      }`.trim()}
+                      } ${pinned.className}`.trim()}
                       style={{
                         width: colWidths[col.key] ?? col.width,
                         minWidth: col.minWidth,
                         maxWidth: col.maxWidth,
                         textAlign: col.align,
+                        ...pinned.style,
                       }}
                     >
                       {col.sortable ? (
@@ -860,12 +1044,26 @@ export function DataGrid<T>({
                     </th>
                   );
                 })}
-                {editable ? <th className="ui-datagrid__actions-col">Actions</th> : null}
+                {editable ? (
+                  <th
+                    className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+                    style={{ insetInlineEnd: 0 }}
+                  >
+                    Actions
+                  </th>
+                ) : null}
               </tr>
               {hasColumnFilters ? (
                 <tr className="ui-datagrid__filter-row">
-                  {showExpandCol ? <th /> : null}
-                  {selectionMode !== "none" ? <th /> : null}
+                  {showExpandCol ? (
+                    <th className="ui-datagrid__cell--pinned-left" style={{ insetInlineStart: 0 }} />
+                  ) : null}
+                  {selectionMode !== "none" ? (
+                    <th
+                      className="ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+                    />
+                  ) : null}
                   {visibleColumns.map((col) => {
                     const label =
                       col.filterLabel ?? (typeof col.header === "string" ? col.header : col.key);
@@ -875,8 +1073,13 @@ export function DataGrid<T>({
                       setPage(1);
                     };
 
+                    const pinned = getPinnedCellProps(col);
                     return (
-                      <th key={`filter-${col.key}`}>
+                      <th
+                        key={`filter-${col.key}`}
+                        className={pinned.className || undefined}
+                        style={pinned.style}
+                      >
                         {col.filterable ? (
                           col.filterRender ? (
                             col.filterRender(value, handleChange)
@@ -894,7 +1097,9 @@ export function DataGrid<T>({
                       </th>
                     );
                   })}
-                  {editable ? <th /> : null}
+                  {editable ? (
+                    <th className="ui-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
+                  ) : null}
                 </tr>
               ) : null}
             </thead>
@@ -957,18 +1162,30 @@ export function DataGrid<T>({
             {hasFooter ? (
               <tfoot>
                 <tr>
-                  {showExpandCol ? <td /> : null}
-                  {selectionMode !== "none" ? <td /> : null}
-                  {visibleColumns.map((col) => (
+                  {showExpandCol ? (
+                    <td className="ui-datagrid__cell--pinned-left" style={{ insetInlineStart: 0 }} />
+                  ) : null}
+                  {selectionMode !== "none" ? (
                     <td
-                      key={`footer-${col.key}`}
-                      className={col.className}
-                      style={{ textAlign: col.align }}
-                    >
-                      {col.footer ?? null}
-                    </td>
-                  ))}
-                  {editable ? <td /> : null}
+                      className="ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+                    />
+                  ) : null}
+                  {visibleColumns.map((col) => {
+                    const pinned = getPinnedCellProps(col);
+                    return (
+                      <td
+                        key={`footer-${col.key}`}
+                        className={`${col.className ?? ""} ${pinned.className}`.trim() || undefined}
+                        style={{ textAlign: col.align, ...pinned.style }}
+                      >
+                        {col.footer ?? null}
+                      </td>
+                    );
+                  })}
+                  {editable ? (
+                    <td className="ui-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
+                  ) : null}
                 </tr>
               </tfoot>
             ) : null}
