@@ -137,7 +137,13 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
   }
 
   const boxSizeClass =
-    size === "sm" ? "ui-input-box--sm" : size === "md" ? "ui-input-box--md" : "";
+    size === "xs"
+      ? "ui-input-box--xs"
+      : size === "sm"
+        ? "ui-input-box--sm"
+        : size === "md"
+          ? "ui-input-box--md"
+          : "";
 
   return (
     <div
@@ -155,21 +161,23 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
     >
       {leadingIcon ? (
         <span className="ui-input-box__leading" aria-hidden="true">
-          {renderIcon(leadingIcon, { size: size === "sm" ? 15 : 16 })}
+          {renderIcon(leadingIcon, { size: size === "xs" ? 13 : size === "sm" ? 15 : 16 })}
         </span>
       ) : null}
       <input
+        ref={ref}
         type="text"
-        value={value}
+        value={displayed}
         disabled={disabled}
         readOnly={readOnly}
         aria-invalid={invalid || undefined}
-        onChange={(e) => onChange?.(e.target.value)}
+        onChange={(e) => handleChange(e.target.value)}
+        onBlur={handleBlur}
         onKeyDown={handleKeyDown}
         className="ui-input-box__input"
         {...rest}
       />
-      {clearable && value && !disabled && !readOnly ? (
+      {clearable && displayed && !disabled && !readOnly ? (
         <button
           type="button"
           className="ui-input-box__clear"
