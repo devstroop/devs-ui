@@ -31,15 +31,14 @@ export function CustomValidator({
   style,
   ...rest
 }: CustomValidatorProps) {
-  const valid = runValidate(validate);
   const { shouldDisplay } = useFormValidator({
-    validate: () => valid,
+    validate: () => runValidate(validate),
     getMessage: () => text,
     validateOnChange,
     visible,
   });
 
-  if (!shouldDisplay || valid) return null;
+  if (!shouldDisplay || runValidate(validate)) return null;
 
   return (
     <ValidatorMessage
