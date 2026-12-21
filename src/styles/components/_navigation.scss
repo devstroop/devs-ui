@@ -491,7 +491,8 @@
       width: 100%;
     }
 
-    &--vertical {
+    &--vertical,
+    &--flyout {
       flex-direction: column;
       align-items: stretch;
 
@@ -508,6 +509,12 @@
         top: 0;
         inset-inline-start: calc(100% + 4px);
       }
+    }
+
+    &__divider {
+      height: 1px;
+      margin: 4px 6px;
+      background: var(--ui-border-hairline);
     }
 
     &--responsive {
@@ -598,6 +605,12 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+
+      &--nested {
+        top: -4px;
+        left: auto;
+        inset-inline-start: calc(100% + 4px);
+      }
     }
 
     &__item {
