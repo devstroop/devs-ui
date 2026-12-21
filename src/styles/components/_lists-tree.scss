@@ -13,6 +13,33 @@
       opacity: var(--ui-disabled-opacity);
     }
 
+    &--invalid {
+      border-color: var(--ui-err-dot);
+    }
+
+    &--xs .ui-option {
+      padding: 3px 8px;
+      font-size: var(--ui-text-xs);
+    }
+
+    &--sm .ui-option {
+      padding: 4px 9px;
+      font-size: var(--ui-text-sm);
+    }
+
+    &--lg .ui-option {
+      padding: 8px 12px;
+      font-size: var(--ui-text-md);
+    }
+
+    &__header {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-secondary);
+    }
+
     &__select-all {
       padding: 4px;
       border-bottom: 1px solid var(--ui-border-hairline);

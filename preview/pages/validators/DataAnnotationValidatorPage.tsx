@@ -76,7 +76,7 @@ export function DataAnnotationValidatorPage({ onAction }: { onAction: (msg: stri
             setResult({ type: "valid", payload });
             onAction(`DataAnnotationValidator passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setResult({ type: "invalid", errors });
             onAction(`DataAnnotationValidator failed (${errors.length} error(s))`);
           }}

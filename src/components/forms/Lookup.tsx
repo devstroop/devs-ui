@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useMemo,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { Icon } from "../fundamentals/Icon.js";
 import { Dialog } from "../layout/Dialog.js";
 import { Button } from "./Button.js";
@@ -17,28 +25,33 @@ export interface LookupProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "on
   clearable?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
+  visible?: boolean;
   onChange: (item: T | null) => void;
 }
 
-export function Lookup<T>({
-  items,
-  value,
-  getItemKey,
-  getItemLabel,
-  renderItem,
-  searchFilter,
-  title = "Select record",
-  placeholder = "Choose…",
-  searchPlaceholder = "Search…",
-  emptyLabel = "No matching records",
-  clearable = true,
-  disabled = false,
-  readOnly = false,
-  onChange,
-  className = "",
-  style,
-  ...rest
-}: LookupProps<T>) {
+function LookupInner<T>(
+  {
+    items,
+    value,
+    getItemKey,
+    getItemLabel,
+    renderItem,
+    searchFilter,
+    title = "Select record",
+    placeholder = "Choose…",
+    searchPlaceholder = "Search…",
+    emptyLabel = "No matching records",
+    clearable = true,
+    disabled = false,
+    readOnly = false,
+    visible = true,
+    onChange,
+    className = "",
+    style,
+    ...rest
+  }: LookupProps<T>,
+  ref: Ref<HTMLDivElement>,
+) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [pending, setPending] = useState<T | null>(value);
@@ -60,6 +73,8 @@ export function Lookup<T>({
     );
   }, [items, query, searchFilter, getItemLabel]);
 
+  if (!visible) return null;
+
   const openModal = () => {
     if (disabled || readOnly) return;
     setPending(value);
@@ -67,8 +82,14 @@ export function Lookup<T>({
     setOpen(true);
   };
 
+  const confirmPending = () => {
+    if (!pending && selectedKey === null) return;
+    onChange(pending);
+    setOpen(false);
+  };
+
   return (
-    <div className={`ui-lookup ${className}`.trim()} style={style} {...rest}>
+    <div ref={ref} className={`ui-lookup ${className}`.trim()} style={style} {...rest}>
       <input
         type="text"
         readOnly
@@ -109,12 +130,10 @@ export function Lookup<T>({
             </Button>
             <Button
               size="sm"
-              variant="filled" severity="primary"
+              variant="filled"
+              severity="primary"
               disabled={!pending && selectedKey === null}
-              onClick={() => {
-                onChange(pending);
-                setOpen(false);
-              }}
+              onClick={confirmPending}
             >
               Select
             </Button>
@@ -128,6 +147,12 @@ export function Lookup<T>({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && pending) {
+                  e.preventDefault();
+                  confirmPending();
+                }
+              }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
               className="ui-search-field__input"
@@ -151,6 +176,13 @@ export function Lookup<T>({
                       onChange(item);
                       setOpen(false);
                     }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        onChange(item);
+                        setOpen(false);
+                      }
+                    }}
                     className={`ui-option ${isSelected ? "ui-lookup__option--selected" : ""}`.trim()}
                   >
                     {renderItem ? renderItem(item, isSelected) : getItemLabel(item)}
@@ -164,3 +196,9 @@ export function Lookup<T>({
     </div>
   );
 }
+
+export const Lookup = forwardRef(LookupInner) as <T>(
+  props: LookupProps<T> & { ref?: Ref<HTMLDivElement> },
+) => ReactNode;
+
+(Lookup as { displayName?: string }).displayName = "Lookup";

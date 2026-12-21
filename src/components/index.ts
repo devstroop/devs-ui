@@ -48,7 +48,7 @@ export * from "./forms/TextBox.js";
 export * from "./forms/TimeSpanPicker.js";
 export * from "./forms/ToggleButton.js";
 export * from "./forms/Toolbar.js";
-export { Upload as FileUpload, type UploadProps } from "./forms/Upload.js";
+export { Upload as FileUpload, type UploadHandle, type UploadProps, type UploadRejectedFile } from "./forms/Upload.js";
 export * from "./forms/VirtualKeyboard.js";
 
 export * from "./data/DataFilter.js";

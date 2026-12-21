@@ -1,38 +1,96 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent, type HTMLAttributes } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type DragEvent,
+  type HTMLAttributes,
+  type ReactNode,
+} from "react";
 import { Button } from "./Button.js";
-import { Icon } from "../fundamentals/Icon.js";
+import { Icon, renderIcon } from "../fundamentals/Icon.js";
 import { ProgressBar } from "../feedback/ProgressBar.js";
+
+export interface UploadRejectedFile {
+  file: File;
+  reason: string;
+}
+
+export interface UploadHandle {
+  upload: () => Promise<void>;
+  clearFiles: () => void;
+  removeFile: (fileName: string, ignoreCase?: boolean) => void;
+  focus: () => void;
+}
 
 export interface UploadProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect" | "onError"> {
   multiple?: boolean;
   accept?: string;
   maxFileSize?: number;
+  allowedExtensions?: string[];
+  maxFileCount?: number;
+  auto?: boolean;
+  showFileList?: boolean;
+  appendFiles?: boolean;
   progress?: number;
   showImagePreview?: boolean;
   disabled?: boolean;
+  visible?: boolean;
   chooseLabel?: string;
+  chooseTemplate?: ReactNode;
   uploadLabel?: string;
+  deleteText?: string;
+  icon?: string | ReactNode;
+  iconColor?: string;
   onSelect?: (files: File[]) => void;
   onUpload?: (files: File[]) => void | Promise<void>;
+  onComplete?: (files: File[]) => void;
+  onRejected?: (rejected: UploadRejectedFile[]) => void;
   onError?: (message: string) => void;
 }
 
-export function Upload({
-  multiple = true,
-  accept,
-  maxFileSize,
-  progress,
-  showImagePreview = true,
-  disabled = false,
-  chooseLabel = "Choose files",
-  uploadLabel = "Upload",
-  onSelect,
-  onUpload,
-  onError,
-  className = "",
-  style,
-  ...rest
-}: UploadProps) {
+function hasAllowedExtension(fileName: string, allowed: string[]): boolean {
+  const lower = fileName.toLowerCase();
+  return allowed.some((ext) => {
+    const normalized = ext.startsWith(".") ? ext.toLowerCase() : `.${ext.toLowerCase()}`;
+    return lower.endsWith(normalized);
+  });
+}
+
+export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
+  {
+    multiple = true,
+    accept,
+    maxFileSize,
+    allowedExtensions,
+    maxFileCount,
+    auto = false,
+    showFileList = true,
+    appendFiles = true,
+    progress,
+    showImagePreview = true,
+    disabled = false,
+    visible = true,
+    chooseLabel = "Choose files",
+    chooseTemplate,
+    uploadLabel = "Upload",
+    deleteText,
+    icon = "upload",
+    iconColor,
+    onSelect,
+    onUpload,
+    onComplete,
+    onRejected,
+    onError,
+    className = "",
+    style,
+    ...rest
+  },
+  ref,
+) {
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -46,7 +104,11 @@ export function Upload({
     const map = new Map<File, string>();
     for (const f of files) {
       if (f.type.startsWith("image/")) {
-        map.set(f, URL.createObjectURL(f));
+        try {
+          map.set(f, URL.createObjectURL(f));
+        } catch {
+          // Ignore unsupported Blob preview environments
+        }
       }
     }
     return map;
@@ -60,53 +122,119 @@ export function Upload({
     };
   }, [previews]);
 
+  const runUpload = useCallback(
+    async (targetFiles: File[]) => {
+      if (!onUpload || targetFiles.length === 0) return;
+      setUploading(true);
+      setErrorMsg(null);
+      try {
+        await onUpload(targetFiles);
+        onComplete?.(targetFiles);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Upload failed";
+        setErrorMsg(msg);
+        onError?.(msg);
+      } finally {
+        setUploading(false);
+      }
+    },
+    [onUpload, onComplete, onError],
+  );
+
+  const clearFiles = useCallback(() => {
+    setFiles([]);
+    setErrorMsg(null);
+    onSelect?.([]);
+  }, [onSelect]);
+
+  const removeFile = useCallback(
+    (fileName: string, ignoreCase = false) => {
+      setFiles((prev) => {
+        const target = ignoreCase ? fileName.toLowerCase() : fileName;
+        const idx = prev.findIndex((f) =>
+          (ignoreCase ? f.name.toLowerCase() : f.name) === target,
+        );
+        if (idx === -1) return prev;
+        const next = prev.filter((_, i) => i !== idx);
+        onSelect?.(next);
+        return next;
+      });
+    },
+    [onSelect],
+  );
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      upload: () => runUpload(files),
+      clearFiles,
+      removeFile,
+      focus: () => inputRef.current?.focus(),
+    }),
+    [runUpload, files, clearFiles, removeFile],
+  );
+
+  if (!visible) return null;
+
   const handleFiles = (list: FileList | null) => {
     if (!list || disabled) return;
     const incoming = Array.from(list);
     const valid: File[] = [];
-    const rejected: string[] = [];
+    const rejected: UploadRejectedFile[] = [];
 
     for (const f of incoming) {
-      if (maxFileSize !== undefined && f.size > maxFileSize) {
-        rejected.push(f.name);
+      if (allowedExtensions && allowedExtensions.length > 0 && !hasAllowedExtension(f.name, allowedExtensions)) {
+        rejected.push({
+          file: f,
+          reason: `Disallowed extension: ${f.name}`,
+        });
+      } else if (maxFileSize !== undefined && f.size > maxFileSize) {
+        rejected.push({
+          file: f,
+          reason: `Exceeded max file size (${Math.round(maxFileSize / 1024)} KB): ${f.name}`,
+        });
       } else {
         valid.push(f);
       }
     }
 
+    const baseFiles = multiple && appendFiles ? files : [];
+    let accepted = multiple ? [...baseFiles, ...valid] : valid.slice(0, 1);
+
+    if (maxFileCount !== undefined && accepted.length > maxFileCount) {
+      const overflow = accepted.slice(maxFileCount);
+      accepted = accepted.slice(0, maxFileCount);
+      for (const f of overflow) {
+        rejected.push({
+          file: f,
+          reason: `Exceeded max file count (${maxFileCount}): ${f.name}`,
+        });
+      }
+    }
+
     if (rejected.length > 0) {
-      const msg = `Exceeded max file size (${Math.round((maxFileSize ?? 0) / 1024)} KB): ${rejected.join(", ")}`;
+      const msg = rejected.map((r) => r.reason).join("; ");
       setErrorMsg(msg);
+      onRejected?.(rejected);
       onError?.(msg);
     } else {
       setErrorMsg(null);
     }
 
-    if (valid.length === 0) return;
-    const next = multiple ? [...files, ...valid] : valid.slice(0, 1);
-    setFiles(next);
-    onSelect?.(next);
+    const addedCount = accepted.filter((f) => !baseFiles.includes(f)).length;
+    if (valid.length === 0 || addedCount === 0) return;
+    setFiles(accepted);
+    onSelect?.(accepted);
+
+    if (auto && onUpload && accepted.length > 0) {
+      void runUpload(accepted);
+    }
   };
 
   const removeAt = (idx: number) => {
     const next = files.filter((_, i) => i !== idx);
     setFiles(next);
     onSelect?.(next);
-  };
-
-  const handleUpload = async () => {
-    if (!onUpload || files.length === 0) return;
-    setUploading(true);
-    setErrorMsg(null);
-    try {
-      await onUpload(files);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Upload failed";
-      setErrorMsg(msg);
-      onError?.(msg);
-    } finally {
-      setUploading(false);
-    }
   };
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
@@ -131,7 +259,7 @@ export function Upload({
       {...rest}
     >
       <div
-        className={`ui-upload__toolbar ${files.length > 0 ? "ui-upload__toolbar--has-files" : ""}`.trim()}
+        className={`ui-upload__toolbar ${showFileList && files.length > 0 ? "ui-upload__toolbar--has-files" : ""}`.trim()}
       >
         <input
           ref={inputRef}
@@ -146,30 +274,27 @@ export function Upload({
           }}
         />
         <Button size="sm" disabled={disabled} onClick={() => inputRef.current?.click()}>
-          <Icon name="upload" size={13} />
-          {chooseLabel}
+          {chooseTemplate ?? (
+            <>
+              {renderIcon(icon, { size: 13, color: iconColor })}
+              {chooseLabel}
+            </>
+          )}
         </Button>
-        {onUpload ? (
+        {onUpload && !auto ? (
           <Button
             size="sm"
-            variant="filled" severity="primary"
+            variant="filled"
+            severity="primary"
             isBusy={uploading}
             disabled={disabled || uploading || files.length === 0}
-            onClick={handleUpload}
+            onClick={() => void runUpload(files)}
           >
             {uploading ? "Uploading…" : uploadLabel}
           </Button>
         ) : null}
         {files.length > 0 ? (
-          <Button
-            size="sm"
-            disabled={disabled || uploading}
-            onClick={() => {
-              setFiles([]);
-              setErrorMsg(null);
-              onSelect?.([]);
-            }}
-          >
+          <Button size="sm" disabled={disabled || uploading} onClick={clearFiles}>
             Clear
           </Button>
         ) : null}
@@ -188,7 +313,7 @@ export function Upload({
         </div>
       ) : null}
 
-      {files.length > 0 ? (
+      {showFileList && files.length > 0 ? (
         <ul className="ui-upload__list">
           {files.map((file, idx) => {
             const previewUrl = previews.get(file);
@@ -205,7 +330,8 @@ export function Upload({
                   <button
                     type="button"
                     disabled={disabled || uploading}
-                    aria-label={`Remove ${file.name}`}
+                    aria-label={deleteText ? `${deleteText} ${file.name}` : `Remove ${file.name}`}
+                    title={deleteText ?? `Remove ${file.name}`}
                     onClick={() => removeAt(idx)}
                     className="ui-upload__remove"
                   >
@@ -219,4 +345,6 @@ export function Upload({
       ) : null}
     </div>
   );
-}
+});
+
+Upload.displayName = "Upload";

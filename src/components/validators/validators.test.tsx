@@ -49,7 +49,7 @@ describe("Validators Suite", () => {
       fireEvent.change(screen.getByLabelText("Confirm"), { target: { value: "wrong" } });
       fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       expect(onInvalidSubmit).toHaveBeenCalledTimes(1);
-      expect(onInvalidSubmit).toHaveBeenCalledWith(["Passwords must match"]);
+      expect(onInvalidSubmit).toHaveBeenCalledWith(expect.objectContaining({ errors: ["Passwords must match"] }));
       expect(screen.getByText("Passwords must match")).toBeInTheDocument();
 
       // Clear confirm again -> visible={false} -> unregisters and allows submit
@@ -95,11 +95,11 @@ describe("Validators Suite", () => {
       );
 
       fireEvent.click(screen.getByRole("button", { name: "Submit" }));
-      expect(onInvalidSubmit).toHaveBeenCalledWith([
-        "First required",
-        "Bad email",
-        "Custom failed",
-      ]);
+      expect(onInvalidSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          errors: ["First required", "Bad email", "Custom failed"],
+        }),
+      );
     });
   });
 

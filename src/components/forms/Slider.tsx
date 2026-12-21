@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import { forwardRef, type InputHTMLAttributes } from "react";
 
 export type SliderOrientation = "horizontal" | "vertical";
 
@@ -16,28 +16,42 @@ export interface SliderProps
   step?: number;
   disabled?: boolean;
   readOnly?: boolean;
+  visible?: boolean;
   showValue?: boolean;
+  handleLabel?: string;
+  minHandleLabel?: string;
+  maxHandleLabel?: string;
   onChange?: (value: number) => void;
   onRangeChange?: (value: [number, number]) => void;
 }
 
-export function Slider({
-  value = 0,
-  range = false,
-  rangeValue,
-  orientation = "horizontal",
-  min = 0,
-  max = 100,
-  step = 1,
-  disabled = false,
-  readOnly = false,
-  showValue = false,
-  onChange,
-  onRangeChange,
-  className = "",
-  style,
-  ...rest
-}: SliderProps) {
+export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
+  {
+    value = 0,
+    range = false,
+    rangeValue,
+    orientation = "horizontal",
+    min = 0,
+    max = 100,
+    step = 1,
+    disabled = false,
+    readOnly = false,
+    visible = true,
+    showValue = false,
+    handleLabel,
+    minHandleLabel,
+    maxHandleLabel,
+    onChange,
+    onRangeChange,
+    className = "",
+    style,
+    "aria-label": ariaLabel,
+    ...rest
+  },
+  ref,
+) {
+  if (!visible) return null;
+
   const isVertical = orientation === "vertical";
   const span = max - min || 1;
 
@@ -46,9 +60,15 @@ export function Slider({
     const high = rangeValue ? rangeValue[1] : max;
     const lowPct = Math.max(0, Math.min(100, ((low - min) / span) * 100));
     const highPct = Math.max(0, Math.min(100, ((high - min) / span) * 100));
+    const resolvedMinLabel =
+      minHandleLabel ?? (ariaLabel ? `${ariaLabel} minimum` : "Minimum value");
+    const resolvedMaxLabel =
+      maxHandleLabel ?? (ariaLabel ? `${ariaLabel} maximum` : "Maximum value");
 
     return (
       <div
+        role={ariaLabel ? "group" : undefined}
+        aria-label={ariaLabel}
         className={`ui-slider ui-slider--range ${isVertical ? "ui-slider--vertical" : ""} ${className}`.trim()}
         style={style}
       >
@@ -62,6 +82,7 @@ export function Slider({
             }
           />
           <input
+            ref={ref}
             type="range"
             min={min}
             max={max}
@@ -70,7 +91,7 @@ export function Slider({
             disabled={disabled}
             aria-readonly={readOnly || undefined}
             aria-orientation={orientation}
-            aria-label={rest["aria-label"] ? `${rest["aria-label"]} minimum` : "Minimum value"}
+            aria-label={resolvedMinLabel}
             onChange={(e) => {
               if (readOnly) return;
               const nextLow = Math.min(Number(e.target.value), high);
@@ -87,7 +108,7 @@ export function Slider({
             disabled={disabled}
             aria-readonly={readOnly || undefined}
             aria-orientation={orientation}
-            aria-label={rest["aria-label"] ? `${rest["aria-label"]} maximum` : "Maximum value"}
+            aria-label={resolvedMaxLabel}
             onChange={(e) => {
               if (readOnly) return;
               const nextHigh = Math.max(Number(e.target.value), low);
@@ -111,6 +132,7 @@ export function Slider({
       style={style}
     >
       <input
+        ref={ref}
         type="range"
         min={min}
         max={max}
@@ -119,6 +141,7 @@ export function Slider({
         disabled={disabled}
         aria-readonly={readOnly || undefined}
         aria-orientation={orientation}
+        aria-label={handleLabel ?? ariaLabel}
         onChange={(e) => {
           if (readOnly) return;
           onChange?.(Number(e.target.value));
@@ -129,4 +152,6 @@ export function Slider({
       {showValue ? <span className="ui-slider__value">{value}</span> : null}
     </div>
   );
-}
+});
+
+Slider.displayName = "Slider";

@@ -1,4 +1,4 @@
-/* @devstroop/devs-ui — DropDown, DropDownDataGrid & Shared Option/Panel */
+/* @devstroop/devs-ui — DropDown, DropDownDataGrid, AutoComplete & Shared Option/Panel */
 @use "../mixins" as mx;
 
 @layer ui.components {
@@ -63,15 +63,108 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-inline-end: 34px;
       text-align: start;
       cursor: pointer;
 
-      &--clearable {
-        padding-inline-end: 48px;
+      &.ui-input--sm,
+      &.ui-input--xs {
+        padding-inline-end: 30px;
       }
 
-      &:disabled {
-        @include mx.disabled;
+      &--chips {
+        height: auto;
+        padding-block: 4px;
+        padding-inline-start: 6px;
+      }
+
+      &--clearable {
+        padding-inline-end: 54px;
+
+        &.ui-input--sm,
+        &.ui-input--xs {
+          padding-inline-end: 50px;
+        }
+      }
+
+      &:disabled,
+      &--disabled {
+        @include mx.disabled(var(--ui-surface-band));
+      }
+    }
+
+    &__chips-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    &__editable {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-inline-end: 34px;
+
+      &.ui-input--sm,
+      &.ui-input--xs {
+        padding-inline-end: 30px;
+      }
+
+      &.ui-dropdown__trigger--clearable {
+        padding-inline-end: 54px;
+
+        &.ui-input--sm,
+        &.ui-input--xs {
+          padding-inline-end: 50px;
+        }
+      }
+
+      &:focus-within {
+        outline: var(--ui-focus-ring);
+        outline-offset: var(--ui-focus-offset);
+        border-color: var(--ui-brand);
+      }
+    }
+
+    &__editable-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-family: inherit;
+      font-size: inherit;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    &__caret {
+      position: absolute;
+      inset-inline-end: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border-radius: var(--ui-radius-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+
+      &:hover:not(:disabled) {
+        color: var(--ui-ink-primary);
       }
     }
 
@@ -87,20 +180,31 @@
     }
 
     &__actions {
+      position: absolute;
+      inset-inline-end: 10px;
+      top: 50%;
+      transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
       flex-shrink: 0;
       color: var(--ui-ink-muted);
     }
 
     &__clear {
       position: absolute;
-      right: 28px;
+      inset-inline-end: 30px;
+      top: 50%;
+      transform: translateY(-50%);
       appearance: none;
       border: 0;
       background: transparent;
-      padding: 2px;
+      width: 18px;
+      height: 18px;
+      padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -116,10 +220,92 @@
       @include mx.focus-ring;
     }
 
+    &__control:has(.ui-input--sm),
+    &__control:has(.ui-input--xs) {
+      .ui-dropdown__actions,
+      .ui-dropdown__caret {
+        inset-inline-end: 6px;
+      }
+
+      .ui-dropdown__clear {
+        inset-inline-end: 26px;
+      }
+    }
+
     &__panel {
       top: calc(100% + 4px);
       left: 0;
       right: 0;
+    }
+
+    &__header {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-secondary);
+    }
+
+    &__footer {
+      padding: 6px 10px;
+      border-top: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-secondary);
+    }
+
+    &__filter-row {
+      display: flex;
+      align-items: center;
+      gap: var(--ui-space-2);
+    }
+
+    &__search {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &__select-all {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ui-space-2);
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    &__checkbox {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--ui-input-border);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-input-bg);
+      color: var(--ui-on-brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--ui-transition-colors);
+
+      &--checked {
+        border-color: var(--ui-brand);
+        background: var(--ui-brand);
+      }
+    }
+
+    &__option-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &__group-header {
+      padding: 6px 10px 3px;
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ui-ink-muted);
     }
 
     &__list {
@@ -146,6 +332,34 @@
     }
   }
 
+  .ui-autocomplete {
+    &__input--clearable {
+      padding-inline-end: 32px;
+    }
+
+    &__clear {
+      position: absolute;
+      right: 8px;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ui-ink-muted);
+      border-radius: var(--ui-radius-sm);
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+
+      &:hover {
+        color: var(--ui-ink-primary);
+      }
+
+      @include mx.focus-ring;
+    }
+  }
+
   /* DropDownDataGrid */
   .ui-ddg {
     &__panel {
@@ -155,6 +369,102 @@
     &__scroll {
       max-height: 240px;
       overflow-y: auto;
+    }
+
+    &__check-col {
+      width: 32px;
+      text-align: center;
+      padding-inline: 6px;
+    }
+
+    &__search-clear {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      border-radius: var(--ui-radius-sm);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--ui-ink-primary);
+      }
+    }
+
+    &__th--sortable {
+      padding: 0;
+    }
+
+    &__sort-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      width: 100%;
+      padding: 8px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: var(--ui-transition-colors);
+
+      &:hover {
+        background: var(--ui-surface-hover);
+      }
+    }
+
+    &__align-left {
+      text-align: start;
+    }
+
+    &__align-center {
+      text-align: center;
+    }
+
+    &__align-right {
+      text-align: end;
+    }
+
+    &__table--compact {
+      th,
+      td {
+        padding: 4px 8px;
+        font-size: var(--ui-text-sm);
+      }
+    }
+
+    &__table--lines-both {
+      th,
+      td {
+        border: 1px solid var(--ui-border-hairline);
+      }
+    }
+
+    &__table--lines-horizontal {
+      th,
+      td {
+        border-bottom: 1px solid var(--ui-border-hairline);
+        border-inline: 0;
+      }
+    }
+
+    &__table--lines-vertical {
+      th,
+      td {
+        border-inline-end: 1px solid var(--ui-border-hairline);
+        border-bottom: 0;
+      }
+    }
+
+    &__table--lines-none {
+      th,
+      td {
+        border: 0;
+      }
     }
 
     &__row {
@@ -181,10 +491,26 @@
       background: var(--ui-surface-band);
     }
 
-    &__page-info {
+    &__pager-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ui-space-2);
+    }
+
+    &__page-info,
+    &__summary {
       font-size: var(--ui-text-xs);
       font-family: var(--ui-mono);
       color: var(--ui-ink-secondary);
+    }
+
+    &__page-size {
+      border: 1px solid var(--ui-input-border);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-input-bg);
+      color: var(--ui-ink-primary);
+      font-size: var(--ui-text-xs);
+      padding: 2px 6px;
     }
   }
 }

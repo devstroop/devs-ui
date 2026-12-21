@@ -76,7 +76,7 @@ export function RequiredValidatorPage({ onAction }: { onAction: (msg: string) =>
             setBasicResult({ type: "valid", payload });
             onAction(`RequiredValidator passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setBasicResult({ type: "invalid", errors });
             onAction(`RequiredValidator failed (${errors.length} error(s))`);
           }}
@@ -127,7 +127,7 @@ export function RequiredValidatorPage({ onAction }: { onAction: (msg: string) =>
             setDropdownResult({ type: "valid", payload });
             onAction(`DropDown validation passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setDropdownResult({ type: "invalid", errors });
             onAction(`DropDown validation failed (${errors.length} error(s))`);
           }}
