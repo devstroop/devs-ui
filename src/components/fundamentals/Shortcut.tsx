@@ -295,9 +295,32 @@ function isModalOpenOutside(scopeEl: HTMLElement | null): boolean {
  * - `keys = "G I"` => single alternative, 2-step sequence `[["G"], ["I"]]`
  * - `keys = "Ctrl+Y, Ctrl+Shift+Z"` => 2 alternatives
  */
+function splitChord(chord: string): string[] {
+  const trimmed = chord.trim();
+  if (!trimmed) return [];
+  const tokens: string[] = [];
+  let buf = "";
+  for (let i = 0; i < trimmed.length; i += 1) {
+    if (trimmed[i] === "+") {
+      const left = buf.trim();
+      if (left) {
+        tokens.push(left);
+        buf = "";
+      } else if (i === 0 || trimmed[i - 1] === "+") {
+        tokens.push("+");
+      }
+    } else {
+      buf += trimmed[i];
+    }
+  }
+  const tail = buf.trim();
+  if (tail) tokens.push(tail);
+  return tokens;
+}
+
 function parseBindings(keys: string | string[]): string[][][] {
   if (Array.isArray(keys)) {
-    const cleaned = keys.map((k) => k.trim()).filter(Boolean);
+    const cleaned = keys.flatMap((k) => splitChord(k));
     return cleaned.length > 0 ? [[cleaned]] : [];
   }
   return keys
