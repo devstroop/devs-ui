@@ -7,3 +7,4 @@ export * from "./api.js";
 export * from "./components/index.js";
 export * from "./routing.js";
 export * from "./theme.js";
+export * from "./types.js";
