@@ -221,7 +221,8 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
       setErrorMsg(null);
     }
 
-    if (valid.length === 0) return;
+    const addedCount = accepted.filter((f) => !baseFiles.includes(f)).length;
+    if (valid.length === 0 || addedCount === 0) return;
     setFiles(accepted);
     onSelect?.(accepted);
 
