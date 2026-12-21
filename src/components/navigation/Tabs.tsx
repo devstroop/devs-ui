@@ -286,7 +286,11 @@ export function Tabs({
     }
   }
 
-  const tryChange = (nextId: string, onAllowed?: () => void): void => {
+  const tryChange = (
+    nextId: string,
+    onAllowed?: () => void,
+    onRejected?: () => void,
+  ): void => {
     if (nextId === activeId) {
       onAllowed?.();
       return;
@@ -300,13 +304,20 @@ export function Tabs({
     const result = canChange(nextId, activeId);
     if (typeof result === "object" && result !== null && "then" in result) {
       void result.then((allowed) => {
-        if (seq !== changeSeqRef.current || !allowed) return;
+        if (seq !== changeSeqRef.current) return;
+        if (!allowed) {
+          onRejected?.();
+          return;
+        }
         onChange(nextId);
         onAllowed?.();
       });
       return;
     }
-    if (!result) return;
+    if (!result) {
+      onRejected?.();
+      return;
+    }
     onChange(nextId);
     onAllowed?.();
   };
@@ -690,9 +701,17 @@ export function Tabs({
                     }`.trim()}
                     onClick={() => {
                       setMoreOpen(false);
-                      tryChange(tab.id, () => {
-                        requestAnimationFrame(() => tabRefs.current[tab.id]?.focus());
-                      });
+                      tryChange(
+                        tab.id,
+                        () => {
+                          requestAnimationFrame(() =>
+                            (tabRefs.current[tab.id] ?? moreBtnRef.current)?.focus(),
+                          );
+                        },
+                        () => {
+                          moreBtnRef.current?.focus();
+                        },
+                      );
                     }}
                   >
                     {renderTabInner(tab)}
