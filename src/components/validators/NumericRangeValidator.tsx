@@ -39,18 +39,6 @@ export function NumericRangeValidator({
   const form = useTemplateForm();
   const valid = isInRange(value, min, max, allowNull);
 
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(id, () =>
-      isInRange(value, min, max, allowNull),
-    );
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, min, max, allowNull]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || valid) return null;
-
   const isMissing = value === null || value === undefined;
   const fallback =
     min !== undefined && max !== undefined
@@ -62,10 +50,25 @@ export function NumericRangeValidator({
           : isMissing
             ? "Value is required"
             : "Invalid value";
+  const message = text ?? fallback;
+
+  useEffect(() => {
+    if (!form) return;
+    const unregister = form.registerValidator(
+      id,
+      () => isInRange(value, min, max, allowNull),
+      () => (isInRange(value, min, max, allowNull) ? null : message),
+    );
+    return typeof unregister === "function" ? unregister : undefined;
+  }, [form, id, value, min, max, allowNull, message]);
+
+  const live = validateOnChange ?? Boolean(form?.validateOnChange);
+  const show = visible ?? (Boolean(form?.submitted) || live);
+  if (!show || valid) return null;
 
   return (
     <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {text ?? fallback}
+      {message}
     </span>
   );
 }

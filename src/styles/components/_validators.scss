@@ -2,6 +2,8 @@
 
 @layer ui.components {
   .ui-validator {
+    display: block;
+    margin-top: 4px;
     font-size: var(--ui-text-sm);
     color: var(--ui-err-text);
   }

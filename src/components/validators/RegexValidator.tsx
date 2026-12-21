@@ -38,9 +38,13 @@ export function RegexValidator({
 
   useEffect(() => {
     if (!form) return;
-    const unregister = form.registerValidator(id, () => matchesPattern(value, pattern));
+    const unregister = form.registerValidator(
+      id,
+      () => matchesPattern(value, pattern),
+      () => (matchesPattern(value, pattern) ? null : text),
+    );
     return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, pattern]);
+  }, [form, id, value, pattern, text]);
 
   const live = validateOnChange ?? Boolean(form?.validateOnChange);
   const show = visible ?? (Boolean(form?.submitted) || live);

@@ -35,9 +35,13 @@ export function CustomValidator({
 
   useEffect(() => {
     if (!form) return;
-    const unregister = form.registerValidator(id, () => runValidate(validateRef.current));
+    const unregister = form.registerValidator(
+      id,
+      () => runValidate(validateRef.current),
+      () => (runValidate(validateRef.current) ? null : text),
+    );
     return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id]);
+  }, [form, id, text]);
 
   const live = validateOnChange ?? Boolean(form?.validateOnChange);
   const show = visible ?? (Boolean(form?.submitted) || live);

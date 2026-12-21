@@ -41,18 +41,6 @@ export function LengthValidator({
   const form = useTemplateForm();
   const valid = isValidLength(value, min, max, allowEmpty);
 
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(id, () =>
-      isValidLength(value, min, max, allowEmpty),
-    );
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, min, max, allowEmpty]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || valid) return null;
-
   const fallback =
     min !== undefined && max !== undefined
       ? `Must be between ${min} and ${max} characters`
@@ -61,10 +49,25 @@ export function LengthValidator({
         : max !== undefined
           ? `Must be at most ${max} characters`
           : "Invalid length";
+  const message = text ?? fallback;
+
+  useEffect(() => {
+    if (!form) return;
+    const unregister = form.registerValidator(
+      id,
+      () => isValidLength(value, min, max, allowEmpty),
+      () => (isValidLength(value, min, max, allowEmpty) ? null : message),
+    );
+    return typeof unregister === "function" ? unregister : undefined;
+  }, [form, id, value, min, max, allowEmpty, message]);
+
+  const live = validateOnChange ?? Boolean(form?.validateOnChange);
+  const show = visible ?? (Boolean(form?.submitted) || live);
+  if (!show || valid) return null;
 
   return (
     <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {text ?? fallback}
+      {message}
     </span>
   );
 }

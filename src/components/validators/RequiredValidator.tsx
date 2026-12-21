@@ -35,9 +35,13 @@ export function RequiredValidator({
 
   useEffect(() => {
     if (!form) return;
-    const unregister = form.registerValidator(id, () => isPresent(value, defaultValue));
+    const unregister = form.registerValidator(
+      id,
+      () => isPresent(value, defaultValue),
+      () => (isPresent(value, defaultValue) ? null : text),
+    );
     return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, defaultValue]);
+  }, [form, id, value, defaultValue, text]);
 
   const live = validateOnChange ?? Boolean(form?.validateOnChange);
   const show = visible ?? (Boolean(form?.submitted) || live);

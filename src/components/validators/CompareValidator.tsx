@@ -81,11 +81,13 @@ export function CompareValidator<T = string | number>({
 
   useEffect(() => {
     if (!form) return;
-    const unregister = form.registerValidator(id, () =>
-      compareValues(value, compareTo, operator),
+    const unregister = form.registerValidator(
+      id,
+      () => compareValues(value, compareTo, operator),
+      () => (compareValues(value, compareTo, operator) ? null : text),
     );
     return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, compareTo, operator]);
+  }, [form, id, value, compareTo, operator, text]);
 
   const live = validateOnChange ?? Boolean(form?.validateOnChange);
   const show = visible ?? (Boolean(form?.submitted) || live);

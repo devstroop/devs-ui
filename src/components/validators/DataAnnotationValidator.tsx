@@ -101,6 +101,7 @@ export function DataAnnotationValidator({
     const unregister = form.registerValidator(
       id,
       () => evaluateRules(latestRef.current.value, latestRef.current.rules) === null,
+      () => evaluateRules(latestRef.current.value, latestRef.current.rules),
     );
     return typeof unregister === "function" ? unregister : undefined;
   }, [form, id]);
