@@ -78,14 +78,10 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
     useImperativeHandle(
       ref,
       () => ({
-        clear: () => {
-          clearCanvas();
-          setHasStroke(false);
-          onChange?.(null);
-        },
+        clear,
         toDataURL: (type = "image/png") => canvasRef.current?.toDataURL(type) ?? null,
       }),
-      [clearCanvas, onChange],
+      [clear],
     );
 
     useEffect(() => {
@@ -166,28 +162,23 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
         <div className="ui-signature-pad__canvas-wrap">
           <canvas
             ref={canvasRef}
-            role="application"
+            role="img"
+            tabIndex={disabled || readOnly ? -1 : 0}
             aria-label={ariaLabel}
-            aria-readonly={readOnly || undefined}
             aria-invalid={invalid || undefined}
-            tabIndex={disabled ? -1 : 0}
-            onKeyDown={(e) => {
-              if (
-                !disabled &&
-                !readOnly &&
-                allowClear &&
-                (e.key === "Delete" || e.key === "Backspace")
-              ) {
-                e.preventDefault();
-                clear();
-              }
-            }}
             width={width}
             height={height}
             onPointerDown={handleDown}
             onPointerMove={handleMove}
             onPointerUp={handleUp}
             onPointerCancel={handleUp}
+            onKeyDown={(e) => {
+              if (!allowClear || disabled || readOnly) return;
+              if (e.key === "Delete" || e.key === "Backspace") {
+                e.preventDefault();
+                clear();
+              }
+            }}
             className="ui-signature-pad__canvas"
           />
           {showPlaceholder ? (
