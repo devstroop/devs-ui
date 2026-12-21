@@ -63,10 +63,23 @@ describe("Structural layout primitives", () => {
   it("renders Card, CardGroup, Row, Column, Stack, and Divider", () => {
     const { container } = render(
       <div>
-        <CardGroup responsive gap={16}>
+        <CardGroup responsive>
           <Card title="Metrics" action={<button type="button">Edit</button>} variant="outlined">
             Card Body
           </Card>
+          <Card variant="flat" padding="sm">
+            Flat Body
+          </Card>
+          <Card variant="text">
+            Text Body
+          </Card>
+          <Card visible={false}>Hidden Card</Card>
+        </CardGroup>
+        <CardGroup responsive={false}>
+          <Card>Default Filled</Card>
+        </CardGroup>
+        <CardGroup visible={false}>
+          <Card>Hidden Group</Card>
         </CardGroup>
         <Row columns={12} columnsMD={6} gap={8}>
           <Column span={6} offset={2}>
@@ -82,6 +95,15 @@ describe("Structural layout primitives", () => {
       </div>,
     );
     expect(screen.getByText("Metrics")).toBeInTheDocument();
+    expect(screen.getByText("Default Filled")).toBeInTheDocument();
+    expect(screen.queryByText("Hidden Card")).not.toBeInTheDocument();
+    expect(screen.queryByText("Hidden Group")).not.toBeInTheDocument();
+    expect(container.querySelector(".ui-card--filled")).toBeInTheDocument();
+    expect(container.querySelector(".ui-card--flat.ui-card--pad-sm")).toBeInTheDocument();
+    expect(container.querySelector(".ui-card--outlined")).toBeInTheDocument();
+    expect(container.querySelector(".ui-card--text")).toBeInTheDocument();
+    expect(container.querySelectorAll(".ui-card-group").length).toBe(2);
+    expect(container.querySelectorAll(".ui-card-group--responsive").length).toBe(1);
     expect(screen.getByText("Col A")).toBeInTheDocument();
     expect(screen.getByText("OR")).toBeInTheDocument();
     expect(container.querySelectorAll('[role="separator"]').length).toBe(2);
