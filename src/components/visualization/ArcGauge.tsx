@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { useState, type HTMLAttributes, type ReactNode } from "react";
 
 export interface ArcGaugeRange {
   from: number;
@@ -16,13 +16,34 @@ export interface ArcGaugeProps extends HTMLAttributes<HTMLDivElement> {
   ranges?: ArcGaugeRange[];
   label?: ReactNode;
   unit?: string;
+  /** Sweep start angle in degrees (0° is 12 o'clock, negative is left). Default: -90. */
+  startAngle?: number;
+  /** Sweep end angle in degrees (0° is 12 o'clock, positive is right). Default: 90. */
+  endAngle?: number;
+  showTicks?: boolean;
+  tickStep?: number;
+  formatValue?: (value: number) => string;
+  centerContent?: ReactNode;
+  showTooltip?: boolean;
+  animated?: boolean;
 }
 
-function polarToCartesian(cx: number, cy: number, r: number, angleRad: number) {
+function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
   return {
-    x: cx + r * Math.cos(angleRad),
-    y: cy - r * Math.sin(angleRad),
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad),
   };
+}
+
+function describeArc(cx: number, cy: number, r: number, startAngle: number, endAngle: number) {
+  const sweep = endAngle - startAngle;
+  if (sweep <= 0) return "";
+  const safeEnd = sweep >= 359.9 ? startAngle + 359.9 : endAngle;
+  const start = polarToCartesian(cx, cy, r, safeEnd);
+  const end = polarToCartesian(cx, cy, r, startAngle);
+  const largeArc = safeEnd - startAngle <= 180 ? "0" : "1";
+  return `M ${end.x.toFixed(2)} ${end.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${start.x.toFixed(2)} ${start.y.toFixed(2)}`;
 }
 
 export function ArcGauge({
@@ -35,40 +56,67 @@ export function ArcGauge({
   ranges,
   label,
   unit = "",
+  startAngle = -90,
+  endAngle = 90,
+  showTicks = false,
+  tickStep,
+  formatValue,
+  centerContent,
+  showTooltip = false,
+  animated = true,
   className = "",
   style,
   ...rest
 }: ArcGaugeProps) {
+  const [hovered, setHovered] = useState(false);
+
   const clamped = Math.min(Math.max(value, min), max);
   const span = max > min ? max - min : 1;
   const ratio = max > min ? (clamped - min) / span : 0;
+  const sweep = Math.max(10, endAngle - startAngle);
+  const isSemi = startAngle >= -95 && endAngle <= 95;
 
-  const r = (size - strokeWidth) / 2;
+  const r = (size - strokeWidth - (showTicks ? 44 : 0)) / 2;
   const cx = size / 2;
-  const cy = size / 2 + 8;
-  const arcLen = Math.PI * r;
-  const dashOffset = arcLen * (1 - ratio);
+  const svgH = isSemi ? size * 0.64 : size * 0.94;
+  const cy = isSemi ? size / 2 + 8 : size / 2;
 
-  const d = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+  const arcLen = (Math.PI * 2 * r * sweep) / 360;
+  const dashOffset = arcLen * (1 - ratio);
+  const trackD = describeArc(cx, cy, r, startAngle, endAngle);
 
   const matchedRange = ranges?.find((rg) => clamped >= rg.from && clamped <= rg.to);
   const activeColor = color ?? matchedRange?.color ?? "var(--ui-brand)";
 
+  const formatted = formatValue
+    ? formatValue(clamped)
+    : `${Math.round(clamped * 10) / 10}${unit}`;
+
+  const ticks: number[] = [];
+  if (showTicks) {
+    const step = tickStep && tickStep > 0 ? tickStep : span / 4;
+    for (let v = min; v <= max + step * 0.001 && ticks.length <= 20; v += step) {
+      ticks.push(Number(v.toFixed(4)));
+    }
+  }
+
   return (
     <div
       className={`ui-arc-gauge ${className}`.trim()}
-      style={{ width: size, ...style }}
+      style={{ width: size, position: "relative", ...style }}
+      onMouseEnter={() => showTooltip && setHovered(true)}
+      onMouseLeave={() => showTooltip && setHovered(false)}
       {...rest}
     >
       <svg
         width={size}
-        height={size * 0.62}
-        viewBox={`0 0 ${size} ${size * 0.62}`}
+        height={svgH}
+        viewBox={`0 0 ${size} ${svgH}`}
         role="img"
-        aria-label={`Arc gauge ${clamped}${unit}`}
+        aria-label={`Arc gauge ${formatted}`}
       >
         <path
-          d={d}
+          d={trackD}
           fill="none"
           stroke="var(--ui-border-hairline)"
           strokeWidth={strokeWidth}
@@ -78,15 +126,12 @@ export function ArcGauge({
           const startRatio = Math.max(0, Math.min(1, (rg.from - min) / span));
           const endRatio = Math.max(0, Math.min(1, (rg.to - min) / span));
           if (endRatio <= startRatio) return null;
-          const startAngle = Math.PI * (1 - startRatio);
-          const endAngle = Math.PI * (1 - endRatio);
-          const startPt = polarToCartesian(cx, cy, r, startAngle);
-          const endPt = polarToCartesian(cx, cy, r, endAngle);
-          const segD = `M ${startPt.x.toFixed(2)} ${startPt.y.toFixed(2)} A ${r} ${r} 0 0 1 ${endPt.x.toFixed(2)} ${endPt.y.toFixed(2)}`;
+          const a0 = startAngle + startRatio * sweep;
+          const a1 = startAngle + endRatio * sweep;
           return (
             <path
               key={idx}
-              d={segD}
+              d={describeArc(cx, cy, r, a0, a1)}
               fill="none"
               stroke={rg.color}
               strokeOpacity={0.32}
@@ -96,28 +141,84 @@ export function ArcGauge({
           );
         })}
         <path
-          d={d}
+          d={trackD}
           fill="none"
           stroke={activeColor}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeDasharray={arcLen}
           strokeDashoffset={dashOffset}
-          className="ui-arc-gauge__progress"
+          className={animated ? "ui-arc-gauge__progress" : undefined}
         />
-        <text
-          x={cx}
-          y={cy - 10}
-          textAnchor="middle"
-          fill="var(--ui-ink-primary)"
-          fontSize={22}
-          fontWeight={600}
-          fontFamily="var(--ui-font)"
-        >
-          {Math.round(clamped * 10) / 10}
-          {unit}
-        </text>
+        {ticks.map((tv) => {
+          const tRatio = (tv - min) / span;
+          const angle = startAngle + tRatio * sweep;
+          const inner = polarToCartesian(cx, cy, r - strokeWidth / 2 - 2, angle);
+          const outer = polarToCartesian(cx, cy, r - strokeWidth / 2 - 7, angle);
+          const labelPt = polarToCartesian(cx, cy, r + strokeWidth / 2 + 10, angle);
+          return (
+            <g key={tv}>
+              <line
+                x1={inner.x}
+                y1={inner.y}
+                x2={outer.x}
+                y2={outer.y}
+                stroke="var(--ui-ink-muted)"
+                strokeWidth={1}
+              />
+              <text
+                x={labelPt.x}
+                y={labelPt.y + 3}
+                textAnchor="middle"
+                fill="var(--ui-ink-muted)"
+                fontSize={9}
+                fontFamily="var(--ui-mono)"
+              >
+                {formatValue ? formatValue(tv) : tv}
+              </text>
+            </g>
+          );
+        })}
+        {centerContent === undefined ? (
+          <text
+            x={cx}
+            y={isSemi ? cy - 10 : cy + 6}
+            textAnchor="middle"
+            fill="var(--ui-ink-primary)"
+            fontSize={22}
+            fontWeight={600}
+            fontFamily="var(--ui-font)"
+          >
+            {formatted}
+          </text>
+        ) : null}
       </svg>
+      {centerContent !== undefined ? (
+        <div
+          className="ui-arc-gauge__center"
+          style={{
+            position: "absolute",
+            insetInlineStart: 0,
+            insetInlineEnd: 0,
+            top: isSemi ? svgH * 0.48 : svgH * 0.36,
+            textAlign: "center",
+            pointerEvents: "none",
+          }}
+        >
+          {centerContent}
+        </div>
+      ) : null}
+      {showTooltip && hovered ? (
+        <div className="ui-chart__tooltip" role="tooltip">
+          <div className="ui-chart__tooltip-title">{label ?? "Value"}</div>
+          <div className="ui-chart__tooltip-row">
+            <span className="ui-chart__tooltip-dot" style={{ background: activeColor }} />
+            <strong className="ui-chart__tooltip-val">
+              {formatted} ({Math.round(ratio * 100)}%)
+            </strong>
+          </div>
+        </div>
+      ) : null}
       {label ? <div className="ui-arc-gauge__label">{label}</div> : null}
     </div>
   );
