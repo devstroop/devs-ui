@@ -120,6 +120,7 @@ export interface OpenSideDialogOptions<T = unknown> {
   minHeight?: number;
   onResize?: (size: DrawerSizeRect) => void;
   resizeBarAriaLabel?: string;
+  resizeBarTitle?: string;
   closeAriaLabel?: string;
   ariaLabel?: string;
   content: ReactNode | ((ctx: SideDialogRenderContext<T>) => ReactNode);
@@ -362,6 +363,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
         minHeight={options.minHeight}
         onResize={options.onResize}
         resizeBarAriaLabel={options.resizeBarAriaLabel}
+        resizeBarTitle={options.resizeBarTitle}
         closeAriaLabel={options.closeAriaLabel}
         ariaLabel={options.ariaLabel}
         wrapperClassName={options.wrapperClassName}

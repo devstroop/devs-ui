@@ -42,6 +42,7 @@ export interface DrawerProps {
   minHeight?: number;
   onResize?: (size: DrawerSizeRect) => void;
   resizeBarAriaLabel?: string;
+  resizeBarTitle?: string;
   closeAriaLabel?: string;
   ariaLabel?: string;
   /** When false, the drawer is inert (no Escape/Tab handling, no backdrop dismiss). Used when a modal is stacked above it. */
@@ -79,6 +80,7 @@ export function Drawer({
   minHeight = 160,
   onResize,
   resizeBarAriaLabel = "Resize drawer",
+  resizeBarTitle,
   closeAriaLabel = "Close drawer",
   ariaLabel,
   active = true,
@@ -380,6 +382,7 @@ export function Drawer({
             tabIndex={0}
             aria-orientation={isHorizontalDrawer ? "horizontal" : "vertical"}
             aria-label={resizeBarAriaLabel}
+            title={resizeBarTitle}
             aria-valuemin={minLimit}
             aria-valuemax={viewportLimit}
             aria-valuenow={currentDimensionPx}
