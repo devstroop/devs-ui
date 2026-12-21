@@ -366,6 +366,22 @@
     border-radius: var(--ui-radius-md);
     background: var(--ui-surface-band);
 
+    &--popup {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: var(--ui-z-popover);
+      box-shadow: var(--ui-shadow-elevated);
+    }
+
+    &--bottom {
+      bottom: var(--ui-space-4);
+    }
+
+    &--top {
+      top: var(--ui-space-4);
+    }
+
     button {
       transition: var(--ui-transition-colors);
 

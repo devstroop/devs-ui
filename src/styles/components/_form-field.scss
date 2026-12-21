@@ -85,6 +85,10 @@
       font-size: var(--ui-text-sm);
       color: var(--ui-ink-muted);
     }
+
+    &--disabled {
+      opacity: var(--ui-disabled-opacity);
+    }
   }
 
 
@@ -95,6 +99,11 @@
     font-size: var(--ui-text-sm);
     font-weight: 600;
     color: var(--ui-ink-secondary);
+
+    &--muted {
+      color: var(--ui-ink-muted);
+      font-weight: 400;
+    }
 
     &__required {
       color: var(--ui-err-text);
@@ -139,6 +148,23 @@
       &--collapsed {
         transform: rotate(-90deg);
       }
+    }
+
+    &__header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ui-ink-muted);
+    }
+
+    &__summary {
+      font-size: var(--ui-text-sm);
+      color: var(--ui-ink-muted);
     }
   }
 
