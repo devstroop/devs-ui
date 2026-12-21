@@ -84,6 +84,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
   const editorRef = useRef<HTMLDivElement>(null);
   const sourceRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const savedRangeRef = useRef<Range | null>(null);
   const valueRef = useRef(value);
   valueRef.current = value;
   const [innerMode, setInnerMode] = useState<HtmlEditorMode>(defaultMode);
@@ -108,15 +109,35 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
     }
   }, [value, sourceMode]);
 
+  const saveSelection = useCallback(() => {
+    const el = editorRef.current;
+    const sel = typeof window !== "undefined" ? window.getSelection() : null;
+    if (!el || !sel || sel.rangeCount === 0) {
+      savedRangeRef.current = null;
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    savedRangeRef.current = el.contains(range.commonAncestorContainer) ? range.cloneRange() : null;
+  }, []);
+
   const exec = useCallback(
     (cmd: string, arg?: string) => {
       if (locked || sourceMode) return;
-      editorRef.current?.focus();
+      const el = editorRef.current;
+      el?.focus();
+      if (savedRangeRef.current && typeof window !== "undefined") {
+        const sel = window.getSelection();
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(savedRangeRef.current);
+        }
+        savedRangeRef.current = null;
+      }
       if (typeof document.execCommand === "function") {
         document.execCommand(cmd, false, arg);
       }
       onExecute?.(cmd, arg);
-      onChange(editorRef.current?.innerHTML ?? valueRef.current);
+      onChange(el?.innerHTML ?? valueRef.current);
     },
     [locked, sourceMode, onExecute, onChange],
   );
@@ -145,6 +166,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
     ) {
       exec("insertImage", trimmed);
     }
+    savedRangeRef.current = null;
     setPromptKind(null);
     setPromptUrl("");
   };
@@ -156,6 +178,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
       const url = await onUploadImage(file);
       if (url) {
         exec("insertImage", url);
+        savedRangeRef.current = null;
         setPromptKind(null);
         setPromptUrl("");
       }
@@ -183,6 +206,8 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
             aria-label="Block format"
             disabled={locked || sourceMode}
             defaultValue="P"
+            onMouseDown={saveSelection}
+            onFocus={saveSelection}
             onChange={(e) => {
               exec("formatBlock", e.target.value);
             }}
@@ -207,6 +232,9 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
                 e.preventDefault();
                 exec(c.cmd);
               }}
+              onClick={(e) => {
+                if (e.detail === 0) exec(c.cmd);
+              }}
             >
               {c.label}
             </Button>
@@ -217,6 +245,8 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
               type="color"
               aria-label="Text color"
               disabled={locked || sourceMode}
+              onMouseDown={saveSelection}
+              onFocus={saveSelection}
               onChange={(e) => exec("foreColor", e.target.value)}
               className="ui-html-editor__color-input"
             />
@@ -227,6 +257,8 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
               type="color"
               aria-label="Highlight color"
               disabled={locked || sourceMode}
+              onMouseDown={saveSelection}
+              onFocus={saveSelection}
               onChange={(e) => exec("hiliteColor", e.target.value)}
               className="ui-html-editor__color-input"
             />
@@ -238,6 +270,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
             title="Insert link"
             aria-label="Insert link"
             onClick={() => {
+              saveSelection();
               setPromptKind((prev) => (prev === "link" ? null : "link"));
               setPromptUrl("");
             }}
@@ -251,6 +284,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
             title="Insert image"
             aria-label="Insert image"
             onClick={() => {
+              saveSelection();
               setPromptKind((prev) => (prev === "image" ? null : "image"));
               setPromptUrl("");
             }}
