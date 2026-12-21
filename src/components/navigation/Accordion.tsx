@@ -66,12 +66,9 @@ export function Accordion({
   const headerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const openIds = expandedIds ?? internalIds;
   const openIdsRef = useRef<string[]>(openIds);
-  const prevExpandedIdsRef = useRef(expandedIds);
-
-  if (expandedIds === undefined || prevExpandedIdsRef.current !== expandedIds) {
-    prevExpandedIdsRef.current = expandedIds;
-    openIdsRef.current = openIds;
-  }
+  // Reset to committed prop/state on every render (including same-reference rejections)
+  // while still letting synchronous back-to-back calls in applyIds accumulate before re-render.
+  openIdsRef.current = openIds;
 
   useEffect(() => {
     headerRefs.current.length = items.length;
