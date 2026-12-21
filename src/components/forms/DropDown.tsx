@@ -294,7 +294,10 @@ function DropDownInner<T = string>(
 
   const selectedList = useMemo(() => {
     if (!multiple) return [];
-    const pool = effectiveOptions.length >= options.length ? effectiveOptions : options;
+    const pool: DropDownOption<T>[] = [...options];
+    for (const opt of effectiveOptions) {
+      if (!pool.some((p) => equals(p.value, opt.value))) pool.push(opt);
+    }
     return pool.filter((o) => values.some((v) => equals(v, o.value)));
   }, [multiple, effectiveOptions, options, values, equals]);
 
@@ -838,42 +841,17 @@ function DropDownInner<T = string>(
               "ui-input",
               sizeClass,
               "ui-dropdown__trigger",
-              showInlineChips ? "ui-dropdown__trigger--chips" : "",
               showClear ? "ui-dropdown__trigger--clearable" : "",
               disabled ? "ui-dropdown__trigger--disabled" : "",
             ]
               .filter(Boolean)
               .join(" ")}
           >
-            {showInlineChips ? (
-              <div className="ui-dropdown__chips-inline">
-                {selectedList.map((opt) => (
-                  <span key={String(opt.value)} className="ui-chip ui-chip--xs">
-                    <span>{renderValue ? renderValue(opt) : opt.label}</span>
-                    {!disabled && !readOnly ? (
-                      <button
-                        type="button"
-                        tabIndex={-1}
-                        aria-label={`Remove ${opt.label}`}
-                        className="ui-chip__remove"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleMulti(opt.value);
-                        }}
-                      >
-                        <Icon name="close" size={11} />
-                      </button>
-                    ) : null}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <span
-                className={`ui-dropdown__value ${hasSelection || showValueTemplateOnEmpty ? "" : "ui-dropdown__value--placeholder"}`.trim()}
-              >
-                {multiple ? formatMultiSummary() : formatSingleSummary()}
-              </span>
-            )}
+            <span
+              className={`ui-dropdown__value ${hasSelection || showValueTemplateOnEmpty ? "" : "ui-dropdown__value--placeholder"}`.trim()}
+            >
+              {multiple ? formatMultiSummary() : formatSingleSummary()}
+            </span>
             <span className="ui-dropdown__actions">
               <Icon name="keyboard_arrow_down" size={14} />
             </span>
@@ -893,6 +871,29 @@ function DropDownInner<T = string>(
           </button>
         ) : null}
       </div>
+
+      {showInlineChips ? (
+        <div className="ui-dropdown__chips-inline">
+          {selectedList.map((opt) => (
+            <span key={String(opt.value)} className="ui-chip ui-chip--xs">
+              <span>{renderValue ? renderValue(opt) : opt.label}</span>
+              {!disabled && !readOnly ? (
+                <button
+                  type="button"
+                  aria-label={`Remove ${opt.label}`}
+                  className="ui-chip__remove"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleMulti(opt.value);
+                  }}
+                >
+                  <Icon name="close" size={11} />
+                </button>
+              ) : null}
+            </span>
+          ))}
+        </div>
+      ) : null}
 
       {open && !disabled && !readOnly && typeof document !== "undefined" && document.body
         ? createPortal(panel, document.body)
