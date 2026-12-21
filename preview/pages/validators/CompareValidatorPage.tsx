@@ -147,7 +147,7 @@ export function CompareValidatorPage({ onAction }: { onAction: (msg: string) => 
             </Alert>
           ) : null}
 
-          <Row columns={3} gap={12}>
+          <Row columns={3} columnsXS={1} gap={12}>
             <FormField label="Operator">
               <DropDown
                 options={OPERATOR_OPTIONS}
