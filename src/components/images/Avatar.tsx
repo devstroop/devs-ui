@@ -172,6 +172,8 @@ export function Avatar({
     }
   };
 
+  const hasStaticLabel = !isClickable && Boolean(resolvedAriaLabel);
+
   const interactiveProps = isClickable
     ? {
         role: role ?? "button",
@@ -180,25 +182,30 @@ export function Avatar({
         onKeyDown: handleKeyDown,
       }
     : {
-        role,
+        role: role ?? (hasStaticLabel ? "img" : undefined),
         tabIndex,
         onKeyDown,
       };
+
+  const fallbackContent =
+    children ?? icon ?? resolvedInitials ?? <Icon name="person" className="ui-avatar__fallback-icon" />;
 
   const content =
     src && !imgError ? (
       <img
         key={src}
         src={src}
-        alt={alt ?? name ?? ""}
+        alt={hasStaticLabel ? "" : (alt ?? name ?? "")}
         className="ui-avatar__img"
         onError={() => {
           setFailedSrc(src);
           onImageError?.();
         }}
       />
+    ) : hasStaticLabel ? (
+      <span aria-hidden="true">{fallbackContent}</span>
     ) : (
-      children ?? icon ?? resolvedInitials ?? <Icon name="person" className="ui-avatar__fallback-icon" />
+      fallbackContent
     );
 
   if (!status && !badge) {
@@ -227,6 +234,7 @@ export function Avatar({
       {status ? (
         <span
           className={`ui-avatar__status ui-avatar__status--${status}`}
+          role={wrapperAnnouncesStatus ? undefined : "img"}
           aria-hidden={wrapperAnnouncesStatus ? true : undefined}
           aria-label={wrapperAnnouncesStatus ? undefined : (statusLabels[status] ?? status)}
           title={statusLabels[status] ?? status}
