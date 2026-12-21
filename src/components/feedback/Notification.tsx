@@ -197,6 +197,7 @@ export function Notification({
                   onKeyDown={handleKeyDown}
                 >
                   <Alert
+                    role="presentation"
                     severity={item.severity ?? "info"}
                     variant={item.variant ?? "filled"}
                     shade={item.shade ?? "lighter"}
@@ -232,7 +233,7 @@ export function Notification({
             )}
             {shouldShowProgress ? (
               <ProgressBar
-                key={`${item.id}-${item.nonce ?? 0}`}
+                key={`${item.id}-${item.nonce ?? 0}-${effectiveMs}`}
                 value={100}
                 severity={item.severity ?? "info"}
                 height={3}
