@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Body,
-  Button,
   DropDown,
   Footer,
   Header,
@@ -9,6 +8,7 @@ import {
   Layout,
   PanelMenu,
   Sidebar,
+  SidebarToggle,
   Stack,
   Text,
   TextBox,
@@ -163,16 +163,12 @@ export function MainLayout({
     <Layout>
       <Header>
         <Stack orientation="horizontal" align="center" gap={12} className="ui-preview-header-left">
-          <Button
-            type="button"
+          <SidebarToggle
             size="sm"
+            expanded={sidebarExpanded}
             onClick={() => setSidebarExpanded((prev) => !prev)}
-            aria-expanded={sidebarExpanded}
-            aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
             title={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          >
-            <Icon name="menu" size={16} />
-          </Button>
+          />
           <a
             href={BASE_URL}
             aria-label="Devs UI"
