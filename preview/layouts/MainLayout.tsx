@@ -168,8 +168,8 @@ export function MainLayout({
               src={`${BASE_URL}logo.svg`}
               alt=""
               className="ui-brand-logo"
-              width={20}
-              height={20}
+              width={24}
+              height={24}
             />
             <span className="ui-brand-name">Devs UI</span>
             <span className="ui-brand-subtitle">Component Library</span>
