@@ -311,6 +311,24 @@ export function Drawer({
 
   if (!open) return null;
 
+  const viewportLimit =
+    typeof window !== "undefined"
+      ? isHorizontalDrawer
+        ? window.innerHeight || 1200
+        : window.innerWidth || 1600
+      : 1600;
+  const minLimit = isHorizontalDrawer ? minHeight : minWidth;
+  const fallbackDimensionPx = isHorizontalDrawer
+    ? typeof height === "number"
+      ? height
+      : 320
+    : typeof width === "number"
+      ? width
+      : 380;
+  const currentDimensionPx = Math.round(
+    Math.min(viewportLimit, Math.max(minLimit, resizedPx ?? fallbackDimensionPx)),
+  );
+
   const dimensionStyle: CSSProperties = isHorizontalDrawer
     ? { height: resizedPx !== null ? `${resizedPx}px` : toDimension(height, "vh") }
     : { width: resizedPx !== null ? `${resizedPx}px` : toDimension(width, "vw") };
@@ -362,6 +380,9 @@ export function Drawer({
             tabIndex={0}
             aria-orientation={isHorizontalDrawer ? "horizontal" : "vertical"}
             aria-label={resizeBarAriaLabel}
+            aria-valuemin={minLimit}
+            aria-valuemax={viewportLimit}
+            aria-valuenow={currentDimensionPx}
             className={`ui-drawer__resize-bar ui-drawer__resize-bar--${side}`}
             onPointerDown={handleResizePointerDown}
             onPointerMove={handleResizePointerMove}
