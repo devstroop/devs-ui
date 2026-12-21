@@ -1,4 +1,6 @@
-import { useMemo, useState, type HTMLAttributes } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes } from "react";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export interface HeatmapCellClickEvent {
   rowIndex: number;
@@ -22,6 +24,73 @@ export interface HeatmapProps extends HTMLAttributes<HTMLDivElement> {
   onCellClick?: (event: HeatmapCellClickEvent) => void;
 }
 
+type Rgb = [number, number, number];
+
+const FALLBACK_COLORS: { bgRgb: Rgb; cellRgb: Rgb; inkRgb: Rgb; pageRgb: Rgb } = {
+  bgRgb: [255, 255, 255],
+  cellRgb: [59, 130, 246],
+  inkRgb: [17, 24, 39],
+  pageRgb: [255, 255, 255],
+};
+
+function parseRgb(input: string): Rgb | null {
+  const s = input.trim();
+  if (s.startsWith("#")) {
+    const hex = s.slice(1);
+    if (!/^[0-9a-f]+$/i.test(hex)) return null;
+    let rgb: Rgb | null = null;
+    if (hex.length === 3 || hex.length === 4) {
+      rgb = [
+        parseInt(hex[0] + hex[0], 16),
+        parseInt(hex[1] + hex[1], 16),
+        parseInt(hex[2] + hex[2], 16),
+      ];
+    } else if (hex.length === 6 || hex.length === 8) {
+      rgb = [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16),
+      ];
+    }
+    return rgb && rgb.every(Number.isFinite) ? rgb : null;
+  }
+  const m = s.match(/rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)/i);
+  if (m) {
+    const rgb: Rgb = [Number(m[1]), Number(m[2]), Number(m[3])];
+    return rgb.every(Number.isFinite) ? rgb : null;
+  }
+  return null;
+}
+
+function resolveColorRgb(color: string, el: Element | null, fallback: Rgb): Rgb {
+  const direct = parseRgb(color);
+  if (direct) return direct;
+  if (typeof window !== "undefined" && typeof getComputedStyle === "function") {
+    const varMatch = color.trim().match(/^var\(\s*(--[^,\s)]+)/);
+    const scope = el ?? document.documentElement;
+    if (varMatch) {
+      const resolved = getComputedStyle(scope).getPropertyValue(varMatch[1]);
+      const parsed = parseRgb(resolved);
+      if (parsed) return parsed;
+    }
+  }
+  return fallback;
+}
+
+function relativeLuminance([r, g, b]: Rgb): number {
+  const toLinear = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+}
+
+function contrastRatio(l1: number, l2: number): number {
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 export function Heatmap({
   xLabels,
   yLabels,
@@ -38,7 +107,46 @@ export function Heatmap({
   style,
   ...rest
 }: HeatmapProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<{ r: number; c: number; val: number } | null>(null);
+  const [palette, setPalette] = useState(() => ({
+    ...FALLBACK_COLORS,
+    cellRgb: parseRgb(color) ?? FALLBACK_COLORS.cellRgb,
+  }));
+
+  useIsomorphicLayoutEffect(() => {
+    const updatePalette = () => {
+      const el = rootRef.current;
+      setPalette({
+        bgRgb: resolveColorRgb("var(--ui-surface-card)", el, FALLBACK_COLORS.bgRgb),
+        cellRgb: resolveColorRgb(color, el, FALLBACK_COLORS.cellRgb),
+        inkRgb: resolveColorRgb("var(--ui-ink-primary)", el, FALLBACK_COLORS.inkRgb),
+        pageRgb: resolveColorRgb("var(--ui-surface-page)", el, FALLBACK_COLORS.pageRgb),
+      });
+    };
+
+    updatePalette();
+
+    if (typeof MutationObserver === "undefined" || typeof document === "undefined") return;
+    const observer = new MutationObserver(updatePalette);
+    const observeOpts = {
+      attributes: true,
+      attributeFilter: ["class", "style", "data-theme", "data-mode"],
+    };
+    let node: Element | null = rootRef.current;
+    const observed = new Set<Element>();
+    while (node) {
+      if (!observed.has(node)) {
+        observer.observe(node, observeOpts);
+        observed.add(node);
+      }
+      node = node.parentElement;
+    }
+    if (!observed.has(document.documentElement)) {
+      observer.observe(document.documentElement, observeOpts);
+    }
+    return () => observer.disconnect();
+  }, [color]);
 
   const { lo, span } = useMemo(() => {
     const vals: number[] = [];
@@ -52,6 +160,22 @@ export function Heatmap({
     return { lo: rawMin, span: rawMax > rawMin ? rawMax - rawMin : 1 };
   }, [data, min, max]);
 
+  const { bgRgb, cellRgb, inkRgb, pageRgb } = palette;
+  const inkLum = relativeLuminance(inkRgb);
+  const pageLum = relativeLuminance(pageRgb);
+
+  const pickTextColor = (opacity: number): string => {
+    const blended: Rgb = [
+      cellRgb[0] * opacity + bgRgb[0] * (1 - opacity),
+      cellRgb[1] * opacity + bgRgb[1] * (1 - opacity),
+      cellRgb[2] * opacity + bgRgb[2] * (1 - opacity),
+    ];
+    const cellLum = relativeLuminance(blended);
+    return contrastRatio(cellLum, pageLum) > contrastRatio(cellLum, inkLum)
+      ? "var(--ui-surface-page)"
+      : "var(--ui-ink-primary)";
+  };
+
   const padLeft = 64;
   const padTop = 12;
   const padRight = 12;
@@ -63,6 +187,7 @@ export function Heatmap({
 
   return (
     <div
+      ref={rootRef}
       className={`ui-heatmap ${className}`.trim()}
       style={{ position: "relative", ...style }}
       {...rest}
@@ -90,6 +215,7 @@ export function Heatmap({
             {xLabels.map((xl, c) => {
               const val = data[r]?.[c] ?? 0;
               const ratio = Math.max(0, Math.min(1, (val - lo) / span));
+              const fillOpacity = 0.1 + ratio * 0.85;
               const isHov = hovered !== null && hovered.r === r && hovered.c === c;
               const x = padLeft + c * cellW;
               const y = padTop + r * cellH;
@@ -102,7 +228,7 @@ export function Heatmap({
                     height={Math.max(1, cellH - 2)}
                     rx={2}
                     fill={color}
-                    fillOpacity={0.1 + ratio * 0.85}
+                    fillOpacity={fillOpacity}
                     stroke={isHov ? "var(--ui-ink-primary)" : "transparent"}
                     strokeWidth={isHov ? 1.5 : 0}
                     className="ui-heatmap__cell"
@@ -137,7 +263,7 @@ export function Heatmap({
                       x={x + cellW / 2}
                       y={y + cellH / 2 + 3.5}
                       textAnchor="middle"
-                      fill={ratio > 0.62 ? "var(--ui-surface-page)" : "var(--ui-ink-primary)"}
+                      fill={pickTextColor(fillOpacity)}
                       fontSize={9}
                       fontFamily="var(--ui-mono)"
                       pointerEvents="none"
