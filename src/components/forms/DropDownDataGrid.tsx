@@ -170,6 +170,7 @@ function DropDownDataGridInner<T>(
   const searchRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<Array<HTMLTableRowElement | null>>([]);
+  const selectedRowCacheRef = useRef<Map<string, T>>(new Map());
   const wasOpenRef = useRef(false);
   const gridId = useId();
 
@@ -261,7 +262,7 @@ function DropDownDataGridInner<T>(
     const updatePos = () => {
       const rect = rootRef.current?.getBoundingClientRect();
       if (!rect) return;
-      const minWidth = Math.max(340, rect.width);
+      const minWidth = Math.min(Math.max(340, rect.width), Math.max(0, window.innerWidth - 16));
       const panelHeight = panelRef.current?.offsetHeight || 280;
       const spaceBelow = window.innerHeight - rect.bottom;
       const spaceAbove = rect.top;
@@ -321,7 +322,15 @@ function DropDownDataGridInner<T>(
     const byKey = new Map<string, T>();
     for (const r of rows) byKey.set(getRowKey(r), r);
     for (const r of effectiveRows) byKey.set(getRowKey(r), r);
-    return values.map((k) => byKey.get(k)).filter((r): r is T => r !== undefined);
+    for (const k of values) {
+      const live = byKey.get(k);
+      if (live !== undefined) {
+        selectedRowCacheRef.current.set(k, live);
+      }
+    }
+    return values
+      .map((k) => byKey.get(k) ?? selectedRowCacheRef.current.get(k))
+      .filter((r): r is T => r !== undefined);
   }, [multiple, rows, effectiveRows, values, getRowKey]);
 
   const filtered = useMemo(() => {
@@ -383,21 +392,18 @@ function DropDownDataGridInner<T>(
 
   const toggleSelectAll = useCallback(() => {
     if (!multiple || !allowSelectAll) return;
-    if (allSelected) {
-      const removeSet = new Set(allFilteredKeys);
-      const nextKeys = values.filter((k) => !removeSet.has(k));
-      const nextRows = rows.filter((r) => nextKeys.includes(getRowKey(r)));
-      onValuesChange?.(nextKeys, nextRows);
-    } else {
-      const merged = new Set([...values, ...allFilteredKeys]);
-      const nextKeys = Array.from(merged);
-      const byKey = new Map<string, T>();
-      for (const r of rows) byKey.set(getRowKey(r), r);
-      for (const r of sorted) byKey.set(getRowKey(r), r);
-      const nextRows = nextKeys.map((k) => byKey.get(k)).filter((r): r is T => r !== undefined);
-      onValuesChange?.(nextKeys, nextRows);
-    }
-  }, [multiple, allowSelectAll, allSelected, allFilteredKeys, values, rows, sorted, getRowKey, onValuesChange]);
+    const byKey = new Map<string, T>();
+    for (const r of rows) byKey.set(getRowKey(r), r);
+    for (const r of effectiveRows) byKey.set(getRowKey(r), r);
+    for (const r of sorted) byKey.set(getRowKey(r), r);
+    const nextKeys = allSelected
+      ? values.filter((k) => !allFilteredKeys.includes(k))
+      : Array.from(new Set([...values, ...allFilteredKeys]));
+    const nextRows = nextKeys
+      .map((k) => byKey.get(k) ?? selectedRowCacheRef.current.get(k))
+      .filter((r): r is T => r !== undefined);
+    onValuesChange?.(nextKeys, nextRows);
+  }, [multiple, allowSelectAll, allSelected, allFilteredKeys, values, rows, effectiveRows, sorted, getRowKey, onValuesChange]);
 
   const toggleSort = (col: DropDownDataGridColumn<T>) => {
     const isColSortable = col.sortable ?? allowSorting;
@@ -416,7 +422,10 @@ function DropDownDataGridInner<T>(
     const byKey = new Map<string, T>();
     for (const r of rows) byKey.set(getRowKey(r), r);
     for (const r of effectiveRows) byKey.set(getRowKey(r), r);
-    const nextRows = nextKeys.map((k) => byKey.get(k)).filter((r): r is T => r !== undefined);
+    for (const r of sorted) byKey.set(getRowKey(r), r);
+    const nextRows = nextKeys
+      .map((k) => byKey.get(k) ?? selectedRowCacheRef.current.get(k))
+      .filter((r): r is T => r !== undefined);
     onValuesChange?.(nextKeys, nextRows);
   };
 
