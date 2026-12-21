@@ -180,7 +180,16 @@ export function Overlay({
 
   // Fullscreen scroll lock & focus save/restore + background Tab trap
   useEffect(() => {
-    if (!fullScreen || typeof document === "undefined") return;
+    if (!fullScreen || typeof document === "undefined") {
+      if (fullScreenSavedFocusRef.current) {
+        const toRestore = fullScreenSavedFocusRef.current;
+        fullScreenSavedFocusRef.current = null;
+        if (toRestore.isConnected) {
+          toRestore.focus();
+        }
+      }
+      return;
+    }
     if (!isBlocked) {
       if (fullScreenSavedFocusRef.current) {
         const toRestore = fullScreenSavedFocusRef.current;
@@ -259,6 +268,18 @@ export function Overlay({
     return () => window.removeEventListener("keydown", onKey);
   }, [isBlocked, canClose, onClose]);
 
+  const [delayElapsed, setDelayElapsed] = useState(delay <= 0);
+
+  useEffect(() => {
+    if (!isBlocked || delay <= 0) {
+      setDelayElapsed(delay <= 0);
+      return;
+    }
+    setDelayElapsed(false);
+    const timer = setTimeout(() => setDelayElapsed(true), delay);
+    return () => clearTimeout(timer);
+  }, [isBlocked, delay]);
+
   if (!visible) return null;
 
   const { onClick: restOnClick, ...otherRest } = rest;
@@ -275,7 +296,10 @@ export function Overlay({
     .join(" ");
 
   const timingAndStackStyle: CSSProperties = {};
-  if (delay > 0) timingAndStackStyle.animationDelay = `${delay}ms`;
+  if (delay > 0) {
+    timingAndStackStyle.animationDelay = `${delay}ms`;
+    if (!delayElapsed) timingAndStackStyle.opacity = 0;
+  }
   if (zIndex !== undefined && !fullScreen) timingAndStackStyle.zIndex = zIndex;
 
   const overlayStyle: CSSProperties | undefined = !isScopedContainer
@@ -291,8 +315,8 @@ export function Overlay({
       ref={overlayRef}
       {...(!isScopedContainer ? otherRest : undefined)}
       className={overlayClasses}
-      role={fullScreen ? "dialog" : "status"}
-      aria-live={fullScreen ? undefined : "polite"}
+      role={fullScreen ? "dialog" : !template ? "status" : undefined}
+      aria-live={fullScreen || template ? undefined : "polite"}
       aria-modal={fullScreen ? true : undefined}
       aria-label={fullScreen ? (ariaLabel ?? (text || "Loading")) : ariaLabel}
       tabIndex={fullScreen ? -1 : undefined}
@@ -306,8 +330,8 @@ export function Overlay({
     >
       <div
         className="ui-overlay__body"
-        role={fullScreen ? "status" : undefined}
-        aria-live={fullScreen ? "polite" : undefined}
+        role={fullScreen && !template ? "status" : undefined}
+        aria-live={fullScreen && !template ? "polite" : undefined}
         onClick={template ? (e) => e.stopPropagation() : undefined}
       >
         {template ? (
