@@ -322,11 +322,11 @@ function encodePostnet(value: string): { bars: BarRect[]; totalWidth: number; di
 const RM4SCC_TABLE: Record<string, string> = {
   "0": "TTFF", "1": "TDAF", "2": "TDFA", "3": "DTAF", "4": "DTFA", "5": "DDAA",
   "6": "TADF", "7": "TFTF", "8": "TFDA", "9": "DATF",
-  A: "DADA", B: "DFTA", C: "TAFD", D: "TFAD", E: "TFFA", F: "DAAT",
-  G: "DFAT", H: "DFFT", I: "ATDF", J: "ADTF", K: "ADDA", L: "FTTD",
-  M: "FTAD", N: "FDAT", O: "ATFD", P: "AFDT", Q: "AFTD", R: "FDTA",
-  S: "FADT", T: "FAAD", U: "AADD", V: "ADFT", W: "AFAD", X: "FAAT",
-  Y: "FTTD", Z: "FFAA",
+  A: "DADA", B: "DFTA", C: "TAFD", D: "TFAD", E: "TFFT", F: "DAAD",
+  G: "DAFT", H: "DFAT", I: "ATDF", J: "ADTF", K: "ADDA", L: "FTTF",
+  M: "FTDA", N: "FDTA", O: "ATFD", P: "ADAD", Q: "ADFT", R: "FTAD",
+  S: "FTFT", T: "FDAT", U: "AADD", V: "AFTD", W: "AFDT", X: "FATD",
+  Y: "FADT", Z: "FFTT",
 };
 
 function encodeRM4SCC(value: string): { bars: BarRect[]; totalWidth: number; display: string } {
