@@ -51,6 +51,7 @@ export interface SpreadsheetSheet {
 }
 
 interface SheetSnapshot {
+  sheetId: string;
   data: string[][];
   styles: Record<string, SpreadsheetCellStyle>;
   merges: SpreadsheetMerge[];
@@ -433,6 +434,7 @@ function snapshotSheet(
   fallbackFrozenCols: number,
 ): SheetSnapshot {
   return {
+    sheetId: sheet.id,
     data: sheet.data.map((r) => [...r]),
     styles: cloneStyles(sheet.styles ?? {}),
     merges: (sheet.merges ?? []).map((m) => ({ ...m })),
@@ -644,8 +646,8 @@ export function Spreadsheet({
   const [internalColWidths, setInternalColWidths] = useState<Record<number, number>>({});
   const [internalFrozenRows, setInternalFrozenRows] = useState<number>(frozenRows);
   const [internalFrozenCols, setInternalFrozenCols] = useState<number>(frozenCols);
-  const [undoStack, setUndoStack] = useState<SheetSnapshot[]>([]);
-  const [redoStack, setRedoStack] = useState<SheetSnapshot[]>([]);
+  const [undoBySheet, setUndoBySheet] = useState<Record<string, SheetSnapshot[]>>({});
+  const [redoBySheet, setRedoBySheet] = useState<Record<string, SheetSnapshot[]>>({});
   const [renamingSheetId, setRenamingSheetId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState<string>("");
 
@@ -689,6 +691,8 @@ export function Spreadsheet({
   const colWidths = activeSheet.colWidths ?? internalColWidths;
   const effFrozenRows = activeSheet.frozenRows ?? internalFrozenRows;
   const effFrozenCols = activeSheet.frozenCols ?? internalFrozenCols;
+  const undoStack = undoBySheet[activeSheet.id] ?? [];
+  const redoStack = redoBySheet[activeSheet.id] ?? [];
 
   const [active, setActive] = useState<{ r: number; c: number }>({ r: 0, c: 0 });
   const [selectionEnd, setSelectionEnd] = useState<{ r: number; c: number } | null>(null);
@@ -725,16 +729,21 @@ export function Spreadsheet({
 
   const pushUndoSnapshot = useCallback(() => {
     const snap = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
-    setUndoStack((prev) => [...prev.slice(-24), snap]);
-    setRedoStack([]);
+    setUndoBySheet((prev) => ({
+      ...prev,
+      [activeSheet.id]: [...(prev[activeSheet.id] ?? []).slice(-24), snap],
+    }));
+    setRedoBySheet((prev) => ({ ...prev, [activeSheet.id]: [] }));
   }, [activeSheet, effFrozenRows, effFrozenCols]);
 
   const applySheetSnapshot = useCallback(
     (snap: SheetSnapshot) => {
       if (isMultiSheet && propSheets && onSheetsChange) {
+        const targetId = snap.sheetId;
+        if (!propSheets.some((s) => s.id === targetId)) return;
         onSheetsChange(
           propSheets.map((s) =>
-            s.id === activeSheet.id
+            s.id === targetId
               ? {
                   ...s,
                   data: snap.data.map((r) => [...r]),
@@ -756,7 +765,7 @@ export function Spreadsheet({
         setInternalFrozenCols(snap.frozenCols);
       }
     },
-    [isMultiSheet, propSheets, onSheetsChange, activeSheet.id, onChange],
+    [isMultiSheet, propSheets, onSheetsChange, onChange],
   );
 
   const commitSheetUpdate = useCallback(
@@ -809,20 +818,34 @@ export function Spreadsheet({
 
   const handleUndo = useCallback(() => {
     if (readOnly || undoStack.length === 0) return;
-    const prev = undoStack[undoStack.length - 1];
+    const prevSnap = undoStack[undoStack.length - 1];
     const current = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
-    setUndoStack((s) => s.slice(0, -1));
-    setRedoStack((s) => [...s, current]);
-    applySheetSnapshot(prev);
+    const sheetId = activeSheet.id;
+    setUndoBySheet((map) => ({
+      ...map,
+      [sheetId]: (map[sheetId] ?? []).slice(0, -1),
+    }));
+    setRedoBySheet((map) => ({
+      ...map,
+      [sheetId]: [...(map[sheetId] ?? []), current],
+    }));
+    applySheetSnapshot(prevSnap);
   }, [readOnly, undoStack, activeSheet, effFrozenRows, effFrozenCols, applySheetSnapshot]);
 
   const handleRedo = useCallback(() => {
     if (readOnly || redoStack.length === 0) return;
-    const next = redoStack[redoStack.length - 1];
+    const nextSnap = redoStack[redoStack.length - 1];
     const current = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
-    setRedoStack((s) => s.slice(0, -1));
-    setUndoStack((s) => [...s, current]);
-    applySheetSnapshot(next);
+    const sheetId = activeSheet.id;
+    setRedoBySheet((map) => ({
+      ...map,
+      [sheetId]: (map[sheetId] ?? []).slice(0, -1),
+    }));
+    setUndoBySheet((map) => ({
+      ...map,
+      [sheetId]: [...(map[sheetId] ?? []), current],
+    }));
+    applySheetSnapshot(nextSnap);
   }, [readOnly, redoStack, activeSheet, effFrozenRows, effFrozenCols, applySheetSnapshot]);
 
   const applyStyleToSelection = (patch: Partial<SpreadsheetCellStyle>) => {
@@ -1069,11 +1092,22 @@ export function Spreadsheet({
     e.preventDefault();
     e.stopPropagation();
     resizeCleanupRef.current?.();
-    pushUndoSnapshot();
+    const preSnap = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
+    const sheetId = activeSheet.id;
+    let pushedUndo = false;
     const startX = e.clientX;
     const startW = colWidths[colIdx] ?? 110;
     const onMove = (ev: PointerEvent) => {
       const nextW = Math.max(56, Math.min(400, startW + (ev.clientX - startX)));
+      if (nextW === startW && !pushedUndo) return;
+      if (!pushedUndo) {
+        pushedUndo = true;
+        setUndoBySheet((prev) => ({
+          ...prev,
+          [sheetId]: [...(prev[sheetId] ?? []).slice(-24), preSnap],
+        }));
+        setRedoBySheet((prev) => ({ ...prev, [sheetId]: [] }));
+      }
       commitSheetUpdate((sheet) => ({
         ...sheet,
         colWidths: { ...(sheet.colWidths ?? {}), [colIdx]: nextW },
@@ -1107,6 +1141,18 @@ export function Spreadsheet({
     const idx = propSheets.findIndex((s) => s.id === sheetId);
     const nextSheets = propSheets.filter((s) => s.id !== sheetId);
     onSheetsChange(nextSheets);
+    setUndoBySheet((prev) => {
+      if (!(sheetId in prev)) return prev;
+      const next = { ...prev };
+      delete next[sheetId];
+      return next;
+    });
+    setRedoBySheet((prev) => {
+      if (!(sheetId in prev)) return prev;
+      const next = { ...prev };
+      delete next[sheetId];
+      return next;
+    });
     if (sheetId === activeSheet.id) {
       const fallback = nextSheets[Math.max(0, idx - 1)];
       if (fallback) {
@@ -1485,9 +1531,35 @@ export function Spreadsheet({
                   >
                     <span>{colIndexToLetter(c)}</span>
                     <span
+                      role="separator"
+                      tabIndex={0}
+                      aria-orientation="vertical"
+                      aria-valuemin={56}
+                      aria-valuemax={400}
+                      aria-valuenow={colWidths[c] ?? 110}
+                      aria-label={`Resize column ${colIndexToLetter(c)}`}
                       className="ui-spreadsheet__col-resizer"
                       onPointerDown={(e) => startColResize(e, c)}
-                      aria-hidden="true"
+                      onKeyDown={(e) => {
+                        const current = colWidths[c] ?? 110;
+                        const step = e.shiftKey ? 32 : 12;
+                        let nextW: number | null = null;
+                        if (e.key === "ArrowLeft") nextW = Math.max(56, current - step);
+                        else if (e.key === "ArrowRight") nextW = Math.min(400, current + step);
+                        else if (e.key === "Home") nextW = 56;
+                        else if (e.key === "End") nextW = 400;
+                        if (nextW === null) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (nextW === current) return;
+                        commitSheetUpdate(
+                          (sheet) => ({
+                            ...sheet,
+                            colWidths: { ...(sheet.colWidths ?? {}), [c]: nextW! },
+                          }),
+                          true,
+                        );
+                      }}
                     />
                   </th>
                 ))}
