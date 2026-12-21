@@ -1320,6 +1320,10 @@
     border-radius: var(--ui-radius-sm);
     overflow: hidden;
 
+    &--scrollable {
+      touch-action: pan-y;
+    }
+
     &__viewport {
       overflow: hidden;
       width: 100%;
@@ -1329,7 +1333,6 @@
       display: flex;
       transition-property: transform;
       transition-timing-function: var(--ui-ease);
-      will-change: transform;
 
       @media (prefers-reduced-motion: reduce) {
         transition: none;
