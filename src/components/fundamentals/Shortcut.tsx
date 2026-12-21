@@ -300,14 +300,17 @@ function splitChord(chord: string): string[] {
   if (!trimmed) return [];
   const tokens: string[] = [];
   let buf = "";
+  let expectLiteralPlus = true;
   for (let i = 0; i < trimmed.length; i += 1) {
     if (trimmed[i] === "+") {
       const left = buf.trim();
+      buf = "";
       if (left) {
         tokens.push(left);
-        buf = "";
-      } else if (i === 0 || trimmed[i - 1] === "+") {
+        expectLiteralPlus = true;
+      } else if (expectLiteralPlus) {
         tokens.push("+");
+        expectLiteralPlus = false;
       }
     } else {
       buf += trimmed[i];
