@@ -103,10 +103,21 @@ export function ToggleButton({
   const activeSeverity: UiSeverity | undefined = isPressed
     ? toggleSeverity ?? baseSeverity
     : baseSeverity;
+  const pressedAxes = resolveButtonAxes(
+    toggleVariant ?? baseVariant,
+    toggleSeverity ?? baseSeverity,
+    toggleShade ?? baseShade,
+  );
+  const isPressedColored =
+    pressedAxes.severity !== "base" &&
+    pressedAxes.severity !== "light" &&
+    pressedAxes.severity !== "dark";
   const activeShade: UiShade | undefined = isPressed
     ? toggleShade ??
       (toggleVariant || toggleSeverity
-        ? "default"
+        ? isPressedColored
+          ? "darker"
+          : "default"
         : isDefaultOutlinedBase
           ? baseShade
           : "darker")
