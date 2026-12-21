@@ -74,8 +74,14 @@
         transition: var(--ui-transition-colors);
       }
 
-      &:hover::after {
+      &:hover::after,
+      &:focus-visible::after {
         border-color: var(--ui-brand);
+      }
+
+      &:focus-visible {
+        outline: var(--ui-focus-ring);
+        outline-offset: -2px;
       }
     }
   }
