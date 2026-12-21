@@ -258,7 +258,7 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
       {...rest}
     >
       <div
-        className={`ui-upload__toolbar ${files.length > 0 ? "ui-upload__toolbar--has-files" : ""}`.trim()}
+        className={`ui-upload__toolbar ${showFileList && files.length > 0 ? "ui-upload__toolbar--has-files" : ""}`.trim()}
       >
         <input
           ref={inputRef}
@@ -273,30 +273,27 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
           }}
         />
         <Button size="sm" disabled={disabled} onClick={() => inputRef.current?.click()}>
-          <Icon name="upload" size={13} />
-          {chooseLabel}
+          {chooseTemplate ?? (
+            <>
+              {renderIcon(icon, { size: 13, color: iconColor })}
+              {chooseLabel}
+            </>
+          )}
         </Button>
-        {onUpload ? (
+        {onUpload && !auto ? (
           <Button
             size="sm"
-            variant="filled" severity="primary"
+            variant="filled"
+            severity="primary"
             isBusy={uploading}
             disabled={disabled || uploading || files.length === 0}
-            onClick={handleUpload}
+            onClick={() => void runUpload(files)}
           >
             {uploading ? "Uploading…" : uploadLabel}
           </Button>
         ) : null}
         {files.length > 0 ? (
-          <Button
-            size="sm"
-            disabled={disabled || uploading}
-            onClick={() => {
-              setFiles([]);
-              setErrorMsg(null);
-              onSelect?.([]);
-            }}
-          >
+          <Button size="sm" disabled={disabled || uploading} onClick={clearFiles}>
             Clear
           </Button>
         ) : null}
@@ -315,7 +312,7 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
         </div>
       ) : null}
 
-      {files.length > 0 ? (
+      {showFileList && files.length > 0 ? (
         <ul className="ui-upload__list">
           {files.map((file, idx) => {
             const previewUrl = previews.get(file);
@@ -332,7 +329,8 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
                   <button
                     type="button"
                     disabled={disabled || uploading}
-                    aria-label={`Remove ${file.name}`}
+                    aria-label={deleteText ? `${deleteText} ${file.name}` : `Remove ${file.name}`}
+                    title={deleteText ?? `Remove ${file.name}`}
                     onClick={() => removeAt(idx)}
                     className="ui-upload__remove"
                   >
@@ -346,4 +344,6 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
       ) : null}
     </div>
   );
-}
+});
+
+Upload.displayName = "Upload";
