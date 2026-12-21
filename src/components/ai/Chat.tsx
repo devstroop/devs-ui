@@ -174,7 +174,6 @@ export function Chat({
   const endRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const initialRef = useRef(true);
-  const prevLoadingRef = useRef(loading);
 
   useEffect(() => {
     const container = messagesRef.current;
@@ -192,31 +191,23 @@ export function Chat({
     }
   }, [messages, loading]);
 
-  const latestFlushRef = useRef({ queued, onSend, disabled, readOnly });
+  const onSendRef = useRef(onSend);
   useEffect(() => {
-    latestFlushRef.current = { queued, onSend, disabled, readOnly };
-  }, [queued, onSend, disabled, readOnly]);
+    onSendRef.current = onSend;
+  }, [onSend]);
 
-  // Flush the next queued message when loading transitions from true -> false.
+  // Flush the next queued message whenever the composer is idle (!loading).
   useEffect(() => {
-    const wasLoading = prevLoadingRef.current;
-    prevLoadingRef.current = loading;
-    const {
-      queued: currentQueued,
-      onSend: send,
-      disabled: isDisabled,
-      readOnly: isReadOnly,
-    } = latestFlushRef.current;
-    if (wasLoading && !loading && currentQueued.length > 0 && !isDisabled && !isReadOnly && send) {
-      const [next, ...restQueue] = currentQueued;
-      setQueued(restQueue);
-      if (next.attachments.length > 0) {
-        send(next.text, next.attachments);
-      } else {
-        send(next.text);
-      }
+    const send = onSendRef.current;
+    if (loading || queued.length === 0 || disabled || readOnly || !send) return;
+    const [next, ...restQueue] = queued;
+    setQueued(restQueue);
+    if (next.attachments.length > 0) {
+      send(next.text, next.attachments);
+    } else {
+      send(next.text);
     }
-  }, [loading]);
+  }, [loading, queued, disabled, readOnly]);
 
   const handleScroll = () => {
     const container = messagesRef.current;
@@ -543,7 +534,7 @@ export function Chat({
                   <button
                     type="button"
                     className="ui-chat__chip-remove"
-                    aria-label="Remove queued message"
+                    aria-label={`Remove queued message: ${q.text || "(attachment)"}`}
                     onClick={() => setQueued((prev) => prev.filter((item) => item.id !== q.id))}
                   >
                     <Icon name="close" size={12} />

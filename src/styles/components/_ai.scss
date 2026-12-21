@@ -353,12 +353,19 @@
       background: transparent;
       color: var(--ui-ink-muted);
       padding: 0;
+      min-width: var(--ui-control-xs);
+      min-height: var(--ui-control-xs);
+      border-radius: var(--ui-radius-pill);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
 
       &:hover {
         color: var(--ui-ink-primary);
       }
+
+      @include mx.focus-ring;
     }
 
     &__msg-footer {
