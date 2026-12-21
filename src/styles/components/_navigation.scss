@@ -846,6 +846,12 @@
     flex-direction: column;
     gap: 2px;
 
+    &--sticky {
+      position: sticky;
+      top: var(--ui-space-4);
+      align-self: flex-start;
+    }
+
     a {
       transition: var(--ui-transition-colors);
 
