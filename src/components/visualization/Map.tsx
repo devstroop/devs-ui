@@ -413,8 +413,9 @@ function toNumericSize(value: number | string | undefined, fallback: number): nu
 
 interface ActivePopup {
   key: string;
-  x: number;
-  y: number;
+  lat: number;
+  lng: number;
+  offsetY?: number;
   title?: string;
   description?: string;
   meta?: string;
@@ -732,16 +733,20 @@ export function Map({
   }, [interactive, currentZoom, currentCenter, minZoom, maxZoom, commitView]);
 
   const togglePopup = (next: ActivePopup) => {
+    if (!Number.isFinite(next.lat) || !Number.isFinite(next.lng)) {
+      setActivePopup(null);
+      return;
+    }
     setActivePopup((prev) => (prev?.key === next.key ? null : next));
   };
 
   const handleMarkerActivate = (marker: MapMarker, index: number, key: string) => {
-    const [x, y] = projectPoint(marker.lat, marker.lng);
     if (marker.label || marker.description) {
       togglePopup({
         key: `marker-${key}`,
-        x,
-        y: y - ((marker.variant ?? markerVariant) === "circle" ? 12 : 32),
+        lat: marker.lat,
+        lng: marker.lng,
+        offsetY: (marker.variant ?? markerVariant) === "circle" ? -12 : -32,
         title: marker.label,
         description: marker.description,
         meta: `${marker.lat.toFixed(4)}, ${marker.lng.toFixed(4)}`,
@@ -814,6 +819,21 @@ export function Map({
             const strokeColor = poly.color ?? "var(--ui-brand)";
             const fillColor = poly.fillColor ?? strokeColor;
             const interactiveShape = Boolean(poly.label || poly.description || onPolygonClick);
+            const activatePolygon = () => {
+              if (!interactiveShape) return;
+              const bounds = computeBounds({ polygons: [poly] });
+              if (bounds && (poly.label || poly.description)) {
+                togglePopup({
+                  key: `poly-${poly.id ?? index}`,
+                  lat: (bounds.north + bounds.south) / 2,
+                  lng: (bounds.east + bounds.west) / 2,
+                  title: poly.label,
+                  description: poly.description,
+                  meta: geometry.type,
+                });
+              }
+              onPolygonClick?.(poly, index);
+            };
             return (
               <path
                 key={poly.id ?? `poly-${index}`}
@@ -826,26 +846,21 @@ export function Map({
                 strokeDasharray={poly.dashArray}
                 strokeLinejoin="round"
                 className={cx("ui-map__polygon", interactiveShape && "ui-map__interactive-shape")}
+                role={interactiveShape ? "button" : undefined}
+                tabIndex={interactiveShape ? 0 : undefined}
                 aria-label={poly.label}
                 onClick={(e) => {
                   if (!interactiveShape) return;
                   e.stopPropagation();
-                  const bounds = computeBounds({ polygons: [poly] });
-                  if (bounds && (poly.label || poly.description)) {
-                    const [x, y] = projectPoint(
-                      (bounds.north + bounds.south) / 2,
-                      (bounds.east + bounds.west) / 2,
-                    );
-                    togglePopup({
-                      key: `poly-${poly.id ?? index}`,
-                      x,
-                      y,
-                      title: poly.label,
-                      description: poly.description,
-                      meta: geometry.type,
-                    });
+                  activatePolygon();
+                }}
+                onKeyDown={(e) => {
+                  if (!interactiveShape) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    activatePolygon();
                   }
-                  onPolygonClick?.(poly, index);
                 }}
               >
                 {poly.label && <title>{poly.label}</title>}
@@ -878,8 +893,8 @@ export function Map({
                   if (circle.label || circle.description) {
                     togglePopup({
                       key: `circle-${circle.id ?? index}`,
-                      x: cxPx,
-                      y: cyPx,
+                      lat: circle.lat,
+                      lng: circle.lng,
                       title: circle.label,
                       description: circle.description,
                       meta:
@@ -973,21 +988,27 @@ export function Map({
         })}
       </div>
 
-      {activePopup && (activePopup.title || activePopup.description) && (
-        <div
-          role="dialog"
-          aria-label={activePopup.title ?? "Feature details"}
-          className="ui-map__popup"
-          style={{
-            left: clamp(activePopup.x, 90, Math.max(90, viewport.width - 90)),
-            top: Math.max(56, activePopup.y - 6),
-          }}
-        >
-          {activePopup.title && <div className="ui-map__popup-title">{activePopup.title}</div>}
-          {activePopup.description && <div className="ui-map__popup-desc">{activePopup.description}</div>}
-          {activePopup.meta && <div className="ui-map__popup-coords">{activePopup.meta}</div>}
-        </div>
-      )}
+      {activePopup && (activePopup.title || activePopup.description) && (() => {
+        if (!Number.isFinite(activePopup.lat) || !Number.isFinite(activePopup.lng)) return null;
+        const [popupX, popupY] = projectPoint(activePopup.lat, activePopup.lng);
+        if (!Number.isFinite(popupX) || !Number.isFinite(popupY)) return null;
+        const adjustedY = popupY + (activePopup.offsetY ?? 0);
+        return (
+          <div
+            role="dialog"
+            aria-label={activePopup.title ?? "Feature details"}
+            className="ui-map__popup"
+            style={{
+              left: clamp(popupX, 90, Math.max(90, viewport.width - 90)),
+              top: Math.max(56, adjustedY - 6),
+            }}
+          >
+            {activePopup.title && <div className="ui-map__popup-title">{activePopup.title}</div>}
+            {activePopup.description && <div className="ui-map__popup-desc">{activePopup.description}</div>}
+            {activePopup.meta && <div className="ui-map__popup-coords">{activePopup.meta}</div>}
+          </div>
+        );
+      })()}
 
       {showControls && (
         <div className="ui-map__controls" role="group" aria-label="Map controls">
