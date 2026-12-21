@@ -35,7 +35,9 @@ const TooltipPage = lazy(() => import("./pages/feedback/TooltipPage").then((m) =
 const AutoCompletePage = lazy(() => import("./pages/forms/AutoCompletePage").then((m) => ({ default: m.AutoCompletePage })));
 const ButtonGroupPage = lazy(() => import("./pages/forms/ButtonGroupPage").then((m) => ({ default: m.ButtonGroupPage })));
 const ButtonPage = lazy(() => import("./pages/forms/ButtonPage").then((m) => ({ default: m.ButtonPage })));
+const CheckBoxListPage = lazy(() => import("./pages/forms/CheckBoxListPage").then((m) => ({ default: m.CheckBoxListPage })));
 const CheckBoxPage = lazy(() => import("./pages/forms/CheckBoxPage").then((m) => ({ default: m.CheckBoxPage })));
+const ChipListPage = lazy(() => import("./pages/forms/ChipListPage").then((m) => ({ default: m.ChipListPage })));
 const ChipPage = lazy(() => import("./pages/forms/ChipPage").then((m) => ({ default: m.ChipPage })));
 const ColorPickerPage = lazy(() => import("./pages/forms/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage })));
 const DatePickerPage = lazy(() => import("./pages/forms/DatePickerPage").then((m) => ({ default: m.DatePickerPage })));
@@ -247,10 +249,12 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "forms/drop-down-data-grid", label: "DropDownDataGrid", icon: "table_view" },
       { key: "forms/list-box", label: "ListBox", icon: "format_list_bulleted" },
       { key: "forms/check-box", label: "CheckBox", icon: "check_box" },
+      { key: "forms/check-box-list", label: "CheckBoxList", icon: "checklist_rtl" },
       { key: "forms/radio-button-list", label: "RadioButtonList", icon: "radio_button_checked" },
       { key: "forms/switch", label: "Switch", icon: "toggle_off" },
       { key: "forms/select-bar", label: "SelectBar", icon: "view_week" },
       { key: "forms/chips", label: "Chip", icon: "label" },
+      { key: "forms/chip-list", label: "ChipList", icon: "style" },
       { key: "forms/slider", label: "Slider", icon: "sliders" },
       { key: "forms/rating", label: "Rating", icon: "star" },
       { key: "forms/color-picker", label: "ColorPicker", icon: "palette" },
@@ -679,6 +683,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "CheckBox",
     render: () => <CheckBoxPage />,
   },
+  "forms/check-box-list": {
+    key: "forms/check-box-list",
+    title: "CheckBoxList",
+    render: () => <CheckBoxListPage />,
+  },
   "forms/radio-button-list": {
     key: "forms/radio-button-list",
     title: "RadioButtonList",
@@ -698,6 +707,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "forms/chips",
     title: "Chip",
     render: () => <ChipPage />,
+  },
+  "forms/chip-list": {
+    key: "forms/chip-list",
+    title: "ChipList",
+    render: () => <ChipListPage />,
   },
   "forms/slider": {
     key: "forms/slider",
