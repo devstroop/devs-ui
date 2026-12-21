@@ -1,26 +1,95 @@
-import { Breadcrumb, Button, Stack, Text, Toc, Tooltip } from "../../../src";
+import { useEffect, useRef, useState } from "react";
+import {
+  Breadcrumb,
+  Button,
+  Stack,
+  Text,
+  Toc,
+  Tooltip,
+  TooltipProvider,
+  useTooltip,
+} from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
+function ProgrammaticTooltipDemo() {
+  const tooltip = useTooltip();
+  const rafRef = useRef<number | null>(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  return (
+    <Stack gap={12}>
+      <Stack orientation="horizontal" gap={12} wrap align="center">
+        <Button
+          onClick={(e) =>
+            tooltip.open(e.currentTarget, "Opened programmatically on this button", {
+              position: "top",
+              tone: "info",
+              closeOnDocumentClick: true,
+            })
+          }
+        >
+          Open on Element
+        </Button>
+        <Button onClick={() => tooltip.close()}>Close Programmatic Tooltip</Button>
+      </Stack>
+      <div
+        className="ui-preview-stage"
+        style={{ cursor: "crosshair" }}
+        onMouseMove={(e) => {
+          pointerRef.current = { x: e.clientX, y: e.clientY };
+          if (rafRef.current !== null) return;
+          rafRef.current = requestAnimationFrame(() => {
+            rafRef.current = null;
+            const { x, y } = pointerRef.current;
+            tooltip.open(
+              { clientX: x, clientY: y },
+              `Pointer: (${Math.round(x)}, ${Math.round(y)})`,
+              { position: "right" },
+            );
+          });
+        }}
+        onMouseLeave={() => {
+          if (rafRef.current !== null) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
+          }
+          tooltip.close();
+        }}
+      >
+        <Text variant="body2" muted>
+          Move your pointer inside this surface to preview clientX / clientY anchored tooltips.
+        </Text>
+      </div>
+    </Stack>
+  );
+}
+
 export function TooltipPage() {
+  const [controlledOpen, setControlledOpen] = useState(false);
+
   return (
     <div className="ui-preview-grid">
       <div className="ui-preview-content">
         <Stack gap={16}>
-      <Stack gap={4}>
-        <Breadcrumb
-          items={
-            [
-              { label: "Feedback", icon: "notifications" },
-              { label: "Tooltip", icon: "chat_bubble" },
-            ]
-          }
-        />
-        <Text as="h1" variant="h2">
-          Tooltip
-        </Text>
-      </Stack>
+          <Stack gap={4}>
+            <Breadcrumb
+              items={[
+                { label: "Feedback", icon: "notifications" },
+                { label: "Tooltip", icon: "chat_bubble" },
+              ]}
+            />
+            <Text as="h1" variant="h2">
+              Tooltip
+            </Text>
+          </Stack>
           <Stack gap={24}>
-            <DemoSection id="tooltip-positions" title="Tooltip Positions">
+            <DemoSection id="tooltip-positions" title="Tooltip Positions (Auto-Flip on Viewport Edge)">
               <Stack orientation="horizontal" gap={12} wrap align="center">
                 <Tooltip text="Tooltip on left" position="left">
                   <Button>Left</Button>
@@ -37,20 +106,30 @@ export function TooltipPage() {
               </Stack>
             </DemoSection>
 
-            <DemoSection id="delay-auto-hide-duration-close-on-click" title="Delay, Auto-Hide Duration & Close on Click">
+            <DemoSection
+              id="delay-auto-hide-duration-close-on-click"
+              title="Delay, Auto-Hide, Document Click & Controlled State"
+            >
               <Stack orientation="horizontal" gap={12} wrap align="center">
                 <Tooltip
                   text="Shown after 500ms delay; auto-hides after 4s."
                   delay={500}
                   duration={4000}
                 >
-                  <Button variant="filled" severity="primary">Delay (500ms) &amp; Duration (4s)</Button>
+                  <Button variant="filled" severity="primary">
+                    Delay (500ms) &amp; Duration (4s)
+                  </Button>
                 </Tooltip>
-                <Tooltip
-                  text="Click this button to dismiss immediately."
-                  closeOnClick
-                >
-                  <Button>Close on Click</Button>
+                <Tooltip text="Click anywhere in the document to dismiss." closeOnDocumentClick>
+                  <Button>Close on Document Click</Button>
+                </Tooltip>
+                <Tooltip text="Never shown while disabled." disabled>
+                  <Button>Disabled Tooltip</Button>
+                </Tooltip>
+                <Tooltip text="Controlled visibility" visible={controlledOpen}>
+                  <Button onClick={() => setControlledOpen((v) => !v)}>
+                    {controlledOpen ? "Hide Controlled" : "Show Controlled"}
+                  </Button>
                 </Tooltip>
               </Stack>
             </DemoSection>
@@ -61,7 +140,11 @@ export function TooltipPage() {
                   tone="info"
                   content={
                     <Stack gap={2}>
-                      <Text as="span" variant="caption" style={{ color: "inherit", fontWeight: 600 }}>
+                      <Text
+                        as="span"
+                        variant="caption"
+                        style={{ color: "inherit", fontWeight: 600 }}
+                      >
                         edge-alpha (ap-south)
                       </Text>
                       <Text as="span" variant="caption" style={{ color: "inherit" }}>
@@ -83,9 +166,20 @@ export function TooltipPage() {
                   <Button>Warning Tooltip</Button>
                 </Tooltip>
                 <Tooltip tone="err" text="Tunnel heartbeat missed on pop-3.">
-                  <Button variant="filled" severity="danger">Error Tooltip</Button>
+                  <Button variant="filled" severity="danger">
+                    Error Tooltip
+                  </Button>
                 </Tooltip>
               </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="programmatic-tooltip-provider"
+              title="Programmatic TooltipProvider & useTooltip"
+            >
+              <TooltipProvider>
+                <ProgrammaticTooltipDemo />
+              </TooltipProvider>
             </DemoSection>
           </Stack>
         </Stack>
@@ -96,13 +190,18 @@ export function TooltipPage() {
         </Text>
         <Toc
           scrollContainer=".ui-body"
-          items={
-            [
+          items={[
             { id: "tooltip-positions", label: "Tooltip Positions" },
-            { id: "delay-auto-hide-duration-close-on-click", label: "Delay, Auto-Hide Duration & Close on Click" },
+            {
+              id: "delay-auto-hide-duration-close-on-click",
+              label: "Delay, Auto-Hide, Document Click & Controlled",
+            },
             { id: "rich-content-semantic-tones", label: "Rich Content & Semantic Tones" },
-            ]
-          }
+            {
+              id: "programmatic-tooltip-provider",
+              label: "Programmatic TooltipProvider",
+            },
+          ]}
         />
       </aside>
     </div>

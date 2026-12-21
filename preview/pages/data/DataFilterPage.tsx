@@ -12,7 +12,7 @@ import {
   applyDataFilters,
   type DataFilterField,
   type DataFilterRule,
-  type FilterCaseSensitivity,
+  type DataFilterCaseSensitivity,
   type LogicalOperator,
 } from "../../../src";
 
@@ -64,7 +64,7 @@ const FIELDS: DataFilterField[] = [
 export function DataFilterPage() {
   const [logic, setLogic] = useState<LogicalOperator>("and");
   const [autoApply, setAutoApply] = useState(true);
-  const [caseSensitivity, setCaseSensitivity] = useState<FilterCaseSensitivity>("caseInsensitive");
+  const [caseSensitivity, setCaseSensitivity] = useState<DataFilterCaseSensitivity>("caseInsensitive");
   const [rules, setRules] = useState<DataFilterRule[]>([
     { id: "r1", field: "status", operator: "in", value: "online,degraded" },
     {
@@ -103,7 +103,7 @@ export function DataFilterPage() {
           <Switch checked={autoApply} onChange={setAutoApply} label="Auto-apply" />
           <SelectBar
             value={caseSensitivity}
-            onChange={(v) => setCaseSensitivity(v as FilterCaseSensitivity)}
+            onChange={(v) => setCaseSensitivity(v as DataFilterCaseSensitivity)}
             options={[
               { value: "caseInsensitive", label: "Case Insensitive" },
               { value: "default", label: "Case Sensitive" },

@@ -1,5 +1,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 
+export type ColumnOrder = number | "first" | "last";
+
 export interface ColumnProps extends HTMLAttributes<HTMLDivElement> {
   span?: number;
   spanXS?: number;
@@ -15,13 +17,13 @@ export interface ColumnProps extends HTMLAttributes<HTMLDivElement> {
   offsetLG?: number;
   offsetXL?: number;
   offsetXX?: number;
-  order?: number;
-  orderXS?: number;
-  orderSM?: number;
-  orderMD?: number;
-  orderLG?: number;
-  orderXL?: number;
-  orderXX?: number;
+  order?: ColumnOrder;
+  orderXS?: ColumnOrder;
+  orderSM?: ColumnOrder;
+  orderMD?: ColumnOrder;
+  orderLG?: ColumnOrder;
+  orderXL?: ColumnOrder;
+  orderXX?: ColumnOrder;
   children: ReactNode;
 }
 
@@ -52,6 +54,13 @@ type ColumnStyleVars = CSSProperties & {
 function offsetToStart(offset?: number): string | number | undefined {
   if (offset === undefined) return undefined;
   return offset > 0 ? offset + 1 : "auto";
+}
+
+function resolveOrder(order?: ColumnOrder): number | undefined {
+  if (order === undefined) return undefined;
+  if (order === "first") return -1;
+  if (order === "last") return 9999;
+  return order;
 }
 
 export function Column({
@@ -96,13 +105,13 @@ export function Column({
     ...(offsetLG !== undefined ? { "--_col-start-lg": offsetToStart(offsetLG) } : {}),
     ...(offsetXL !== undefined ? { "--_col-start-xl": offsetToStart(offsetXL) } : {}),
     ...(offsetXX !== undefined ? { "--_col-start-xx": offsetToStart(offsetXX) } : {}),
-    ...(order !== undefined ? { "--_col-order": order } : {}),
-    ...(orderXS !== undefined ? { "--_col-order-xs": orderXS } : {}),
-    ...(orderSM !== undefined ? { "--_col-order-sm": orderSM } : {}),
-    ...(orderMD !== undefined ? { "--_col-order-md": orderMD } : {}),
-    ...(orderLG !== undefined ? { "--_col-order-lg": orderLG } : {}),
-    ...(orderXL !== undefined ? { "--_col-order-xl": orderXL } : {}),
-    ...(orderXX !== undefined ? { "--_col-order-xx": orderXX } : {}),
+    ...(order !== undefined ? { "--_col-order": resolveOrder(order) } : {}),
+    ...(orderXS !== undefined ? { "--_col-order-xs": resolveOrder(orderXS) } : {}),
+    ...(orderSM !== undefined ? { "--_col-order-sm": resolveOrder(orderSM) } : {}),
+    ...(orderMD !== undefined ? { "--_col-order-md": resolveOrder(orderMD) } : {}),
+    ...(orderLG !== undefined ? { "--_col-order-lg": resolveOrder(orderLG) } : {}),
+    ...(orderXL !== undefined ? { "--_col-order-xl": resolveOrder(orderXL) } : {}),
+    ...(orderXX !== undefined ? { "--_col-order-xx": resolveOrder(orderXX) } : {}),
     ...style,
   };
 

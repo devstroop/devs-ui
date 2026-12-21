@@ -21,7 +21,7 @@ export type LogicalOperator = "and" | "or";
 
 export type DataFilterFieldType = "string" | "number" | "date" | "boolean";
 
-export type FilterCaseSensitivity = "default" | "caseInsensitive";
+export type DataFilterCaseSensitivity = "default" | "caseInsensitive";
 
 export interface DataFilterOption {
   value: string;
@@ -51,7 +51,7 @@ export type DataFilterGroup = DataFilterRule & {
 };
 
 export interface DataFilterApplyOptions {
-  filterCaseSensitivity?: FilterCaseSensitivity;
+  filterCaseSensitivity?: DataFilterCaseSensitivity;
 }
 
 export interface DataFilterProps extends HTMLAttributes<HTMLDivElement> {
@@ -60,7 +60,7 @@ export interface DataFilterProps extends HTMLAttributes<HTMLDivElement> {
   rules: DataFilterRule[];
   allowGroups?: boolean;
   autoApply?: boolean;
-  filterCaseSensitivity?: FilterCaseSensitivity;
+  filterCaseSensitivity?: DataFilterCaseSensitivity;
   uniqueFilters?: boolean;
   filterDateFormat?: string;
   showClearButton?: boolean;

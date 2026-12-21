@@ -1,17 +1,21 @@
 import {
+  forwardRef,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
+  type ButtonHTMLAttributes,
   type HTMLAttributes,
   type KeyboardEvent,
+  type ReactElement,
   type ReactNode,
+  type Ref,
 } from "react";
-import { ProgressBarCircular } from "../feedback/ProgressBarCircular.js";
 import { Icon } from "../fundamentals/Icon.js";
+import type { FilterCaseSensitivity, StringFilterOperator } from "../forms/AutoComplete.js";
 
-export type ListBoxFilterOperator = "contains" | "startsWith" | "endsWith" | "equals";
-export type ListBoxSize = "sm" | "md" | "lg";
+export type ListBoxSize = "xs" | "sm" | "md" | "lg";
 
 export interface ListBoxOption<T = string> {
   value: T;
@@ -25,133 +29,192 @@ export interface ListBoxProps<T = string> extends Omit<HTMLAttributes<HTMLDivEle
   multiple?: boolean;
   searchable?: boolean;
   searchPlaceholder?: string;
-  filterOperator?: ListBoxFilterOperator;
-  filterCaseSensitivity?: "default" | "caseInsensitive";
-  filterValue?: string;
-  onFilterChange?: (query: string) => void;
-  selectAll?: boolean;
-  selectAllLabel?: string;
-  disabled?: boolean;
-  readOnly?: boolean;
-  size?: ListBoxSize;
+  searchText?: string;
+  filterOperator?: StringFilterOperator;
+  filterCaseSensitivity?: FilterCaseSensitivity;
+  filterDelay?: number;
+  loadData?: (query: string) => Promise<ListBoxOption<T>[]> | ListBoxOption<T>[];
+  isLoading?: boolean;
+  loadingTemplate?: ReactNode;
   emptyText?: string;
   emptyTemplate?: ReactNode;
-  loadData?: (query: string) => void | Promise<void>;
-  isLoading?: boolean;
-  allowVirtualization?: boolean;
-  itemHeight?: number;
+  headerTemplate?: ReactNode;
+  selectAll?: boolean;
+  selectAllLabel?: string;
+  clearable?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  visible?: boolean;
+  size?: ListBoxSize;
   maxHeight?: number;
+  virtualize?: boolean;
+  itemHeight?: number;
+  overscan?: number;
+  isOptionEqual?: (a: T, b: T) => boolean;
+  getOptionProps?: (
+    option: ListBoxOption<T>,
+    selected: boolean,
+  ) => ButtonHTMLAttributes<HTMLButtonElement>;
   renderOption?: (option: ListBoxOption<T>, selected: boolean) => ReactNode;
+  onSearchTextChange?: (query: string) => void;
   onChange: (value: T | T[] | null) => void;
 }
 
-function matchesListBoxQuery(
+function matchLabel(
   label: string,
   query: string,
-  operator: ListBoxFilterOperator,
-  caseSensitive: boolean,
+  operator: StringFilterOperator,
+  caseSensitivity: FilterCaseSensitivity,
 ): boolean {
-  const a = caseSensitive ? label : label.toLowerCase();
-  const b = caseSensitive ? query : query.toLowerCase();
-  switch (operator) {
-    case "startsWith":
-      return a.startsWith(b);
-    case "endsWith":
-      return a.endsWith(b);
-    case "equals":
-      return a === b;
-    default:
-      return a.includes(b);
-  }
+  const a = caseSensitivity === "caseSensitive" ? label : label.toLowerCase();
+  const b = caseSensitivity === "caseSensitive" ? query : query.toLowerCase();
+  if (operator === "startsWith") return a.startsWith(b);
+  if (operator === "endsWith") return a.endsWith(b);
+  return a.includes(b);
 }
 
-export function ListBox<T = string>({
-  options,
-  value,
-  multiple = false,
-  searchable = false,
-  searchPlaceholder = "Filter…",
-  filterOperator = "contains",
-  filterCaseSensitivity = "caseInsensitive",
-  filterValue,
-  onFilterChange,
-  selectAll = false,
-  selectAllLabel = "Select all",
-  disabled = false,
-  readOnly = false,
-  size = "md",
-  emptyText = "No options",
-  emptyTemplate,
-  loadData,
-  isLoading = false,
-  allowVirtualization = false,
-  itemHeight = 34,
-  maxHeight = 240,
-  renderOption,
-  onChange,
-  className = "",
-  style,
-  ...rest
-}: ListBoxProps<T>) {
-  const [internalQuery, setInternalQuery] = useState("");
+function ListBoxInner<T = string>(
+  {
+    options,
+    value,
+    multiple = false,
+    searchable = false,
+    searchPlaceholder = "Filter…",
+    searchText: controlledSearchText,
+    filterOperator = "contains",
+    filterCaseSensitivity = "caseInsensitive",
+    filterDelay = 300,
+    loadData,
+    isLoading = false,
+    loadingTemplate,
+    emptyText = "No options",
+    emptyTemplate,
+    headerTemplate,
+    selectAll = false,
+    selectAllLabel = "Select all",
+    clearable = false,
+    disabled = false,
+    readOnly = false,
+    invalid = false,
+    visible = true,
+    size = "md",
+    maxHeight = 240,
+    virtualize = false,
+    itemHeight = 34,
+    overscan = 5,
+    isOptionEqual,
+    getOptionProps,
+    renderOption,
+    onSearchTextChange,
+    onChange,
+    className = "",
+    style,
+    ...rest
+  }: ListBoxProps<T>,
+  ref: Ref<HTMLDivElement>,
+) {
+  const [innerQuery, setInnerQuery] = useState("");
+  const [remoteOptions, setRemoteOptions] = useState<ListBoxOption<T>[] | null>(null);
+  const [remoteLoading, setRemoteLoading] = useState(false);
   const [scrollTop, setScrollTop] = useState(0);
-  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const listRef = useRef<HTMLDivElement>(null);
-  const query = filterValue ?? internalQuery;
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const query = controlledSearchText !== undefined ? controlledSearchText : innerQuery;
+  const setQuery = useCallback(
+    (next: string) => {
+      if (controlledSearchText === undefined) setInnerQuery(next);
+      onSearchTextChange?.(next);
+      setScrollTop(0);
+    },
+    [controlledSearchText, onSearchTextChange],
+  );
+
+  const equals = useCallback(
+    (a: T, b: T) => (isOptionEqual ? isOptionEqual(a, b) : Object.is(a, b)),
+    [isOptionEqual],
+  );
 
   useEffect(() => {
-    setScrollTop(0);
-    if (listRef.current) listRef.current.scrollTop = 0;
-  }, [query]);
-
-  const isFirstLoadRef = useRef(true);
-  useEffect(() => {
-    if (!loadData) return;
-    if (isFirstLoadRef.current) {
-      isFirstLoadRef.current = false;
-      return;
+    if (!loadData || !visible) return;
+    let cancelled = false;
+    setRemoteLoading(true);
+    const delay = Math.max(0, filterDelay);
+    const run = () => {
+      Promise.resolve(loadData(query))
+        .then((res) => {
+          if (!cancelled) {
+            setRemoteOptions(res);
+            setRemoteLoading(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setRemoteOptions([]);
+            setRemoteLoading(false);
+          }
+        });
+    };
+    if (delay === 0) {
+      run();
+      return () => {
+        cancelled = true;
+      };
     }
-    void loadData(query);
-  }, [query, loadData]);
+    const timer = window.setTimeout(run, delay);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [loadData, query, filterDelay, visible]);
+
+  const effectiveOptions = loadData && remoteOptions !== null ? remoteOptions : options;
+  const loading = isLoading || remoteLoading;
 
   const filtered = useMemo(() => {
+    if (loadData) return effectiveOptions;
     const q = query.trim();
-    if (!q || loadData) return options;
-    const caseSensitive = filterCaseSensitivity === "default";
-    return options.filter((o) =>
-      matchesListBoxQuery(o.label, q, filterOperator, caseSensitive),
+    if (!q) return effectiveOptions;
+    return effectiveOptions.filter((o) =>
+      matchLabel(o.label, q, filterOperator, filterCaseSensitivity),
     );
-  }, [options, query, filterOperator, filterCaseSensitivity, loadData]);
+  }, [effectiveOptions, loadData, query, filterOperator, filterCaseSensitivity]);
 
-  const isSelected = (opt: ListBoxOption<T>) => {
-    if (multiple && Array.isArray(value)) return value.includes(opt.value);
-    return value === opt.value;
-  };
+  useEffect(() => {
+    optionRefs.current.length = filtered.length;
+  }, [filtered]);
 
-  const enabledFiltered = useMemo(
-    () => filtered.filter((o) => !o.disabled),
-    [filtered],
+  const isSelected = useCallback(
+    (opt: ListBoxOption<T>) => {
+      if (multiple && Array.isArray(value)) {
+        return value.some((v) => equals(v, opt.value));
+      }
+      return value !== null && !Array.isArray(value) && equals(value, opt.value);
+    },
+    [multiple, value, equals],
   );
+
+  const enabledFiltered = useMemo(() => filtered.filter((o) => !o.disabled), [filtered]);
   const selectedArr = useMemo(
     () => (multiple && Array.isArray(value) ? value : []),
     [multiple, value],
   );
   const allFilteredSelected =
     enabledFiltered.length > 0 &&
-    enabledFiltered.every((o) => selectedArr.includes(o.value));
+    enabledFiltered.every((o) => selectedArr.some((v) => equals(v, o.value)));
   const someFilteredSelected =
     !allFilteredSelected &&
-    enabledFiltered.some((o) => selectedArr.includes(o.value));
+    enabledFiltered.some((o) => selectedArr.some((v) => equals(v, o.value)));
 
   const toggleSelectAll = () => {
     if (disabled || readOnly || !multiple || enabledFiltered.length === 0) return;
     if (allFilteredSelected) {
-      const removeSet = new Set(enabledFiltered.map((o) => o.value));
-      onChange(selectedArr.filter((v) => !removeSet.has(v)));
+      onChange(selectedArr.filter((v) => !enabledFiltered.some((o) => equals(o.value, v))));
     } else {
       const next = [...selectedArr];
       for (const opt of enabledFiltered) {
-        if (!next.includes(opt.value)) next.push(opt.value);
+        if (!next.some((v) => equals(v, opt.value))) next.push(opt.value);
       }
       onChange(next);
     }
@@ -160,11 +223,25 @@ export function ListBox<T = string>({
   const toggle = (opt: ListBoxOption<T>) => {
     if (disabled || readOnly || opt.disabled) return;
     if (multiple) {
-      const arr = Array.isArray(value) ? value : [];
-      const exists = arr.includes(opt.value);
-      onChange(exists ? arr.filter((v) => v !== opt.value) : [...arr, opt.value]);
+      const exists = selectedArr.some((v) => equals(v, opt.value));
+      onChange(
+        exists ? selectedArr.filter((v) => !equals(v, opt.value)) : [...selectedArr, opt.value],
+      );
     } else {
-      onChange(value === opt.value ? null : opt.value);
+      const same = value !== null && !Array.isArray(value) && equals(value, opt.value);
+      onChange(same ? null : opt.value);
+    }
+  };
+
+  const clearSelection = () => {
+    if (disabled || readOnly || !clearable) return;
+    onChange(multiple ? [] : null);
+  };
+
+  const focusAndMaybeSelect = (idx: number) => {
+    optionRefs.current[idx]?.focus();
+    if (!multiple && !readOnly && filtered[idx] && !filtered[idx].disabled) {
+      onChange(filtered[idx].value);
     }
   };
 
@@ -178,51 +255,150 @@ export function ListBox<T = string>({
       }
       return -1;
     };
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault();
       const next = findNext(1);
-      if (next >= 0) optionRefs.current[next]?.focus();
-    } else if (e.key === "ArrowUp") {
+      if (next >= 0) focusAndMaybeSelect(next);
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault();
       const prev = findNext(-1);
-      if (prev >= 0) optionRefs.current[prev]?.focus();
+      if (prev >= 0) focusAndMaybeSelect(prev);
     } else if (e.key === "Home") {
       e.preventDefault();
       const first = filtered.findIndex((o) => !o.disabled);
-      if (first >= 0) optionRefs.current[first]?.focus();
+      if (first >= 0) focusAndMaybeSelect(first);
     } else if (e.key === "End") {
       e.preventDefault();
       for (let i = len - 1; i >= 0; i -= 1) {
         if (!filtered[i].disabled) {
-          optionRefs.current[i]?.focus();
+          focusAndMaybeSelect(i);
+          break;
+        }
+      }
+    } else if (e.key === "Delete" && clearable) {
+      e.preventDefault();
+      clearSelection();
+    } else if (multiple && selectAll && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+      e.preventDefault();
+      toggleSelectAll();
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const lower = e.key.toLowerCase();
+      for (let offset = 1; offset <= len; offset += 1) {
+        const next = (idx + offset) % len;
+        const opt = filtered[next];
+        if (!opt.disabled && opt.label.toLowerCase().startsWith(lower)) {
+          e.preventDefault();
+          focusAndMaybeSelect(next);
           break;
         }
       }
     }
   };
 
-  const useVirtual = allowVirtualization && filtered.length > 0;
-  const overscan = 4;
-  const maxScrollTop = useVirtual ? Math.max(0, filtered.length * itemHeight - maxHeight) : 0;
-  const effectiveScrollTop = useVirtual ? Math.min(scrollTop, maxScrollTop) : 0;
-  const startIdx = useVirtual ? Math.max(0, Math.floor(effectiveScrollTop / itemHeight) - overscan) : 0;
-  const visibleCount = useVirtual
-    ? Math.ceil(maxHeight / itemHeight) + overscan * 2
-    : filtered.length;
-  const endIdx = useVirtual ? Math.min(filtered.length, startIdx + visibleCount) : filtered.length;
-  const topSpacer = useVirtual ? startIdx * itemHeight : 0;
-  const bottomSpacer = useVirtual ? (filtered.length - endIdx) * itemHeight : 0;
+  if (!visible) return null;
+
+  const sizeClass =
+    size === "xs"
+      ? "ui-listbox--xs"
+      : size === "sm"
+        ? "ui-listbox--sm"
+        : size === "lg"
+          ? "ui-listbox--lg"
+          : "";
+
+  const renderOptionRow = (opt: ListBoxOption<T>, idx: number) => {
+    const selected = isSelected(opt);
+    const optDisabled = disabled || opt.disabled;
+    const extraProps = getOptionProps?.(opt, selected);
+    const {
+      className: extraClass = "",
+      onClick: extraClick,
+      onKeyDown: extraKeyDown,
+      ...restOptionProps
+    } = extraProps ?? {};
+
+    return (
+      <button
+        key={`${String(opt.value)}-${idx}`}
+        ref={(el) => {
+          optionRefs.current[idx] = el;
+        }}
+        type="button"
+        role="option"
+        aria-selected={selected}
+        disabled={optDisabled}
+        onClick={(e) => {
+          extraClick?.(e);
+          if (!e.defaultPrevented) toggle(opt);
+        }}
+        onKeyDown={(e) => {
+          extraKeyDown?.(e);
+          if (!e.defaultPrevented) handleOptionKeyDown(e, idx);
+        }}
+        className={`ui-option ${extraClass}`.trim()}
+        {...restOptionProps}
+      >
+        {multiple ? (
+          <span
+            aria-hidden="true"
+            className={`ui-listbox__checkbox ${
+              selected ? "ui-listbox__checkbox--checked" : ""
+            }`.trim()}
+          >
+            {selected ? <Icon name="check" size={10} /> : null}
+          </span>
+        ) : null}
+        <span className="ui-listbox__label">
+          {renderOption ? renderOption(opt, selected) : opt.label}
+        </span>
+      </button>
+    );
+  };
+
+  const renderListContent = () => {
+    if (loading) {
+      return <div className="ui-listbox__empty">{loadingTemplate ?? "Loading…"}</div>;
+    }
+    if (filtered.length === 0) {
+      return <div className="ui-listbox__empty">{emptyTemplate ?? emptyText}</div>;
+    }
+    if (virtualize) {
+      const viewportHeight = listRef.current?.clientHeight || maxHeight;
+      const startIdx = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
+      const visibleCount = Math.ceil(viewportHeight / itemHeight) + overscan * 2;
+      const endIdx = Math.min(filtered.length, startIdx + visibleCount);
+      const topSpacer = startIdx * itemHeight;
+      const bottomSpacer = Math.max(0, (filtered.length - endIdx) * itemHeight);
+      return (
+        <>
+          {topSpacer > 0 ? <div style={{ height: topSpacer }} aria-hidden="true" /> : null}
+          {filtered
+            .slice(startIdx, endIdx)
+            .map((opt, localIdx) => renderOptionRow(opt, startIdx + localIdx))}
+          {bottomSpacer > 0 ? <div style={{ height: bottomSpacer }} aria-hidden="true" /> : null}
+        </>
+      );
+    }
+    return filtered.map((opt, idx) => renderOptionRow(opt, idx));
+  };
 
   return (
     <div
-      className={`ui-listbox ${size !== "md" ? `ui-listbox--${size}` : ""} ${
-        disabled ? "ui-listbox--disabled" : ""
-      } ${readOnly ? "ui-listbox--readonly" : ""} ${className}`.trim()}
+      ref={ref}
+      className={[
+        "ui-listbox",
+        sizeClass,
+        invalid ? "ui-listbox--invalid" : "",
+        disabled ? "ui-listbox--disabled" : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       style={style}
       aria-disabled={disabled || undefined}
-      aria-busy={isLoading || undefined}
       {...rest}
     >
+      {headerTemplate ? <div className="ui-listbox__header">{headerTemplate}</div> : null}
       {searchable ? (
         <div className="ui-filter-bar">
           <div className="ui-search-field">
@@ -231,10 +407,8 @@ export function ListBox<T = string>({
               type="search"
               value={query}
               disabled={disabled}
-              onChange={(e) => {
-                if (filterValue === undefined) setInternalQuery(e.target.value);
-                onFilterChange?.(e.target.value);
-              }}
+              readOnly={readOnly}
+              onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
               className="ui-search-field__input"
@@ -243,7 +417,7 @@ export function ListBox<T = string>({
         </div>
       ) : null}
 
-      {multiple && selectAll && enabledFiltered.length > 0 ? (
+      {multiple && selectAll && enabledFiltered.length > 0 && !loading ? (
         <div className="ui-listbox__select-all">
           <button
             type="button"
@@ -275,64 +449,19 @@ export function ListBox<T = string>({
         aria-multiselectable={multiple || undefined}
         aria-disabled={disabled || undefined}
         aria-readonly={readOnly || undefined}
+        aria-invalid={invalid || undefined}
         className="ui-listbox__list"
         style={{ maxHeight }}
-        onScroll={useVirtual ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
+        onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
       >
-        {isLoading ? (
-          <div className="ui-listbox__loading" role="status" aria-label="Loading">
-            <ProgressBarCircular indeterminate size={20} strokeWidth={3} showValue={false} />
-          </div>
-        ) : filtered.length === 0 ? (
-          emptyTemplate ? (
-            <div className="ui-listbox__empty">{emptyTemplate}</div>
-          ) : (
-            <div className="ui-listbox__empty">{emptyText}</div>
-          )
-        ) : (
-          <>
-            {topSpacer > 0 ? <div aria-hidden="true" style={{ height: topSpacer, flexShrink: 0 }} /> : null}
-            {filtered.slice(startIdx, endIdx).map((opt, sliceIdx) => {
-              const idx = startIdx + sliceIdx;
-              const selected = isSelected(opt);
-              const optDisabled = disabled || opt.disabled;
-              return (
-                <button
-                  key={`${String(opt.value)}-${idx}`}
-                  ref={(el) => {
-                    optionRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  role="option"
-                  aria-selected={selected}
-                  disabled={optDisabled}
-                  onClick={() => toggle(opt)}
-                  onKeyDown={(e) => handleOptionKeyDown(e, idx)}
-                  className="ui-option"
-                  style={useVirtual ? { minHeight: itemHeight } : undefined}
-                >
-                  {multiple ? (
-                    <span
-                      aria-hidden="true"
-                      className={`ui-listbox__checkbox ${
-                        selected ? "ui-listbox__checkbox--checked" : ""
-                      }`.trim()}
-                    >
-                      {selected ? <Icon name="check" size={10} /> : null}
-                    </span>
-                  ) : null}
-                  <span className="ui-listbox__label">
-                    {renderOption ? renderOption(opt, selected) : opt.label}
-                  </span>
-                </button>
-              );
-            })}
-            {bottomSpacer > 0 ? (
-              <div aria-hidden="true" style={{ height: bottomSpacer, flexShrink: 0 }} />
-            ) : null}
-          </>
-        )}
+        {renderListContent()}
       </div>
     </div>
   );
 }
+
+export const ListBox = forwardRef(ListBoxInner) as <T = string>(
+  props: ListBoxProps<T> & { ref?: Ref<HTMLDivElement> },
+) => ReactElement | null;
+
+(ListBox as { displayName?: string }).displayName = "ListBox";
