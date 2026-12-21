@@ -278,6 +278,11 @@
     --ui-progress-fill-bg: var(--ui-brand);
     --ui-progress-radius: var(--ui-radius-pill);
 
+    --ui-skeleton-bg: var(--ui-surface-band);
+    --ui-skeleton-highlight: var(--ui-surface-hover);
+    --ui-skeleton-radius: var(--ui-radius-sm);
+    --ui-skeleton-duration: 1.5s;
+
     --ui-menu-radius: var(--ui-radius-md);
     --ui-option-radius: var(--ui-radius-sm);
 
