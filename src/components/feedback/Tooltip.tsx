@@ -167,6 +167,8 @@ export function Tooltip({
   const side: TooltipPosition = position ?? placement ?? "top";
   const body = content ?? text;
   const isVisible = disabled ? false : (controlledVisible ?? uncontrolledVisible);
+  const isVisibleRef = useRef(isVisible);
+  isVisibleRef.current = isVisible;
 
   const clearTimers = useCallback(() => {
     if (delayTimer.current) {
@@ -180,15 +182,23 @@ export function Tooltip({
   }, []);
 
   const show = () => {
-    if (disabled || controlledVisible !== undefined) return;
+    if (disabled) return;
     clearTimers();
     const openNow = () => {
-      setUncontrolledVisible(true);
-      onVisibleChange?.(true);
+      if (controlledVisible === undefined) {
+        setUncontrolledVisible(true);
+      }
+      if (!isVisibleRef.current) {
+        onVisibleChange?.(true);
+      }
       if (duration && duration > 0) {
         durationTimer.current = setTimeout(() => {
-          setUncontrolledVisible(false);
-          onVisibleChange?.(false);
+          if (controlledVisible === undefined) {
+            setUncontrolledVisible(false);
+          }
+          if (isVisibleRef.current) {
+            onVisibleChange?.(false);
+          }
         }, duration);
       }
     };
