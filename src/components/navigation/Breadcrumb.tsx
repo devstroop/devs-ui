@@ -44,11 +44,18 @@ export function Breadcrumb({
 
   useEffect(() => {
     if (!expanded || pendingFocusRef.current === null) return;
-    const idx = pendingFocusRef.current;
+    const startIdx = pendingFocusRef.current;
     pendingFocusRef.current = null;
-    const target = itemRefs.current[idx];
-    if (target?.isConnected) {
-      target.focus();
+    for (let i = startIdx; i < itemRefs.current.length; i += 1) {
+      const target = itemRefs.current[i];
+      if (target?.isConnected) {
+        target.focus();
+        return;
+      }
+    }
+    const fallback = itemRefs.current[0];
+    if (fallback?.isConnected) {
+      fallback.focus();
     }
   }, [expanded]);
 
