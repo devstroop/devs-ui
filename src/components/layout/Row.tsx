@@ -63,7 +63,7 @@ export function Row({
     ...(rowGap !== undefined ? { rowGap } : {}),
     ...(columnGap !== undefined ? { columnGap } : {}),
     ...(align !== undefined ? { alignItems: align } : {}),
-    ...(justify !== undefined ? { justifyItems: justify } : {}),
+    ...(justify !== undefined ? { justifyContent: justify } : {}),
     ...style,
   };
 
