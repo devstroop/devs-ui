@@ -75,7 +75,8 @@ const ImagePage = lazy(() => import("./pages/fundamentals/ImagePage").then((m) =
 const ShortcutPage = lazy(() => import("./pages/fundamentals/ShortcutPage").then((m) => ({ default: m.ShortcutPage })));
 const SkeletonPage = lazy(() => import("./pages/fundamentals/SkeletonPage").then((m) => ({ default: m.SkeletonPage })));
 const TypographyPage = lazy(() => import("./pages/fundamentals/TypographyPage").then((m) => ({ default: m.TypographyPage })));
-const CardsPage = lazy(() => import("./pages/layout/CardsPage").then((m) => ({ default: m.CardsPage })));
+const CardGroupPage = lazy(() => import("./pages/layout/CardGroupPage").then((m) => ({ default: m.CardGroupPage })));
+const CardPage = lazy(() => import("./pages/layout/CardPage").then((m) => ({ default: m.CardPage })));
 const CarouselPage = lazy(() => import("./pages/layout/CarouselPage").then((m) => ({ default: m.CarouselPage })));
 const ColumnPage = lazy(() => import("./pages/layout/ColumnPage").then((m) => ({ default: m.ColumnPage })));
 const DialogPage = lazy(() => import("./pages/layout/DialogPage").then((m) => ({ default: m.DialogPage })));
@@ -158,7 +159,8 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "layout/row", label: "Row", icon: "table_rows" },
       { key: "layout/column", label: "Column", icon: "view_column" },
       { key: "layout/stack", label: "Stack", icon: "view_stream" },
-      { key: "layout/cards", label: "Cards", icon: "crop_landscape" },
+      { key: "layout/card", label: "Card", icon: "crop_landscape" },
+      { key: "layout/card-group", label: "CardGroup", icon: "view_module" },
       { key: "layout/panel", label: "Panel", icon: "web_asset" },
       { key: "layout/expander", label: "Expander", icon: "expand_more" },
       { key: "layout/tile-layout", label: "TileLayout", icon: "dashboard" },
@@ -375,10 +377,15 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Stack",
     render: () => <StackPage />,
   },
-  "layout/cards": {
-    key: "layout/cards",
-    title: "Cards",
-    render: () => <CardsPage />,
+  "layout/card": {
+    key: "layout/card",
+    title: "Card",
+    render: () => <CardPage />,
+  },
+  "layout/card-group": {
+    key: "layout/card-group",
+    title: "CardGroup",
+    render: () => <CardGroupPage />,
   },
   "layout/panel": {
     key: "layout/panel",
