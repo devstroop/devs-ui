@@ -1,4 +1,4 @@
-import { useMemo, useState, type HTMLAttributes } from "react";
+import { useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
 
 export interface SankeyNode {
   id: string;
@@ -12,6 +12,16 @@ export interface SankeyLink {
   value: number;
 }
 
+export type SankeyColorScheme = "default" | "cool" | "monochrome";
+
+export interface SankeyTooltipInfo {
+  kind: "link" | "node";
+  sourceLabel?: string;
+  targetLabel?: string;
+  nodeLabel?: string;
+  value: number;
+}
+
 export interface SankeyProps extends HTMLAttributes<HTMLDivElement> {
   nodes: SankeyNode[];
   /** Directed flow links; expects a DAG (self-loops are ignored and cycles use best-effort depth-capped placement). */
@@ -20,18 +30,40 @@ export interface SankeyProps extends HTMLAttributes<HTMLDivElement> {
   height?: number;
   nodeWidth?: number;
   nodePadding?: number;
+  showNodeValues?: boolean;
+  colorScheme?: SankeyColorScheme;
+  animated?: boolean;
+  onNodeClick?: (node: SankeyNode, value: number) => void;
+  onLinkClick?: (link: SankeyLink) => void;
+  renderTooltip?: (info: SankeyTooltipInfo) => ReactNode;
 }
 
-const PALETTE = [
-  "var(--ui-series-1)",
-  "var(--ui-series-2)",
-  "var(--ui-series-3)",
-  "var(--ui-series-4)",
-  "var(--ui-series-5)",
-  "var(--ui-series-6)",
-  "var(--ui-series-7)",
-  "var(--ui-series-8)",
-];
+const SCHEMES: Record<SankeyColorScheme, string[]> = {
+  default: [
+    "var(--ui-series-1)",
+    "var(--ui-series-2)",
+    "var(--ui-series-3)",
+    "var(--ui-series-4)",
+    "var(--ui-series-5)",
+    "var(--ui-series-6)",
+    "var(--ui-series-7)",
+    "var(--ui-series-8)",
+  ],
+  cool: [
+    "var(--ui-series-2)",
+    "var(--ui-series-4)",
+    "var(--ui-series-6)",
+    "var(--ui-series-8)",
+    "var(--ui-series-10)",
+    "var(--ui-series-12)",
+  ],
+  monochrome: [
+    "var(--ui-ink-primary)",
+    "var(--ui-ink-secondary)",
+    "var(--ui-ink-muted)",
+    "var(--ui-brand)",
+  ],
+};
 
 export function Sankey({
   nodes,
@@ -40,11 +72,19 @@ export function Sankey({
   height = 280,
   nodeWidth = 14,
   nodePadding = 14,
+  showNodeValues = false,
+  colorScheme = "default",
+  animated = false,
+  onNodeClick,
+  onLinkClick,
+  renderTooltip,
   className = "",
   style,
   ...rest
 }: SankeyProps) {
   const [hoverLink, setHoverLink] = useState<number | null>(null);
+  const [hoverNode, setHoverNode] = useState<string | null>(null);
+  const palette = SCHEMES[colorScheme];
 
   const layout = useMemo(() => {
     const incoming = new Map<string, number>();
@@ -91,14 +131,15 @@ export function Sankey({
 
     const nodeRects = new Map<
       string,
-      { x: number; y: number; h: number; color: string; label: string; value: number }
+      { node: SankeyNode; x: number; y: number; h: number; color: string; label: string; value: number }
     >();
 
     const maxColTotal = Math.max(
       1,
       ...[...cols.values()].map((colNodes) =>
         colNodes.reduce(
-          (sum, { node }) => sum + Math.max(1, incoming.get(node.id) ?? 0, outgoing.get(node.id) ?? 0),
+          (sum, { node }) =>
+            sum + Math.max(1, incoming.get(node.id) ?? 0, outgoing.get(node.id) ?? 0),
           0,
         ),
       ),
@@ -115,10 +156,11 @@ export function Sankey({
         const rawVal = Math.max(incoming.get(node.id) ?? 0, outgoing.get(node.id) ?? 0);
         const h = Math.max(8, Math.max(1, rawVal) * scale);
         nodeRects.set(node.id, {
+          node,
           x,
           y: yCursor,
           h,
-          color: node.color ?? PALETTE[idx % PALETTE.length],
+          color: node.color ?? palette[idx % palette.length],
           label: node.label,
           value: rawVal,
         });
@@ -134,7 +176,7 @@ export function Sankey({
       const sb = nodeRects.get(b.source);
       const ta = nodeRects.get(a.target);
       const tb = nodeRects.get(b.target);
-      return ((sa?.y ?? 0) - (sb?.y ?? 0)) || ((ta?.y ?? 0) - (tb?.y ?? 0));
+      return (sa?.y ?? 0) - (sb?.y ?? 0) || (ta?.y ?? 0) - (tb?.y ?? 0);
     });
 
     const computedLinks = orderedLinks
@@ -161,6 +203,7 @@ export function Sankey({
 
         return {
           idx,
+          link: l,
           d: `M${x0.toFixed(1)},${y0.toFixed(1)} C${mx.toFixed(1)},${y0.toFixed(1)} ${mx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`,
           strokeW,
           color: s.color,
@@ -172,19 +215,28 @@ export function Sankey({
       .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
     return { nodeRects, computedLinks };
-  }, [nodes, links, width, height, nodeWidth, nodePadding]);
+  }, [nodes, links, width, height, nodeWidth, nodePadding, palette]);
 
-  const activeLink = hoverLink !== null ? layout.computedLinks.find((l) => l.idx === hoverLink) : null;
+  const activeLink =
+    hoverLink !== null ? layout.computedLinks.find((l) => l.idx === hoverLink) ?? null : null;
+  const activeNode = hoverNode !== null ? layout.nodeRects.get(hoverNode) ?? null : null;
 
   return (
-    <div className={`ui-sankey ${className}`.trim()} style={style} {...rest}>
+    <div
+      className={`ui-sankey ${animated ? "ui-sankey--animated" : ""} ${className}`.trim()}
+      style={style}
+      {...rest}
+    >
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="ui-sankey__svg"
         style={{ height }}
         role="img"
         aria-label="Sankey flow diagram"
-        onMouseLeave={() => setHoverLink(null)}
+        onMouseLeave={() => {
+          setHoverLink(null);
+          setHoverNode(null);
+        }}
       >
         {layout.computedLinks.map((l) => (
           <path
@@ -193,27 +245,55 @@ export function Sankey({
             fill="none"
             stroke={l.color}
             strokeWidth={l.strokeW}
-            strokeOpacity={hoverLink === null || hoverLink === l.idx ? 0.36 : 0.12}
+            strokeOpacity={
+              hoverLink === null && hoverNode === null
+                ? 0.36
+                : hoverLink === l.idx ||
+                    (hoverNode !== null && (l.link.source === hoverNode || l.link.target === hoverNode))
+                  ? 0.62
+                  : 0.1
+            }
             className="ui-sankey__link"
             role="button"
             tabIndex={0}
-            onMouseEnter={() => setHoverLink(l.idx)}
+            aria-label={`${l.sourceLabel} to ${l.targetLabel}: ${l.value}`}
+            onMouseEnter={() => {
+              setHoverNode(null);
+              setHoverLink(l.idx);
+            }}
             onFocus={() => setHoverLink(l.idx)}
             onBlur={() => setHoverLink(null)}
+            onClick={() => onLinkClick?.(l.link)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onLinkClick?.(l.link);
+              }
+            }}
           />
         ))}
         {Array.from(layout.nodeRects.entries()).map(([id, n]) => {
           const isRightSide = n.x > width / 2;
           return (
-            <g key={id}>
-              <rect
-                x={n.x}
-                y={n.y}
-                width={nodeWidth}
-                height={n.h}
-                rx={2}
-                fill={n.color}
-              />
+            <g
+              key={id}
+              className={onNodeClick ? "ui-sankey__node--interactive" : undefined}
+              role={onNodeClick ? "button" : undefined}
+              tabIndex={onNodeClick ? 0 : undefined}
+              aria-label={onNodeClick ? `${n.label}: ${n.value}` : undefined}
+              onMouseEnter={() => {
+                setHoverLink(null);
+                setHoverNode(id);
+              }}
+              onClick={() => onNodeClick?.(n.node, n.value)}
+              onKeyDown={(e) => {
+                if (onNodeClick && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  onNodeClick(n.node, n.value);
+                }
+              }}
+            >
+              <rect x={n.x} y={n.y} width={nodeWidth} height={n.h} rx={2} fill={n.color} />
               <text
                 x={isRightSide ? n.x - 6 : n.x + nodeWidth + 6}
                 y={n.y + n.h / 2 + 4}
@@ -222,7 +302,7 @@ export function Sankey({
                 fontSize={11}
                 fontFamily="var(--ui-font)"
               >
-                {n.label}
+                {showNodeValues ? `${n.label} (${n.value})` : n.label}
               </text>
             </g>
           );
@@ -230,7 +310,32 @@ export function Sankey({
       </svg>
       {activeLink ? (
         <div className="ui-sankey__status">
-          {activeLink.sourceLabel} → {activeLink.targetLabel}: <strong>{activeLink.value}</strong>
+          {renderTooltip ? (
+            renderTooltip({
+              kind: "link",
+              sourceLabel: activeLink.sourceLabel,
+              targetLabel: activeLink.targetLabel,
+              value: activeLink.value,
+            })
+          ) : (
+            <>
+              {activeLink.sourceLabel} → {activeLink.targetLabel}: <strong>{activeLink.value}</strong>
+            </>
+          )}
+        </div>
+      ) : activeNode ? (
+        <div className="ui-sankey__status">
+          {renderTooltip ? (
+            renderTooltip({
+              kind: "node",
+              nodeLabel: activeNode.label,
+              value: activeNode.value,
+            })
+          ) : (
+            <>
+              {activeNode.label}: <strong>{activeNode.value}</strong>
+            </>
+          )}
         </div>
       ) : null}
     </div>
