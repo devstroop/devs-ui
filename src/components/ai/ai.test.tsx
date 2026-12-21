@@ -163,6 +163,56 @@ describe("AiPrompt", () => {
       "gemini-2.5-pro",
     );
   });
+  it("preserves uncontrolled draft on override submit and hides Copy for ReactNode output", () => {
+    const onSubmit = vi.fn();
+    const onCopy = vi.fn();
+
+    render(
+      <AiPrompt
+        suggestions={["Summarize"]}
+        autoSubmitSuggestions
+        output={<span>Rich node output</span>}
+        onSubmit={onSubmit}
+        onCopy={onCopy}
+      />,
+    );
+
+    const textarea = screen.getByPlaceholderText("Ask anything…");
+    fireEvent.change(textarea, { target: { value: "My draft in progress" } });
+    fireEvent.click(screen.getByRole("button", { name: "Summarize" }));
+
+    expect(onSubmit).toHaveBeenCalledWith("Summarize", undefined);
+    expect(textarea).toHaveValue("My draft in progress");
+    expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
+  });
+});
+
+describe("Chat queue draining", () => {
+  it("drains multiple queued messages even when onSend does not toggle loading and labels remove buttons", () => {
+    const onSend = vi.fn();
+    const { rerender } = render(
+      <Chat messages={[]} onSend={onSend} loading queueMessages />,
+    );
+
+    const input = screen.getByPlaceholderText("Queue a follow-up…");
+    fireEvent.change(input, { target: { value: "First queued" } });
+    fireEvent.click(screen.getByRole("button", { name: "Queue" }));
+    fireEvent.change(input, { target: { value: "Second queued" } });
+    fireEvent.click(screen.getByRole("button", { name: "Queue" }));
+
+    expect(
+      screen.getByRole("button", { name: "Remove queued message: First queued" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Remove queued message: Second queued" }),
+    ).toBeInTheDocument();
+
+    rerender(<Chat messages={[]} onSend={onSend} loading={false} queueMessages />);
+
+    expect(onSend).toHaveBeenNthCalledWith(1, "First queued");
+    expect(onSend).toHaveBeenNthCalledWith(2, "Second queued");
+    expect(onSend).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("SpeechToTextButton", () => {
