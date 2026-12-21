@@ -14,12 +14,19 @@ import {
 import { Icon } from "../fundamentals/Icon.js";
 
 export type SpreadsheetNumberFormat = "general" | "number" | "currency" | "percent";
+export type SpreadsheetBorderStyle = "none" | "all" | "top" | "bottom" | "thick-bottom";
+export type SpreadsheetVerticalAlign = "top" | "middle" | "bottom";
 
 export interface SpreadsheetCellStyle {
   bold?: boolean;
   italic?: boolean;
   underline?: boolean;
+  strikethrough?: boolean;
   align?: "left" | "center" | "right";
+  verticalAlign?: SpreadsheetVerticalAlign;
+  wrap?: boolean;
+  border?: SpreadsheetBorderStyle;
+  decimals?: number;
   color?: string;
   background?: string;
   format?: SpreadsheetNumberFormat;
@@ -43,6 +50,15 @@ export interface SpreadsheetSheet {
   frozenCols?: number;
 }
 
+interface SheetSnapshot {
+  data: string[][];
+  styles: Record<string, SpreadsheetCellStyle>;
+  merges: SpreadsheetMerge[];
+  colWidths: Record<number, number>;
+  frozenRows: number;
+  frozenCols: number;
+}
+
 export interface SpreadsheetProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   data?: string[][];
   onChange?: (nextData: string[][]) => void;
@@ -59,6 +75,10 @@ export interface SpreadsheetProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   frozenRows?: number;
   frozenCols?: number;
   allowAddSheet?: boolean;
+  /** Enable renaming (double-click) and deleting worksheet tabs. */
+  allowManageSheets?: boolean;
+  /** Enable inserting and deleting rows and columns from the toolbar. */
+  allowRowColOps?: boolean;
   allowCsvExport?: boolean;
   allowCsvImport?: boolean;
   /** Enable sorting the active column ascending/descending (preserves frozen header rows). */
@@ -365,16 +385,156 @@ export function evaluateSpreadsheetFormula(
   return evaluateExpr(data, trimmed.slice(1), visited);
 }
 
-function formatDisplayValue(val: string, fmt?: SpreadsheetNumberFormat): string {
+function formatDisplayValue(
+  val: string,
+  fmt?: SpreadsheetNumberFormat,
+  decimals?: number,
+): string {
   if (!fmt || fmt === "general" || val === "" || val.startsWith("#")) return val;
   const num = Number(val);
   if (!Number.isFinite(num)) return val;
-  if (fmt === "number") return num.toLocaleString(undefined, { maximumFractionDigits: 2 });
-  if (fmt === "currency") {
-    return num.toLocaleString(undefined, { style: "currency", currency: "USD" });
+  const clamped =
+    decimals !== undefined ? Math.max(0, Math.min(6, Math.trunc(decimals))) : undefined;
+  if (fmt === "number") {
+    return num.toLocaleString(
+      undefined,
+      clamped !== undefined
+        ? { minimumFractionDigits: clamped, maximumFractionDigits: clamped }
+        : { maximumFractionDigits: 2 },
+    );
   }
-  if (fmt === "percent") return `${(num * 100).toFixed(1)}%`;
+  if (fmt === "currency") {
+    const d = clamped ?? 2;
+    return num.toLocaleString(undefined, {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: d,
+      maximumFractionDigits: d,
+    });
+  }
+  if (fmt === "percent") {
+    const d = clamped ?? 1;
+    return `${(num * 100).toFixed(d)}%`;
+  }
   return val;
+}
+
+function cloneStyles(
+  styles: Record<string, SpreadsheetCellStyle>,
+): Record<string, SpreadsheetCellStyle> {
+  const out: Record<string, SpreadsheetCellStyle> = {};
+  for (const [k, v] of Object.entries(styles)) out[k] = { ...v };
+  return out;
+}
+
+function snapshotSheet(
+  sheet: SpreadsheetSheet,
+  fallbackFrozenRows: number,
+  fallbackFrozenCols: number,
+): SheetSnapshot {
+  return {
+    data: sheet.data.map((r) => [...r]),
+    styles: cloneStyles(sheet.styles ?? {}),
+    merges: (sheet.merges ?? []).map((m) => ({ ...m })),
+    colWidths: { ...(sheet.colWidths ?? {}) },
+    frozenRows: sheet.frozenRows ?? fallbackFrozenRows,
+    frozenCols: sheet.frozenCols ?? fallbackFrozenCols,
+  };
+}
+
+function insertRowInSheet(sheet: SpreadsheetSheet, idx: number): SpreadsheetSheet {
+  const colCount = sheet.data.reduce((max, row) => Math.max(max, row.length), 1);
+  const nextData = sheet.data.map((r) => [...r]);
+  nextData.splice(idx, 0, Array.from({ length: colCount }, () => ""));
+  const nextStyles: Record<string, SpreadsheetCellStyle> = {};
+  for (const [key, val] of Object.entries(sheet.styles ?? {})) {
+    const [rStr, cStr] = key.split(":");
+    const r = Number(rStr);
+    nextStyles[r >= idx ? `${r + 1}:${cStr}` : key] = { ...val };
+  }
+  const nextMerges = (sheet.merges ?? []).map((m) => {
+    if (m.startRow >= idx) return { ...m, startRow: m.startRow + 1, endRow: m.endRow + 1 };
+    if (m.endRow >= idx) return { ...m, endRow: m.endRow + 1 };
+    return { ...m };
+  });
+  return { ...sheet, data: nextData, styles: nextStyles, merges: nextMerges };
+}
+
+function deleteRowInSheet(sheet: SpreadsheetSheet, idx: number): SpreadsheetSheet {
+  if (sheet.data.length <= 1) return sheet;
+  const nextData = sheet.data.filter((_, r) => r !== idx).map((r) => [...r]);
+  const nextStyles: Record<string, SpreadsheetCellStyle> = {};
+  for (const [key, val] of Object.entries(sheet.styles ?? {})) {
+    const [rStr, cStr] = key.split(":");
+    const r = Number(rStr);
+    if (r === idx) continue;
+    nextStyles[r > idx ? `${r - 1}:${cStr}` : key] = { ...val };
+  }
+  const nextMerges: SpreadsheetMerge[] = [];
+  for (const m of sheet.merges ?? []) {
+    if (m.endRow < idx) nextMerges.push({ ...m });
+    else if (m.startRow > idx) {
+      nextMerges.push({ ...m, startRow: m.startRow - 1, endRow: m.endRow - 1 });
+    } else if (m.startRow < m.endRow) {
+      nextMerges.push({ ...m, endRow: m.endRow - 1 });
+    }
+  }
+  return { ...sheet, data: nextData, styles: nextStyles, merges: nextMerges };
+}
+
+function insertColInSheet(sheet: SpreadsheetSheet, idx: number): SpreadsheetSheet {
+  const nextData = sheet.data.map((row) => {
+    const copy = [...row];
+    while (copy.length < idx) copy.push("");
+    copy.splice(idx, 0, "");
+    return copy;
+  });
+  const nextStyles: Record<string, SpreadsheetCellStyle> = {};
+  for (const [key, val] of Object.entries(sheet.styles ?? {})) {
+    const [rStr, cStr] = key.split(":");
+    const c = Number(cStr);
+    nextStyles[c >= idx ? `${rStr}:${c + 1}` : key] = { ...val };
+  }
+  const nextColWidths: Record<number, number> = {};
+  for (const [cKey, w] of Object.entries(sheet.colWidths ?? {})) {
+    const c = Number(cKey);
+    nextColWidths[c >= idx ? c + 1 : c] = w;
+  }
+  const nextMerges = (sheet.merges ?? []).map((m) => {
+    if (m.startCol >= idx) return { ...m, startCol: m.startCol + 1, endCol: m.endCol + 1 };
+    if (m.endCol >= idx) return { ...m, endCol: m.endCol + 1 };
+    return { ...m };
+  });
+  return { ...sheet, data: nextData, styles: nextStyles, colWidths: nextColWidths, merges: nextMerges };
+}
+
+function deleteColInSheet(sheet: SpreadsheetSheet, idx: number): SpreadsheetSheet {
+  const colCount = sheet.data.reduce((max, row) => Math.max(max, row.length), 0);
+  if (colCount <= 1) return sheet;
+  const nextData = sheet.data.map((row) => row.filter((_, c) => c !== idx));
+  const nextStyles: Record<string, SpreadsheetCellStyle> = {};
+  for (const [key, val] of Object.entries(sheet.styles ?? {})) {
+    const [rStr, cStr] = key.split(":");
+    const c = Number(cStr);
+    if (c === idx) continue;
+    nextStyles[c > idx ? `${rStr}:${c - 1}` : key] = { ...val };
+  }
+  const nextColWidths: Record<number, number> = {};
+  for (const [cKey, w] of Object.entries(sheet.colWidths ?? {})) {
+    const c = Number(cKey);
+    if (c === idx) continue;
+    nextColWidths[c > idx ? c - 1 : c] = w;
+  }
+  const nextMerges: SpreadsheetMerge[] = [];
+  for (const m of sheet.merges ?? []) {
+    if (m.endCol < idx) nextMerges.push({ ...m });
+    else if (m.startCol > idx) {
+      nextMerges.push({ ...m, startCol: m.startCol - 1, endCol: m.endCol - 1 });
+    } else if (m.startCol < m.endCol) {
+      nextMerges.push({ ...m, endCol: m.endCol - 1 });
+    }
+  }
+  return { ...sheet, data: nextData, styles: nextStyles, colWidths: nextColWidths, merges: nextMerges };
 }
 
 function escapeCsvCell(value: string): string {
@@ -464,6 +624,8 @@ export function Spreadsheet({
   frozenRows = 0,
   frozenCols = 0,
   allowAddSheet = false,
+  allowManageSheets = false,
+  allowRowColOps = true,
   allowCsvExport = true,
   allowCsvImport = false,
   allowSort = true,
@@ -480,8 +642,20 @@ export function Spreadsheet({
   const [internalStyles, setInternalStyles] = useState<Record<string, SpreadsheetCellStyle>>({});
   const [internalMerges, setInternalMerges] = useState<SpreadsheetMerge[]>([]);
   const [internalColWidths, setInternalColWidths] = useState<Record<number, number>>({});
-  const [undoStack, setUndoStack] = useState<string[][][]>([]);
-  const [redoStack, setRedoStack] = useState<string[][][]>([]);
+  const [internalFrozenRows, setInternalFrozenRows] = useState<number>(frozenRows);
+  const [internalFrozenCols, setInternalFrozenCols] = useState<number>(frozenCols);
+  const [undoStack, setUndoStack] = useState<SheetSnapshot[]>([]);
+  const [redoStack, setRedoStack] = useState<SheetSnapshot[]>([]);
+  const [renamingSheetId, setRenamingSheetId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState<string>("");
+
+  useEffect(() => {
+    setInternalFrozenRows(frozenRows);
+  }, [frozenRows]);
+
+  useEffect(() => {
+    setInternalFrozenCols(frozenCols);
+  }, [frozenCols]);
 
   const activeSheet = useMemo<SpreadsheetSheet>(() => {
     if (isMultiSheet && propSheets) {
@@ -494,8 +668,8 @@ export function Spreadsheet({
       styles: internalStyles,
       merges: internalMerges,
       colWidths: internalColWidths,
-      frozenRows,
-      frozenCols,
+      frozenRows: internalFrozenRows,
+      frozenCols: internalFrozenCols,
     };
   }, [
     isMultiSheet,
@@ -505,16 +679,16 @@ export function Spreadsheet({
     internalStyles,
     internalMerges,
     internalColWidths,
-    frozenRows,
-    frozenCols,
+    internalFrozenRows,
+    internalFrozenCols,
   ]);
 
   const data = activeSheet.data;
   const styles = activeSheet.styles ?? internalStyles;
   const merges = activeSheet.merges ?? internalMerges;
   const colWidths = activeSheet.colWidths ?? internalColWidths;
-  const effFrozenRows = activeSheet.frozenRows ?? frozenRows;
-  const effFrozenCols = activeSheet.frozenCols ?? frozenCols;
+  const effFrozenRows = activeSheet.frozenRows ?? internalFrozenRows;
+  const effFrozenCols = activeSheet.frozenCols ?? internalFrozenCols;
 
   const [active, setActive] = useState<{ r: number; c: number }>({ r: 0, c: 0 });
   const [selectionEnd, setSelectionEnd] = useState<{ r: number; c: number } | null>(null);
@@ -549,26 +723,71 @@ export function Spreadsheet({
     };
   }, [active, selectionEnd]);
 
+  const pushUndoSnapshot = useCallback(() => {
+    const snap = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
+    setUndoStack((prev) => [...prev.slice(-24), snap]);
+    setRedoStack([]);
+  }, [activeSheet, effFrozenRows, effFrozenCols]);
+
+  const applySheetSnapshot = useCallback(
+    (snap: SheetSnapshot) => {
+      if (isMultiSheet && propSheets && onSheetsChange) {
+        onSheetsChange(
+          propSheets.map((s) =>
+            s.id === activeSheet.id
+              ? {
+                  ...s,
+                  data: snap.data.map((r) => [...r]),
+                  styles: cloneStyles(snap.styles),
+                  merges: snap.merges.map((m) => ({ ...m })),
+                  colWidths: { ...snap.colWidths },
+                  frozenRows: snap.frozenRows,
+                  frozenCols: snap.frozenCols,
+                }
+              : s,
+          ),
+        );
+      } else {
+        onChange?.(snap.data.map((r) => [...r]));
+        setInternalStyles(cloneStyles(snap.styles));
+        setInternalMerges(snap.merges.map((m) => ({ ...m })));
+        setInternalColWidths({ ...snap.colWidths });
+        setInternalFrozenRows(snap.frozenRows);
+        setInternalFrozenCols(snap.frozenCols);
+      }
+    },
+    [isMultiSheet, propSheets, onSheetsChange, activeSheet.id, onChange],
+  );
+
   const commitSheetUpdate = useCallback(
     (updater: (sheet: SpreadsheetSheet) => SpreadsheetSheet, recordUndo = false) => {
       if (readOnly) return;
       if (recordUndo) {
-        setUndoStack((prev) => [...prev.slice(-24), data.map((r) => [...r])]);
-        setRedoStack([]);
+        pushUndoSnapshot();
       }
       if (isMultiSheet && propSheets && onSheetsChange) {
         onSheetsChange(propSheets.map((s) => (s.id === activeSheet.id ? updater(s) : s)));
       } else {
         const updated = updater(activeSheet);
         if (updated.data !== activeSheet.data) onChange?.(updated.data);
-        if (updated.styles && updated.styles !== activeSheet.styles) setInternalStyles(updated.styles);
-        if (updated.merges && updated.merges !== activeSheet.merges) setInternalMerges(updated.merges);
+        if (updated.styles && updated.styles !== activeSheet.styles) {
+          setInternalStyles(updated.styles);
+        }
+        if (updated.merges && updated.merges !== activeSheet.merges) {
+          setInternalMerges(updated.merges);
+        }
         if (updated.colWidths && updated.colWidths !== activeSheet.colWidths) {
           setInternalColWidths(updated.colWidths);
         }
+        if (updated.frozenRows !== undefined && updated.frozenRows !== activeSheet.frozenRows) {
+          setInternalFrozenRows(updated.frozenRows);
+        }
+        if (updated.frozenCols !== undefined && updated.frozenCols !== activeSheet.frozenCols) {
+          setInternalFrozenCols(updated.frozenCols);
+        }
       }
     },
-    [readOnly, data, isMultiSheet, propSheets, onSheetsChange, activeSheet, onChange],
+    [readOnly, pushUndoSnapshot, isMultiSheet, propSheets, onSheetsChange, activeSheet, onChange],
   );
 
   const updateCell = useCallback(
@@ -591,22 +810,24 @@ export function Spreadsheet({
   const handleUndo = useCallback(() => {
     if (readOnly || undoStack.length === 0) return;
     const prev = undoStack[undoStack.length - 1];
+    const current = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
     setUndoStack((s) => s.slice(0, -1));
-    setRedoStack((s) => [...s, data.map((r) => [...r])]);
-    commitSheetUpdate((sheet) => ({ ...sheet, data: prev }), false);
-  }, [readOnly, undoStack, data, commitSheetUpdate]);
+    setRedoStack((s) => [...s, current]);
+    applySheetSnapshot(prev);
+  }, [readOnly, undoStack, activeSheet, effFrozenRows, effFrozenCols, applySheetSnapshot]);
 
   const handleRedo = useCallback(() => {
     if (readOnly || redoStack.length === 0) return;
     const next = redoStack[redoStack.length - 1];
+    const current = snapshotSheet(activeSheet, effFrozenRows, effFrozenCols);
     setRedoStack((s) => s.slice(0, -1));
-    setUndoStack((s) => [...s, data.map((r) => [...r])]);
-    commitSheetUpdate((sheet) => ({ ...sheet, data: next }), false);
-  }, [readOnly, redoStack, data, commitSheetUpdate]);
+    setUndoStack((s) => [...s, current]);
+    applySheetSnapshot(next);
+  }, [readOnly, redoStack, activeSheet, effFrozenRows, effFrozenCols, applySheetSnapshot]);
 
   const applyStyleToSelection = (patch: Partial<SpreadsheetCellStyle>) => {
     commitSheetUpdate((sheet) => {
-      const nextStyles = { ...(sheet.styles ?? {}) };
+      const nextStyles = cloneStyles(sheet.styles ?? {});
       for (let r = selectionRect.r1; r <= selectionRect.r2; r++) {
         for (let c = selectionRect.c1; c <= selectionRect.c2; c++) {
           const key = `${r}:${c}`;
@@ -614,7 +835,45 @@ export function Spreadsheet({
         }
       }
       return { ...sheet, styles: nextStyles };
-    });
+    }, true);
+  };
+
+  const adjustDecimals = (delta: number) => {
+    commitSheetUpdate((sheet) => {
+      const nextStyles = cloneStyles(sheet.styles ?? {});
+      for (let r = selectionRect.r1; r <= selectionRect.r2; r++) {
+        for (let c = selectionRect.c1; c <= selectionRect.c2; c++) {
+          const key = `${r}:${c}`;
+          const cur = nextStyles[key] ?? {};
+          const fmt: SpreadsheetNumberFormat =
+            cur.format && cur.format !== "general" ? cur.format : "number";
+          const baseDecimals = cur.decimals ?? (fmt === "percent" ? 1 : 2);
+          const nextDecimals = Math.max(0, Math.min(6, baseDecimals + delta));
+          nextStyles[key] = { ...cur, format: fmt, decimals: nextDecimals };
+        }
+      }
+      return { ...sheet, styles: nextStyles };
+    }, true);
+  };
+
+  const handleInsertRow = (offset: 0 | 1) => {
+    const idx = Math.max(0, Math.min(data.length, active.r + offset));
+    commitSheetUpdate((sheet) => insertRowInSheet(sheet, idx), true);
+  };
+
+  const handleDeleteRow = () => {
+    if (data.length <= 1) return;
+    commitSheetUpdate((sheet) => deleteRowInSheet(sheet, active.r), true);
+  };
+
+  const handleInsertCol = (offset: 0 | 1) => {
+    const idx = Math.max(0, Math.min(colCount, active.c + offset));
+    commitSheetUpdate((sheet) => insertColInSheet(sheet, idx), true);
+  };
+
+  const handleDeleteCol = () => {
+    if (colCount <= 1) return;
+    commitSheetUpdate((sheet) => deleteColInSheet(sheet, active.c), true);
   };
 
   const toggleMergeSelection = () => {
@@ -635,7 +894,7 @@ export function Spreadsheet({
         ...sheet,
         merges: [...filtered, { startRow: r1, startCol: c1, endRow: r2, endCol: c2 }],
       };
-    });
+    }, true);
   };
 
   const handleExportCsv = () => {
@@ -697,7 +956,11 @@ export function Spreadsheet({
     void navigator.clipboard?.writeText?.(text);
   }, [selectionRect, data]);
 
-  const handlePasteTsv = (e: ClipboardEvent<HTMLInputElement>, r: number, c: number) => {
+  const handlePasteTsv = (
+    e: ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>,
+    r: number,
+    c: number,
+  ) => {
     if (readOnly) return;
     const text = e.clipboardData?.getData("text/plain");
     if (!text || (!text.includes("\t") && !text.includes("\n"))) return;
@@ -728,14 +991,18 @@ export function Spreadsheet({
         typeof CSS !== "undefined" && typeof CSS.escape === "function"
           ? CSS.escape(activeSheet.id)
           : activeSheet.id.replace(/["\\]/g, "\\$&");
-      const el = document.querySelector<HTMLInputElement>(
-        `input[data-sheet="${sheetId}"][data-cell="${r}:${c}"]`,
+      const el = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        `[data-sheet="${sheetId}"][data-cell="${r}:${c}"]`,
       );
       el?.focus();
     });
   };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>, r: number, c: number) => {
+  const handleKeyDown = (
+    e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>,
+    r: number,
+    c: number,
+  ) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "c") {
       if (selectionRect.r1 !== selectionRect.r2 || selectionRect.c1 !== selectionRect.c2) {
         e.preventDefault();
@@ -754,17 +1021,22 @@ export function Spreadsheet({
       handleRedo();
       return;
     }
-    if (e.key === "ArrowDown" && r + 1 < rowCount) {
+    const isTextarea = e.currentTarget.tagName === "TEXTAREA";
+    if (!isTextarea && e.key === "ArrowDown" && r + 1 < rowCount) {
       e.preventDefault();
       setActive({ r: r + 1, c });
       setSelectionEnd(null);
       focusCell(r + 1, c);
-    } else if (e.key === "ArrowUp" && r > 0) {
+    } else if (!isTextarea && e.key === "ArrowUp" && r > 0) {
       e.preventDefault();
       setActive({ r: r - 1, c });
       setSelectionEnd(null);
       focusCell(r - 1, c);
-    } else if (e.key === "ArrowRight" && e.currentTarget.selectionStart === e.currentTarget.value.length && c + 1 < colCount) {
+    } else if (
+      e.key === "ArrowRight" &&
+      e.currentTarget.selectionStart === e.currentTarget.value.length &&
+      c + 1 < colCount
+    ) {
       e.preventDefault();
       setActive({ r, c: c + 1 });
       setSelectionEnd(null);
@@ -780,7 +1052,12 @@ export function Spreadsheet({
       setActive({ r, c: nextC });
       setSelectionEnd(null);
       focusCell(r, nextC);
-    } else if (e.key === "Enter" && r + 1 < rowCount) {
+    } else if (
+      e.key === "Enter" &&
+      !styles[`${r}:${c}`]?.wrap &&
+      !e.shiftKey &&
+      r + 1 < rowCount
+    ) {
       e.preventDefault();
       setActive({ r: r + 1, c });
       setSelectionEnd(null);
@@ -792,6 +1069,7 @@ export function Spreadsheet({
     e.preventDefault();
     e.stopPropagation();
     resizeCleanupRef.current?.();
+    pushUndoSnapshot();
     const startX = e.clientX;
     const startW = colWidths[colIdx] ?? 110;
     const onMove = (ev: PointerEvent) => {
@@ -813,6 +1091,29 @@ export function Spreadsheet({
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", cleanup);
     window.addEventListener("pointercancel", cleanup);
+  };
+
+  const commitRenameSheet = (sheetId: string) => {
+    const trimmed = renameDraft.trim();
+    if (trimmed && propSheets && onSheetsChange) {
+      onSheetsChange(propSheets.map((s) => (s.id === sheetId ? { ...s, name: trimmed } : s)));
+    }
+    setRenamingSheetId(null);
+    setRenameDraft("");
+  };
+
+  const handleDeleteSheet = (sheetId: string) => {
+    if (!propSheets || !onSheetsChange || propSheets.length <= 1) return;
+    const idx = propSheets.findIndex((s) => s.id === sheetId);
+    const nextSheets = propSheets.filter((s) => s.id !== sheetId);
+    onSheetsChange(nextSheets);
+    if (sheetId === activeSheet.id) {
+      const fallback = nextSheets[Math.max(0, idx - 1)];
+      if (fallback) {
+        if (controlledSheetId === undefined) setInternalSheetId(fallback.id);
+        onActiveSheetChange?.(fallback.id);
+      }
+    }
   };
 
   const activeStyle = styles[`${active.r}:${active.c}`] ?? {};
@@ -879,6 +1180,16 @@ export function Spreadsheet({
             >
               <Icon name="format_underlined" size={15} />
             </button>
+            <button
+              type="button"
+              className={`ui-spreadsheet__tool-btn ${activeStyle.strikethrough ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              aria-pressed={Boolean(activeStyle.strikethrough)}
+              aria-label="Strikethrough"
+              title="Strikethrough"
+              onClick={() => applyStyleToSelection({ strikethrough: !activeStyle.strikethrough })}
+            >
+              <Icon name="strikethrough_s" size={15} />
+            </button>
           </div>
 
           <div className="ui-spreadsheet__toolbar-group">
@@ -894,6 +1205,35 @@ export function Spreadsheet({
                 <Icon name={`format_align_${al}`} size={15} />
               </button>
             ))}
+            {(
+              [
+                { key: "top", icon: "vertical_align_top", label: "Align top" },
+                { key: "middle", icon: "vertical_align_center", label: "Align middle" },
+                { key: "bottom", icon: "vertical_align_bottom", label: "Align bottom" },
+              ] as const
+            ).map(({ key, icon, label }) => (
+              <button
+                key={key}
+                type="button"
+                className={`ui-spreadsheet__tool-btn ${activeStyle.verticalAlign === key ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+                aria-pressed={activeStyle.verticalAlign === key}
+                aria-label={label}
+                title={label}
+                onClick={() => applyStyleToSelection({ verticalAlign: key })}
+              >
+                <Icon name={icon} size={15} />
+              </button>
+            ))}
+            <button
+              type="button"
+              className={`ui-spreadsheet__tool-btn ${activeStyle.wrap ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              aria-pressed={Boolean(activeStyle.wrap)}
+              aria-label="Wrap text"
+              title="Wrap text"
+              onClick={() => applyStyleToSelection({ wrap: !activeStyle.wrap })}
+            >
+              <Icon name="wrap_text" size={15} />
+            </button>
           </div>
 
           <div className="ui-spreadsheet__toolbar-group">
@@ -909,6 +1249,40 @@ export function Spreadsheet({
               <option value="number">Number</option>
               <option value="currency">Currency ($)</option>
               <option value="percent">Percent (%)</option>
+            </select>
+
+            <button
+              type="button"
+              className="ui-spreadsheet__tool-btn"
+              onClick={() => adjustDecimals(-1)}
+              aria-label="Decrease decimals"
+              title="Decrease decimals"
+            >
+              <span>.0</span>
+            </button>
+            <button
+              type="button"
+              className="ui-spreadsheet__tool-btn"
+              onClick={() => adjustDecimals(1)}
+              aria-label="Increase decimals"
+              title="Increase decimals"
+            >
+              <span>.00</span>
+            </button>
+
+            <select
+              aria-label="Borders"
+              className="ui-spreadsheet__format-select"
+              value={activeStyle.border ?? "none"}
+              onChange={(e) =>
+                applyStyleToSelection({ border: e.target.value as SpreadsheetBorderStyle })
+              }
+            >
+              <option value="none">Border: Default</option>
+              <option value="all">Border: All</option>
+              <option value="top">Border: Top</option>
+              <option value="bottom">Border: Bottom</option>
+              <option value="thick-bottom">Border: Thick Bottom</option>
             </select>
 
             <select
@@ -970,6 +1344,73 @@ export function Spreadsheet({
               </>
             ) : null}
           </div>
+
+          {allowRowColOps ? (
+            <div className="ui-spreadsheet__toolbar-group">
+              <button
+                type="button"
+                className="ui-spreadsheet__tool-btn"
+                onClick={() => handleInsertRow(0)}
+                aria-label="Insert row above"
+                title="Insert row above"
+              >
+                <Icon name="add" size={14} />
+                <span>Row ↑</span>
+              </button>
+              <button
+                type="button"
+                className="ui-spreadsheet__tool-btn"
+                onClick={() => handleInsertRow(1)}
+                aria-label="Insert row below"
+                title="Insert row below"
+              >
+                <Icon name="add" size={14} />
+                <span>Row ↓</span>
+              </button>
+              <button
+                type="button"
+                className="ui-spreadsheet__tool-btn"
+                onClick={handleDeleteRow}
+                disabled={data.length <= 1}
+                aria-label="Delete row"
+                title="Delete active row"
+              >
+                <Icon name="remove" size={14} />
+                <span>Row</span>
+              </button>
+              <button
+                type="button"
+                className="ui-spreadsheet__tool-btn"
+                onClick={() => handleInsertCol(0)}
+                aria-label="Insert column left"
+                title="Insert column left"
+              >
+                <Icon name="add" size={14} />
+                <span>Col ←</span>
+              </button>
+              <button
+                type="button"
+                className="ui-spreadsheet__tool-btn"
+                onClick={() => handleInsertCol(1)}
+                aria-label="Insert column right"
+                title="Insert column right"
+              >
+                <Icon name="add" size={14} />
+                <span>Col →</span>
+              </button>
+              <button
+                type="button"
+                className="ui-spreadsheet__tool-btn"
+                onClick={handleDeleteCol}
+                disabled={colCount <= 1}
+                aria-label="Delete column"
+                title="Delete active column"
+              >
+                <Icon name="remove" size={14} />
+                <span>Col</span>
+              </button>
+            </div>
+          ) : null}
 
           {allowCsvExport || allowCsvImport ? (
             <div className="ui-spreadsheet__toolbar-group">
@@ -1036,7 +1477,11 @@ export function Spreadsheet({
                   <th
                     key={c}
                     className={`ui-spreadsheet__col-head ${c < effFrozenCols ? "ui-spreadsheet__frozen-col" : ""}`.trim()}
-                    style={colWidths[c] ? { width: `${colWidths[c]}px`, minWidth: `${colWidths[c]}px` } : undefined}
+                    style={
+                      colWidths[c]
+                        ? { width: `${colWidths[c]}px`, minWidth: `${colWidths[c]}px` }
+                        : undefined
+                    }
                   >
                     <span>{colIndexToLetter(c)}</span>
                     <span
@@ -1058,7 +1503,6 @@ export function Spreadsheet({
                   </th>
                 ) : null}
                 {Array.from({ length: colCount }, (_, c) => {
-                  // Check merge occlusion
                   const coveringMerge = merges.find(
                     (m) => r >= m.startRow && r <= m.endRow && c >= m.startCol && c <= m.endCol,
                   );
@@ -1080,16 +1524,31 @@ export function Spreadsheet({
                   const evaluated = evaluateSpreadsheetFormula(data, rawVal);
                   const displayVal = isActive
                     ? rawVal
-                    : formatDisplayValue(evaluated, cellStyle?.format);
+                    : formatDisplayValue(evaluated, cellStyle?.format, cellStyle?.decimals);
+
+                  const decorations = [
+                    cellStyle?.underline ? "underline" : "",
+                    cellStyle?.strikethrough ? "line-through" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ");
 
                   const inlineInputStyle: CSSProperties = {
                     fontWeight: cellStyle?.bold ? 700 : undefined,
                     fontStyle: cellStyle?.italic ? "italic" : undefined,
-                    textDecoration: cellStyle?.underline ? "underline" : undefined,
+                    textDecoration: decorations || undefined,
                     textAlign: cellStyle?.align,
                     color: cellStyle?.color,
                     background: cellStyle?.background,
                   };
+
+                  const borderClass =
+                    cellStyle?.border && cellStyle.border !== "none"
+                      ? `ui-spreadsheet__cell--border-${cellStyle.border}`
+                      : "";
+                  const vAlignClass = cellStyle?.verticalAlign
+                    ? `ui-spreadsheet__cell--v-${cellStyle.verticalAlign}`
+                    : "";
 
                   return (
                     <td
@@ -1104,8 +1563,12 @@ export function Spreadsheet({
                         isActive ? "ui-spreadsheet__cell--active" : ""
                       } ${isInSelection && !isActive ? "ui-spreadsheet__cell--selected" : ""} ${
                         c < effFrozenCols ? "ui-spreadsheet__frozen-col" : ""
-                      }`.trim()}
-                      style={colWidths[c] ? { width: `${colWidths[c]}px`, minWidth: `${colWidths[c]}px` } : undefined}
+                      } ${borderClass} ${vAlignClass}`.trim()}
+                      style={
+                        colWidths[c]
+                          ? { width: `${colWidths[c]}px`, minWidth: `${colWidths[c]}px` }
+                          : undefined
+                      }
                       onMouseDown={(e) => {
                         if (e.shiftKey) {
                           e.preventDefault();
@@ -1116,20 +1579,37 @@ export function Spreadsheet({
                         }
                       }}
                     >
-                      <input
-                        type="text"
-                        readOnly={readOnly}
-                        value={displayVal}
-                        onFocus={() => setActive({ r, c })}
-                        onChange={(e) => updateCell(r, c, e.target.value)}
-                        onKeyDown={(e) => handleKeyDown(e, r, c)}
-                        onPaste={(e) => handlePasteTsv(e, r, c)}
-                        data-sheet={activeSheet.id}
-                        data-cell={`${r}:${c}`}
-                        aria-label={`Cell ${colIndexToLetter(c)}${r + 1}`}
-                        className="ui-spreadsheet__input"
-                        style={inlineInputStyle}
-                      />
+                      {cellStyle?.wrap ? (
+                        <textarea
+                          readOnly={readOnly}
+                          rows={2}
+                          value={displayVal}
+                          onFocus={() => setActive({ r, c })}
+                          onChange={(e) => updateCell(r, c, e.target.value)}
+                          onKeyDown={(e) => handleKeyDown(e, r, c)}
+                          onPaste={(e) => handlePasteTsv(e, r, c)}
+                          data-sheet={activeSheet.id}
+                          data-cell={`${r}:${c}`}
+                          aria-label={`Cell ${colIndexToLetter(c)}${r + 1}`}
+                          className="ui-spreadsheet__input ui-spreadsheet__input--wrap"
+                          style={inlineInputStyle}
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          readOnly={readOnly}
+                          value={displayVal}
+                          onFocus={() => setActive({ r, c })}
+                          onChange={(e) => updateCell(r, c, e.target.value)}
+                          onKeyDown={(e) => handleKeyDown(e, r, c)}
+                          onPaste={(e) => handlePasteTsv(e, r, c)}
+                          data-sheet={activeSheet.id}
+                          data-cell={`${r}:${c}`}
+                          aria-label={`Cell ${colIndexToLetter(c)}${r + 1}`}
+                          className="ui-spreadsheet__input"
+                          style={inlineInputStyle}
+                        />
+                      )}
                     </td>
                   );
                 })}
@@ -1143,22 +1623,65 @@ export function Spreadsheet({
         <div className="ui-spreadsheet__tabs" role="tablist" aria-label="Worksheet tabs">
           {propSheets.map((s) => {
             const isSelected = s.id === activeSheet.id;
+            const isRenaming = renamingSheetId === s.id;
             return (
-              <button
+              <div
                 key={s.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                className={`ui-spreadsheet__tab ${isSelected ? "ui-spreadsheet__tab--active" : ""}`.trim()}
-                onClick={() => {
-                  if (controlledSheetId === undefined) setInternalSheetId(s.id);
-                  onActiveSheetChange?.(s.id);
-                  setActive({ r: 0, c: 0 });
-                  setSelectionEnd(null);
-                }}
+                className={`ui-spreadsheet__tab-wrap ${isSelected ? "ui-spreadsheet__tab-wrap--active" : ""}`.trim()}
               >
-                {s.name}
-              </button>
+                {isRenaming ? (
+                  <input
+                    type="text"
+                    autoFocus
+                    aria-label={`Rename ${s.name}`}
+                    className="ui-spreadsheet__tab-input"
+                    value={renameDraft}
+                    onChange={(e) => setRenameDraft(e.target.value)}
+                    onBlur={() => commitRenameSheet(s.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        commitRenameSheet(s.id);
+                      } else if (e.key === "Escape") {
+                        setRenamingSheetId(null);
+                        setRenameDraft("");
+                      }
+                    }}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`ui-spreadsheet__tab ${isSelected ? "ui-spreadsheet__tab--active" : ""}`.trim()}
+                    onClick={() => {
+                      if (controlledSheetId === undefined) setInternalSheetId(s.id);
+                      onActiveSheetChange?.(s.id);
+                      setActive({ r: 0, c: 0 });
+                      setSelectionEnd(null);
+                    }}
+                    onDoubleClick={() => {
+                      if (allowManageSheets && onSheetsChange && !readOnly) {
+                        setRenamingSheetId(s.id);
+                        setRenameDraft(s.name);
+                      }
+                    }}
+                  >
+                    {s.name}
+                  </button>
+                )}
+                {allowManageSheets && onSheetsChange && !readOnly && propSheets.length > 1 ? (
+                  <button
+                    type="button"
+                    className="ui-spreadsheet__tab-close"
+                    aria-label={`Delete ${s.name}`}
+                    title={`Delete ${s.name}`}
+                    onClick={() => handleDeleteSheet(s.id)}
+                  >
+                    <Icon name="close" size={12} />
+                  </button>
+                ) : null}
+              </div>
             );
           })}
           {allowAddSheet && onSheetsChange ? (
@@ -1167,10 +1690,12 @@ export function Spreadsheet({
               className="ui-spreadsheet__tab ui-spreadsheet__tab--add"
               aria-label="Add sheet"
               onClick={() => {
-                const nextId = `sheet-${propSheets.length + 1}`;
+                let n = propSheets.length + 1;
+                while (propSheets.some((s) => s.id === `sheet-${n}`)) n++;
+                const nextId = `sheet-${n}`;
                 const nextSheet: SpreadsheetSheet = {
                   id: nextId,
-                  name: `Sheet ${propSheets.length + 1}`,
+                  name: `Sheet ${n}`,
                   data: Array.from({ length: 5 }, () => Array.from({ length: 4 }, () => "")),
                 };
                 onSheetsChange([...propSheets, nextSheet]);
