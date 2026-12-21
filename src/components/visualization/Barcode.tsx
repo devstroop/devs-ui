@@ -549,13 +549,20 @@ export function Barcode({
   return (
     <div
       className={`ui-barcode ${className}`.trim()}
-      style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", ...style }}
+      style={{
+        display: "inline-flex",
+        flexDirection: "column",
+        alignItems: "center",
+        maxWidth: "100%",
+        ...style,
+      }}
       {...rest}
     >
       <svg
         width={totalWidth}
         height={totalHeight}
         viewBox={`0 0 ${totalWidth} ${totalHeight}`}
+        style={{ maxWidth: "100%", height: "auto" }}
         role="img"
         aria-label={label ?? `Barcode ${format} ${encoded.display}`}
         className="ui-barcode__svg"
