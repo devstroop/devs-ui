@@ -13,7 +13,7 @@
     z-index: var(--ui-z-popover);
     display: inline-block;
     width: max-content;
-    max-width: 100%;
+    max-width: min(100%, calc(100vw - 24px));
     padding: var(--ui-space-1) var(--ui-space-2);
     background: var(--ui-err-bg);
     color: var(--ui-err-text);
@@ -21,6 +21,7 @@
     border-radius: var(--ui-radius-sm);
     box-shadow: var(--ui-shadow-elevated);
     font-weight: var(--ui-weight-medium);
+    pointer-events: none;
 
     &::before {
       content: "";
@@ -44,6 +45,20 @@
     }
   }
 
+  .ui-validator--popup-bottom ~ .ui-validator--popup-bottom {
+    &::before {
+      display: none;
+    }
+  }
+
+  $popup-bottom-sel: ".ui-validator--popup-bottom";
+  @for $i from 2 through 6 {
+    $popup-bottom-sel: "#{$popup-bottom-sel} ~ .ui-validator--popup-bottom";
+    #{$popup-bottom-sel} {
+      top: calc(100% + var(--ui-space-2) + #{($i - 1) * 2}rem);
+    }
+  }
+
   .ui-validator--popup-top {
     bottom: calc(100% + var(--ui-space-2));
     inset-inline-start: 0;
@@ -56,9 +71,24 @@
     }
   }
 
+  .ui-validator--popup-top ~ .ui-validator--popup-top {
+    &::before {
+      display: none;
+    }
+  }
+
+  $popup-top-sel: ".ui-validator--popup-top";
+  @for $i from 2 through 6 {
+    $popup-top-sel: "#{$popup-top-sel} ~ .ui-validator--popup-top";
+    #{$popup-top-sel} {
+      bottom: calc(100% + var(--ui-space-2) + #{($i - 1) * 2}rem);
+    }
+  }
+
   .ui-validator--popup-right {
     top: 50%;
     inset-inline-start: calc(100% + var(--ui-space-2));
+    max-width: min(16rem, calc(100vw - 24px));
     transform: translateY(-50%);
 
     &::before {
@@ -73,6 +103,7 @@
   .ui-validator--popup-left {
     top: 50%;
     inset-inline-end: calc(100% + var(--ui-space-2));
+    max-width: min(16rem, calc(100vw - 24px));
     transform: translateY(-50%);
 
     &::before {
@@ -81,6 +112,43 @@
       transform: translateY(-50%) rotate(45deg);
       border-top: 1px solid var(--ui-err-dot);
       border-inline-end: 1px solid var(--ui-err-dot);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ui-validator--popup-right,
+    .ui-validator--popup-left {
+      top: calc(100% + var(--ui-space-2));
+      inset-inline-start: 0;
+      inset-inline-end: auto;
+      max-width: min(100%, calc(100vw - 24px));
+      transform: none;
+
+      &::before {
+        top: -5px;
+        inset-inline-start: var(--ui-space-3);
+        inset-inline-end: auto;
+        transform: rotate(45deg);
+        border-top: 1px solid var(--ui-err-dot);
+        border-inline-start: 1px solid var(--ui-err-dot);
+        border-bottom: 0;
+        border-inline-end: 0;
+      }
+    }
+
+    $popup-mobile-item: ":is(.ui-validator--popup-bottom, .ui-validator--popup-right, .ui-validator--popup-left)";
+    #{$popup-mobile-item} ~ #{$popup-mobile-item} {
+      &::before {
+        display: none;
+      }
+    }
+
+    $popup-mobile-sel: $popup-mobile-item;
+    @for $i from 2 through 6 {
+      $popup-mobile-sel: "#{$popup-mobile-sel} ~ #{$popup-mobile-item}";
+      #{$popup-mobile-sel} {
+        top: calc(100% + var(--ui-space-2) + #{($i - 1) * 2}rem);
+      }
     }
   }
 }
