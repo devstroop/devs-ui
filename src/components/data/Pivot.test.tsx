@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Pivot } from "./Pivot.js";
 
 const DATA = [
@@ -27,20 +27,52 @@ describe("Pivot", () => {
     expect(screen.getByText("North")).toBeTruthy();
     expect(screen.getByText("NYC")).toBeTruthy();
 
-    // Collapse North
     fireEvent.click(screen.getByRole("button", { name: "Collapse North" }));
     expect(screen.queryByText("NYC")).toBeNull();
 
-    // Open fields picker and toggle a field
     fireEvent.click(screen.getByRole("button", { name: "Fields" }));
     expect(screen.getByRole("region", { name: "Pivot fields picker" })).toBeTruthy();
 
-    // Filter rows
     fireEvent.change(screen.getByLabelText("Filter pivot rows and columns"), {
       target: { value: "Austin" },
     });
     expect(screen.getByText("South")).toBeTruthy();
     expect(screen.queryByText("West")).toBeNull();
+
+    // Footer column & grand totals must reflect filtered data (80), not unfiltered (260)
+    const table = screen.getByRole("table");
+    const tfoot = table.querySelector("tfoot")!;
+    expect(within(tfoot).getAllByText("80").length).toBeGreaterThanOrEqual(2);
+    expect(within(tfoot).queryByText("260")).toBeNull();
+  });
+
+  it("supports aggregate switcher and empty state", () => {
+    const { rerender } = render(
+      <Pivot
+        data={DATA}
+        rowField="region"
+        columnField="quarter"
+        valueField="revenue"
+        allowAggregateSwitch
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText("Pivot aggregation"), {
+      target: { value: "count" },
+    });
+    const tfoot = screen.getByRole("table").querySelector("tfoot")!;
+    expect(within(tfoot).getByText("4")).toBeTruthy();
+
+    rerender(
+      <Pivot
+        data={[]}
+        rowField="region"
+        columnField="quarter"
+        valueField="revenue"
+        emptyLabel="No pivot rows"
+      />,
+    );
+    expect(screen.getByText("No pivot rows")).toBeTruthy();
   });
 
   it("supports Top-N grouping with Others bucket", () => {

@@ -35,30 +35,48 @@ export function PivotPage() {
       </Stack>
 
       <DemoSection title="Multi-Level Drill-Down, Fields Picker, Sorting & Filtering" bare>
+        <Stack gap={8}>
+          <Text variant="caption" muted>
+            Row totals, column totals, and grand totals dynamically reflect the active search filter.
+          </Text>
+          <Pivot
+            data={SALES_DATA}
+            rowFields={["region", "country"]}
+            columnFields={["quarter", "channel"]}
+            aggregates={[
+              {
+                field: "revenue",
+                aggregate: "sum",
+                label: "Revenue",
+                formatValue: (v) => `$${Math.round(v).toLocaleString()}`,
+              },
+              {
+                field: "orders",
+                aggregate: "sum",
+                label: "Orders",
+                formatValue: (v) => String(Math.round(v)),
+              },
+            ]}
+            allowFieldsPicking
+            allowAggregateSwitch
+            allowSorting
+            allowFiltering
+            gridLines="both"
+            striped
+          />
+        </Stack>
+      </DemoSection>
+
+      <DemoSection title="Aggregate Switcher & Horizontal Grid Lines" bare>
         <Pivot
           data={SALES_DATA}
-          rowFields={["region", "country"]}
-          columnFields={["quarter", "channel"]}
-          aggregates={[
-            {
-              field: "revenue",
-              aggregate: "sum",
-              label: "Revenue",
-              formatValue: (v) => `$${Math.round(v).toLocaleString()}`,
-            },
-            {
-              field: "orders",
-              aggregate: "sum",
-              label: "Orders",
-              formatValue: (v) => String(Math.round(v)),
-            },
-          ]}
-          allowFieldsPicking
+          rowField="region"
+          columnField="channel"
+          valueField="revenue"
           allowAggregateSwitch
           allowSorting
-          allowFiltering
-          gridLines="both"
-          striped
+          gridLines="horizontal"
+          formatValue={(v) => `$${Math.round(v).toLocaleString()}`}
         />
       </DemoSection>
 
@@ -72,6 +90,16 @@ export function PivotPage() {
           topN={2}
           othersText="Other Regions"
           formatValue={(v) => `$${Math.round(v).toLocaleString()}`}
+        />
+      </DemoSection>
+
+      <DemoSection title="Empty State" bare>
+        <Pivot
+          data={[]}
+          rowField="region"
+          columnField="quarter"
+          valueField="revenue"
+          emptyLabel="No sales records match this period"
         />
       </DemoSection>
     </Stack>

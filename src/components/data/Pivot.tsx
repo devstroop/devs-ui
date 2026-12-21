@@ -192,7 +192,7 @@ export function Pivot<T extends Record<string, unknown>>({
   }, [activeAggregates, valueField, agg]);
 
   // Build filtered dataset, column combinations, and row hierarchy
-  const { colTuples, visibleRows, colHeaderLevels } = useMemo(() => {
+  const { filteredData, colTuples, visibleRows, colHeaderLevels } = useMemo(() => {
     const query = filterText.trim().toLowerCase();
     const filteredData = query
       ? data.filter((item) => {
@@ -344,6 +344,7 @@ export function Pivot<T extends Record<string, unknown>>({
     for (const r of roots) visit(r);
 
     return {
+      filteredData,
       colTuples: tuples,
       visibleRows: flat,
       colHeaderLevels: levels,
@@ -723,7 +724,7 @@ export function Pivot<T extends Record<string, unknown>>({
                 </th>
                 {colTuples.map((t) =>
                   effectiveAggregates.map((aggCfg, aIdx) => {
-                    const val = computeCellValue(data, t, aggCfg);
+                    const val = computeCellValue(filteredData, t, aggCfg);
                     const fmt = aggCfg.formatValue ?? formatValue;
                     return (
                       <td key={`ct-${t.key}-${aIdx}`} className="ui-pivot__num ui-pivot__total">
@@ -734,7 +735,7 @@ export function Pivot<T extends Record<string, unknown>>({
                 )}
                 {showRowTotals
                   ? effectiveAggregates.map((aggCfg, aIdx) => {
-                      const val = computeCellValue(data, null, aggCfg);
+                      const val = computeCellValue(filteredData, null, aggCfg);
                       const fmt = aggCfg.formatValue ?? formatValue;
                       return (
                         <td key={`gt-${aIdx}`} className="ui-pivot__num ui-pivot__grand-total">
