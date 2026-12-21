@@ -95,12 +95,19 @@ export function resolveColorMode(mode: ColorMode): ResolvedColorMode {
   return mode === "system" ? getSystemColorMode() : mode;
 }
 
+const colorModeListeners = new Set<(mode: ColorMode) => void>();
+
 /** Sets `data-theme` (`light` | `dark` | `system`) and `data-resolved-theme` (`light` | `dark`) on the target element. */
 export function setColorMode(mode: ColorMode, target?: HTMLElement): void {
   const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
   if (!el) return;
   el.dataset.theme = mode;
   el.dataset.resolvedTheme = resolveColorMode(mode);
+  if (!target || (typeof document !== "undefined" && target === document.documentElement)) {
+    for (const listener of colorModeListeners) {
+      listener(mode);
+    }
+  }
 }
 
 export function setDirection(dir: TextDirection, target?: HTMLElement): void {
@@ -122,6 +129,8 @@ export function setContrast(contrast: ContrastMode, target?: HTMLElement): void 
 export interface UseColorModeOptions {
   defaultMode?: ColorMode;
   storageKey?: string;
+  /** When `false`, skips writing `data-theme` / `localStorage` on mount and updates. Defaults to `true`. */
+  enabled?: boolean;
 }
 
 export interface UseColorModeResult {
@@ -142,13 +151,23 @@ function readStoredMode(storageKey: string | undefined): ColorMode | null {
   return null;
 }
 
-export function useColorMode(options: UseColorModeOptions = {}): UseColorModeResult {
-  const { defaultMode = "system", storageKey } = options;
+function readDocumentMode(): ColorMode | null {
+  if (typeof document === "undefined") return null;
+  const raw = document.documentElement.dataset.theme;
+  if (raw === "light" || raw === "dark" || raw === "system") return raw;
+  return null;
+}
 
-  const [mode, setModeState] = useState<ColorMode>(() => readStoredMode(storageKey) ?? defaultMode);
+export function useColorMode(options: UseColorModeOptions = {}): UseColorModeResult {
+  const { defaultMode = "system", storageKey, enabled = true } = options;
+
+  const [mode, setModeState] = useState<ColorMode>(
+    () => readStoredMode(storageKey) ?? readDocumentMode() ?? defaultMode,
+  );
   const [systemMode, setSystemMode] = useState<ResolvedColorMode>(() => getSystemColorMode());
 
   useEffect(() => {
+    if (!enabled) return;
     setColorMode(mode);
     if (storageKey && typeof window !== "undefined") {
       try {
@@ -157,7 +176,18 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
         // Ignore storage write errors
       }
     }
-  }, [mode, systemMode, storageKey]);
+  }, [enabled, mode, systemMode, storageKey]);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const sync = (next: ColorMode) => {
+      setModeState((prev) => (prev === next ? prev : next));
+    };
+    colorModeListeners.add(sync);
+    return () => {
+      colorModeListeners.delete(sync);
+    };
+  }, [enabled]);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
