@@ -22,10 +22,10 @@ export function StackPage() {
           <Stack gap={24}>
             <DemoSection id="horizontal-stack" title="Horizontal Stack">
               <Stack orientation="horizontal" gap={12} align="center" wrap>
-                <Badge tone="ok">edge-alpha</Badge>
-                <Badge tone="info">edge-beta</Badge>
-                <Badge tone="warn">edge-gamma</Badge>
-                <Badge tone="err">edge-delta</Badge>
+                <Badge severity="success" shade="lighter" pill>edge-alpha</Badge>
+                <Badge severity="info" shade="lighter" pill>edge-beta</Badge>
+                <Badge severity="warning" shade="lighter" pill>edge-gamma</Badge>
+                <Badge severity="danger" shade="lighter" pill>edge-delta</Badge>
               </Stack>
             </DemoSection>
 

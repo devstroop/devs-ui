@@ -45,7 +45,7 @@ export function EmailValidatorPage({ onAction }: { onAction: (msg: string) => vo
           {status === "valid" ? (
             <Alert severity="success">Valid email address.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Enter a valid email address.</Alert>
+            <Alert severity="danger">Enter a valid email address.</Alert>
           ) : null}
 
           <FormField label="Operator Email">
@@ -54,7 +54,7 @@ export function EmailValidatorPage({ onAction }: { onAction: (msg: string) => vo
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

@@ -23,7 +23,7 @@ export function DrawerPage() {
       <Stack gap={16}>
         <DemoSection>
           <Stack orientation="horizontal" gap={8}>
-            <Button variant="primary" onClick={() => setDrawerOpen(true)}>
+            <Button variant="filled" severity="primary" onClick={() => setDrawerOpen(true)}>
               Open Drawer
             </Button>
           </Stack>

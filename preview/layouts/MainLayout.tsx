@@ -196,7 +196,7 @@ export function MainLayout({
         </Stack>
         <Stack orientation="horizontal" align="center" gap={8} className="ui-preview-header-controls">
           {/* <span className="ui-preview-header-action">
-            <Badge tone="info">Action: {lastAction}</Badge>
+            <Badge severity="info" shade="lighter" pill>Action: {lastAction}</Badge>
           </span> */}
           <DropDown
             className="ui-preview-version-picker"

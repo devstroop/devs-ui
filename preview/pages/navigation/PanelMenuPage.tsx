@@ -1,5 +1,11 @@
-import { useState } from "react";
-import { Breadcrumb, PanelMenu, Server, Settings, Stack, Text } from "../../../src";
+import {
+  useState } from "react";
+import { Breadcrumb,
+  PanelMenu,
+  Stack,
+  Text,
+  Icon,
+} from "../../../src";
 
 export function PanelMenuPage({ onAction }: { onAction: (msg: string) => void }) {
   const [panelActive, setPanelActive] = useState("edges");
@@ -31,13 +37,13 @@ export function PanelMenuPage({ onAction }: { onAction: (msg: string) => void })
             {
               key: "cluster",
               label: "Cluster",
-              icon: <Server size={14} />,
+              icon: <Icon name="dns" size={14} />,
               items: [
                 { key: "edges", label: "Edges", badge: 3 },
                 { key: "tunnels", label: "Tunnels", badge: 14 },
               ],
             },
-            { key: "audit", label: "Audit Log", icon: <Settings size={14} /> },
+            { key: "audit", label: "Audit Log", icon: <Icon name="settings" size={14} /> },
           ]}
         />
       </div>

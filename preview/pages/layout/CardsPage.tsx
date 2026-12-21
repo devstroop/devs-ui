@@ -44,13 +44,13 @@ export function CardsPage() {
               <Stack gap={12}>
                 <CardGroup>
                   <Row columns={3} gap={12}>
-                    <Card title="Edge Ingress" action={<Badge tone="ok">Online</Badge>}>
+                    <Card title="Edge Ingress" action={<Badge severity="success" shade="lighter" pill>Online</Badge>}>
                       <Text variant="body2" muted>Handles public HTTPS and QUIC traffic.</Text>
                     </Card>
-                    <Card title="Control Plane" action={<Badge tone="info">Synced</Badge>}>
+                    <Card title="Control Plane" action={<Badge severity="info" shade="lighter" pill>Synced</Badge>}>
                       <Text variant="body2" muted>Manages ACME certificates and routing config.</Text>
                     </Card>
-                    <Card title="Origin Agent" action={<Badge tone="ok">Connected</Badge>}>
+                    <Card title="Origin Agent" action={<Badge severity="success" shade="lighter" pill>Connected</Badge>}>
                       <Text variant="body2" muted>Outbound mTLS tunnel from private VPC.</Text>
                     </Card>
                   </Row>

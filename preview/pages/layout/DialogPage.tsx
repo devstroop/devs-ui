@@ -34,7 +34,7 @@ export function DialogPage({ onAction }: { onAction: (msg: string) => void }) {
           <Stack gap={24}>
             <DemoSection id="dialog" title="Dialog">
               <Stack orientation="horizontal" gap={8}>
-                <Button variant="primary" onClick={() => setDialogOpen(true)}>
+                <Button variant="filled" severity="primary" onClick={() => setDialogOpen(true)}>
                   Open Dialog
                 </Button>
               </Stack>
@@ -42,7 +42,7 @@ export function DialogPage({ onAction }: { onAction: (msg: string) => void }) {
 
             <DemoSection id="confirmdialog" title="ConfirmDialog">
               <Stack orientation="horizontal" gap={8}>
-                <Button variant="danger" onClick={() => setConfirmOpen(true)}>
+                <Button variant="filled" severity="danger" onClick={() => setConfirmOpen(true)}>
                   Confirm Drain Node
                 </Button>
               </Stack>
@@ -57,7 +57,7 @@ export function DialogPage({ onAction }: { onAction: (msg: string) => void }) {
                 <>
                   <Button onClick={() => setDialogOpen(false)}>Cancel</Button>
                   <Button
-                    variant="primary"
+                    variant="filled" severity="primary"
                     onClick={() => {
                       setDialogOpen(false);
                       onAction("Dialog confirmed");
@@ -78,7 +78,7 @@ export function DialogPage({ onAction }: { onAction: (msg: string) => void }) {
               title="Drain edge node?"
               description="Active connections will be gracefully migrated to healthy PoPs."
               confirmLabel="Drain"
-              variant="danger"
+              severity="danger"
               onConfirm={() => {
                 setConfirmOpen(false);
                 onAction("Confirmed drain");

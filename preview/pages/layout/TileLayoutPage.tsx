@@ -22,7 +22,7 @@ const INITIAL_TILES: TileLayoutItem[] = [
     content: (
       <Stack gap={4}>
         <Text variant="h2">18 ms</Text>
-        <Badge tone="ok">Within SLA</Badge>
+        <Badge severity="success" shade="lighter" pill>Within SLA</Badge>
       </Stack>
     ),
   },
@@ -32,7 +32,7 @@ const INITIAL_TILES: TileLayoutItem[] = [
     content: (
       <Stack gap={4}>
         <Text variant="h2">0.02%</Text>
-        <Badge tone="info">Nominal</Badge>
+        <Badge severity="info" shade="lighter" pill>Nominal</Badge>
       </Stack>
     ),
   },

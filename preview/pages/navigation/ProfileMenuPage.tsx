@@ -1,4 +1,10 @@
-import { Breadcrumb, LogOut, ProfileMenu, Settings, Stack, Text } from "../../../src";
+import {
+  Breadcrumb,
+  ProfileMenu,
+  Stack,
+  Text,
+  Icon,
+} from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
 export function ProfileMenuPage({ onAction }: { onAction: (msg: string) => void }) {
@@ -22,8 +28,8 @@ export function ProfileMenuPage({ onAction }: { onAction: (msg: string) => void 
           name="Admin Operator"
           subtitle="ops@devstroop.com"
           items={[
-            { key: "prefs", label: "Preferences", icon: <Settings size={13} />, onClick: () => onAction("Preferences") },
-            { key: "logout", label: "Sign out", icon: <LogOut size={13} />, danger: true, onClick: () => onAction("Sign out") },
+            { key: "prefs", label: "Preferences", icon: <Icon name="settings" size={13} />, onClick: () => onAction("Preferences") },
+            { key: "logout", label: "Sign out", icon: <Icon name="logout" size={13} />, danger: true, onClick: () => onAction("Sign out") },
           ]}
         />
       </DemoSection>

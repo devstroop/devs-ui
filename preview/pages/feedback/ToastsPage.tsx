@@ -38,9 +38,9 @@ export function ToastsPage({ onAction }: { onAction: (msg: string) => void }) {
         <DemoSection>
           <Stack orientation="horizontal" gap={8} wrap>
             <Button onClick={() => pushToast("info")}>Info Toast</Button>
-            <Button variant="primary" onClick={() => pushToast("success")}>Success Toast</Button>
+            <Button variant="filled" severity="primary" onClick={() => pushToast("success")}>Success Toast</Button>
             <Button onClick={() => pushToast("warning")}>Warning Toast</Button>
-            <Button variant="danger" onClick={() => pushToast("error")}>Error Toast</Button>
+            <Button variant="filled" severity="danger" onClick={() => pushToast("danger")}>Error Toast</Button>
           </Stack>
         </DemoSection>
 

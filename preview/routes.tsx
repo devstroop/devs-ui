@@ -33,6 +33,7 @@ const ProgressBarPage = lazy(() => import("./pages/feedback/ProgressBarPage").th
 const ToastsPage = lazy(() => import("./pages/feedback/ToastsPage").then((m) => ({ default: m.ToastsPage })));
 const TooltipPage = lazy(() => import("./pages/feedback/TooltipPage").then((m) => ({ default: m.TooltipPage })));
 const AutoCompletePage = lazy(() => import("./pages/forms/AutoCompletePage").then((m) => ({ default: m.AutoCompletePage })));
+const ButtonGroupPage = lazy(() => import("./pages/forms/ButtonGroupPage").then((m) => ({ default: m.ButtonGroupPage })));
 const ButtonPage = lazy(() => import("./pages/forms/ButtonPage").then((m) => ({ default: m.ButtonPage })));
 const CheckBoxPage = lazy(() => import("./pages/forms/CheckBoxPage").then((m) => ({ default: m.CheckBoxPage })));
 const ChipPage = lazy(() => import("./pages/forms/ChipPage").then((m) => ({ default: m.ChipPage })));
@@ -40,6 +41,7 @@ const ColorPickerPage = lazy(() => import("./pages/forms/ColorPickerPage").then(
 const DatePickerPage = lazy(() => import("./pages/forms/DatePickerPage").then((m) => ({ default: m.DatePickerPage })));
 const DropDownDataGridPage = lazy(() => import("./pages/forms/DropDownDataGridPage").then((m) => ({ default: m.DropDownDataGridPage })));
 const DropDownPage = lazy(() => import("./pages/forms/DropDownPage").then((m) => ({ default: m.DropDownPage })));
+const FabMenuPage = lazy(() => import("./pages/forms/FabMenuPage").then((m) => ({ default: m.FabMenuPage })));
 const FabPage = lazy(() => import("./pages/forms/FabPage").then((m) => ({ default: m.FabPage })));
 const FileInputPage = lazy(() => import("./pages/forms/FileInputPage").then((m) => ({ default: m.FileInputPage })));
 const FileUploadPage = lazy(() => import("./pages/forms/FileUploadPage").then((m) => ({ default: m.FileUploadPage })));
@@ -75,12 +77,13 @@ const SkeletonPage = lazy(() => import("./pages/fundamentals/SkeletonPage").then
 const TypographyPage = lazy(() => import("./pages/fundamentals/TypographyPage").then((m) => ({ default: m.TypographyPage })));
 const CardsPage = lazy(() => import("./pages/layout/CardsPage").then((m) => ({ default: m.CardsPage })));
 const CarouselPage = lazy(() => import("./pages/layout/CarouselPage").then((m) => ({ default: m.CarouselPage })));
+const ColumnPage = lazy(() => import("./pages/layout/ColumnPage").then((m) => ({ default: m.ColumnPage })));
 const DialogPage = lazy(() => import("./pages/layout/DialogPage").then((m) => ({ default: m.DialogPage })));
 const DrawerPage = lazy(() => import("./pages/layout/DrawerPage").then((m) => ({ default: m.DrawerPage })));
 const DropZonePage = lazy(() => import("./pages/layout/DropZonePage").then((m) => ({ default: m.DropZonePage })));
 const ExpanderPage = lazy(() => import("./pages/layout/ExpanderPage").then((m) => ({ default: m.ExpanderPage })));
-const GridPage = lazy(() => import("./pages/layout/GridPage").then((m) => ({ default: m.GridPage })));
 const PanelPage = lazy(() => import("./pages/layout/PanelPage").then((m) => ({ default: m.PanelPage })));
+const RowPage = lazy(() => import("./pages/layout/RowPage").then((m) => ({ default: m.RowPage })));
 const SplitterPage = lazy(() => import("./pages/layout/SplitterPage").then((m) => ({ default: m.SplitterPage })));
 const StackPage = lazy(() => import("./pages/layout/StackPage").then((m) => ({ default: m.StackPage })));
 const TileLayoutPage = lazy(() => import("./pages/layout/TileLayoutPage").then((m) => ({ default: m.TileLayoutPage })));
@@ -152,7 +155,8 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     label: "Layout",
     icon: "grid_view",
     items: [
-      { key: "layout/grid", label: "Grid", icon: "view_column" },
+      { key: "layout/row", label: "Row", icon: "table_rows" },
+      { key: "layout/column", label: "Column", icon: "view_column" },
       { key: "layout/stack", label: "Stack", icon: "view_stream" },
       { key: "layout/cards", label: "Cards", icon: "crop_landscape" },
       { key: "layout/panel", label: "Panel", icon: "web_asset" },
@@ -225,10 +229,12 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     icon: "tune",
     items: [
       { key: "forms/button", label: "Button", icon: "smart_button" },
+      { key: "forms/button-group", label: "ButtonGroup", icon: "view_column" },
       { key: "forms/split-button", label: "SplitButton", icon: "arrow_drop_down_circle" },
       { key: "forms/toggle-button", label: "ToggleButton", icon: "toggle_on" },
       { key: "forms/toolbar", label: "Toolbar", icon: "build" },
       { key: "forms/fab", label: "Fab", icon: "add_circle" },
+      { key: "forms/fab-menu", label: "FabMenu", icon: "expand_circle_up" },
       { key: "forms/text-box", label: "TextBox", icon: "edit" },
       { key: "forms/text-area", label: "TextArea", icon: "notes" },
       { key: "forms/password", label: "Password", icon: "password" },
@@ -354,10 +360,15 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Shortcut",
     render: ({ onAction }) => <ShortcutPage onAction={onAction} />,
   },
-  "layout/grid": {
-    key: "layout/grid",
-    title: "Grid",
-    render: () => <GridPage />,
+  "layout/row": {
+    key: "layout/row",
+    title: "Row",
+    render: () => <RowPage />,
+  },
+  "layout/column": {
+    key: "layout/column",
+    title: "Column",
+    render: () => <ColumnPage />,
   },
   "layout/stack": {
     key: "layout/stack",
@@ -579,6 +590,13 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Button",
     render: ({ onAction }) => <ButtonPage onAction={onAction} />,
   },
+  "forms/button-group": {
+    key: "forms/button-group",
+    title: "ButtonGroup",
+    render: ({ onAction, onNavigate }) => (
+      <ButtonGroupPage onAction={onAction} onNavigate={onNavigate} />
+    ),
+  },
   "forms/split-button": {
     key: "forms/split-button",
     title: "SplitButton",
@@ -598,6 +616,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "forms/fab",
     title: "Fab",
     render: ({ onAction }) => <FabPage onAction={onAction} />,
+  },
+  "forms/fab-menu": {
+    key: "forms/fab-menu",
+    title: "FabMenu",
+    render: ({ onAction }) => <FabMenuPage onAction={onAction} />,
   },
   "forms/text-box": {
     key: "forms/text-box",

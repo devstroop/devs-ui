@@ -54,7 +54,7 @@ export function TablePage() {
               <TableCell>{r.region}</TableCell>
               <TableCell>{r.latencyMs}ms</TableCell>
               <TableCell>
-                <StatusPill tone={r.status === "online" ? "ok" : r.status === "degraded" ? "warn" : "err"}>
+                <StatusPill severity={r.status === "online" ? "success" : r.status === "degraded" ? "warning" : "danger"} shade="lighter" pill>
                   {r.status}
                 </StatusPill>
               </TableCell>

@@ -222,13 +222,13 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
                 </Stack>
 
                 <Stack orientation="horizontal" align="center" gap={8} wrap>
-                  <Button variant="primary" icon="save" onClick={() => onAction("Save")}>
+                  <Button variant="filled" severity="primary" icon="save" onClick={() => onAction("Save")}>
                     Save Changes
                   </Button>
                   <Button icon="refresh" onClick={() => onAction("Refresh")}>
                     Sync Edges
                   </Button>
-                  <Button variant="danger" icon="delete" onClick={() => onAction("Delete")}>
+                  <Button variant="filled" severity="danger" icon="delete" onClick={() => onAction("Delete")}>
                     Revoke
                   </Button>
                   <Button endIcon="arrow_forward" onClick={() => onAction("Next")}>

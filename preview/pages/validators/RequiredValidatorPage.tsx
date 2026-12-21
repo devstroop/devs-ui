@@ -45,7 +45,7 @@ export function RequiredValidatorPage({ onAction }: { onAction: (msg: string) =>
           {status === "valid" ? (
             <Alert severity="success">Required field is populated.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Required field cannot be empty.</Alert>
+            <Alert severity="danger">Required field cannot be empty.</Alert>
           ) : null}
 
           <FormField label="Tenant Name" required>
@@ -54,7 +54,7 @@ export function RequiredValidatorPage({ onAction }: { onAction: (msg: string) =>
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

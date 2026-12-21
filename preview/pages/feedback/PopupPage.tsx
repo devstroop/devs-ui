@@ -13,10 +13,10 @@ import {
 import { DemoSection } from "../../components/DemoSection";
 
 const NODES = [
-  { id: "pop-1", name: "edge-alpha", region: "ap-south", status: "ok" as const, latency: "18 ms" },
-  { id: "pop-2", name: "edge-beta", region: "eu-west", status: "ok" as const, latency: "42 ms" },
-  { id: "pop-3", name: "edge-gamma", region: "us-east", status: "warn" as const, latency: "95 ms" },
-  { id: "pop-4", name: "edge-delta", region: "ap-northeast", status: "ok" as const, latency: "26 ms" },
+  { id: "pop-1", name: "edge-alpha", region: "ap-south", status: "success" as const, latency: "18 ms" },
+  { id: "pop-2", name: "edge-beta", region: "eu-west", status: "success" as const, latency: "42 ms" },
+  { id: "pop-3", name: "edge-gamma", region: "us-east", status: "warning" as const, latency: "95 ms" },
+  { id: "pop-4", name: "edge-delta", region: "ap-northeast", status: "success" as const, latency: "26 ms" },
 ];
 
 export function PopupPage() {
@@ -76,10 +76,11 @@ export function PopupPage() {
                               </Text>
                             </Stack>
                             <Stack orientation="horizontal" align="center" gap={6}>
-                              <Badge tone={node.status}>{node.status.toUpperCase()}</Badge>
+                              <Badge severity={node.status} shade="lighter" pill>{node.status.toUpperCase()}</Badge>
                               <Button
                                 size="sm"
-                                variant={selectedId === node.id ? "primary" : "default"}
+                                variant={selectedId === node.id ? "filled" : "outlined"}
+                                severity={selectedId === node.id ? "primary" : "base"}
                                 onClick={() => {
                                   setSelectedId(node.id);
                                   close();
@@ -99,7 +100,7 @@ export function PopupPage() {
                     </Stack>
                   )}
                   trigger={
-                    <Button variant="primary">
+                    <Button variant="filled" severity="primary">
                       {selected ? `Selected node: ${selected.name}` : "Select edge node"}
                     </Button>
                   }

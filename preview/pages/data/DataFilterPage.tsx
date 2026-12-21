@@ -64,7 +64,7 @@ export function DataFilterPage() {
             Matched ({filtered.length}):
           </Text>
           {filtered.map((r) => (
-            <Badge key={r.id} tone="info">
+            <Badge key={r.id} severity="info" shade="lighter" pill>
               {r.name} ({r.region} · {r.latencyMs}ms)
             </Badge>
           ))}
