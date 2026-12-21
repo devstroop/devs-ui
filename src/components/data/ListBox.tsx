@@ -1,5 +1,17 @@
-import { useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { ProgressBarCircular } from "../feedback/ProgressBarCircular.js";
 import { Icon } from "../fundamentals/Icon.js";
+
+export type ListBoxFilterOperator = "contains" | "startsWith" | "endsWith" | "equals";
+export type ListBoxSize = "sm" | "md" | "lg";
 
 export interface ListBoxOption<T = string> {
   value: T;
@@ -13,12 +25,44 @@ export interface ListBoxProps<T = string> extends Omit<HTMLAttributes<HTMLDivEle
   multiple?: boolean;
   searchable?: boolean;
   searchPlaceholder?: string;
+  filterOperator?: ListBoxFilterOperator;
+  filterCaseSensitivity?: "default" | "caseInsensitive";
+  filterValue?: string;
+  onFilterChange?: (query: string) => void;
   selectAll?: boolean;
   selectAllLabel?: string;
   disabled?: boolean;
+  readOnly?: boolean;
+  size?: ListBoxSize;
+  emptyText?: string;
+  emptyTemplate?: ReactNode;
+  loadData?: (query: string) => void | Promise<void>;
+  isLoading?: boolean;
+  allowVirtualization?: boolean;
+  itemHeight?: number;
   maxHeight?: number;
   renderOption?: (option: ListBoxOption<T>, selected: boolean) => ReactNode;
   onChange: (value: T | T[] | null) => void;
+}
+
+function matchesListBoxQuery(
+  label: string,
+  query: string,
+  operator: ListBoxFilterOperator,
+  caseSensitive: boolean,
+): boolean {
+  const a = caseSensitive ? label : label.toLowerCase();
+  const b = caseSensitive ? query : query.toLowerCase();
+  switch (operator) {
+    case "startsWith":
+      return a.startsWith(b);
+    case "endsWith":
+      return a.endsWith(b);
+    case "equals":
+      return a === b;
+    default:
+      return a.includes(b);
+  }
 }
 
 export function ListBox<T = string>({
@@ -27,9 +71,21 @@ export function ListBox<T = string>({
   multiple = false,
   searchable = false,
   searchPlaceholder = "Filter…",
+  filterOperator = "contains",
+  filterCaseSensitivity = "caseInsensitive",
+  filterValue,
+  onFilterChange,
   selectAll = false,
   selectAllLabel = "Select all",
   disabled = false,
+  readOnly = false,
+  size = "md",
+  emptyText = "No options",
+  emptyTemplate,
+  loadData,
+  isLoading = false,
+  allowVirtualization = false,
+  itemHeight = 34,
   maxHeight = 240,
   renderOption,
   onChange,
@@ -37,14 +93,29 @@ export function ListBox<T = string>({
   style,
   ...rest
 }: ListBoxProps<T>) {
-  const [query, setQuery] = useState("");
+  const [internalQuery, setInternalQuery] = useState("");
+  const [scrollTop, setScrollTop] = useState(0);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const query = filterValue ?? internalQuery;
+
+  const isFirstLoadRef = useRef(true);
+  useEffect(() => {
+    if (!loadData) return;
+    if (isFirstLoadRef.current) {
+      isFirstLoadRef.current = false;
+      return;
+    }
+    void loadData(query);
+  }, [query, loadData]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return options;
-    return options.filter((o) => o.label.toLowerCase().includes(q));
-  }, [options, query]);
+    const q = query.trim();
+    if (!q || loadData) return options;
+    const caseSensitive = filterCaseSensitivity === "default";
+    return options.filter((o) =>
+      matchesListBoxQuery(o.label, q, filterOperator, caseSensitive),
+    );
+  }, [options, query, filterOperator, filterCaseSensitivity, loadData]);
 
   const isSelected = (opt: ListBoxOption<T>) => {
     if (multiple && Array.isArray(value)) return value.includes(opt.value);
@@ -67,7 +138,7 @@ export function ListBox<T = string>({
     enabledFiltered.some((o) => selectedArr.includes(o.value));
 
   const toggleSelectAll = () => {
-    if (disabled || !multiple || enabledFiltered.length === 0) return;
+    if (disabled || readOnly || !multiple || enabledFiltered.length === 0) return;
     if (allFilteredSelected) {
       const removeSet = new Set(enabledFiltered.map((o) => o.value));
       onChange(selectedArr.filter((v) => !removeSet.has(v)));
@@ -81,7 +152,7 @@ export function ListBox<T = string>({
   };
 
   const toggle = (opt: ListBoxOption<T>) => {
-    if (disabled || opt.disabled) return;
+    if (disabled || readOnly || opt.disabled) return;
     if (multiple) {
       const arr = Array.isArray(value) ? value : [];
       const exists = arr.includes(opt.value);
@@ -124,11 +195,24 @@ export function ListBox<T = string>({
     }
   };
 
+  const useVirtual = allowVirtualization && filtered.length > 0;
+  const overscan = 4;
+  const startIdx = useVirtual ? Math.max(0, Math.floor(scrollTop / itemHeight) - overscan) : 0;
+  const visibleCount = useVirtual
+    ? Math.ceil(maxHeight / itemHeight) + overscan * 2
+    : filtered.length;
+  const endIdx = useVirtual ? Math.min(filtered.length, startIdx + visibleCount) : filtered.length;
+  const topSpacer = useVirtual ? startIdx * itemHeight : 0;
+  const bottomSpacer = useVirtual ? (filtered.length - endIdx) * itemHeight : 0;
+
   return (
     <div
-      className={`ui-listbox ${disabled ? "ui-listbox--disabled" : ""} ${className}`.trim()}
+      className={`ui-listbox ${size !== "md" ? `ui-listbox--${size}` : ""} ${
+        disabled ? "ui-listbox--disabled" : ""
+      } ${readOnly ? "ui-listbox--readonly" : ""} ${className}`.trim()}
       style={style}
       aria-disabled={disabled || undefined}
+      aria-busy={isLoading || undefined}
       {...rest}
     >
       {searchable ? (
@@ -139,7 +223,10 @@ export function ListBox<T = string>({
               type="search"
               value={query}
               disabled={disabled}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                if (filterValue === undefined) setInternalQuery(e.target.value);
+                onFilterChange?.(e.target.value);
+              }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
               className="ui-search-field__input"
@@ -152,7 +239,7 @@ export function ListBox<T = string>({
         <div className="ui-listbox__select-all">
           <button
             type="button"
-            disabled={disabled}
+            disabled={disabled || readOnly}
             onClick={toggleSelectAll}
             className="ui-option ui-listbox__select-all-btn"
             aria-pressed={allFilteredSelected}
@@ -178,43 +265,64 @@ export function ListBox<T = string>({
         role="listbox"
         aria-multiselectable={multiple || undefined}
         aria-disabled={disabled || undefined}
+        aria-readonly={readOnly || undefined}
         className="ui-listbox__list"
         style={{ maxHeight }}
+        onScroll={useVirtual ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
       >
-        {filtered.map((opt, idx) => {
-          const selected = isSelected(opt);
-          const optDisabled = disabled || opt.disabled;
-          return (
-            <button
-              key={`${String(opt.value)}-${idx}`}
-              ref={(el) => {
-                optionRefs.current[idx] = el;
-              }}
-              type="button"
-              role="option"
-              aria-selected={selected}
-              disabled={optDisabled}
-              onClick={() => toggle(opt)}
-              onKeyDown={(e) => handleOptionKeyDown(e, idx)}
-              className="ui-option"
-            >
-              {multiple ? (
-                <span
-                  aria-hidden="true"
-                  className={`ui-listbox__checkbox ${
-                    selected ? "ui-listbox__checkbox--checked" : ""
-                  }`.trim()}
+        {isLoading ? (
+          <div className="ui-listbox__loading" role="status" aria-label="Loading">
+            <ProgressBarCircular indeterminate size={20} strokeWidth={3} showValue={false} />
+          </div>
+        ) : filtered.length === 0 ? (
+          emptyTemplate ? (
+            <div className="ui-listbox__empty">{emptyTemplate}</div>
+          ) : (
+            <div className="ui-listbox__empty">{emptyText}</div>
+          )
+        ) : (
+          <>
+            {topSpacer > 0 ? <div aria-hidden="true" style={{ height: topSpacer, flexShrink: 0 }} /> : null}
+            {filtered.slice(startIdx, endIdx).map((opt, sliceIdx) => {
+              const idx = startIdx + sliceIdx;
+              const selected = isSelected(opt);
+              const optDisabled = disabled || opt.disabled;
+              return (
+                <button
+                  key={`${String(opt.value)}-${idx}`}
+                  ref={(el) => {
+                    optionRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  disabled={optDisabled}
+                  onClick={() => toggle(opt)}
+                  onKeyDown={(e) => handleOptionKeyDown(e, idx)}
+                  className="ui-option"
+                  style={useVirtual ? { minHeight: itemHeight } : undefined}
                 >
-                  {selected ? <Icon name="check" size={10} /> : null}
-                </span>
-              ) : null}
-              <span className="ui-listbox__label">
-                {renderOption ? renderOption(opt, selected) : opt.label}
-              </span>
-            </button>
-          );
-        })}
-        {filtered.length === 0 ? <div className="ui-listbox__empty">No options</div> : null}
+                  {multiple ? (
+                    <span
+                      aria-hidden="true"
+                      className={`ui-listbox__checkbox ${
+                        selected ? "ui-listbox__checkbox--checked" : ""
+                      }`.trim()}
+                    >
+                      {selected ? <Icon name="check" size={10} /> : null}
+                    </span>
+                  ) : null}
+                  <span className="ui-listbox__label">
+                    {renderOption ? renderOption(opt, selected) : opt.label}
+                  </span>
+                </button>
+              );
+            })}
+            {bottomSpacer > 0 ? (
+              <div aria-hidden="true" style={{ height: bottomSpacer, flexShrink: 0 }} />
+            ) : null}
+          </>
+        )}
       </div>
     </div>
   );
