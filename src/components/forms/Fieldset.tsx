@@ -60,7 +60,8 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
     else onExpand?.();
   };
 
-  const hasLegend = Boolean(legend || headerTemplate || icon);
+  const hasLegend = Boolean(legend || headerTemplate || icon || collapsible);
+  const hasVisibleLegend = Boolean(legend || headerTemplate || icon);
   const legendContent = (
     <>
       {icon ? (
@@ -85,7 +86,11 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
             <button
               type="button"
               aria-expanded={!collapsed}
-              aria-label={collapsed ? expandAriaLabel : collapseAriaLabel}
+              aria-label={
+                collapsed
+                  ? (expandAriaLabel ?? (!hasVisibleLegend ? expandTitle : undefined))
+                  : (collapseAriaLabel ?? (!hasVisibleLegend ? collapseTitle : undefined))
+              }
               title={collapsed ? expandTitle : collapseTitle}
               onClick={toggle}
               className="ui-fieldset__toggle"
