@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type ColorMode = "light" | "dark" | "system";
 export type ResolvedColorMode = "light" | "dark";
@@ -165,9 +165,19 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
     () => readStoredMode(storageKey) ?? readDocumentMode() ?? defaultMode,
   );
   const [systemMode, setSystemMode] = useState<ResolvedColorMode>(() => getSystemColorMode());
+  const wasEnabledRef = useRef(enabled);
 
   useEffect(() => {
+    const wasEnabled = wasEnabledRef.current;
+    wasEnabledRef.current = enabled;
     if (!enabled) return;
+    if (!wasEnabled) {
+      const current = readDocumentMode();
+      if (current && current !== mode) {
+        setModeState(current);
+        return;
+      }
+    }
     setColorMode(mode);
     if (storageKey && typeof window !== "undefined") {
       try {
