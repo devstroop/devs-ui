@@ -195,6 +195,23 @@ describe("Validators Suite", () => {
       );
       expect(screen.getByText("Out of 2026")).toBeInTheDocument();
     });
+
+    it("fails closed when min or max bound is invalid/non-comparable", () => {
+      const { rerender } = render(
+        <NumericRangeValidator value={5} min="not-a-date" text="Invalid min" />,
+      );
+      expect(screen.getByText("Invalid min")).toBeInTheDocument();
+
+      rerender(
+        <NumericRangeValidator value={5} max={new Date("invalid")} text="Invalid max" />,
+      );
+      expect(screen.getByText("Invalid max")).toBeInTheDocument();
+
+      rerender(
+        <NumericRangeValidator value={5} min={Number.NaN} max={10} text="NaN min" />,
+      );
+      expect(screen.getByText("NaN min")).toBeInTheDocument();
+    });
   });
 
   describe("CompareValidator", () => {

@@ -40,11 +40,11 @@ function isInRange(
   if (Number.isNaN(numVal)) return false;
   if (min !== undefined) {
     const numMin = toComparableNumber(min);
-    if (!Number.isNaN(numMin) && numVal < numMin) return false;
+    if (Number.isNaN(numMin) || numVal < numMin) return false;
   }
   if (max !== undefined) {
     const numMax = toComparableNumber(max);
-    if (!Number.isNaN(numMax) && numVal > numMax) return false;
+    if (Number.isNaN(numMax) || numVal > numMax) return false;
   }
   return true;
 }
