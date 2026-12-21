@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Breadcrumb,
   Button,
@@ -13,6 +13,14 @@ import { DemoSection } from "../../components/DemoSection";
 
 function ProgrammaticTooltipDemo() {
   const tooltip = useTooltip();
+  const rafRef = useRef<number | null>(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   return (
     <Stack gap={12}>
@@ -33,14 +41,26 @@ function ProgrammaticTooltipDemo() {
       <div
         className="ui-preview-stage"
         style={{ cursor: "crosshair" }}
-        onMouseMove={(e) =>
-          tooltip.open(
-            { clientX: e.clientX, clientY: e.clientY },
-            `Pointer: (${Math.round(e.clientX)}, ${Math.round(e.clientY)})`,
-            { position: "right" },
-          )
-        }
-        onMouseLeave={() => tooltip.close()}
+        onMouseMove={(e) => {
+          pointerRef.current = { x: e.clientX, y: e.clientY };
+          if (rafRef.current !== null) return;
+          rafRef.current = requestAnimationFrame(() => {
+            rafRef.current = null;
+            const { x, y } = pointerRef.current;
+            tooltip.open(
+              { clientX: x, clientY: y },
+              `Pointer: (${Math.round(x)}, ${Math.round(y)})`,
+              { position: "right" },
+            );
+          });
+        }}
+        onMouseLeave={() => {
+          if (rafRef.current !== null) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
+          }
+          tooltip.close();
+        }}
       >
         <Text variant="body2" muted>
           Move your pointer inside this surface to preview clientX / clientY anchored tooltips.
