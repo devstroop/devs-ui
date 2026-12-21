@@ -12,6 +12,8 @@ export type FilterOperator =
   | "gte"
   | "lt"
   | "lte"
+  | "in"
+  | "notIn"
   | "isNull"
   | "isNotNull";
 
@@ -19,10 +21,19 @@ export type LogicalOperator = "and" | "or";
 
 export type DataFilterFieldType = "string" | "number" | "date" | "boolean";
 
+export type DataFilterCaseSensitivity = "default" | "caseInsensitive";
+
+export interface DataFilterOption {
+  value: string;
+  label: string;
+}
+
 export interface DataFilterField {
   key: string;
   label: string;
   type?: DataFilterFieldType;
+  /** Optional enum/select choices for the value editor. */
+  options?: DataFilterOption[];
 }
 
 export interface DataFilterRule {
@@ -39,15 +50,38 @@ export type DataFilterGroup = DataFilterRule & {
   rules: DataFilterRule[];
 };
 
+export interface DataFilterApplyOptions {
+  filterCaseSensitivity?: DataFilterCaseSensitivity;
+}
+
 export interface DataFilterProps extends HTMLAttributes<HTMLDivElement> {
   fields: DataFilterField[];
   logic: LogicalOperator;
   rules: DataFilterRule[];
   allowGroups?: boolean;
   autoApply?: boolean;
+  filterCaseSensitivity?: DataFilterCaseSensitivity;
+  uniqueFilters?: boolean;
+  filterDateFormat?: string;
+  showClearButton?: boolean;
+  matchLabel?: string;
+  groupLabel?: string;
+  andOperatorText?: string;
+  orOperatorText?: string;
+  addFilterText?: string;
+  addFilterGroupText?: string;
+  addRuleText?: string;
+  applyFilterText?: string;
+  resetFilterText?: string;
+  clearFilterText?: string;
+  filterValuePlaceholder?: string;
+  removeFilterAriaLabel?: string;
+  removeGroupAriaLabel?: string;
+  operatorLabels?: Partial<Record<FilterOperator, string>>;
   onLogicChange: (logic: LogicalOperator) => void;
   onRulesChange: (rules: DataFilterRule[]) => void;
   onApply?: (rules: DataFilterRule[], logic: LogicalOperator) => void;
+  onClear?: () => void;
 }
 
 const STRING_OPERATORS: { value: FilterOperator; label: string }[] = [
@@ -56,6 +90,8 @@ const STRING_OPERATORS: { value: FilterOperator; label: string }[] = [
   { value: "notEquals", label: "Not equals" },
   { value: "startsWith", label: "Starts with" },
   { value: "endsWith", label: "Ends with" },
+  { value: "in", label: "In" },
+  { value: "notIn", label: "Not in" },
   { value: "isNull", label: "Is empty" },
   { value: "isNotNull", label: "Is not empty" },
 ];
@@ -67,6 +103,8 @@ const NUMBER_OPERATORS: { value: FilterOperator; label: string }[] = [
   { value: "gte", label: "Greater or equal" },
   { value: "lt", label: "Less than" },
   { value: "lte", label: "Less or equal" },
+  { value: "in", label: "In" },
+  { value: "notIn", label: "Not in" },
   { value: "isNull", label: "Is empty" },
   { value: "isNotNull", label: "Is not empty" },
 ];
@@ -89,8 +127,18 @@ const BOOLEAN_OPERATORS: { value: FilterOperator; label: string }[] = [
   { value: "isNotNull", label: "Is not empty" },
 ];
 
-function operatorsForType(type: DataFilterFieldType) {
-  switch (type) {
+const ENUM_OPERATORS: { value: FilterOperator; label: string }[] = [
+  { value: "equals", label: "Equals" },
+  { value: "notEquals", label: "Not equals" },
+  { value: "in", label: "In" },
+  { value: "notIn", label: "Not in" },
+  { value: "isNull", label: "Is empty" },
+  { value: "isNotNull", label: "Is not empty" },
+];
+
+function operatorsForField(field?: DataFilterField) {
+  if (field?.options && field.options.length > 0) return ENUM_OPERATORS;
+  switch (field?.type ?? "string") {
     case "number":
       return NUMBER_OPERATORS;
     case "date":
@@ -104,6 +152,10 @@ function operatorsForType(type: DataFilterFieldType) {
 
 function isUnaryOperator(op: FilterOperator): boolean {
   return op === "isNull" || op === "isNotNull";
+}
+
+function isMultiValueOperator(op: FilterOperator): boolean {
+  return op === "in" || op === "notIn";
 }
 
 function isGroupRule(rule: DataFilterRule): rule is DataFilterGroup {
@@ -148,13 +200,24 @@ function parseBooleanValue(val: unknown): boolean | null {
   return null;
 }
 
+function splitMultiValues(value: string): string[] {
+  return value
+    .split(",")
+    .map((v) => v.trim())
+    .filter((v) => v.length > 0);
+}
+
 export function applyDataFilters<T extends Record<string, unknown>>(
   rows: T[],
   rules: DataFilterRule[],
   logic: LogicalOperator,
   fields?: DataFilterField[],
+  options?: DataFilterApplyOptions,
 ): T[] {
   const fieldTypeMap = new Map(fields?.map((f) => [f.key, f.type ?? "string"]));
+  const caseSensitive = options?.filterCaseSensitivity === "default";
+
+  const normalizeStr = (s: string) => (caseSensitive ? s : s.toLowerCase());
 
   const isRuleActive = (rule: DataFilterRule): boolean => {
     if (isGroupRule(rule)) {
@@ -182,6 +245,21 @@ export function applyDataFilters<T extends Record<string, unknown>>(
 
     if (rule.operator === "isNull") return isEmpty;
     if (rule.operator === "isNotNull") return !isEmpty;
+
+    if (rule.operator === "in" || rule.operator === "notIn") {
+      const targets = splitMultiValues(rule.value);
+      if (targets.length === 0) return true;
+      const isNumeric = declaredType === "number" || typeof raw === "number";
+      const matched = targets.some((t) => {
+        if (isNumeric) {
+          const a = parseNumberValue(raw);
+          const b = parseNumberValue(t);
+          if (!Number.isNaN(a) && !Number.isNaN(b)) return a === b;
+        }
+        return normalizeStr(String(raw ?? "")) === normalizeStr(t);
+      });
+      return rule.operator === "in" ? matched : !matched;
+    }
 
     if (declaredType === "boolean" || typeof raw === "boolean") {
       const a = parseBooleanValue(raw);
@@ -213,8 +291,8 @@ export function applyDataFilters<T extends Record<string, unknown>>(
     }
 
     const isNumeric = declaredType === "number" || typeof raw === "number";
-    const str = String(raw ?? "").toLowerCase();
-    const target = rule.value.trim().toLowerCase();
+    const str = normalizeStr(String(raw ?? ""));
+    const target = normalizeStr(rule.value.trim());
 
     switch (rule.operator) {
       case "contains":
@@ -269,15 +347,22 @@ export function applyDataFilters<T extends Record<string, unknown>>(
   );
 }
 
-function makeNewRule(fields: DataFilterField[]): DataFilterRule {
-  const first = fields[0];
+function makeNewRule(fields: DataFilterField[], usedKeys?: Set<string>): DataFilterRule {
+  const first =
+    (usedKeys ? fields.find((f) => !usedKeys.has(f.key)) : undefined) ?? fields[0];
   const type = first?.type ?? "string";
-  const ops = operatorsForType(type);
+  const ops = operatorsForField(first);
+  const initialValue =
+    first?.options && first.options.length > 0
+      ? first.options[0].value
+      : type === "boolean"
+        ? "true"
+        : "";
   return {
     id: `rule-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     field: first?.key ?? "",
     operator: ops[0].value,
-    value: type === "boolean" ? "true" : "",
+    value: initialValue,
   };
 }
 
@@ -287,9 +372,28 @@ export function DataFilter({
   rules,
   allowGroups = false,
   autoApply = true,
+  filterCaseSensitivity,
+  uniqueFilters = false,
+  filterDateFormat,
+  showClearButton = false,
+  matchLabel = "Match",
+  groupLabel = "Group",
+  andOperatorText = "All (AND)",
+  orOperatorText = "Any (OR)",
+  addFilterText = "Add filter",
+  addFilterGroupText = "Add group",
+  addRuleText = "Add rule",
+  applyFilterText = "Apply filters",
+  resetFilterText = "Reset",
+  clearFilterText = "Clear",
+  filterValuePlaceholder = "Value…",
+  removeFilterAriaLabel = "Remove filter",
+  removeGroupAriaLabel = "Remove group",
+  operatorLabels,
   onLogicChange,
   onRulesChange,
   onApply,
+  onClear,
   className = "",
   style,
   ...rest
@@ -318,8 +422,14 @@ export function DataFilter({
     else setDraftRules(next);
   };
 
-  const getFieldType = (fieldKey: string): DataFilterFieldType =>
-    fields.find((f) => f.key === fieldKey)?.type ?? "string";
+  const getField = (fieldKey: string): DataFilterField | undefined =>
+    fields.find((f) => f.key === fieldKey);
+
+  const getOperatorLabel = (op: FilterOperator, fallback: string) =>
+    operatorLabels?.[op] ?? fallback;
+
+  const collectUsedKeys = (list: DataFilterRule[]): Set<string> =>
+    new Set(list.filter((r) => !isGroupRule(r)).map((r) => r.field));
 
   const addGroup = (list: DataFilterRule[], setList: (next: DataFilterRule[]) => void) => {
     setList([
@@ -335,23 +445,39 @@ export function DataFilter({
     ]);
   };
 
+  const handleClearAll = () => {
+    if (autoApply) {
+      onRulesChange([]);
+    } else {
+      setDraftRules([]);
+      onRulesChange([]);
+      onApply?.([], draftLogic);
+    }
+    onClear?.();
+  };
+
   const renderRuleList = (
     list: DataFilterRule[],
     setList: (next: DataFilterRule[]) => void,
     depth = 0,
   ) => {
+    const usedKeys = uniqueFilters ? collectUsedKeys(list) : undefined;
+
     const updateItem = (id: string, patch: Partial<DataFilterRule>) => {
       setList(
         list.map((r) => {
           if (r.id !== id) return r;
           const next = { ...r, ...patch };
           if (patch.field && patch.field !== r.field) {
-            const type = getFieldType(patch.field);
-            const ops = operatorsForType(type);
+            const targetField = getField(patch.field);
+            const type = targetField?.type ?? "string";
+            const ops = operatorsForField(targetField);
             if (!ops.some((op) => op.value === next.operator)) {
               next.operator = ops[0].value;
             }
-            if (type === "boolean" && next.value !== "true" && next.value !== "false") {
+            if (targetField?.options && targetField.options.length > 0) {
+              next.value = targetField.options[0].value;
+            } else if (type === "boolean" && next.value !== "true" && next.value !== "false") {
               next.value = "true";
             }
           }
@@ -366,11 +492,14 @@ export function DataFilter({
 
     return list.map((rule) => {
       if (isGroupRule(rule)) {
+        const groupUsed = uniqueFilters ? collectUsedKeys(rule.rules) : undefined;
+        const canAddToGroup = !uniqueFilters || (groupUsed?.size ?? 0) < fields.length;
+
         return (
           <div key={rule.id} className="ui-datafilter__group">
             <div className="ui-datafilter__group-header">
               <div className="ui-datafilter__logic">
-                <span className="ui-datafilter__label">Group</span>
+                <span className="ui-datafilter__label">{groupLabel}</span>
                 <select
                   aria-label="Group match logic"
                   className="ui-datafilter__select"
@@ -379,27 +508,29 @@ export function DataFilter({
                     updateItem(rule.id, { logic: e.target.value as LogicalOperator })
                   }
                 >
-                  <option value="and">All (AND)</option>
-                  <option value="or">Any (OR)</option>
+                  <option value="and">{andOperatorText}</option>
+                  <option value="or">{orOperatorText}</option>
                 </select>
               </div>
               <div className="ui-datafilter__actions">
                 <Button
                   size="sm"
+                  disabled={!canAddToGroup}
                   onClick={() =>
                     updateItem(rule.id, {
-                      rules: [...rule.rules, makeNewRule(fields)],
+                      rules: [...rule.rules, makeNewRule(fields, groupUsed)],
                     })
                   }
                 >
                   <Icon name="add" size={13} />
-                  Add rule
+                  {addRuleText}
                 </Button>
                 <Button
                   size="sm"
-                  variant="filled" severity="danger"
+                  variant="filled"
+                  severity="danger"
                   onClick={() => removeItem(rule.id)}
-                  aria-label="Remove group"
+                  aria-label={removeGroupAriaLabel}
                 >
                   <Icon name="delete" size={13} />
                 </Button>
@@ -414,9 +545,14 @@ export function DataFilter({
         );
       }
 
-      const fieldType = getFieldType(rule.field);
-      const operators = operatorsForType(fieldType);
+      const fieldDef = getField(rule.field);
+      const fieldType = fieldDef?.type ?? "string";
+      const operators = operatorsForField(fieldDef);
       const unary = isUnaryOperator(rule.operator);
+      const multiVal = isMultiValueOperator(rule.operator);
+      const availableFields = uniqueFilters
+        ? fields.filter((f) => f.key === rule.field || !usedKeys?.has(f.key))
+        : fields;
 
       return (
         <div key={rule.id} className="ui-datafilter__row">
@@ -426,7 +562,7 @@ export function DataFilter({
             value={rule.field}
             onChange={(e) => updateItem(rule.id, { field: e.target.value })}
           >
-            {fields.map((f) => (
+            {availableFields.map((f) => (
               <option key={f.key} value={f.key}>
                 {f.label}
               </option>
@@ -440,12 +576,49 @@ export function DataFilter({
           >
             {operators.map((op) => (
               <option key={op.value} value={op.value}>
-                {op.label}
+                {getOperatorLabel(op.value, op.label)}
               </option>
             ))}
           </select>
           {!unary ? (
-            fieldType === "boolean" ? (
+            fieldDef?.options && fieldDef.options.length > 0 ? (
+              multiVal ? (
+                <div className="ui-datafilter__multi-options ui-datafilter__value" role="group" aria-label="Filter values">
+                  {fieldDef.options.map((opt) => {
+                    const selectedVals = splitMultiValues(rule.value);
+                    const checked = selectedVals.includes(opt.value);
+                    return (
+                      <label key={opt.value} className="ui-datafilter__option-chip">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => {
+                            const nextVals = checked
+                              ? selectedVals.filter((v) => v !== opt.value)
+                              : [...selectedVals, opt.value];
+                            updateItem(rule.id, { value: nextVals.join(",") });
+                          }}
+                        />
+                        <span>{opt.label}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              ) : (
+                <select
+                  aria-label="Filter value"
+                  className="ui-datafilter__select ui-datafilter__value"
+                  value={rule.value || fieldDef.options[0].value}
+                  onChange={(e) => updateItem(rule.id, { value: e.target.value })}
+                >
+                  {fieldDef.options.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              )
+            ) : fieldType === "boolean" ? (
               <select
                 aria-label="Filter value"
                 className="ui-datafilter__select ui-datafilter__value"
@@ -457,11 +630,25 @@ export function DataFilter({
               </select>
             ) : (
               <input
-                type={fieldType === "number" ? "number" : fieldType === "date" ? "date" : "text"}
+                type={
+                  multiVal
+                    ? "text"
+                    : fieldType === "number"
+                      ? "number"
+                      : fieldType === "date"
+                        ? "date"
+                        : "text"
+                }
                 aria-label="Filter value"
                 value={rule.value}
                 onChange={(e) => updateItem(rule.id, { value: e.target.value })}
-                placeholder="Value…"
+                placeholder={
+                  multiVal
+                    ? "Comma-separated values…"
+                    : fieldType === "date" && filterDateFormat
+                      ? filterDateFormat
+                      : filterValuePlaceholder
+                }
                 className="ui-input ui-datafilter__value"
               />
             )
@@ -470,9 +657,10 @@ export function DataFilter({
           )}
           <Button
             size="sm"
-            variant="filled" severity="danger"
+            variant="filled"
+            severity="danger"
             onClick={() => removeItem(rule.id)}
-            aria-label="Remove filter"
+            aria-label={removeFilterAriaLabel}
           >
             <Icon name="delete" size={13} />
           </Button>
@@ -481,30 +669,48 @@ export function DataFilter({
     });
   };
 
+  const rootUsedKeys = uniqueFilters ? collectUsedKeys(activeRules) : undefined;
+  const canAddRootFilter = !uniqueFilters || (rootUsedKeys?.size ?? 0) < fields.length;
+
   return (
-    <div className={`ui-datafilter ${className}`.trim()} style={style} {...rest}>
+    <div
+      className={`ui-datafilter ${className}`.trim()}
+      data-case-sensitivity={filterCaseSensitivity}
+      style={style}
+      {...rest}
+    >
       <div className="ui-datafilter__header">
         <div className="ui-datafilter__logic">
-          <span className="ui-datafilter__label">Match</span>
+          <span className="ui-datafilter__label">{matchLabel}</span>
           <select
             aria-label="Match logic"
             className="ui-datafilter__select"
             value={activeLogic}
             onChange={(e) => commitLogic(e.target.value as LogicalOperator)}
           >
-            <option value="and">All (AND)</option>
-            <option value="or">Any (OR)</option>
+            <option value="and">{andOperatorText}</option>
+            <option value="or">{orOperatorText}</option>
           </select>
         </div>
         <div className="ui-datafilter__actions">
-          <Button size="sm" onClick={() => commitRules([...activeRules, makeNewRule(fields)])}>
+          <Button
+            size="sm"
+            disabled={!canAddRootFilter}
+            onClick={() => commitRules([...activeRules, makeNewRule(fields, rootUsedKeys)])}
+          >
             <Icon name="add" size={13} />
-            Add filter
+            {addFilterText}
           </Button>
           {allowGroups ? (
             <Button size="sm" onClick={() => addGroup(activeRules, commitRules)}>
               <Icon name="add" size={13} />
-              Add group
+              {addFilterGroupText}
+            </Button>
+          ) : null}
+          {showClearButton && activeRules.length > 0 ? (
+            <Button size="sm" variant="text" onClick={handleClearAll}>
+              <Icon name="clear_all" size={13} />
+              {clearFilterText}
             </Button>
           ) : null}
         </div>
@@ -521,18 +727,19 @@ export function DataFilter({
               setDraftRules(rules);
             }}
           >
-            Reset
+            {resetFilterText}
           </Button>
           <Button
             size="sm"
-            variant="filled" severity="primary"
+            variant="filled"
+            severity="primary"
             onClick={() => {
               onLogicChange(draftLogic);
               onRulesChange(draftRules);
               onApply?.(draftRules, draftLogic);
             }}
           >
-            Apply filters
+            {applyFilterText}
           </Button>
         </div>
       ) : null}

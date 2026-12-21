@@ -53,4 +53,79 @@ describe("Scheduler year view", () => {
     expect(onSelectDate.mock.calls[0][0].getMonth()).toBe(0);
     expect(onSelectDate.mock.calls[0][0].getDate()).toBe(15);
   });
+
+  it("supports Agenda view, allDay strip in Day view, +N more popover, loadData, and localized header props", () => {
+    const loadData = vi.fn();
+    const onMoreSelect = vi.fn();
+    const dayEvents: SchedulerEvent[] = [
+      { id: "a1", title: "All Day Banner", start: new Date(2026, 5, 10, 0, 0), allDay: true },
+      { id: "t1", title: "Standup", start: new Date(2026, 5, 10, 9, 0), end: new Date(2026, 5, 10, 10, 0) },
+      { id: "t2", title: "Design Review", start: new Date(2026, 5, 10, 11, 0) },
+      { id: "t3", title: "Deploy", start: new Date(2026, 5, 10, 14, 0) },
+    ];
+
+    render(
+      <Scheduler
+        initialDate={new Date(2026, 5, 10)}
+        events={dayEvents}
+        maxEventsPerCell={2}
+        todayText="Jump Today"
+        loadData={loadData}
+        onMoreSelect={onMoreSelect}
+      />,
+    );
+
+    expect(loadData).toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Jump Today" })).toBeInTheDocument();
+
+    // Overflow +2 more button in month view
+    const moreBtn = screen.getByRole("button", { name: "+2 more" });
+    fireEvent.click(moreBtn);
+    expect(onMoreSelect).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    // Switch to Day view and verify all-day strip
+    fireEvent.click(screen.getByRole("button", { name: "Day" }));
+    expect(screen.getByText("All day")).toBeInTheDocument();
+    expect(screen.getByText("All Day Banner")).toBeInTheDocument();
+
+    // Switch to Agenda view
+    fireEvent.click(screen.getByRole("button", { name: "Agenda" }));
+    expect(screen.getByRole("list", { name: "Agenda" })).toBeInTheDocument();
+    expect(screen.getByText("Design Review")).toBeInTheDocument();
+  });
+
+  it("supports multiDay view and timeline resource view", () => {
+    const resources = [
+      { id: "edge", label: "Edge Fleet" },
+      { id: "sec", label: "Security Ops" },
+    ];
+    const events: SchedulerEvent[] = [
+      {
+        id: "r1",
+        title: "Cert Rotation",
+        start: new Date(2026, 5, 10, 10, 0),
+        end: new Date(2026, 5, 10, 11, 0),
+        resourceId: "sec",
+      },
+    ];
+
+    render(
+      <Scheduler
+        initialDate={new Date(2026, 5, 10)}
+        events={events}
+        resources={resources}
+        multiDayCount={3}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "3-Day" }));
+    expect(screen.getByRole("button", { name: "3-Day" })).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Timeline" }));
+    expect(screen.getByRole("button", { name: "Timeline" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Edge Fleet")).toBeInTheDocument();
+    expect(screen.getByText("Security Ops")).toBeInTheDocument();
+    expect(screen.getByText("Cert Rotation")).toBeInTheDocument();
+  });
 });

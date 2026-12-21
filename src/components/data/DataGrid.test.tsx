@@ -232,4 +232,56 @@ describe("DataGrid", () => {
     expect(csv).toContain("Edge Alpha,us-east,42");
     expect(csv).toContain("Edge Gamma,us-east,95");
   });
+
+  it("renders banded composite headers, supports frozen alias, checkboxList filter, in-cell editing, and settings", () => {
+    const onRowSave = vi.fn();
+    const onSettingsChange = vi.fn();
+    const bandedCols: DataGridColumn<ServerRow>[] = [
+      { key: "name", header: "Name", frozen: "left", width: 150, render: (r) => r.name },
+      {
+        key: "metrics",
+        header: "Metrics",
+        children: [
+          {
+            key: "region",
+            header: "Region",
+            filterable: true,
+            filterMode: "checkboxList",
+            render: (r) => r.region,
+          },
+          { key: "latency", header: "Latency", render: (r) => `${r.latency}` },
+        ],
+      },
+    ];
+
+    render(
+      <DataGrid
+        rows={ROWS}
+        columns={bandedCols}
+        getRowKey={(r) => r.id}
+        paginated={false}
+        editable
+        editMode="cell"
+        onRowSave={onRowSave}
+        onSettingsChange={onSettingsChange}
+      />,
+    );
+
+    expect(screen.getByText("Metrics").closest("th")).toHaveAttribute("colspan", "2");
+    expect(screen.getByText("Name").closest("th")?.className).toContain("ui-datagrid__cell--pinned-left");
+
+    // CheckboxList filter
+    fireEvent.click(screen.getByRole("button", { name: /Filter Region/i }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "ap-south" }));
+    expect(screen.getByText("Edge Delta")).toBeInTheDocument();
+    expect(screen.queryByText("Edge Alpha")).not.toBeInTheDocument();
+
+    // In-cell edit
+    fireEvent.click(screen.getByText("Edge Delta"));
+    const input = screen.getByLabelText("Edit Name");
+    fireEvent.change(input, { target: { value: "Edge Delta Updated" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onRowSave).toHaveBeenCalledWith(ROWS[3], { name: "Edge Delta Updated" });
+    expect(onSettingsChange).toHaveBeenCalled();
+  });
 });

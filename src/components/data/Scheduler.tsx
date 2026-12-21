@@ -1,28 +1,73 @@
-import { useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { Button } from "../forms/Button.js";
 import { Icon } from "../fundamentals/Icon.js";
 
-export type SchedulerView = "year" | "month" | "week" | "day";
+export type SchedulerView = "year" | "month" | "week" | "multiDay" | "day" | "agenda" | "timeline";
+
+export interface SchedulerResource {
+  id: string;
+  label: string;
+  color?: string;
+}
 
 export interface SchedulerEvent {
   id: string;
   title: string;
   start: Date;
   end?: Date;
+  allDay?: boolean;
+  resourceId?: string;
   color?: string;
+  description?: string;
+}
+
+export interface SchedulerRenderAttributes {
+  className?: string;
+  style?: CSSProperties;
 }
 
 export interface SchedulerProps extends HTMLAttributes<HTMLDivElement> {
   events: SchedulerEvent[];
+  resources?: SchedulerResource[];
+  views?: SchedulerView[];
+  multiDayCount?: number;
+  date?: Date;
   initialDate?: Date;
+  onDateChange?: (date: Date) => void;
   view?: SchedulerView;
   defaultView?: SchedulerView;
   onViewChange?: (view: SchedulerView) => void;
   startHour?: number;
   endHour?: number;
+  maxEventsPerCell?: number;
+  allowMove?: boolean;
+  allowResize?: boolean;
+  onEventMove?: (event: SchedulerEvent, nextStart: Date, nextEnd: Date) => void;
+  onEventResize?: (event: SchedulerEvent, nextEnd: Date) => void;
   renderEvent?: (event: SchedulerEvent) => ReactNode;
+  eventRender?: (event: SchedulerEvent) => SchedulerRenderAttributes | void;
+  slotRender?: (date: Date, view: SchedulerView) => SchedulerRenderAttributes | void;
   onSelectEvent?: (event: SchedulerEvent) => void;
   onSelectDate?: (date: Date) => void;
+  onSlotSelect?: (start: Date, end: Date) => void;
+  onMoreSelect?: (date: Date, events: SchedulerEvent[]) => void;
+  loadData?: (range: { start: Date; end: Date; view: SchedulerView }) => void | Promise<void>;
+  showHeader?: boolean;
+  showNavigationButtons?: boolean;
+  showTodayButton?: boolean;
+  showDateTitle?: boolean;
+  todayText?: string;
+  prevText?: string;
+  nextText?: string;
 }
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -33,6 +78,10 @@ function dateKey(d: Date): string {
 
 function formatHour(hour: number): string {
   return `${String(hour).padStart(2, "0")}:00`;
+}
+
+function formatTime(d: Date): string {
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 function contrastColor(color: string): string {
@@ -49,23 +98,105 @@ function contrastColor(color: string): string {
 
 export function Scheduler({
   events,
+  resources = [],
+  views,
+  multiDayCount = 3,
+  date: controlledDate,
   initialDate,
+  onDateChange,
   view: controlledView,
   defaultView = "month",
   onViewChange,
   startHour = 8,
   endHour = 20,
+  maxEventsPerCell = 3,
+  allowMove = false,
+  allowResize = false,
+  onEventMove,
+  onEventResize,
   renderEvent,
+  eventRender,
+  slotRender,
   onSelectEvent,
   onSelectDate,
+  onSlotSelect,
+  onMoreSelect,
+  loadData,
+  showHeader = true,
+  showNavigationButtons = true,
+  showTodayButton = true,
+  showDateTitle = true,
+  todayText = "Today",
+  prevText,
+  nextText,
   className = "",
   style,
   ...rest
 }: SchedulerProps) {
-  const [cursor, setCursor] = useState<Date>(() => initialDate ?? new Date());
+  const [internalCursor, setInternalCursor] = useState<Date>(
+    () => controlledDate ?? initialDate ?? new Date(),
+  );
   const [internalView, setInternalView] = useState<SchedulerView>(defaultView);
+  const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
+  const [morePopover, setMorePopover] = useState<{
+    key: string;
+    date: Date;
+    events: SchedulerEvent[];
+  } | null>(null);
+  const morePopoverRef = useRef<HTMLDivElement>(null);
+  const moreCloseBtnRef = useRef<HTMLButtonElement>(null);
+  const moreTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const wasMoreOpenRef = useRef(false);
+  const pointerDragCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(
+    () => () => {
+      pointerDragCleanupRef.current?.();
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (morePopover) {
+      wasMoreOpenRef.current = true;
+      moreCloseBtnRef.current?.focus();
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setMorePopover(null);
+        }
+      };
+      const onPointerDown = (e: PointerEvent) => {
+        const target = e.target as Node | null;
+        if (
+          target &&
+          !morePopoverRef.current?.contains(target) &&
+          !moreTriggerRef.current?.contains(target)
+        ) {
+          setMorePopover(null);
+        }
+      };
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("pointerdown", onPointerDown);
+      return () => {
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("pointerdown", onPointerDown);
+      };
+    }
+    if (wasMoreOpenRef.current) {
+      wasMoreOpenRef.current = false;
+      moreTriggerRef.current?.focus();
+    }
+  }, [morePopover]);
+
+  const cursor = controlledDate ?? internalCursor;
   const activeView = controlledView ?? internalView;
   const todayKey = dateKey(new Date());
+
+  const setCursor = (next: Date) => {
+    if (controlledDate === undefined) setInternalCursor(next);
+    onDateChange?.(next);
+  };
 
   const setView = (next: SchedulerView) => {
     if (controlledView === undefined) setInternalView(next);
@@ -87,13 +218,25 @@ export function Scheduler({
   }, [year, month]);
 
   const weekDays = useMemo(() => {
-    const start = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - cursor.getDay());
+    const start = new Date(
+      cursor.getFullYear(),
+      cursor.getMonth(),
+      cursor.getDate() - cursor.getDay(),
+    );
     return Array.from({ length: 7 }, (_, idx) => {
       const d = new Date(start);
       d.setDate(start.getDate() + idx);
       return d;
     });
   }, [cursor]);
+
+  const multiDays = useMemo(() => {
+    const count = Math.max(2, Math.min(7, multiDayCount));
+    return Array.from({ length: count }, (_, idx) => {
+      const d = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + idx);
+      return d;
+    });
+  }, [cursor, multiDayCount]);
 
   const hours = useMemo(() => {
     const safeStart = Math.max(0, Math.min(23, startHour));
@@ -123,12 +266,27 @@ export function Scheduler({
     if (activeView === "month") {
       return [monthDays[0], monthDays[monthDays.length - 1]] as const;
     }
-    if (activeView === "week") {
+    if (activeView === "week" || activeView === "timeline") {
       return [weekDays[0], weekDays[weekDays.length - 1]] as const;
+    }
+    if (activeView === "multiDay") {
+      return [multiDays[0], multiDays[multiDays.length - 1]] as const;
+    }
+    if (activeView === "agenda") {
+      const start = new Date(year, month, 1);
+      const end = new Date(year, month + 1, 0);
+      return [start, end] as const;
     }
     const dayStart = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
     return [dayStart, dayStart] as const;
-  }, [activeView, year, monthDays, weekDays, cursor]);
+  }, [activeView, year, month, monthDays, weekDays, multiDays, cursor]);
+
+  const rangeStartMs = rangeStart.getTime();
+  const rangeEndMs = rangeEnd.getTime();
+  useEffect(() => {
+    if (!loadData) return;
+    void loadData({ start: new Date(rangeStartMs), end: new Date(rangeEndMs), view: activeView });
+  }, [rangeStartMs, rangeEndMs, activeView, loadData]);
 
   const eventsByDay = useMemo(() => {
     const map = new Map<string, SchedulerEvent[]>();
@@ -160,14 +318,34 @@ export function Scheduler({
     return map;
   }, [events, rangeStart, rangeEnd]);
 
+  const agendaDays = useMemo(() => {
+    if (activeView !== "agenda") return [];
+    const entries = Array.from(eventsByDay.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([k, list]) => {
+        const [y, m, d] = k.split("-").map(Number);
+        const sorted = [...list].sort((a, b) => {
+          if (a.allDay && !b.allDay) return -1;
+          if (!a.allDay && b.allDay) return 1;
+          return a.start.getTime() - b.start.getTime();
+        });
+        return { key: k, date: new Date(y, m - 1, d), events: sorted };
+      });
+    return entries;
+  }, [activeView, eventsByDay]);
+
   const shiftCursor = (dir: -1 | 1) => {
     if (activeView === "year") {
       setCursor(new Date(year + dir, month, 1));
-    } else if (activeView === "month") {
+    } else if (activeView === "month" || activeView === "agenda") {
       setCursor(new Date(year, month + dir, 1));
-    } else if (activeView === "week") {
+    } else if (activeView === "week" || activeView === "timeline") {
       const next = new Date(cursor);
       next.setDate(cursor.getDate() + dir * 7);
+      setCursor(next);
+    } else if (activeView === "multiDay") {
+      const next = new Date(cursor);
+      next.setDate(cursor.getDate() + dir * Math.max(2, Math.min(7, multiDayCount)));
       setCursor(next);
     } else {
       const next = new Date(cursor);
@@ -180,12 +358,17 @@ export function Scheduler({
     if (activeView === "year") {
       return String(year);
     }
-    if (activeView === "month") {
+    if (activeView === "month" || activeView === "agenda") {
       return cursor.toLocaleDateString(undefined, { month: "long", year: "numeric" });
     }
-    if (activeView === "week") {
+    if (activeView === "week" || activeView === "timeline") {
       const first = weekDays[0];
       const last = weekDays[6];
+      return `${first.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${last.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
+    }
+    if (activeView === "multiDay") {
+      const first = multiDays[0];
+      const last = multiDays[multiDays.length - 1];
       return `${first.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${last.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
     }
     return cursor.toLocaleDateString(undefined, {
@@ -194,120 +377,306 @@ export function Scheduler({
       day: "numeric",
       year: "numeric",
     });
-  }, [activeView, year, cursor, weekDays]);
+  }, [activeView, year, cursor, weekDays, multiDays]);
 
-  const renderEventButton = (ev: SchedulerEvent) => (
-    <button
-      key={ev.id}
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        onSelectEvent?.(ev);
-      }}
-      className="ui-scheduler__event"
-      style={
-        ev.color ? { background: ev.color, color: contrastColor(ev.color) } : undefined
+  const moveEventToDate = (ev: SchedulerEvent, targetDate: Date, keepTime = false) => {
+    const durationMs = ev.end ? Math.max(0, ev.end.getTime() - ev.start.getTime()) : 3600000;
+    const nextStart = new Date(targetDate);
+    if (keepTime) {
+      nextStart.setHours(ev.start.getHours(), ev.start.getMinutes(), 0, 0);
+    }
+    const nextEnd = new Date(nextStart.getTime() + durationMs);
+    onEventMove?.(ev, nextStart, nextEnd);
+  };
+
+  const handleDropOnTarget = (targetDate: Date, keepTime = false) => {
+    if (!allowMove || !draggedEventId) return;
+    const ev = events.find((e) => e.id === draggedEventId);
+    setDraggedEventId(null);
+    if (!ev) return;
+    moveEventToDate(ev, targetDate, keepTime);
+  };
+
+  const startEventPointerDrag = (e: ReactPointerEvent<HTMLDivElement>, ev: SchedulerEvent) => {
+    if (!allowMove || e.button !== 0 || e.pointerType === "mouse") return;
+    pointerDragCleanupRef.current?.();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    let moved = false;
+    const onMove = (moveEv: PointerEvent) => {
+      if (Math.hypot(moveEv.clientX - startX, moveEv.clientY - startY) > 4) {
+        moved = true;
       }
-    >
-      {renderEvent ? renderEvent(ev) : ev.title}
-    </button>
-  );
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      if (pointerDragCleanupRef.current === cleanup) {
+        pointerDragCleanupRef.current = null;
+      }
+    };
+    const onUp = (upEv: PointerEvent) => {
+      cleanup();
+      if (!moved) return;
+      const el = document.elementFromPoint(upEv.clientX, upEv.clientY);
+      const dropEl = el?.closest("[data-drop-date]");
+      const dropIso = dropEl?.getAttribute("data-drop-date");
+      if (!dropIso) return;
+      const parsed = new Date(dropIso);
+      if (Number.isNaN(parsed.getTime())) return;
+      const keepTime = dropEl?.getAttribute("data-drop-keep-time") === "true";
+      moveEventToDate(ev, parsed, keepTime);
+    };
+    const onCancel = () => {
+      cleanup();
+    };
+    pointerDragCleanupRef.current = cleanup;
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+  };
 
-  const renderTimeGrid = (cols: Date[]) => (
-    <div className={`ui-scheduler__timegrid ${cols.length === 1 ? "ui-scheduler__timegrid--day" : ""}`.trim()}>
-      <div className="ui-scheduler__timegrid-head">
-        <div className="ui-scheduler__time-gutter" />
-        {cols.map((day) => {
-          const k = dateKey(day);
-          const isToday = k === todayKey;
-          return (
-            <div
-              key={k}
-              className={`ui-scheduler__timegrid-colhead ${isToday ? "ui-scheduler__timegrid-colhead--today" : ""}`.trim()}
-            >
-              <span>{WEEKDAYS[day.getDay()]}</span>
-              <strong>{day.getDate()}</strong>
-            </div>
-          );
-        })}
-      </div>
-      <div className="ui-scheduler__timegrid-body">
-        {hours.map((hour) => (
-          <div key={hour} className="ui-scheduler__timegrid-row">
-            <div className="ui-scheduler__time-label">{formatHour(hour)}</div>
-            {cols.map((day) => {
-              const k = dateKey(day);
-              const slotDate = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0);
-              const lastHour = hours[hours.length - 1];
-              const slotEvents = (eventsByDay.get(k) ?? []).filter((ev) => {
-                if (ev.start.toDateString() !== day.toDateString()) return false;
-                return (
-                  ev.start.getHours() === hour ||
-                  (hour === hours[0] && ev.start.getHours() < hours[0]) ||
-                  (hour === lastHour && ev.start.getHours() > lastHour)
-                );
-              });
-              return (
-                <div
-                  key={`${k}-${hour}`}
-                  className={`ui-scheduler__slot ${onSelectDate ? "ui-scheduler__cell--clickable" : ""}`.trim()}
-                >
-                  {onSelectDate ? (
-                    <button
-                      type="button"
-                      className="ui-scheduler__slot-trigger"
-                      aria-label={`${day.toLocaleDateString()} ${formatHour(hour)}`}
-                      onClick={() => onSelectDate(slotDate)}
-                    />
-                  ) : null}
-                  {slotEvents.map(renderEventButton)}
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  const handleResizeEvent = (ev: SchedulerEvent, deltaHours: number) => {
+    if (!allowResize) return;
+    const currentEnd = ev.end ?? new Date(ev.start.getTime() + 3600000);
+    const nextEnd = new Date(
+      Math.max(ev.start.getTime() + 1800000, currentEnd.getTime() + deltaHours * 3600000),
+    );
+    onEventResize?.(ev, nextEnd);
+  };
 
-  return (
-    <div className={`ui-scheduler ${className}`.trim()} style={style} {...rest}>
-      <div className="ui-scheduler__header">
-        <div className="ui-scheduler__nav">
-          <Button
-            size="sm"
-            onClick={() => shiftCursor(-1)}
-            aria-label={`Previous ${activeView}`}
-          >
-            <Icon name="chevron_left" size={14} />
-          </Button>
-          <Button size="sm" onClick={() => setCursor(new Date())}>
-            Today
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => shiftCursor(1)}
-            aria-label={`Next ${activeView}`}
-          >
-            <Icon name="chevron_right" size={14} />
-          </Button>
+  const triggerSlotClick = (start: Date, durationMinutes = 60) => {
+    onSelectDate?.(start);
+    if (onSlotSelect) {
+      const end = new Date(start.getTime() + durationMinutes * 60000);
+      onSlotSelect(start, end);
+    }
+  };
+
+  const renderEventButton = (ev: SchedulerEvent, showResizeHandle = false) => {
+    const customAttrs = eventRender?.(ev);
+    const baseStyle: CSSProperties = ev.color
+      ? { background: ev.color, color: contrastColor(ev.color) }
+      : {};
+    const mergedStyle: CSSProperties | undefined =
+      ev.color || customAttrs?.style ? { ...baseStyle, ...customAttrs?.style } : undefined;
+
+    return (
+      <div
+        key={ev.id}
+        draggable={allowMove}
+        onDragStart={
+          allowMove
+            ? (e) => {
+                e.stopPropagation();
+                setDraggedEventId(ev.id);
+                e.dataTransfer?.setData("text/plain", ev.id);
+              }
+            : undefined
+        }
+        onDragEnd={allowMove ? () => setDraggedEventId(null) : undefined}
+        onPointerDown={allowMove ? (e) => startEventPointerDrag(e, ev) : undefined}
+        className={`ui-scheduler__event-wrap ${ev.allDay ? "ui-scheduler__event-wrap--allday" : ""} ${
+          allowMove ? "ui-scheduler__event-wrap--draggable" : ""
+        }`.trim()}
+      >
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectEvent?.(ev);
+          }}
+          onKeyDown={
+            allowMove
+              ? (e) => {
+                  if (!e.altKey) return;
+                  let deltaMs = 0;
+                  if (e.key === "ArrowLeft") deltaMs = -86_400_000;
+                  else if (e.key === "ArrowRight") deltaMs = 86_400_000;
+                  else if (e.key === "ArrowUp") deltaMs = -3_600_000;
+                  else if (e.key === "ArrowDown") deltaMs = 3_600_000;
+                  if (deltaMs === 0) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  moveEventToDate(ev, new Date(ev.start.getTime() + deltaMs), false);
+                }
+              : undefined
+          }
+          className={`ui-scheduler__event ${customAttrs?.className ?? ""}`.trim()}
+          style={mergedStyle}
+        >
+          {renderEvent ? renderEvent(ev) : ev.title}
+        </button>
+        {allowResize && showResizeHandle && !ev.allDay ? (
+          <button
+            type="button"
+            className="ui-scheduler__resize-handle"
+            aria-label={`Extend ${ev.title} by 1 hour`}
+            title="Click to extend by 1 hour"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleResizeEvent(ev, 1);
+            }}
+          />
+        ) : null}
+      </div>
+    );
+  };
+
+  const renderTimeGrid = (cols: Date[]) => {
+    const hasSlotHandler = Boolean(onSelectDate || onSlotSelect);
+    const gridColsStyle: CSSProperties = {
+      gridTemplateColumns: `60px repeat(${cols.length}, minmax(0, 1fr))`,
+    };
+    return (
+      <div
+        className={`ui-scheduler__timegrid ${
+          cols.length === 1 ? "ui-scheduler__timegrid--day" : ""
+        }`.trim()}
+      >
+        <div className="ui-scheduler__timegrid-head" style={gridColsStyle}>
+          <div className="ui-scheduler__time-gutter" />
+          {cols.map((day) => {
+            const k = dateKey(day);
+            const isToday = k === todayKey;
+            return (
+              <div
+                key={k}
+                className={`ui-scheduler__timegrid-colhead ${
+                  isToday ? "ui-scheduler__timegrid-colhead--today" : ""
+                }`.trim()}
+              >
+                <span>{WEEKDAYS[day.getDay()]}</span>
+                <strong>{day.getDate()}</strong>
+              </div>
+            );
+          })}
         </div>
-        <strong className="ui-scheduler__month">{titleLabel}</strong>
-        <div className="ui-scheduler__views" role="group" aria-label="Calendar view">
-          {(["year", "month", "week", "day"] as const).map((v) => (
-            <Button
-              key={v}
-              size="sm"
-              variant={activeView === v ? "filled" : "outlined"}
-              severity={activeView === v ? "primary" : "base"}
-              onClick={() => setView(v)}
-              aria-pressed={activeView === v}
-            >
-              {v[0].toUpperCase() + v.slice(1)}
-            </Button>
+
+        {/* All-day strip */}
+        <div className="ui-scheduler__timegrid-row ui-scheduler__allday-row" style={gridColsStyle}>
+          <div className="ui-scheduler__time-label">All day</div>
+          {cols.map((day) => {
+            const k = dateKey(day);
+            const allDayEvents = (eventsByDay.get(k) ?? []).filter((ev) => ev.allDay);
+            return (
+              <div
+                key={`allday-${k}`}
+                data-drop-date={allowMove ? day.toISOString() : undefined}
+                data-drop-keep-time={allowMove ? "true" : undefined}
+                className="ui-scheduler__slot ui-scheduler__slot--allday"
+                onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
+                onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
+              >
+                {allDayEvents.map((ev) => renderEventButton(ev, false))}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="ui-scheduler__timegrid-body">
+          {hours.map((hour) => (
+            <div key={hour} className="ui-scheduler__timegrid-row" style={gridColsStyle}>
+              <div className="ui-scheduler__time-label">{formatHour(hour)}</div>
+              {cols.map((day) => {
+                const k = dateKey(day);
+                const slotDate = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0);
+                const lastHour = hours[hours.length - 1];
+                const slotEvents = (eventsByDay.get(k) ?? []).filter((ev) => {
+                  if (ev.allDay) return false;
+                  if (ev.start.toDateString() !== day.toDateString()) return false;
+                  return (
+                    ev.start.getHours() === hour ||
+                    (hour === hours[0] && ev.start.getHours() < hours[0]) ||
+                    (hour === lastHour && ev.start.getHours() > lastHour)
+                  );
+                });
+                const slotAttrs = slotRender?.(slotDate, activeView);
+                return (
+                  <div
+                    key={`${k}-${hour}`}
+                    data-drop-date={allowMove ? slotDate.toISOString() : undefined}
+                    data-drop-keep-time={allowMove ? "false" : undefined}
+                    onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
+                    onDrop={allowMove ? () => handleDropOnTarget(slotDate, false) : undefined}
+                    className={`ui-scheduler__slot ${
+                      hasSlotHandler ? "ui-scheduler__cell--clickable" : ""
+                    } ${slotAttrs?.className ?? ""}`.trim()}
+                    style={slotAttrs?.style}
+                  >
+                    {hasSlotHandler ? (
+                      <button
+                        type="button"
+                        className="ui-scheduler__slot-trigger"
+                        aria-label={`${day.toLocaleDateString()} ${formatHour(hour)}`}
+                        onClick={() => triggerSlotClick(slotDate, 60)}
+                      />
+                    ) : null}
+                    {slotEvents.map((ev) => renderEventButton(ev, true))}
+                  </div>
+                );
+              })}
+            </div>
           ))}
         </div>
       </div>
+    );
+  };
+
+  return (
+    <div className={`ui-scheduler ${className}`.trim()} style={style} {...rest}>
+      {showHeader ? (
+        <div className="ui-scheduler__header">
+          <div className="ui-scheduler__nav">
+            {showNavigationButtons ? (
+              <Button
+                size="sm"
+                onClick={() => shiftCursor(-1)}
+                aria-label={prevText ?? `Previous ${activeView}`}
+              >
+                <Icon name="chevron_left" size={14} />
+                {prevText ? <span>{prevText}</span> : null}
+              </Button>
+            ) : null}
+            {showTodayButton ? (
+              <Button size="sm" onClick={() => setCursor(new Date())}>
+                {todayText}
+              </Button>
+            ) : null}
+            {showNavigationButtons ? (
+              <Button
+                size="sm"
+                onClick={() => shiftCursor(1)}
+                aria-label={nextText ?? `Next ${activeView}`}
+              >
+                {nextText ? <span>{nextText}</span> : null}
+                <Icon name="chevron_right" size={14} />
+              </Button>
+            ) : null}
+          </div>
+          {showDateTitle ? <strong className="ui-scheduler__month">{titleLabel}</strong> : null}
+          <div className="ui-scheduler__views" role="group" aria-label="Calendar view">
+            {(
+              views ??
+              (resources.length > 0
+                ? (["year", "month", "week", "multiDay", "day", "agenda", "timeline"] as SchedulerView[])
+                : (["year", "month", "week", "multiDay", "day", "agenda"] as SchedulerView[]))
+            ).map((v) => (
+              <Button
+                key={v}
+                size="sm"
+                variant={activeView === v ? "filled" : "outlined"}
+                severity={activeView === v ? "primary" : "base"}
+                onClick={() => setView(v)}
+                aria-pressed={activeView === v}
+              >
+                {v === "multiDay" ? `${Math.max(2, Math.min(7, multiDayCount))}-Day` : v[0].toUpperCase() + v.slice(1)}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {activeView === "year" ? (
         <div className="ui-scheduler__year">
@@ -322,7 +691,11 @@ export function Scheduler({
             const monthEventCount = monthEventIds.size;
 
             return (
-              <section key={monthIndex} className="ui-scheduler__year-month" aria-label={`${label} ${year}`}>
+              <section
+                key={monthIndex}
+                className="ui-scheduler__year-month"
+                aria-label={`${label} ${year}`}
+              >
                 <div className="ui-scheduler__year-month-head">
                   <button
                     type="button"
@@ -379,8 +752,8 @@ export function Scheduler({
                         }
                         onClick={() => {
                           if (!inMonth) return;
-                          if (onSelectDate) {
-                            onSelectDate(day);
+                          if (onSelectDate || onSlotSelect) {
+                            triggerSlotClick(day, 1440);
                           } else {
                             setCursor(day);
                             setView("day");
@@ -428,6 +801,10 @@ export function Scheduler({
               const inMonth = day.getMonth() === month;
               const isToday = k === todayKey;
               const dayEvents = eventsByDay.get(k) ?? [];
+              const visibleEvents = dayEvents.slice(0, maxEventsPerCell);
+              const overflowCount = Math.max(0, dayEvents.length - maxEventsPerCell);
+              const hasSlotHandler = Boolean(onSelectDate || onSlotSelect);
+              const slotAttrs = slotRender?.(day, "month");
 
               const dayClass = `ui-scheduler__day ${
                 isToday
@@ -440,24 +817,29 @@ export function Scheduler({
               return (
                 <div
                   key={k}
+                  data-drop-date={allowMove ? day.toISOString() : undefined}
+                  data-drop-keep-time={allowMove ? "true" : undefined}
+                  onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
+                  onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
                   onClick={
-                    onSelectDate
+                    hasSlotHandler
                       ? (e) => {
-                          if (e.target === e.currentTarget) onSelectDate(day);
+                          if (e.target === e.currentTarget) triggerSlotClick(day, 1440);
                         }
                       : undefined
                   }
                   className={`ui-scheduler__cell ${inMonth ? "" : "ui-scheduler__cell--outside"} ${
-                    onSelectDate ? "ui-scheduler__cell--clickable" : ""
-                  }`.trim()}
+                    hasSlotHandler ? "ui-scheduler__cell--clickable" : ""
+                  } ${slotAttrs?.className ?? ""}`.trim()}
+                  style={slotAttrs?.style}
                 >
-                  {onSelectDate ? (
+                  {hasSlotHandler ? (
                     <button
                       type="button"
                       aria-label={day.toLocaleDateString()}
                       onClick={(e) => {
                         e.stopPropagation();
-                        onSelectDate(day);
+                        triggerSlotClick(day, 1440);
                       }}
                       className={`${dayClass} ui-scheduler__day--button`}
                     >
@@ -466,7 +848,50 @@ export function Scheduler({
                   ) : (
                     <span className={dayClass}>{day.getDate()}</span>
                   )}
-                  {dayEvents.map(renderEventButton)}
+                  {visibleEvents.map((ev) => renderEventButton(ev, false))}
+                  {overflowCount > 0 ? (
+                    <button
+                      type="button"
+                      className="ui-scheduler__more-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        moreTriggerRef.current = e.currentTarget;
+                        onMoreSelect?.(day, dayEvents);
+                        setMorePopover((prev) =>
+                          prev?.key === k ? null : { key: k, date: day, events: dayEvents },
+                        );
+                      }}
+                    >
+                      +{overflowCount} more
+                    </button>
+                  ) : null}
+                  {morePopover?.key === k ? (
+                    <div
+                      ref={morePopoverRef}
+                      className="ui-scheduler__more-popover"
+                      role="dialog"
+                      aria-label={`Events on ${day.toLocaleDateString()}`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="ui-scheduler__more-header">
+                        <strong>
+                          {day.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                        </strong>
+                        <button
+                          ref={moreCloseBtnRef}
+                          type="button"
+                          className="ui-scheduler__more-close"
+                          aria-label="Close"
+                          onClick={() => setMorePopover(null)}
+                        >
+                          <Icon name="close" size={14} />
+                        </button>
+                      </div>
+                      <div className="ui-scheduler__more-list">
+                        {dayEvents.map((ev) => renderEventButton(ev, false))}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               );
             })}
@@ -474,8 +899,114 @@ export function Scheduler({
         </>
       ) : activeView === "week" ? (
         renderTimeGrid(weekDays)
-      ) : (
+      ) : activeView === "multiDay" ? (
+        renderTimeGrid(multiDays)
+      ) : activeView === "day" ? (
         renderTimeGrid([cursor])
+      ) : activeView === "timeline" ? (
+        <div className="ui-scheduler__timeline" role="grid" aria-label="Resource timeline">
+          <div className="ui-scheduler__timeline-head">
+            <div className="ui-scheduler__timeline-res-head">Resource</div>
+            {weekDays.map((day) => {
+              const k = dateKey(day);
+              const isToday = k === todayKey;
+              return (
+                <div
+                  key={k}
+                  className={`ui-scheduler__timegrid-colhead ${
+                    isToday ? "ui-scheduler__timegrid-colhead--today" : ""
+                  }`.trim()}
+                >
+                  <span>{WEEKDAYS[day.getDay()]}</span>
+                  <strong>{day.getDate()}</strong>
+                </div>
+              );
+            })}
+          </div>
+          <div className="ui-scheduler__timeline-body">
+            {(resources.length > 0 ? resources : [{ id: "__default__", label: "All Events" }]).map(
+              (res) => (
+                <div key={res.id} className="ui-scheduler__timeline-row" role="row">
+                  <div className="ui-scheduler__timeline-res-cell" role="rowheader">
+                    {res.color ? (
+                      <span
+                        className="ui-scheduler__agenda-dot"
+                        style={{ background: res.color }}
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <span>{res.label}</span>
+                  </div>
+                  {weekDays.map((day) => {
+                    const k = dateKey(day);
+                    const cellEvents = (eventsByDay.get(k) ?? []).filter((ev) =>
+                      resources.length > 0 ? ev.resourceId === res.id : true,
+                    );
+                    return (
+                      <div
+                        key={`${res.id}-${k}`}
+                        data-drop-date={allowMove ? day.toISOString() : undefined}
+                        data-drop-keep-time={allowMove ? "true" : undefined}
+                        className="ui-scheduler__slot"
+                        onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
+                        onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
+                        onClick={() => triggerSlotClick(day, 60)}
+                      >
+                        {cellEvents.map((ev) => renderEventButton(ev, false))}
+                      </div>
+                    );
+                  })}
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="ui-scheduler__agenda" role="list" aria-label="Agenda">
+          {agendaDays.length === 0 ? (
+            <div className="ui-scheduler__agenda-empty">No events scheduled in this period.</div>
+          ) : (
+            agendaDays.map((group) => (
+              <div key={group.key} className="ui-scheduler__agenda-day" role="listitem">
+                <div className="ui-scheduler__agenda-date">
+                  <strong>
+                    {group.date.toLocaleDateString(undefined, {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </strong>
+                </div>
+                <div className="ui-scheduler__agenda-events">
+                  {group.events.map((ev) => (
+                    <button
+                      key={ev.id}
+                      type="button"
+                      className="ui-scheduler__agenda-item"
+                      onClick={() => onSelectEvent?.(ev)}
+                    >
+                      <span
+                        className="ui-scheduler__agenda-dot"
+                        style={ev.color ? { background: ev.color } : undefined}
+                        aria-hidden="true"
+                      />
+                      <span className="ui-scheduler__agenda-time">
+                        {ev.allDay
+                          ? "All day"
+                          : ev.end
+                            ? `${formatTime(ev.start)} – ${formatTime(ev.end)}`
+                            : formatTime(ev.start)}
+                      </span>
+                      <span className="ui-scheduler__agenda-title">
+                        {renderEvent ? renderEvent(ev) : ev.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       )}
     </div>
   );
