@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import type { UiSeverity } from "../../types.js";
+import { Button } from "../forms/Button.js";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
@@ -175,7 +177,7 @@ export interface ConfirmDialogProps {
   description: ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
-  variant?: "primary" | "danger";
+  severity?: UiSeverity;
   busy?: boolean;
   active?: boolean;
   className?: string;
@@ -190,7 +192,7 @@ export function ConfirmDialog({
   description,
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
-  variant = "danger",
+  severity = "danger",
   busy = false,
   active = true,
   className,
@@ -208,17 +210,19 @@ export function ConfirmDialog({
       style={style}
       footer={
         <>
-          <button type="button" className="ui-btn ui-btn--sm" onClick={onClose} disabled={busy}>
+          <Button size="sm" onClick={onClose} disabled={busy}>
             {cancelLabel}
-          </button>
-          <button
-            type="button"
-            className={`ui-btn ui-btn--sm ui-btn--${variant}`}
+          </Button>
+          <Button
+            size="sm"
+            variant="filled"
+            severity={severity}
             onClick={onConfirm}
-            disabled={busy}
+            isBusy={busy}
+            busyText="Working…"
           >
-            {busy ? "Working…" : confirmLabel}
-          </button>
+            {confirmLabel}
+          </Button>
         </>
       }
     >

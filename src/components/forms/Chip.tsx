@@ -1,5 +1,5 @@
 import type { HTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode } from "react";
-import { Close } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   label: ReactNode;
@@ -57,7 +57,7 @@ export function Chip({
           }}
           className="ui-chip__remove"
         >
-          <Close size={12} />
+          <Icon name="close" size={12} />
         </button>
       ) : null}
     </span>

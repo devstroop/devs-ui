@@ -2,12 +2,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Highlighter } from "./Highlighter.js";
 import { Icon } from "./Icon.js";
-import { Check, ChevronDown, Close, Search } from "./Icons.js";
 import { Shortcut } from "./Shortcut.js";
 import { Skeleton } from "./Skeleton.js";
 import { Text } from "./Text.js";
 
-describe("Icon & Icons", () => {
+describe("Icon", () => {
   it("renders decorative icon by default and accessible icon when label is provided", () => {
     const { container, rerender } = render(<Icon name="search" size="lg" filled variant="primary" weight={600} grade={25} opticalSize={24} />);
     const el = container.querySelector(".ui-icon") as HTMLElement;
@@ -19,18 +18,6 @@ describe("Icon & Icons", () => {
     const labeled = screen.getByRole("img", { name: "Search records" });
     expect(labeled).not.toHaveAttribute("aria-hidden");
     expect(labeled.style.fontSize).toBe("20px");
-  });
-
-  it("renders named icon wrappers", () => {
-    const { container } = render(
-      <div>
-        <Search />
-        <Close />
-        <Check />
-        <ChevronDown />
-      </div>,
-    );
-    expect(container.querySelectorAll(".ui-icon").length).toBe(4);
   });
 });
 

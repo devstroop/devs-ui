@@ -80,7 +80,7 @@ export function Login({
       {header ? <div className="ui-login__header">{header}</div> : null}
 
       {error ? (
-        <Alert severity="error" title="Authentication error">
+        <Alert severity="danger" variant="flat" shade="lighter" title="Authentication error">
           {error}
         </Alert>
       ) : null}
@@ -140,7 +140,7 @@ export function Login({
         </div>
       ) : null}
 
-      <Button type="submit" variant="primary" isBusy={loading} busyText="Signing in…">
+      <Button type="submit" variant="filled" severity="primary" isBusy={loading} busyText="Signing in…">
         {loginText}
       </Button>
 

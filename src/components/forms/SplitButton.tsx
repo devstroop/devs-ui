@@ -1,49 +1,121 @@
-import { useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown } from "../fundamentals/Icons.js";
-import type { ButtonVariant } from "./Button.js";
+import {
+  resolveButtonAxes,
+  type ButtonVariant,
+  type UiSeverity,
+  type UiShade,
+  type UiSize,
+} from "../../types.js";
+import { renderIcon } from "../fundamentals/Icon.js";
+import { useButtonGroup } from "./ButtonGroupContext.js";
 
 export interface SplitButtonItem {
   key: string;
   label: string;
   onClick: () => void;
   disabled?: boolean;
-  variant?: "default" | "danger";
+  icon?: string | ReactNode;
+  iconColor?: string;
+  severity?: UiSeverity;
 }
 
-export interface SplitButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, "onClick"> {
-  label: string;
-  onClick: () => void;
+export interface SplitButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, "onClick" | "ref"> {
+  /** Primary button label. Optional when using `children` or icon-only mode. */
+  label?: string;
+  /** Custom main button content (Radzen `ButtonContent` parity). */
+  children?: ReactNode;
+  /** Leading icon on the main button. */
+  icon?: string | ReactNode;
+  /** Optional color override for the main button icon. */
+  iconColor?: string;
+  /** Dropdown toggle icon (default `"arrow_drop_down"`, Radzen `DropDownIcon` parity). */
+  dropDownIcon?: string | ReactNode;
+  /** When true, clicking the main button opens the menu instead of invoking `onClick`. */
+  alwaysOpenPopup?: boolean;
+  onClick?: () => void;
   disabled?: boolean;
   isBusy?: boolean;
   busyText?: string;
   variant?: ButtonVariant;
-  size?: "md" | "sm";
+  severity?: UiSeverity;
+  shade?: UiShade;
+  size?: UiSize;
   items: SplitButtonItem[];
   menuLabel?: string;
+  buttonAriaLabel?: string;
+  visible?: boolean;
+  ref?: Ref<HTMLDivElement>;
 }
+
+const ICON_SIZES: Record<UiSize, number> = {
+  xs: 14,
+  sm: 16,
+  md: 18,
+  lg: 20,
+  xl: 22,
+};
 
 export function SplitButton({
   label,
+  children,
+  icon,
+  iconColor,
+  dropDownIcon = "arrow_drop_down",
+  alwaysOpenPopup = false,
   onClick,
   disabled = false,
   isBusy = false,
   busyText,
-  variant = "default",
-  size = "sm",
+  variant,
+  severity,
+  shade,
+  size,
   items,
   menuLabel = "More actions",
+  buttonAriaLabel,
+  visible = true,
   className = "",
   style,
+  ref,
   ...rest
 }: SplitButtonProps) {
+  const group = useButtonGroup();
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const isDisabled = disabled || isBusy;
+  const focusTargetRef = useRef<"first" | "last">("first");
+
+  const effectiveSize: UiSize = size ?? group?.size ?? "md";
+  const isDisabled = Boolean(disabled || isBusy || group?.disabled);
+  const axes = resolveButtonAxes(
+    variant ?? group?.variant,
+    severity ?? group?.severity,
+    shade ?? group?.shade,
+  );
+  const unshaded = axes.severity === "light" || axes.severity === "dark";
+  const iconSize = ICON_SIZES[effectiveSize];
+  const hasLabelContent = Boolean(children) || Boolean(label) || Boolean(isBusy && busyText);
+  const isIconOnlyMain = !hasLabelContent && Boolean(icon);
+
+  const setRootNode = (node: HTMLDivElement | null) => {
+    rootRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref && "current" in ref) {
+      (ref as { current: HTMLDivElement | null }).current = node;
+    }
+  };
 
   useEffect(() => {
     itemRefs.current.length = items.length;
@@ -62,8 +134,18 @@ export function SplitButton({
     updatePos();
 
     const raf = requestAnimationFrame(() => {
-      const firstEnabled = items.findIndex((i) => !i.disabled);
-      if (firstEnabled >= 0) itemRefs.current[firstEnabled]?.focus();
+      if (focusTargetRef.current === "last") {
+        for (let i = items.length - 1; i >= 0; i -= 1) {
+          if (!items[i].disabled) {
+            itemRefs.current[i]?.focus();
+            break;
+          }
+        }
+      } else {
+        const firstEnabled = items.findIndex((i) => !i.disabled);
+        if (firstEnabled >= 0) itemRefs.current[firstEnabled]?.focus();
+      }
+      focusTargetRef.current = "first";
     });
 
     const onKey = (e: KeyboardEvent) => {
@@ -97,6 +179,28 @@ export function SplitButton({
     };
   }, [open, items]);
 
+  if (!visible) return null;
+
+  const openMenu = (target: "first" | "last" = "first") => {
+    if (isDisabled || items.length === 0) return;
+    focusTargetRef.current = target;
+    setOpen(true);
+  };
+
+  const handleToggleKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (isDisabled || items.length === 0) return;
+    if (!open && e.key === "ArrowDown") {
+      e.preventDefault();
+      openMenu("first");
+    } else if (!open && e.key === "ArrowUp") {
+      e.preventDefault();
+      openMenu("last");
+    } else if (open && e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+    }
+  };
+
   const handleItemKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, idx: number) => {
     const len = items.length;
     const findNext = (step: 1 | -1) => {
@@ -126,38 +230,86 @@ export function SplitButton({
           break;
         }
       }
+    } else if (e.key.length === 1 && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      const char = e.key.toLowerCase();
+      for (let offset = 1; offset <= len; offset += 1) {
+        const candidate = (idx + offset) % len;
+        const item = items[candidate];
+        if (!item.disabled && item.label.toLowerCase().startsWith(char)) {
+          e.preventDefault();
+          itemRefs.current[candidate]?.focus();
+          break;
+        }
+      }
     }
   };
 
-  const variantCls = variant !== "default" ? `ui-btn--${variant}` : "";
-  const sizeCls = size === "sm" ? "ui-btn--sm" : "";
+  const sharedBtnCls = [
+    "ui-btn",
+    `ui-variant--${axes.variant}`,
+    `ui-tone--${axes.severity}`,
+    !unshaded && axes.shade !== "default" ? `ui-shade--${axes.shade}` : "",
+    effectiveSize !== "md" ? `ui-btn--${effectiveSize}` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const mainBtnCls = [
+    sharedBtnCls,
+    "ui-split__main",
+    isIconOnlyMain ? "ui-btn--icon" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div ref={rootRef} className={`ui-split ${className}`.trim()} style={style} {...rest}>
+    <div ref={setRootNode} className={`ui-split ${className}`.trim()} style={style} {...rest}>
       <button
         type="button"
-        className={`ui-btn ${variantCls} ${sizeCls} ui-split__main`.trim()}
+        className={mainBtnCls}
         disabled={isDisabled}
         aria-busy={isBusy || undefined}
-        onClick={onClick}
+        aria-label={buttonAriaLabel ?? label}
+        aria-haspopup={alwaysOpenPopup ? "menu" : undefined}
+        aria-expanded={alwaysOpenPopup ? open : undefined}
+        onClick={() => {
+          if (isDisabled) return;
+          if (alwaysOpenPopup) {
+            if (open) setOpen(false);
+            else openMenu("first");
+          } else {
+            setOpen(false);
+            onClick?.();
+          }
+        }}
       >
-        {isBusy ? <span className="ui-btn__spinner ui-spinner" aria-hidden="true" /> : null}
-        {isBusy && busyText !== undefined ? busyText : label}
+        {isBusy ? (
+          <span className="ui-btn__spinner ui-spinner" aria-hidden="true" />
+        ) : (
+          renderIcon(icon, {
+            size: iconSize,
+            style: iconColor ? { color: iconColor } : undefined,
+          })
+        )}
+        {isBusy && busyText !== undefined ? busyText : children ?? label}
       </button>
       {items.length > 0 ? (
         <button
           ref={toggleRef}
           type="button"
-          className={`ui-btn ${variantCls} ${sizeCls} ui-split__toggle`.trim()}
+          className={`${sharedBtnCls} ui-split__toggle`.trim()}
           disabled={isDisabled}
           aria-label={menuLabel}
           aria-haspopup="menu"
           aria-expanded={open}
+          onKeyDown={handleToggleKeyDown}
           onClick={() => {
-            if (!isDisabled) setOpen((prev) => !prev);
+            if (isDisabled) return;
+            if (open) setOpen(false);
+            else openMenu("first");
           }}
         >
-          <ChevronDown size={12} />
+          {renderIcon(dropDownIcon, { size: Math.max(14, iconSize - 2) })}
         </button>
       ) : null}
       {open && !isDisabled && pos && typeof document !== "undefined"
@@ -178,16 +330,23 @@ export function SplitButton({
                   role="menuitem"
                   disabled={item.disabled}
                   onKeyDown={(e) => handleItemKeyDown(e, idx)}
-                  className={`ui-split__item ${
-                    item.variant === "danger" ? "ui-split__item--danger" : ""
-                  }`.trim()}
+                  className={[
+                    "ui-split__item",
+                    item.severity ? `ui-split__item--${item.severity}` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                   onClick={() => {
                     setOpen(false);
                     item.onClick();
                     toggleRef.current?.focus();
                   }}
                 >
-                  {item.label}
+                  {renderIcon(item.icon, {
+                    size: 16,
+                    style: item.iconColor ? { color: item.iconColor } : undefined,
+                  })}
+                  <span>{item.label}</span>
                 </button>
               ))}
             </div>,

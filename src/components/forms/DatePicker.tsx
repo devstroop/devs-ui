@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type InputHTMLAttributes } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "../fundamentals/Icon.js";
-import { ChevronLeft, ChevronRight } from "../fundamentals/Icons.js";
 
 export type DisabledDatesMatcher = string[] | ((isoDate: string) => boolean);
 
@@ -172,7 +171,7 @@ export function DatePicker({
           aria-label="Previous month"
           onClick={() => shiftMonth(-1)}
         >
-          <ChevronLeft size={14} />
+          <Icon name="chevron_left" size={14} />
         </button>
         <strong className="ui-datepicker__month">{monthLabel}</strong>
         <button
@@ -181,7 +180,7 @@ export function DatePicker({
           aria-label="Next month"
           onClick={() => shiftMonth(1)}
         >
-          <ChevronRight size={14} />
+          <Icon name="chevron_right" size={14} />
         </button>
       </div>
       <div className="ui-datepicker__grid">

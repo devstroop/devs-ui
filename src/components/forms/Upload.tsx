@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent, type HTMLAttributes } from "react";
 import { Button } from "./Button.js";
-import { Close, Upload as UploadIcon } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 import { ProgressBar } from "../feedback/ProgressBar.js";
 
 export interface UploadProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect" | "onError"> {
@@ -146,13 +146,13 @@ export function Upload({
           }}
         />
         <Button size="sm" disabled={disabled} onClick={() => inputRef.current?.click()}>
-          <UploadIcon size={13} />
+          <Icon name="upload" size={13} />
           {chooseLabel}
         </Button>
         {onUpload ? (
           <Button
             size="sm"
-            variant="primary"
+            variant="filled" severity="primary"
             isBusy={uploading}
             disabled={disabled || uploading || files.length === 0}
             onClick={handleUpload}
@@ -209,7 +209,7 @@ export function Upload({
                     onClick={() => removeAt(idx)}
                     className="ui-upload__remove"
                   >
-                    <Close size={12} />
+                    <Icon name="close" size={12} />
                   </button>
                 </span>
               </li>

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
-import { ChevronDown } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type AccordionRenderMode = "lazy" | "keepMounted";
 
@@ -113,7 +113,7 @@ export function Accordion({
                 {item.title}
               </span>
               <span className="ui-accordion__chevron" aria-hidden="true">
-                <ChevronDown size={14} />
+                <Icon name="keyboard_arrow_down" size={14} />
               </span>
             </button>
             {shouldRender ? (

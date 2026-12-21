@@ -133,7 +133,7 @@ export function AiPrompt({
           )}
 
           {isGenerating && onStop ? (
-            <Button type="button" size="sm" variant="danger" onClick={onStop}>
+            <Button type="button" size="sm" variant="filled" severity="danger" onClick={onStop}>
               <Icon name="stop" size={14} />
               Stop
             </Button>
@@ -141,7 +141,7 @@ export function AiPrompt({
             <Button
               type="submit"
               size="sm"
-              variant="primary"
+              variant="filled" severity="primary"
               disabled={disabled || isGenerating || !currentValue.trim()}
             >
               <Icon name="arrow_upward" size={14} />

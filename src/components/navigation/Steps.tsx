@@ -1,5 +1,5 @@
 import { useState, type HTMLAttributes, type ReactNode } from "react";
-import { Check } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 import { Button } from "../forms/Button.js";
 
 export interface StepItem {
@@ -86,7 +86,7 @@ export function Steps({
                     isActive || isCompleted ? "ui-steps__circle--active" : ""
                   }`.trim()}
                 >
-                  {isCompleted ? <Check size={13} /> : idx + 1}
+                  {isCompleted ? <Icon name="check" size={13} /> : idx + 1}
                 </span>
                 <span className="ui-steps__text">
                   <span
@@ -127,11 +127,11 @@ export function Steps({
             {prevLabel}
           </Button>
           {nextEnabledIndex >= 0 ? (
-            <Button variant="primary" onClick={() => goTo(nextEnabledIndex)}>
+            <Button variant="filled" severity="primary" onClick={() => goTo(nextEnabledIndex)}>
               {nextLabel}
             </Button>
           ) : (
-            <Button variant="primary" onClick={onFinish}>
+            <Button variant="filled" severity="primary" onClick={onFinish}>
               {finishLabel}
             </Button>
           )}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent, type HTMLAttributes } from "react";
 import { Button } from "./Button.js";
-import { Close, Upload as UploadIcon } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface FileInputProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "onError"> {
   value?: File | null;
@@ -97,7 +97,7 @@ export function FileInput({
         }}
       />
       <Button size="sm" disabled={locked} onClick={() => inputRef.current?.click()}>
-        <UploadIcon size={13} />
+        <Icon name="upload" size={13} />
         {chooseLabel}
       </Button>
       {value ? (
@@ -117,7 +117,7 @@ export function FileInput({
               }}
               className="ui-file-input__clear"
             >
-              <Close size={12} />
+              <Icon name="close" size={12} />
             </button>
           ) : null}
         </span>

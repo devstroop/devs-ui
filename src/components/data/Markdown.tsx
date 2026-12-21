@@ -58,9 +58,26 @@ function isTableSeparator(line: string): boolean {
   return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c));
 }
 
+export function createHeadingSlugger(): (raw: string) => string {
+  const slugCounts = new Map<string, number>();
+  return (raw: string): string => {
+    const base =
+      raw
+        .replace(/[`*_[\]()]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "section";
+    const count = slugCounts.get(base) ?? 0;
+    slugCounts.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  };
+}
+
 export function Markdown({ content, className = "", style, ...rest }: MarkdownProps) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
+  const makeHeadingId = createHeadingSlugger();
   let i = 0;
 
   while (i < lines.length) {
@@ -91,8 +108,9 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
     if (heading) {
       const level = heading[1].length as 1 | 2 | 3 | 4 | 5 | 6;
       const HeadingTag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+      const id = makeHeadingId(heading[2]);
       blocks.push(
-        <HeadingTag key={`h-${i}`} className={`ui-markdown__h${level}`}>
+        <HeadingTag key={`h-${i}`} id={id} className={`ui-markdown__h${level}`}>
           {renderInline(heading[2])}
         </HeadingTag>,
       );

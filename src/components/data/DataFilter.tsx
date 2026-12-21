@@ -1,6 +1,6 @@
 import { useEffect, useState, type HTMLAttributes } from "react";
 import { Button } from "../forms/Button.js";
-import { Plus, Trash } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type FilterOperator =
   | "contains"
@@ -392,16 +392,16 @@ export function DataFilter({
                     })
                   }
                 >
-                  <Plus size={13} />
+                  <Icon name="add" size={13} />
                   Add rule
                 </Button>
                 <Button
                   size="sm"
-                  variant="danger"
+                  variant="filled" severity="danger"
                   onClick={() => removeItem(rule.id)}
                   aria-label="Remove group"
                 >
-                  <Trash size={13} />
+                  <Icon name="delete" size={13} />
                 </Button>
               </div>
             </div>
@@ -470,11 +470,11 @@ export function DataFilter({
           )}
           <Button
             size="sm"
-            variant="danger"
+            variant="filled" severity="danger"
             onClick={() => removeItem(rule.id)}
             aria-label="Remove filter"
           >
-            <Trash size={13} />
+            <Icon name="delete" size={13} />
           </Button>
         </div>
       );
@@ -498,12 +498,12 @@ export function DataFilter({
         </div>
         <div className="ui-datafilter__actions">
           <Button size="sm" onClick={() => commitRules([...activeRules, makeNewRule(fields)])}>
-            <Plus size={13} />
+            <Icon name="add" size={13} />
             Add filter
           </Button>
           {allowGroups ? (
             <Button size="sm" onClick={() => addGroup(activeRules, commitRules)}>
-              <Plus size={13} />
+              <Icon name="add" size={13} />
               Add group
             </Button>
           ) : null}
@@ -525,7 +525,7 @@ export function DataFilter({
           </Button>
           <Button
             size="sm"
-            variant="primary"
+            variant="filled" severity="primary"
             onClick={() => {
               onLogicChange(draftLogic);
               onRulesChange(draftRules);

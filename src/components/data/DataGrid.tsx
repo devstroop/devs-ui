@@ -3,7 +3,6 @@ import { EmptyState } from "../feedback/EmptyState.js";
 import { ProgressBarCircular } from "../feedback/ProgressBarCircular.js";
 import { Button } from "../forms/Button.js";
 import { Icon } from "../fundamentals/Icon.js";
-import { ChevronDown, ChevronRight } from "../fundamentals/Icons.js";
 import { Pager } from "./Pager.js";
 
 export type DataGridSortValue = string | number | boolean | Date | null | undefined;
@@ -734,7 +733,7 @@ export function DataGrid<T>({
                 aria-label={isExpanded ? "Collapse row" : "Expand row"}
                 onClick={() => toggleExpand(key)}
               >
-                {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                {isExpanded ? <Icon name="keyboard_arrow_down" size={14} /> : <Icon name="chevron_right" size={14} />}
               </button>
             </td>
           ) : null}
@@ -797,7 +796,7 @@ export function DataGrid<T>({
             >
               {isEditing ? (
                 <div className="ui-datagrid__edit-actions">
-                  <Button size="sm" variant="primary" onClick={() => saveEdit(row)}>
+                  <Button size="sm" variant="filled" severity="primary" onClick={() => saveEdit(row)}>
                     Save
                   </Button>
                   <Button size="sm" onClick={() => cancelEdit(row)}>
@@ -1129,7 +1128,7 @@ export function DataGrid<T>({
                               })
                             }
                           >
-                            {isCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+                            {isCollapsed ? <Icon name="chevron_right" size={14} /> : <Icon name="keyboard_arrow_down" size={14} />}
                             <span>
                               {renderGroupHeader ? renderGroupHeader(gKey, groupRows) : gKey}
                             </span>

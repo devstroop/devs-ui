@@ -66,7 +66,8 @@ export function MarkdownEditor({
               key={m}
               size="sm"
               aria-pressed={mode === m}
-              variant={mode === m ? "primary" : "default"}
+              variant={mode === m ? "filled" : "outlined"}
+              severity={mode === m ? "primary" : "base"}
               onClick={() => setMode(m)}
             >
               {m[0].toUpperCase() + m.slice(1)}

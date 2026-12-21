@@ -1,5 +1,5 @@
 import { useId, useState, type HTMLAttributes, type ReactNode } from "react";
-import { ChevronDown, ChevronRight } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   header?: ReactNode;
@@ -74,7 +74,7 @@ export function Panel({
                 aria-label={isCollapsed ? expandAriaLabel : collapseAriaLabel}
                 onClick={toggle}
               >
-                {isCollapsed ? <ChevronRight size={15} /> : <ChevronDown size={15} />}
+                {isCollapsed ? <Icon name="chevron_right" size={15} /> : <Icon name="keyboard_arrow_down" size={15} />}
               </button>
             ) : null}
           </div>

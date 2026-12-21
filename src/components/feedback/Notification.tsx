@@ -107,6 +107,8 @@ export function Notification({
         <Alert
           key={item.id}
           severity={item.severity ?? "info"}
+          variant="filled"
+          shade="lighter"
           title={item.summary}
           allowClose={Boolean(onDismiss)}
           onClose={() => onDismiss?.(item.id)}

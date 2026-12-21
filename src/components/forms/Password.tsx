@@ -1,5 +1,5 @@
 import { useState, type InputHTMLAttributes } from "react";
-import { Eye, EyeOff } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface PasswordProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "onChange"> {
@@ -42,7 +42,7 @@ export function Password({
           aria-label={visible ? "Hide password" : "Show password"}
           className="ui-password__toggle"
         >
-          {visible ? <EyeOff size={15} /> : <Eye size={15} />}
+          {visible ? <Icon name="visibility_off" size={15} /> : <Icon name="visibility" size={15} />}
         </button>
       ) : null}
     </div>

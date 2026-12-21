@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 import { Avatar } from "../images/Avatar.js";
 
 export interface ProfileMenuItem {
@@ -204,7 +204,7 @@ export function ProfileMenu({
             <span className="ui-profile-menu__subtitle">{subtitle}</span>
           ) : null}
         </span>
-        <ChevronDown size={13} />
+        <Icon name="keyboard_arrow_down" size={13} />
       </button>
       {open && typeof document !== "undefined" && document.body
         ? createPortal(panel, document.body)

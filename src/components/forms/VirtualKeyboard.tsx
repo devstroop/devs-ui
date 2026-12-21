@@ -60,7 +60,7 @@ export function VirtualKeyboard({
             <button
               type="button"
               aria-pressed={shifted}
-              className={`ui-btn ui-btn--sm ${shifted ? "ui-btn--primary" : ""}`.trim()}
+              className={`ui-btn ui-btn--sm ${shifted ? "ui-variant--filled ui-tone--primary" : ""}`.trim()}
               onClick={() => setShifted((s) => !s)}
             >
               Shift
@@ -85,7 +85,7 @@ export function VirtualKeyboard({
           </button>
         ) : null}
         {onEnter ? (
-          <button type="button" className="ui-btn ui-btn--sm ui-btn--primary" onClick={onEnter}>
+          <button type="button" className="ui-btn ui-btn--sm ui-variant--filled ui-tone--primary" onClick={onEnter}>
             Enter
           </button>
         ) : null}

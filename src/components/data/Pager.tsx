@@ -62,7 +62,7 @@ export function Pager({
           <button
             key={p}
             type="button"
-            className={`ui-btn ui-btn--sm ui-pager__page ${p === current ? "ui-btn--primary" : ""}`.trim()}
+            className={`ui-btn ui-btn--sm ui-pager__page ${p === current ? "ui-variant--filled ui-tone--primary" : ""}`.trim()}
             aria-current={p === current ? "page" : undefined}
             onClick={() => onPageChange(p)}
           >

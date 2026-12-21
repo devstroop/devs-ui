@@ -1,5 +1,5 @@
 import { useId, useState, type HTMLAttributes, type ReactNode } from "react";
-import { ChevronDown, ChevronRight } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface ExpanderProps extends HTMLAttributes<HTMLDivElement> {
   header: ReactNode;
@@ -54,7 +54,7 @@ export function Expander({
         className="ui-expander__trigger"
       >
         <span className="ui-expander__chevron" aria-hidden="true">
-          {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          {isExpanded ? <Icon name="keyboard_arrow_down" size={14} /> : <Icon name="chevron_right" size={14} />}
         </span>
         {icon ? <span className="ui-expander__icon">{icon}</span> : null}
         <span className="ui-expander__header">{header}</span>

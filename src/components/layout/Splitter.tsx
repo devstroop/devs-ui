@@ -10,7 +10,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface SplitterPaneConfig {
   content: ReactNode;
@@ -421,11 +421,11 @@ export function Splitter({
                     onClick={() => toggleCollapse(index, index + 1)}
                   >
                     {isHorizontal ? (
-                      isCollapsed ? <ChevronRight size={10} /> : <ChevronLeft size={10} />
+                      isCollapsed ? <Icon name="chevron_right" size={10} /> : <Icon name="chevron_left" size={10} />
                     ) : isCollapsed ? (
-                      <ChevronDown size={10} />
+                      <Icon name="keyboard_arrow_down" size={10} />
                     ) : (
-                      <ChevronUp size={10} />
+                      <Icon name="keyboard_arrow_up" size={10} />
                     )}
                   </button>
                 ) : null}
@@ -447,11 +447,11 @@ export function Splitter({
                     onClick={() => toggleCollapse(index + 1, index)}
                   >
                     {isHorizontal ? (
-                      collapsed[index + 1] ? <ChevronLeft size={10} /> : <ChevronRight size={10} />
+                      collapsed[index + 1] ? <Icon name="chevron_left" size={10} /> : <Icon name="chevron_right" size={10} />
                     ) : collapsed[index + 1] ? (
-                      <ChevronUp size={10} />
+                      <Icon name="keyboard_arrow_up" size={10} />
                     ) : (
-                      <ChevronDown size={10} />
+                      <Icon name="keyboard_arrow_down" size={10} />
                     )}
                   </button>
                 ) : null}
