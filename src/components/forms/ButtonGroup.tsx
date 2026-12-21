@@ -1,6 +1,6 @@
 import { useMemo, type HTMLAttributes, type ReactNode } from "react";
 import type { UiSeverity, UiShade, UiSize, UiVariant } from "../../types.js";
-import { ButtonGroupContext, type ButtonGroupContextValue } from "./ButtonGroupContext.js";
+import { ButtonGroupContext, useButtonGroup, type ButtonGroupContextValue } from "./ButtonGroupContext.js";
 
 export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** Layout direction of grouped buttons. Default is "horizontal". */
@@ -26,16 +26,18 @@ export function ButtonGroup({
   severity,
   shade,
   size,
-  disabled = false,
+  disabled,
   stretch = false,
   className = "",
   style,
   children,
   ...rest
 }: ButtonGroupProps) {
+  const parent = useButtonGroup();
+  const effectiveDisabled = disabled ?? parent?.disabled ?? false;
   const ctx = useMemo<ButtonGroupContextValue>(
-    () => ({ variant, severity, shade, size, disabled }),
-    [variant, severity, shade, size, disabled],
+    () => ({ variant, severity, shade, size, disabled: effectiveDisabled }),
+    [variant, severity, shade, size, effectiveDisabled],
   );
 
   const classes = [
