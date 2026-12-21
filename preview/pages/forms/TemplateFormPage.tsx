@@ -1,77 +1,185 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
-  Alert,
   Breadcrumb,
   Button,
   EmailValidator,
+  Fieldset,
   FormField,
-  LengthValidator,
+  Icon,
+  Label,
   RequiredValidator,
   Stack,
   TemplateForm,
   Text,
   TextBox,
+  Toc,
+  type TemplateFormHandle,
 } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
 export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "valid" | "invalid">("idle");
+  const [floatingVal, setFloatingVal] = useState("");
+  const [collapsed, setCollapsed] = useState(false);
+  const formRef = useRef<TemplateFormHandle>(null);
 
   return (
-    <Stack gap={16}>
-      <Stack gap={4}>
-        <Breadcrumb
-          items={
-            [
-              { label: "Forms", icon: "tune" },
-              { label: "TemplateForm", icon: "assignment" },
-            ]
-          }
-        />
-        <Text as="h1" variant="h2">
-          TemplateForm
+    <div className="ui-preview-grid">
+      <div className="ui-preview-content">
+        <Stack gap={16}>
+          <Stack gap={4}>
+            <Breadcrumb
+              items={[
+                { label: "Forms", icon: "tune" },
+                { label: "TemplateForm", icon: "assignment" },
+              ]}
+            />
+            <Text as="h1" variant="h2">
+              TemplateForm
+            </Text>
+            <Text variant="body2" muted>
+              Form structure and validation orchestration using TemplateForm, Fieldset, FormField, and Label.
+            </Text>
+          </Stack>
+
+          <Stack gap={24}>
+            <DemoSection
+              id="validation-and-ref"
+              title="TemplateForm Validation & Imperative Ref"
+              description="Coordinate child validators on submit, trigger ref.validate() / ref.reset(), and handle valid or invalid submission callbacks."
+            >
+              <TemplateForm
+                ref={formRef}
+                onValidSubmit={() => onAction(`Valid submit for ${name} <${email}>`)}
+                onInvalidSubmit={({ invalidCount }) =>
+                  onAction(`Validation failed (${invalidCount} invalid)`)
+                }
+                onReset={() => {
+                  setName("");
+                  setEmail("");
+                  onAction("Form reset");
+                }}
+              >
+                <Fieldset
+                  legend="Contact Details"
+                  icon="person"
+                  collapsible
+                  collapsed={collapsed}
+                  onCollapsedChange={setCollapsed}
+                  summaryTemplate={<Label text="Expand to edit contact details" muted />}
+                >
+                  <Stack gap={12}>
+                    <FormField label="Full Name" required focusOnClick>
+                      <TextBox value={name} onChange={setName} placeholder="Jane Doe" />
+                      <RequiredValidator value={name} text="Name is required" />
+                    </FormField>
+                    <FormField textTemplate={<span>Work Email</span>} required focusOnClick>
+                      <TextBox value={email} onChange={setEmail} placeholder="jane@example.com" />
+                      <RequiredValidator value={email} text="Email is required" />
+                      <EmailValidator value={email} text="Enter a valid email" />
+                    </FormField>
+                  </Stack>
+                </Fieldset>
+                <Stack orientation="horizontal" gap={8}>
+                  <Button type="submit" variant="filled" severity="primary">
+                    Submit
+                  </Button>
+                  <Button type="button" onClick={() => formRef.current?.validate()}>
+                    Validate via Ref
+                  </Button>
+                  <Button type="button" onClick={() => formRef.current?.reset()}>
+                    Reset
+                  </Button>
+                </Stack>
+              </TemplateForm>
+            </DemoSection>
+
+            <DemoSection
+              id="fieldset-variants"
+              title="Fieldset Variants"
+              description="Use static legends, icons, collapsible sections, and summary templates for collapsed state."
+            >
+              <Stack gap={12}>
+                <Fieldset legend="Billing Address" icon="home">
+                  <Text variant="body2" muted>
+                    Static grouped fields with a semantic HTML fieldset and legend.
+                  </Text>
+                </Fieldset>
+                <Fieldset
+                  legend="Advanced Options"
+                  icon="settings"
+                  collapsible
+                  defaultCollapsed
+                  summaryTemplate={<Label text="Using default timeout and retry settings" muted />}
+                >
+                  <Text variant="body2" muted>
+                    Optional configuration fields revealed on expand.
+                  </Text>
+                </Fieldset>
+              </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="form-field-variants"
+              title="FormField Variants, Affixes & Floating Label"
+              description="Switch between outlined, filled, and flat styles, add start/end affixes, or show floating labels and helper/error states."
+            >
+              <Stack gap={12}>
+                <FormField
+                  label="Outlined with Start/End"
+                  variant="outlined"
+                  start={<Icon name="search" size={14} />}
+                  end={<Text variant="caption" muted>⌘K</Text>}
+                  helperText="Press Enter to search"
+                >
+                  <TextBox value="" onChange={() => {}} placeholder="Search…" />
+                </FormField>
+                <FormField label="Filled Variant" variant="filled">
+                  <TextBox value="" onChange={() => {}} placeholder="Company name" />
+                </FormField>
+                <FormField label="Flat Variant" variant="flat" error="This field is required">
+                  <TextBox value="" onChange={() => {}} placeholder="API key" />
+                </FormField>
+                <FormField
+                  label="Floating Label"
+                  allowFloatingLabel
+                  hasValue={floatingVal.length > 0}
+                >
+                  <TextBox value={floatingVal} onChange={setFloatingVal} />
+                </FormField>
+              </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="labels"
+              title="Label Styles"
+              description="Use Label standalone with text, muted, or required indicators."
+            >
+              <Stack orientation="horizontal" gap={24} wrap>
+                <Label text="Standard Label" />
+                <Label text="Required Label" required />
+                <Label text="Muted Label" muted />
+              </Stack>
+            </DemoSection>
+          </Stack>
+        </Stack>
+      </div>
+
+      <aside className="ui-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+          On this page
         </Text>
-      </Stack>
-      <Stack gap={16}>
-        <DemoSection>
-          <TemplateForm
-            onValidSubmit={() => {
-              setStatus("valid");
-              onAction(`TemplateForm submitted (${name})`);
-            }}
-            onInvalidSubmit={() => {
-              setStatus("invalid");
-              onAction("TemplateForm blocked (invalid)");
-            }}
-          >
-            {status === "valid" ? (
-              <Alert severity="success">Form passed validation and submitted.</Alert>
-            ) : status === "invalid" ? (
-              <Alert severity="danger">Fix the highlighted validation errors below.</Alert>
-            ) : null}
-
-            <FormField label="Tunnel Name" required>
-              <TextBox value={name} onChange={setName} placeholder="prod-api" />
-              <RequiredValidator value={name} />
-              <LengthValidator value={name} min={3} max={32} />
-            </FormField>
-
-            <FormField label="Operator Email" required>
-              <TextBox value={email} onChange={setEmail} placeholder="ops@devstroop.com" />
-              <RequiredValidator value={email} />
-              <EmailValidator value={email} />
-            </FormField>
-
-            <div>
-              <Button type="submit" variant="filled" severity="primary" icon="check">
-                Submit
-              </Button>
-            </div>
-          </TemplateForm>
-        </DemoSection>
-      </Stack>
-    </Stack>
+        <Toc
+          scrollContainer=".ui-body"
+          items={[
+            { id: "validation-and-ref", label: "Validation & Ref" },
+            { id: "fieldset-variants", label: "Fieldset Variants" },
+            { id: "form-field-variants", label: "FormField Variants" },
+            { id: "labels", label: "Label Styles" },
+          ]}
+        />
+      </aside>
+    </div>
   );
 }
