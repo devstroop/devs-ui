@@ -646,7 +646,7 @@
       flex-direction: column;
       gap: 2px;
       margin-block: 2px var(--ui-space-1);
-      margin-inline-start: 20px;
+      margin-inline-start: var(--ui-space-2);
       padding-inline-start: var(--ui-space-2);
       border-inline-start: var(--ui-panel-menu-children-border);
     }
