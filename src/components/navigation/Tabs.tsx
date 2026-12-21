@@ -94,6 +94,7 @@ export function Tabs({
   const headerRef = useRef<HTMLDivElement | null>(null);
   const tablistRef = useRef<HTMLDivElement | null>(null);
   const moreContainerRef = useRef<HTMLDivElement | null>(null);
+  const moreBtnRef = useRef<HTMLButtonElement | null>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const tabItemWidthsRef = useRef<Record<string, number>>({});
   const changeSeqRef = useRef(0);
@@ -234,7 +235,10 @@ export function Tabs({
       }
     };
     const onDocKeyDown = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") setMoreOpen(false);
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        moreBtnRef.current?.focus();
+      }
     };
     document.addEventListener("mousedown", onDocMouseDown);
     document.addEventListener("keydown", onDocKeyDown);
@@ -522,7 +526,7 @@ export function Tabs({
             role="tab"
             aria-selected={active}
             aria-controls={
-              effectivePanelIdPrefix
+              panelIdPrefix || (effectivePanelIdPrefix && tab.content !== undefined)
                 ? `${effectivePanelIdPrefix}-${tab.id}`
                 : undefined
             }
@@ -658,6 +662,7 @@ export function Tabs({
         {resolvedOverflow === "collapse" && overflowTabs.length > 0 ? (
           <div ref={moreContainerRef} className="ui-tabs__more">
             <button
+              ref={moreBtnRef}
               type="button"
               className="ui-tabs__more-btn"
               aria-haspopup="menu"
@@ -685,7 +690,9 @@ export function Tabs({
                     }`.trim()}
                     onClick={() => {
                       setMoreOpen(false);
-                      tryChange(tab.id);
+                      tryChange(tab.id, () => {
+                        requestAnimationFrame(() => tabRefs.current[tab.id]?.focus());
+                      });
                     }}
                   >
                     {renderTabInner(tab)}
