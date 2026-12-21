@@ -147,6 +147,7 @@
 
       &--draggable {
         cursor: grab;
+        touch-action: none;
       }
     }
 
@@ -158,6 +159,15 @@
       background: transparent;
       cursor: ns-resize;
       padding: 0;
+      touch-action: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: -10px;
+        bottom: -9px;
+      }
 
       &:hover {
         background: var(--ui-brand);

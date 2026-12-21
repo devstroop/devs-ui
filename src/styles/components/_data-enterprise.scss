@@ -261,14 +261,33 @@
     }
 
     &__splitter {
-      width: 4px;
+      position: relative;
+      z-index: var(--ui-z-sticky);
+      width: 24px;
+      margin-inline: -10px;
       flex-shrink: 0;
       cursor: col-resize;
       background: transparent;
+      touch-action: none;
+      outline: none;
 
-      &:hover {
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 50%;
+        width: 4px;
+        transform: translateX(-50%);
+        background: transparent;
+        transition: var(--ui-transition-colors);
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
         background: var(--ui-brand-soft);
       }
+
+      @include mx.focus-ring(-2px);
     }
 
     &__pane-header {
@@ -557,6 +576,7 @@
 
       &--draggable {
         cursor: grab;
+        touch-action: none;
 
         &:active {
           cursor: grabbing;
@@ -600,6 +620,7 @@
       bottom: 0;
       width: 6px;
       cursor: ew-resize;
+      touch-action: none;
 
       &--start {
         inset-inline-start: 0;
@@ -741,12 +762,28 @@
       top: 0;
       bottom: 0;
       inset-inline-end: 0;
-      width: 5px;
+      width: 24px;
       cursor: col-resize;
+      user-select: none;
+      touch-action: none;
+      outline: none;
 
-      &:hover {
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 3px;
+        background: transparent;
+        transition: var(--ui-transition-colors);
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
         background: var(--ui-brand);
       }
+
+      @include mx.focus-ring(-2px);
     }
 
     &__row-head {
