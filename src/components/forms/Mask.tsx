@@ -1,15 +1,45 @@
-import type { InputHTMLAttributes } from "react";
+import { forwardRef, useEffect, useState, type InputHTMLAttributes } from "react";
 
-export interface MaskProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> {
+export type MaskSize = "xs" | "sm" | "md" | "lg";
+
+export interface MaskProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "size"> {
   /** Pattern where '9' = digit, 'a' = letter, '*' = alphanumeric, other chars are literals. */
   mask: string;
   value?: string;
   invalid?: boolean;
+  visible?: boolean;
+  size?: MaskSize;
+  /** Regex pattern of characters to strip from raw input before applying mask (default `[^a-zA-Z0-9]`). */
+  pattern?: string;
+  /** Regex pattern that each candidate character must match to be accepted. Takes precedence over `pattern`. */
+  characterPattern?: string;
+  immediate?: boolean;
   onChange?: (value: string) => void;
 }
 
-function applyMask(raw: string, mask: string): string {
-  const chars = raw.replace(/[^a-zA-Z0-9]/g, "");
+function stripChars(raw: string, pattern?: string, characterPattern?: string): string {
+  if (characterPattern) {
+    try {
+      const charRe = new RegExp(characterPattern);
+      return Array.from(raw)
+        .filter((ch) => charRe.test(ch))
+        .join("");
+    } catch {
+      // Fall through to default stripping on invalid regex
+    }
+  }
+  if (pattern) {
+    try {
+      return raw.replace(new RegExp(pattern, "g"), "");
+    } catch {
+      return raw.replace(/[^a-zA-Z0-9]/g, "");
+    }
+  }
+  return raw.replace(/[^a-zA-Z0-9]/g, "");
+}
+
+function applyMask(raw: string, mask: string, pattern?: string, characterPattern?: string): string {
+  const chars = stripChars(raw, pattern, characterPattern);
   let ci = 0;
   let out = "";
   for (let mi = 0; mi < mask.length && ci < chars.length; mi += 1) {
