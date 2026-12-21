@@ -66,7 +66,12 @@ export function Accordion({
   const headerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const openIds = expandedIds ?? internalIds;
   const openIdsRef = useRef<string[]>(openIds);
-  openIdsRef.current = openIds;
+  const prevExpandedIdsRef = useRef(expandedIds);
+
+  if (expandedIds === undefined || prevExpandedIdsRef.current !== expandedIds) {
+    prevExpandedIdsRef.current = expandedIds;
+    openIdsRef.current = openIds;
+  }
 
   useEffect(() => {
     headerRefs.current.length = items.length;
@@ -77,7 +82,9 @@ export function Accordion({
     const prevSet = new Set(prev);
     const nextSet = new Set(next);
     openIdsRef.current = next;
-    if (expandedIds === undefined) setInternalIds(next);
+    if (expandedIds === undefined) {
+      setInternalIds(next);
+    }
     onExpandedChange?.(next);
     for (const id of next) {
       if (!prevSet.has(id)) onExpand?.(id);
