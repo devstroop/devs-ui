@@ -60,7 +60,7 @@ export function LengthValidatorPage({ onAction }: { onAction: (msg: string) => v
             setSplitResult({ type: "valid", payload });
             onAction(`LengthValidator passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setSplitResult({ type: "invalid", errors });
             onAction(`LengthValidator failed (${errors.length} error(s))`);
           }}
@@ -114,7 +114,7 @@ export function LengthValidatorPage({ onAction }: { onAction: (msg: string) => v
             setEmptyResult({ type: "valid", payload });
             onAction(`LengthValidator (allowEmpty=${allowEmpty}) passed`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setEmptyResult({ type: "invalid", errors });
             onAction(`LengthValidator (allowEmpty=${allowEmpty}) failed`);
           }}

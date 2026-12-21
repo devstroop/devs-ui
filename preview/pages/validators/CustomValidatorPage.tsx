@@ -63,7 +63,7 @@ export function CustomValidatorPage({ onAction }: { onAction: (msg: string) => v
             setUniqueResult({ type: "valid", payload });
             onAction(`CustomValidator (uniqueness) passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setUniqueResult({ type: "invalid", errors });
             onAction(`CustomValidator (uniqueness) failed (${errors.length} error(s))`);
           }}
@@ -113,7 +113,7 @@ export function CustomValidatorPage({ onAction }: { onAction: (msg: string) => v
             setUrlResult({ type: "valid", payload });
             onAction(`CustomValidator (HTTPS) passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setUrlResult({ type: "invalid", errors });
             onAction(`CustomValidator (HTTPS) failed (${errors.length} error(s))`);
           }}

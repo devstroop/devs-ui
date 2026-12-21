@@ -71,7 +71,7 @@ export function NumericRangeValidatorPage({ onAction }: { onAction: (msg: string
             setNumResult({ type: "valid", payload });
             onAction(`NumericRangeValidator passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setNumResult({ type: "invalid", errors });
             onAction(`NumericRangeValidator failed (${errors.length} error(s))`);
           }}
@@ -127,7 +127,7 @@ export function NumericRangeValidatorPage({ onAction }: { onAction: (msg: string
             setRangeResult({ type: "valid", payload });
             onAction(`Date/Min range passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setRangeResult({ type: "invalid", errors });
             onAction(`Date/Min range failed (${errors.length} error(s))`);
           }}

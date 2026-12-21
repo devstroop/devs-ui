@@ -269,6 +269,10 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
             disabled={locked || sourceMode}
             title="Insert link"
             aria-label="Insert link"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              saveSelection();
+            }}
             onClick={() => {
               saveSelection();
               setPromptKind((prev) => (prev === "link" ? null : "link"));
@@ -283,6 +287,10 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
             disabled={locked || sourceMode}
             title="Insert image"
             aria-label="Insert image"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              saveSelection();
+            }}
             onClick={() => {
               saveSelection();
               setPromptKind((prev) => (prev === "image" ? null : "image"));

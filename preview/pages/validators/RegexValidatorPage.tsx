@@ -80,7 +80,7 @@ export function RegexValidatorPage({ onAction }: { onAction: (msg: string) => vo
             setZipResult({ type: "valid", payload });
             onAction(`RegexValidator (ZIP) passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setZipResult({ type: "invalid", errors });
             onAction(`RegexValidator (ZIP) failed (${errors.length} error(s))`);
           }}
@@ -129,7 +129,7 @@ export function RegexValidatorPage({ onAction }: { onAction: (msg: string) => vo
             setSlugResult({ type: "valid", payload });
             onAction(`RegexValidator (slug) passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setSlugResult({ type: "invalid", errors });
             onAction(`RegexValidator (slug) failed (${errors.length} error(s))`);
           }}

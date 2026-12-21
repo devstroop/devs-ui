@@ -54,7 +54,7 @@ export function EmailValidatorPage({ onAction }: { onAction: (msg: string) => vo
             setResult({ type: "valid", payload });
             onAction(`EmailValidator passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setResult({ type: "invalid", errors });
             onAction(`EmailValidator failed (${errors.length} error(s))`);
           }}

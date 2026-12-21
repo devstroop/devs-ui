@@ -76,7 +76,7 @@ export function CompareValidatorPage({ onAction }: { onAction: (msg: string) => 
             setPwResult({ type: "valid", payload });
             onAction(`CompareValidator passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setPwResult({ type: "invalid", errors });
             onAction(`CompareValidator failed (${errors.length} error(s))`);
           }}
@@ -134,7 +134,7 @@ export function CompareValidatorPage({ onAction }: { onAction: (msg: string) => 
             setOpResult({ type: "valid", payload });
             onAction(`Operator comparison passed: ${payload}`);
           }}
-          onInvalidSubmit={(errors) => {
+          onInvalidSubmit={({ errors }) => {
             setOpResult({ type: "invalid", errors });
             onAction(`Operator comparison failed (${errors.length} error(s))`);
           }}
