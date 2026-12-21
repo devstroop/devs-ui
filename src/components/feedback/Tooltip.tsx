@@ -42,6 +42,8 @@ export interface TooltipProps {
   disabled?: boolean;
   /** Controlled visibility override. */
   visible?: boolean;
+  /** Called when the tooltip requests visibility change (e.g. Escape, click, or document click). */
+  onVisibleChange?: (visible: boolean) => void;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
@@ -143,6 +145,7 @@ export function Tooltip({
   closeOnDocumentClick = false,
   disabled = false,
   visible: controlledVisible,
+  onVisibleChange,
   className = "",
   style,
   children,
@@ -181,8 +184,12 @@ export function Tooltip({
     clearTimers();
     const openNow = () => {
       setUncontrolledVisible(true);
+      onVisibleChange?.(true);
       if (duration && duration > 0) {
-        durationTimer.current = setTimeout(() => setUncontrolledVisible(false), duration);
+        durationTimer.current = setTimeout(() => {
+          setUncontrolledVisible(false);
+          onVisibleChange?.(false);
+        }, duration);
       }
     };
     if (delay > 0) {
@@ -197,7 +204,10 @@ export function Tooltip({
     if (controlledVisible === undefined) {
       setUncontrolledVisible(false);
     }
-  }, [clearTimers, controlledVisible]);
+    if (isVisible) {
+      onVisibleChange?.(false);
+    }
+  }, [clearTimers, controlledVisible, isVisible, onVisibleChange]);
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
