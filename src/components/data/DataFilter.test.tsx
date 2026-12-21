@@ -132,4 +132,59 @@ describe("DataFilter UI", () => {
     expect(onRulesChange).toHaveBeenCalledTimes(1);
     expect(onApply).toHaveBeenCalledTimes(1);
   });
+
+  it("supports in/notIn operators, case-sensitive matching, enum options, and clear button", () => {
+    expect(
+      applyDataFilters(
+        DATA,
+        [{ id: "r1", field: "name", operator: "startsWith", value: "al" }],
+        "and",
+        FIELDS,
+        { filterCaseSensitivity: "default" },
+      ),
+    ).toEqual([]);
+
+    expect(
+      applyDataFilters(
+        DATA,
+        [{ id: "r2", field: "tag", operator: "in", value: "prod, stage" }],
+        "and",
+        FIELDS,
+      ).map((d) => d.id),
+    ).toEqual(["1", "3"]);
+
+    expect(
+      applyDataFilters(
+        DATA,
+        [{ id: "r3", field: "tag", operator: "notIn", value: "prod" }],
+        "and",
+        FIELDS,
+      ).map((d) => d.id),
+    ).toEqual(["2", "3"]);
+
+    const onRulesChange = vi.fn();
+    render(
+      <DataFilter
+        fields={[
+          {
+            key: "tag",
+            label: "Tag",
+            options: [
+              { value: "prod", label: "Production" },
+              { value: "stage", label: "Staging" },
+            ],
+          },
+        ]}
+        logic="and"
+        rules={[{ id: "r1", field: "tag", operator: "equals", value: "prod" }]}
+        showClearButton
+        onLogicChange={vi.fn()}
+        onRulesChange={onRulesChange}
+      />,
+    );
+
+    expect(screen.getByRole("option", { name: "Production" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Clear/i }));
+    expect(onRulesChange).toHaveBeenCalledWith([]);
+  });
 });

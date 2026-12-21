@@ -4,6 +4,10 @@
   .ui-table-wrap {
     width: 100%;
     overflow-x: auto;
+
+    &--sticky {
+      overflow: auto;
+    }
   }
 
   .ui-table {
@@ -28,12 +32,56 @@
       background: var(--ui-table-head-bg);
     }
 
+    tfoot td,
+    tfoot th {
+      background: var(--ui-datagrid-footer-bg);
+      border-top: 1px solid var(--ui-border-strong);
+      border-bottom: 0;
+      font-weight: 600;
+      color: var(--ui-ink-primary);
+    }
+
     tbody tr:last-child td {
       border-bottom: 0;
     }
 
     &--striped tbody tr:nth-child(even) {
       background: var(--ui-datagrid-row-stripe-bg);
+    }
+
+    &--compact {
+      th,
+      td {
+        padding: 6px 10px;
+      }
+    }
+
+    &--lines-both,
+    &--lines-vertical {
+      th,
+      td {
+        border-inline-end: 1px solid var(--ui-border-hairline);
+
+        &:last-child {
+          border-inline-end: 0;
+        }
+      }
+    }
+
+    &--lines-vertical tbody td,
+    &--lines-none tbody td {
+      border-bottom: 0;
+    }
+
+    &--sticky-header {
+      border-collapse: separate;
+      border-spacing: 0;
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: var(--ui-z-sticky);
+      }
     }
   }
 
