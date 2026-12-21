@@ -45,12 +45,14 @@
 
 | Component | Key props |
 | :--- | :--- |
-| `DatePicker` | `value`, `min?`, `max?`, `showTime?`, `disabled?`, `invalid?`, `onChange` |
-| `DateRangePicker` | `value: DateRangeValue`, `min?`, `max?`, `disabled?`, `onChange` |
-| `TimeSpanPicker` | `value: TimeSpanValue`, `showSeconds?`, `disabled?`, `onChange` |
+| `DatePicker` | `value`, `multiple?`, `min?`, `max?`, `size?`, `inline?`, `showDays?`, `showTime?`, `timeOnly?`, `showSeconds?`, `hourFormat?`, `hoursStep?`, `minutesStep?`, `secondsStep?`, `navigationMode?`, `yearRange?`, `showCalendarWeek?`, `showButton?`, `showInput?`, `allowClear?`, `immediate?`, `dateFormat?`, `parseInput?`, `disabledDates?`, `dateRender?`, `footerTemplate?`, `disabled?`, `readOnly?`, `invalid?`, `visible?`, `onChange` |
+| `DateRangePicker` | `value: DateRangeValue`, `min?`, `max?`, `displayMonths?`, `separator?`, `navigationMode?`, `inline?`, `allowClear?`, `showButton?`, `size?`, `dateFormat?`, `parseInput?`, `disabledDates?`, `dateRender?`, `footerTemplate?`, `disabled?`, `readOnly?`, `invalid?`, `visible?`, `onChange` |
+| `TimeSpanPicker` | `value: TimeSpanValue`, `min?`, `max?`, `allowNegative?`, `fieldPrecision?`, `showDays?`, `showSeconds?`, `padTimeValues?`, `daysStep?`, `hoursStep?`, `minutesStep?`, `secondsStep?`, `millisecondsStep?`, `inline?`, `showPopupButton?`, `showConfirmationButton?`, `allowClear?`, `size?`, `format?`, `parseInput?`, `disabled?`, `readOnly?`, `invalid?`, `visible?`, `onChange` |
 | `ColorPicker` | `value?`, `defaultValue?`, `onChange?`, `showHSV?`, `showRGBA?`, `showColors?`, `showButton?`, `showArrow?`, `buttonText?`, `size?: "xs" \| "sm" \| "md" \| "lg"`, `icon?`, `iconColor?`, `swatches?`, `disabled?`, `visible?`, `onOpen?`, `onClose?`, `children` (paired with `ColorPickerItem`) |
 | `Slider` | `value`, `min?`, `max?`, `step?`, `disabled?`, `showValue?`, `onChange` |
 | `Rating` | `value`, `stars?`, `readOnly?`, `disabled?`, `onChange` |
+
+> Note: `DatePicker` and `DateRangePicker` always render a custom text input and calendar popup (native `<input type="date">` fallback has been removed; the deprecated `calendarPopup` prop is accepted as a no-op for compatibility).
 
 ## Rich editors, signatures, and file uploads
 
