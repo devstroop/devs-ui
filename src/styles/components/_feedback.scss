@@ -27,6 +27,15 @@
     }
   }
 
+  @keyframes ui-toast-countdown {
+    from {
+      width: 100%;
+    }
+    to {
+      width: 0%;
+    }
+  }
+
   /* Alert — Radzen Blazor orthogonal Variant x Severity x Shade x Size */
   .ui-alert {
     box-sizing: border-box;
@@ -140,8 +149,12 @@
       color: inherit;
       cursor: pointer;
       padding: 2px;
+      min-width: 24px;
+      min-height: 24px;
       border-radius: var(--ui-radius-sm);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       opacity: 0.8;
       transition: var(--ui-transition-colors), opacity var(--ui-duration-fast) var(--ui-ease);
@@ -332,11 +345,64 @@
     }
   }
 
+  .ui-notification {
+    position: relative;
+    border-radius: var(--ui-alert-radius);
+    overflow: hidden;
+
+    &__body {
+      border-radius: inherit;
+    }
+
+    &--clickable {
+      .ui-notification__body {
+        cursor: pointer;
+
+        @include mx.focus-ring(-2px);
+      }
+    }
+
+    &--dismissible {
+      .ui-alert {
+        padding-inline-end: 36px;
+      }
+    }
+
+    &__close {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 8px;
+      min-width: 24px;
+      min-height: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &__progress {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      gap: 0;
+      pointer-events: none;
+
+      .ui-progress__track {
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .ui-progress__fill {
+        transition: none;
+        animation: ui-toast-countdown var(--_toast-duration) linear forwards;
+      }
+    }
+  }
+
   /* Overlay */
   .ui-overlay-container {
     position: relative;
 
-    &:has(> .ui-overlay-content > .ui-card:only-child) {
+    &:has(> .ui-overlay-content > .ui-card:only-child),
+    &:has(> .ui-overlay-content > .ui-datagrid:only-child) {
       border-radius: var(--ui-radius-md);
     }
   }
@@ -376,6 +442,7 @@
       inset: 0;
       z-index: var(--ui-z-modal);
       border-radius: 0;
+      @include mx.focus-ring(-2px);
     }
 
     &__body {
@@ -428,13 +495,17 @@
     &__fill {
       position: relative;
       height: 100%;
-      background: var(--ui-progress-fill-bg);
+      background: var(--_tone-bg, var(--ui-progress-fill-bg));
       transition: width var(--ui-duration-base) var(--ui-ease);
 
       &--indeterminate {
         width: 40%;
         animation: ui-progress-indeterminate 1.4s var(--ui-ease) infinite;
       }
+    }
+
+    &.ui-tone--base &__fill {
+      background: var(--ui-ink-secondary);
     }
 
     &__value {
@@ -455,10 +526,34 @@
       transform: rotate(-90deg);
     }
 
+    &__track {
+      stroke: var(--ui-progress-track-bg);
+    }
+
+    &__buffer {
+      stroke: var(--ui-border-strong);
+    }
+
+    &__fill {
+      stroke: var(--_tone-bg, var(--ui-progress-fill-bg));
+    }
+
+    &.ui-tone--base &__fill {
+      stroke: var(--ui-ink-secondary);
+    }
+
     &__label {
       position: absolute;
       font-size: var(--ui-text-xs);
       font-weight: 600;
+    }
+
+    &--xs &__label {
+      font-size: calc(var(--ui-text-xs) * 0.85);
+    }
+
+    &--lg &__label {
+      font-size: var(--ui-text-sm);
     }
   }
 
@@ -469,6 +564,10 @@
     .ui-spinner,
     .ui-progress__fill--indeterminate {
       animation: none;
+    }
+
+    .ui-notification__progress {
+      display: none;
     }
   }
 

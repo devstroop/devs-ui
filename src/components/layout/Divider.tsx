@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { renderIcon } from "../fundamentals/Icon.js";
 
 export type DividerAlignment = "start" | "center" | "end";
 export type DividerLineType = "solid" | "dashed" | "dotted";
@@ -6,19 +7,30 @@ export type DividerLineType = "solid" | "dashed" | "dotted";
 export interface DividerProps extends HTMLAttributes<HTMLElement> {
   orientation?: "horizontal" | "vertical";
   text?: ReactNode;
-  icon?: ReactNode;
+  icon?: string | ReactNode;
   alignment?: DividerAlignment;
   lineType?: DividerLineType;
-  inset?: boolean;
+  /** Boolean inset using default spacing, or an explicit CSS length / pixel number. */
+  inset?: boolean | number | string;
+  /** Gap between the divider line and label/children content. */
+  gap?: number | string;
   decorative?: boolean;
   thickness?: number | string;
   color?: string;
+  /** Custom label content slot rendered inside the divider. */
+  children?: ReactNode;
 }
 
 type DividerStyleVars = CSSProperties & {
   "--_divider-thickness"?: string;
   "--_divider-color"?: string;
+  "--_divider-inset"?: string;
+  "--_divider-gap"?: string;
 };
+
+function toCssLength(value: number | string): string {
+  return typeof value === "number" ? `${value}px` : value;
+}
 
 export function Divider({
   orientation = "horizontal",
@@ -27,19 +39,26 @@ export function Divider({
   alignment = "center",
   lineType = "solid",
   inset = false,
+  gap,
   decorative = false,
   thickness,
   color,
+  children,
   className = "",
   style,
   ...rest
 }: DividerProps) {
-  const hasContent = (text !== undefined && text !== null && text !== "") || Boolean(icon);
+  const hasChildren = children !== undefined && children !== null && children !== false && children !== "";
+  const hasText = text !== undefined && text !== null && text !== "";
+  const iconNode = renderIcon(icon, { size: 16 });
+  const hasContent = hasChildren || hasText || Boolean(iconNode);
+  const hasInset = inset !== false && inset !== undefined && inset !== "";
+
   const classes = [
     "ui-divider",
     `ui-divider--${orientation}`,
     `ui-divider--${lineType}`,
-    inset ? "ui-divider--inset" : "",
+    hasInset ? "ui-divider--inset" : "",
     hasContent ? "ui-divider--with-content" : "",
     hasContent ? `ui-divider--align-${alignment}` : "",
     className,
@@ -47,13 +66,22 @@ export function Divider({
     .filter(Boolean)
     .join(" ");
 
+  const customInset =
+    typeof inset === "number" || (typeof inset === "string" && inset.trim() !== "")
+      ? toCssLength(inset)
+      : undefined;
+
   const mergedStyle: DividerStyleVars | undefined =
-    thickness !== undefined || color !== undefined || style
+    thickness !== undefined ||
+    color !== undefined ||
+    customInset !== undefined ||
+    gap !== undefined ||
+    style
       ? {
-          ...(thickness !== undefined
-            ? { "--_divider-thickness": typeof thickness === "number" ? `${thickness}px` : thickness }
-            : {}),
+          ...(thickness !== undefined ? { "--_divider-thickness": toCssLength(thickness) } : {}),
           ...(color !== undefined ? { "--_divider-color": color } : {}),
+          ...(customInset !== undefined ? { "--_divider-inset": customInset } : {}),
+          ...(gap !== undefined ? { "--_divider-gap": toCssLength(gap) } : {}),
           ...style,
         }
       : undefined;
@@ -71,8 +99,9 @@ export function Divider({
         {...rest}
       >
         <span className="ui-divider__content">
-          {icon ? <span className="ui-divider__icon" aria-hidden="true">{icon}</span> : null}
-          {text ? <span className="ui-divider__text">{text}</span> : null}
+          {iconNode ? <span className="ui-divider__icon" aria-hidden="true">{iconNode}</span> : null}
+          {hasText ? <span className="ui-divider__text">{text}</span> : null}
+          {hasChildren ? children : null}
         </span>
       </div>
     );

@@ -162,34 +162,47 @@ export function ButtonPage({ onAction }: { onAction: (msg: string) => void }) {
                   <Text variant="overline" muted>
                     Light &amp; Dark (unshaded)
                   </Text>
-                  <Stack
-                    orientation="horizontal"
-                    gap={8}
-                    wrap
-                    style={
-                      variant === "outlined" || variant === "text"
-                        ? {
-                            background: "var(--ui-ink-muted)",
-                            padding: 12,
-                            borderRadius: "var(--ui-radius-sm)",
-                          }
-                        : undefined
-                    }
-                  >
-                    <Button
-                      variant={variant}
-                      severity="light"
-                      onClick={() => onAction(`${variant}: Light`)}
+                  <Stack orientation="horizontal" gap={8} wrap align="center">
+                    <span
+                      style={
+                        variant === "outlined" || variant === "text"
+                          ? {
+                              display: "inline-flex",
+                              padding: 8,
+                              borderRadius: "var(--ui-radius-sm)",
+                              background: "#18181b",
+                            }
+                          : undefined
+                      }
                     >
-                      Light
-                    </Button>
-                    <Button
-                      variant={variant}
-                      severity="dark"
-                      onClick={() => onAction(`${variant}: Dark`)}
+                      <Button
+                        variant={variant}
+                        severity="light"
+                        onClick={() => onAction(`${variant}: Light`)}
+                      >
+                        Light
+                      </Button>
+                    </span>
+                    <span
+                      style={
+                        variant === "outlined" || variant === "text"
+                          ? {
+                              display: "inline-flex",
+                              padding: 8,
+                              borderRadius: "var(--ui-radius-sm)",
+                              background: "#ffffff",
+                            }
+                          : undefined
+                      }
                     >
-                      Dark
-                    </Button>
+                      <Button
+                        variant={variant}
+                        severity="dark"
+                        onClick={() => onAction(`${variant}: Dark`)}
+                      >
+                        Dark
+                      </Button>
+                    </span>
                   </Stack>
                 </Stack>
               </Stack>

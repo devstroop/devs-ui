@@ -125,7 +125,7 @@ export function ChipPage() {
                           display: "inline-flex",
                           padding: "4px 6px",
                           borderRadius: "var(--ui-radius-sm)",
-                          background: "var(--ui-dark)",
+                          background: "#18181b",
                         }}
                       >
                         <Chip label="light" variant={variant} severity="light" />

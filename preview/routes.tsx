@@ -70,11 +70,14 @@ const TimeSpanPickerPage = lazy(() => import("./pages/forms/TimeSpanPickerPage")
 const ToggleButtonPage = lazy(() => import("./pages/forms/ToggleButtonPage").then((m) => ({ default: m.ToggleButtonPage })));
 const ToolbarPage = lazy(() => import("./pages/forms/ToolbarPage").then((m) => ({ default: m.ToolbarPage })));
 const VirtualKeyboardPage = lazy(() => import("./pages/forms/VirtualKeyboardPage").then((m) => ({ default: m.VirtualKeyboardPage })));
+const AppearanceTogglePage = lazy(() => import("./pages/fundamentals/AppearanceTogglePage").then((m) => ({ default: m.AppearanceTogglePage })));
 const AvatarPage = lazy(() => import("./pages/fundamentals/AvatarPage").then((m) => ({ default: m.AvatarPage })));
+const ColorsPage = lazy(() => import("./pages/fundamentals/ColorsPage").then((m) => ({ default: m.ColorsPage })));
 const GravatarPage = lazy(() => import("./pages/fundamentals/GravatarPage").then((m) => ({ default: m.GravatarPage })));
 const HighlighterPage = lazy(() => import("./pages/fundamentals/HighlighterPage").then((m) => ({ default: m.HighlighterPage })));
 const IconsPage = lazy(() => import("./pages/fundamentals/IconsPage").then((m) => ({ default: m.IconsPage })));
 const ImagePage = lazy(() => import("./pages/fundamentals/ImagePage").then((m) => ({ default: m.ImagePage })));
+const MediaQueryPage = lazy(() => import("./pages/fundamentals/MediaQueryPage").then((m) => ({ default: m.MediaQueryPage })));
 const ShortcutPage = lazy(() => import("./pages/fundamentals/ShortcutPage").then((m) => ({ default: m.ShortcutPage })));
 const SkeletonPage = lazy(() => import("./pages/fundamentals/SkeletonPage").then((m) => ({ default: m.SkeletonPage })));
 const TypographyPage = lazy(() => import("./pages/fundamentals/TypographyPage").then((m) => ({ default: m.TypographyPage })));
@@ -83,9 +86,11 @@ const CardPage = lazy(() => import("./pages/layout/CardPage").then((m) => ({ def
 const CarouselPage = lazy(() => import("./pages/layout/CarouselPage").then((m) => ({ default: m.CarouselPage })));
 const ColumnPage = lazy(() => import("./pages/layout/ColumnPage").then((m) => ({ default: m.ColumnPage })));
 const DialogPage = lazy(() => import("./pages/layout/DialogPage").then((m) => ({ default: m.DialogPage })));
+const DividerPage = lazy(() => import("./pages/layout/DividerPage").then((m) => ({ default: m.DividerPage })));
 const DrawerPage = lazy(() => import("./pages/layout/DrawerPage").then((m) => ({ default: m.DrawerPage })));
 const DropZonePage = lazy(() => import("./pages/layout/DropZonePage").then((m) => ({ default: m.DropZonePage })));
 const ExpanderPage = lazy(() => import("./pages/layout/ExpanderPage").then((m) => ({ default: m.ExpanderPage })));
+const LayoutPage = lazy(() => import("./pages/layout/LayoutPage").then((m) => ({ default: m.LayoutPage })));
 const PanelPage = lazy(() => import("./pages/layout/PanelPage").then((m) => ({ default: m.PanelPage })));
 const RowPage = lazy(() => import("./pages/layout/RowPage").then((m) => ({ default: m.RowPage })));
 const SplitterPage = lazy(() => import("./pages/layout/SplitterPage").then((m) => ({ default: m.SplitterPage })));
@@ -167,6 +172,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     icon: "format_shapes",
     items: [
       { key: "fundamentals/typography", label: "Typography", icon: "title" },
+      { key: "fundamentals/colors", label: "Colors", icon: "palette" },
       { key: "fundamentals/skeleton", label: "Skeleton", icon: "view_agenda" },
       { key: "fundamentals/icons", label: "Icons", icon: "interests" },
       { key: "fundamentals/image", label: "Image", icon: "image" },
@@ -174,6 +180,8 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "fundamentals/gravatar", label: "Gravatar", icon: "face" },
       { key: "fundamentals/highlighter", label: "Highlighter", icon: "ink_highlighter" },
       { key: "fundamentals/shortcut", label: "Shortcut", icon: "keyboard" },
+      { key: "fundamentals/appearance-toggle", label: "AppearanceToggle", icon: "contrast" },
+      { key: "fundamentals/media-query", label: "MediaQuery", icon: "devices" },
     ],
   },
   {
@@ -181,6 +189,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     label: "Layout",
     icon: "grid_view",
     items: [
+      { key: "layout/layout", label: "Layout & Sidebar", icon: "view_sidebar" },
       { key: "layout/row", label: "Row", icon: "table_rows" },
       { key: "layout/column", label: "Column", icon: "view_column" },
       { key: "layout/stack", label: "Stack", icon: "view_stream" },
@@ -192,6 +201,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "layout/splitter", label: "Splitter", icon: "vertical_split" },
       { key: "layout/carousel", label: "Carousel", icon: "view_carousel" },
       { key: "layout/dropzone", label: "DropZone", icon: "upload_file" },
+      { key: "layout/divider", label: "Divider", icon: "horizontal_rule" },
       { key: "layout/dialog", label: "Dialog", icon: "open_in_new" },
       { key: "layout/drawer", label: "Drawer", icon: "dock_to_right" },
     ],
@@ -377,6 +387,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Typography",
     render: () => <TypographyPage />,
   },
+  "fundamentals/colors": {
+    key: "fundamentals/colors",
+    title: "Colors",
+    render: ({ onAction }) => <ColorsPage onAction={onAction} />,
+  },
   "fundamentals/skeleton": {
     key: "fundamentals/skeleton",
     title: "Skeleton",
@@ -390,12 +405,12 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
   "fundamentals/image": {
     key: "fundamentals/image",
     title: "Image",
-    render: () => <ImagePage />,
+    render: ({ onAction }) => <ImagePage onAction={onAction} />,
   },
   "fundamentals/avatar": {
     key: "fundamentals/avatar",
     title: "Avatar",
-    render: () => <AvatarPage />,
+    render: ({ onAction }) => <AvatarPage onAction={onAction} />,
   },
   "fundamentals/gravatar": {
     key: "fundamentals/gravatar",
@@ -411,6 +426,21 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "fundamentals/shortcut",
     title: "Shortcut",
     render: ({ onAction }) => <ShortcutPage onAction={onAction} />,
+  },
+  "fundamentals/appearance-toggle": {
+    key: "fundamentals/appearance-toggle",
+    title: "AppearanceToggle",
+    render: ({ onAction }) => <AppearanceTogglePage onAction={onAction} />,
+  },
+  "fundamentals/media-query": {
+    key: "fundamentals/media-query",
+    title: "MediaQuery",
+    render: () => <MediaQueryPage />,
+  },
+  "layout/layout": {
+    key: "layout/layout",
+    title: "Layout & Sidebar",
+    render: () => <LayoutPage />,
   },
   "layout/row": {
     key: "layout/row",
@@ -466,6 +496,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "layout/dropzone",
     title: "DropZone",
     render: ({ onAction }) => <DropZonePage onAction={onAction} />,
+  },
+  "layout/divider": {
+    key: "layout/divider",
+    title: "Divider",
+    render: () => <DividerPage />,
   },
   "layout/dialog": {
     key: "layout/dialog",

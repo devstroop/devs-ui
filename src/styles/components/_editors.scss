@@ -21,6 +21,7 @@
 
     &__group {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 4px;
     }
 
@@ -86,6 +87,42 @@
       font-size: var(--ui-text-sm);
     }
 
+    &__color {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border: 1px solid var(--ui-input-border);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-input-bg);
+      font-size: var(--ui-text-xs);
+      font-weight: 600;
+      color: var(--ui-ink-primary);
+      cursor: pointer;
+    }
+
+    &__color-input {
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    &__dialog-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--ui-space-2);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--ui-border-hairline);
+      background: var(--ui-surface-band);
+    }
+
+    &__dialog-input {
+      flex: 1;
+    }
+
     &__content {
       padding: 12px;
       font-size: var(--ui-text-base);
@@ -108,12 +145,33 @@
     flex-direction: column;
     gap: 6px;
 
+    &__canvas-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
     &__canvas {
       border: 1px solid var(--ui-border-strong);
       border-radius: var(--ui-radius-md);
       background: var(--ui-surface-page);
       touch-action: none;
       cursor: crosshair;
+    }
+
+    &__placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ui-ink-muted);
+      font-size: var(--ui-text-sm);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    &--invalid .ui-signature-pad__canvas {
+      border-color: var(--ui-err-dot);
     }
 
     &--disabled .ui-signature-pad__canvas {

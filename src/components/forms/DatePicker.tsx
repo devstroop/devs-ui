@@ -453,8 +453,26 @@ export function DatePicker({
     }
   };
 
+  const isMonthDisabled = (ym: string): boolean => {
+    if (min && ym < min.slice(0, 7)) return true;
+    if (max && ym > max.slice(0, 7)) return true;
+    if (disabledDates) {
+      const parts = parseIsoDateParts(ym);
+      if (parts) {
+        const daysInMonth = new Date(parts.year, parts.month + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          if (!isDateDisabled(toIsoDate(parts.year, parts.month, d), undefined, undefined, disabledDates)) {
+            return false;
+          }
+        }
+        return true;
+      }
+    }
+    return false;
+  };
+
   const selectMonth = (ym: string) => {
-    if (disabled || readOnly) return;
+    if (disabled || readOnly || isMonthDisabled(ym)) return;
     if (multiple) {
       const exists = selectedList.some((v) => v.slice(0, 7) === ym);
       const next = exists
@@ -916,16 +934,18 @@ export function DatePicker({
               ))}
             </div>
           ) : viewMode === "months" ? (
-            <div className="ui-datepicker__months" role="grid">
+            <div className="ui-datepicker__months" role="group" aria-label="Months">
               {MONTH_SHORT.map((label, mIdx) => {
                 const ym = `${String(view.year).padStart(4, "0")}-${pad2(mIdx + 1)}`;
                 const isSelected = multiple
                   ? selectedList.some((v) => v.slice(0, 7) === ym)
                   : selectedMonthIso === ym;
+                const monthDisabled = isMonthDisabled(ym);
                 return (
                   <button
                     key={label}
                     type="button"
+                    disabled={monthDisabled}
                     aria-pressed={isSelected}
                     className={`ui-datepicker__cell ${isSelected ? "ui-datepicker__cell--selected" : ""}`.trim()}
                     onClick={() => {
@@ -943,7 +963,7 @@ export function DatePicker({
               })}
             </div>
           ) : (
-            <div className="ui-datepicker__years" role="grid">
+            <div className="ui-datepicker__years" role="group" aria-label="Years">
               {Array.from({ length: 12 }, (_, i) => decadeStart + i).map((y) => {
                 const outOfBounds = y < minYear || y > maxYear;
                 const isSelected = view.year === y;

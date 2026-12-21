@@ -1,11 +1,12 @@
 import type { HTMLAttributes } from "react";
 import { RegexValidator } from "./RegexValidator.js";
+import type { ValidatorBaseProps } from "./ValidatorBase.js";
 
-export interface EmailValidatorProps extends HTMLAttributes<HTMLSpanElement> {
-  value: string;
-  validateOnChange?: boolean;
+export interface EmailValidatorProps
+  extends HTMLAttributes<HTMLSpanElement>,
+    ValidatorBaseProps {
+  value: string | null | undefined;
   text?: string;
-  visible?: boolean;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -14,7 +15,9 @@ export function EmailValidator({
   value,
   validateOnChange,
   text = "Enter a valid email address",
-  visible,
+  visible = true,
+  popup = false,
+  popupPosition = "bottom",
   ...rest
 }: EmailValidatorProps) {
   return (
@@ -24,6 +27,8 @@ export function EmailValidator({
       validateOnChange={validateOnChange}
       text={text}
       visible={visible}
+      popup={popup}
+      popupPosition={popupPosition}
       {...rest}
     />
   );

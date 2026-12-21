@@ -49,6 +49,14 @@
       font-size: var(--ui-icon-size-lg);
     }
 
+    &--rounded {
+      font-family: "Material Symbols Rounded", var(--ui-icon-font);
+    }
+
+    &--sharp {
+      font-family: "Material Symbols Sharp", var(--ui-icon-font);
+    }
+
     &--filled {
       --ui-icon-fill: 1;
     }
