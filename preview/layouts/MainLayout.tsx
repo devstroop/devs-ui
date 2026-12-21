@@ -18,12 +18,7 @@ import {
 import { NavLink as Link } from "../../src";
 import { BASE_URL } from "../basePath";
 import { PREVIEW_THEMES } from "../themes";
-import {
-  APP_VERSION,
-  DEFAULT_PREVIEW_VERSIONS,
-  fetchPreviewVersions,
-  type PreviewVersionEntry,
-} from "../versions";
+import { APP_VERSION } from "../versions";
 
 export interface MainLayoutProps {
   menuItems: PanelMenuItemData[];
@@ -101,26 +96,12 @@ export function MainLayout({
 }: MainLayoutProps) {
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [versions, setVersions] = useState<PreviewVersionEntry[]>(DEFAULT_PREVIEW_VERSIONS);
   const bodyRef = useRef<HTMLElement | null>(null);
 
   const themeOptions = useMemo(
     () => PREVIEW_THEMES.map((theme) => ({ value: theme.id, label: `Theme: ${theme.label}` })),
     [],
   );
-
-  const versionOptions = useMemo(
-    () => versions.map((v) => ({ value: v.id, label: v.label })),
-    [versions],
-  );
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchPreviewVersions(controller.signal).then((entries) => {
-      if (entries) setVersions(entries);
-    });
-    return () => controller.abort();
-  }, []);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const filteredMenuItems = useMemo(
@@ -198,19 +179,6 @@ export function MainLayout({
           {/* <span className="ui-preview-header-action">
             <Badge severity="info" shade="lighter" pill>Action: {lastAction}</Badge>
           </span> */}
-          <DropDown
-            className="ui-preview-version-picker"
-            options={versionOptions}
-            value={APP_VERSION}
-            onChange={(nextId) => {
-              if (!nextId || nextId === APP_VERSION) return;
-              const target = versions.find((v) => v.id === nextId);
-              if (target?.url) {
-                window.location.assign(target.url);
-              }
-            }}
-            title="Documentation & preview version"
-          />
           <DropDown
             className="ui-preview-theme-picker"
             options={themeOptions}
