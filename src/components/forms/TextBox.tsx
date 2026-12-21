@@ -1,50 +1,118 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useState,
+  type InputHTMLAttributes,
+  type ReactNode,
+} from "react";
 import { Icon, renderIcon } from "../fundamentals/Icon.js";
+
+export type TextBoxSize = "xs" | "sm" | "md" | "lg";
 
 export interface TextBoxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "size"> {
   value?: string;
   mono?: boolean;
   invalid?: boolean;
-  size?: "sm" | "md" | "lg";
+  visible?: boolean;
+  size?: TextBoxSize;
   leadingIcon?: string | ReactNode;
   trailing?: ReactNode;
   clearable?: boolean;
   clearLabel?: string;
+  trim?: boolean;
+  immediate?: boolean;
   onClear?: () => void;
   onChange?: (value: string) => void;
 }
 
-export function TextBox({
-  value,
-  mono = false,
-  invalid = false,
-  size = "lg",
-  leadingIcon,
-  trailing,
-  clearable = false,
-  clearLabel = "Clear",
-  onClear,
-  onChange,
-  onKeyDown,
-  disabled,
-  readOnly,
-  className = "",
-  style,
-  ...rest
-}: TextBoxProps) {
-  const sizeClass = size === "sm" ? "ui-input--sm" : size === "md" ? "ui-input--md" : "";
+export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextBox(
+  {
+    value,
+    mono = false,
+    invalid = false,
+    visible = true,
+    size = "lg",
+    leadingIcon,
+    trailing,
+    clearable = false,
+    clearLabel = "Clear",
+    trim = false,
+    immediate = true,
+    onClear,
+    onChange,
+    onKeyDown,
+    onBlur,
+    disabled,
+    readOnly,
+    className = "",
+    style,
+    ...rest
+  },
+  ref,
+) {
+  const [draft, setDraft] = useState(value ?? "");
+
+  useEffect(() => {
+    setDraft(value ?? "");
+  }, [value]);
+
+  if (!visible) return null;
+
+  const displayed = immediate ? value : draft;
+  const sizeClass =
+    size === "xs"
+      ? "ui-input--xs"
+      : size === "sm"
+        ? "ui-input--sm"
+        : size === "md"
+          ? "ui-input--md"
+          : "";
   const hasChrome = Boolean(leadingIcon || trailing || clearable);
+
+  const commit = (raw: string) => {
+    const next = trim ? raw.trim() : raw;
+    setDraft(next);
+    if (next !== value) {
+      onChange?.(next);
+    }
+  };
 
   const handleClear = () => {
     if (disabled || readOnly) return;
+    setDraft("");
     onChange?.("");
     onClear?.();
   };
 
+  const handleChange = (next: string) => {
+    if (readOnly) return;
+    setDraft(next);
+    if (immediate) {
+      onChange?.(next);
+    }
+  };
+
+  const handleBlur: TextBoxProps["onBlur"] = (e) => {
+    if (!readOnly && !disabled) {
+      if (!immediate) {
+        commit(draft);
+      } else if (trim && typeof value === "string") {
+        const trimmed = value.trim();
+        if (trimmed !== value) {
+          setDraft(trimmed);
+          onChange?.(trimmed);
+        }
+      }
+    }
+    onBlur?.(e);
+  };
+
   const handleKeyDown: TextBoxProps["onKeyDown"] = (e) => {
-    if (clearable && !disabled && !readOnly && e.key === "Escape" && value) {
+    if (clearable && !disabled && !readOnly && e.key === "Escape" && displayed) {
       e.preventDefault();
       handleClear();
+    } else if (!immediate && !disabled && !readOnly && e.key === "Enter") {
+      commit(draft);
     }
     onKeyDown?.(e);
   };
@@ -52,13 +120,15 @@ export function TextBox({
   if (!hasChrome) {
     return (
       <input
+        ref={ref}
         type="text"
-        value={value}
+        value={displayed}
         disabled={disabled}
         readOnly={readOnly}
         aria-invalid={invalid || undefined}
-        onChange={(e) => onChange?.(e.target.value)}
-        onKeyDown={onKeyDown}
+        onChange={(e) => handleChange(e.target.value)}
+        onBlur={handleBlur}
+        onKeyDown={handleKeyDown}
         className={`ui-input ${sizeClass} ${mono ? "ui-input--mono" : ""} ${className}`.trim()}
         style={style}
         {...rest}
