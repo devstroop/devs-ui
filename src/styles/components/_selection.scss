@@ -1,60 +1,183 @@
-/* @devstroop/devs-ui — Chip, CheckBox, RadioButtonList, Switch, Slider & Rating */
+/* @devstroop/devs-ui — Chip, ChipList, CheckBox, CheckBoxList, RadioButtonList, Switch, SelectBar, Slider & Rating */
 @use "../mixins" as mx;
 
 @layer ui.components {
-  /* Chip */
+  /* Chip — composes .ui-tone--<severity>, .ui-shade--<shade>, .ui-variant--<variant> */
   .ui-chip {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 3px 10px;
+    padding: 4px 10px;
+    min-height: 28px;
     border-radius: var(--ui-chip-radius);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--ui-surface-band);
-    color: var(--ui-ink-primary);
+    border: 1px solid transparent;
+    background: var(--_tone-bg, var(--ui-surface-band));
+    color: var(--_tone-fg, var(--ui-ink-primary));
     font-size: var(--ui-text-sm);
     font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     cursor: default;
-    transition: var(--ui-transition-colors);
+    user-select: none;
+    transition: var(--ui-transition-colors), filter var(--ui-duration-fast) var(--ui-ease);
 
-    &:hover:not([aria-disabled="true"]) {
-      border-color: var(--ui-ink-muted);
+    @include mx.focus-ring(var(--ui-focus-offset), var(--ui-chip-radius));
+
+    &.ui-variant--filled {
+      background: var(--_tone-bg, var(--ui-surface-band));
+      color: var(--_tone-fg, var(--ui-ink-primary));
+      border-color: transparent;
+      box-shadow: var(--ui-btn-filled-shadow);
+
+      &.ui-tone--base {
+        border-color: var(--ui-border-strong);
+      }
     }
 
-    &--selected {
-      border-color: var(--ui-brand);
-      background: var(--ui-brand-soft);
-      color: var(--ui-brand-text);
+    &.ui-variant--flat {
+      background: var(--_tone-bg, var(--ui-surface-band));
+      color: var(--_tone-fg, var(--ui-ink-primary));
+      border-color: transparent;
+      box-shadow: none;
+    }
 
-      &:hover:not([aria-disabled="true"]) {
-        border-color: var(--ui-brand);
+    &.ui-variant--outlined {
+      background: transparent;
+      color: var(--_tone-text, var(--ui-ink-primary));
+      border-color: var(--_tone-border, var(--ui-border-strong));
+      box-shadow: none;
+    }
+
+    &.ui-variant--text {
+      background: transparent;
+      color: var(--_tone-text, var(--ui-ink-primary));
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    &--xs {
+      gap: 4px;
+      padding: 2px 7px;
+      min-height: 20px;
+      font-size: var(--ui-text-xs);
+
+      .ui-chip__remove {
+        width: 14px;
+        height: 14px;
+        margin-inline-end: -3px;
+      }
+    }
+
+    &--sm {
+      gap: 5px;
+      padding: 3px 8px;
+      min-height: 24px;
+      font-size: var(--ui-text-xs);
+
+      .ui-chip__remove {
+        width: 16px;
+        height: 16px;
+        margin-inline-end: -3px;
       }
     }
 
     &--clickable {
       cursor: pointer;
+
+      &:hover:not([aria-disabled="true"]) {
+        filter: brightness(0.92);
+      }
+
+      &:active:not([aria-disabled="true"]) {
+        filter: brightness(0.86);
+      }
+
+      &.ui-variant--outlined,
+      &.ui-variant--text {
+        &:hover:not([aria-disabled="true"]),
+        &:active:not([aria-disabled="true"]) {
+          background: var(--_tone-soft, var(--ui-surface-hover));
+          filter: none;
+        }
+      }
+    }
+
+    &--selected {
+      &.ui-tone--base {
+        border-color: var(--ui-brand);
+        box-shadow: inset 0 0 0 1px var(--ui-brand);
+        background: var(--ui-brand-soft);
+        color: var(--ui-brand-text);
+      }
+
+      &.ui-variant--outlined:not(.ui-tone--base),
+      &.ui-variant--text:not(.ui-tone--base) {
+        background: var(--_tone-soft, var(--ui-surface-hover));
+        border-color: var(--_tone-border, var(--ui-brand));
+        box-shadow: inset 0 0 0 1px var(--_tone-border, var(--ui-brand));
+      }
+
+      &.ui-variant--filled:not(.ui-tone--base),
+      &.ui-variant--flat:not(.ui-tone--base) {
+        box-shadow: 0 0 0 2px var(--ui-surface-page), 0 0 0 4px var(--_tone-border, var(--ui-brand));
+
+        &:focus-visible {
+          outline-offset: 5px;
+        }
+      }
     }
 
     &--disabled {
       @include mx.disabled;
     }
 
-    button {
-      @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-pill));
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-inline-start: -2px;
+    }
+
+    &__label {
+      display: inline-flex;
+      align-items: center;
     }
 
     &__remove {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      padding: 0;
+      width: 18px;
+      height: 18px;
+      margin-inline-end: -4px;
+      border-radius: var(--ui-radius-pill);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
       cursor: pointer;
+      opacity: 0.75;
+      transition: var(--ui-transition-colors);
 
-      &:disabled {
-        cursor: not-allowed;
+      &:hover {
+        opacity: 1;
+        background: color-mix(in srgb, currentColor 14%, transparent);
       }
+    }
+
+    &--disabled .ui-chip__remove {
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+
+  /* ChipList */
+  .ui-chip-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    &--disabled {
+      opacity: var(--ui-disabled-opacity);
     }
   }
 

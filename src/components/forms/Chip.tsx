@@ -1,64 +1,151 @@
-import type { HTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode } from "react";
+import type {
+  HTMLAttributes,
+  KeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  ReactNode,
+  Ref,
+} from "react";
+import type { UiSeverity, UiShade, UiVariant } from "../../types.js";
 import { Icon } from "../fundamentals/Icon.js";
 
+export type ChipSize = "xs" | "sm" | "md";
+
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
-  label: ReactNode;
-  icon?: ReactNode;
+  label?: ReactNode;
+  variant?: UiVariant;
+  severity?: UiSeverity;
+  shade?: UiShade;
+  size?: ChipSize;
+  icon?: string | ReactNode;
   selected?: boolean;
   disabled?: boolean;
   removable?: boolean;
+  removeChipTitle?: string;
   onRemove?: () => void;
+  visible?: boolean;
+  ref?: Ref<HTMLSpanElement>;
 }
+
+const ICON_SIZES: Record<ChipSize, number> = {
+  xs: 12,
+  sm: 14,
+  md: 16,
+};
+
+const REMOVE_ICON_SIZES: Record<ChipSize, number> = {
+  xs: 10,
+  sm: 12,
+  md: 13,
+};
 
 export function Chip({
   label,
+  children,
+  variant = "filled",
+  severity = "base",
+  shade = "default",
+  size = "md",
   icon,
   selected = false,
   disabled = false,
-  removable = false,
+  removable,
+  removeChipTitle = "Remove",
   onRemove,
   onClick,
   onKeyDown,
+  visible = true,
+  ref,
   className = "",
   style,
+  role,
+  tabIndex,
+  "aria-description": ariaDescription,
   ...rest
 }: ChipProps) {
+  if (!visible) return null;
+
+  const isRemovable = Boolean(onRemove) && removable !== false;
   const interactive = Boolean(onClick) && !disabled;
+  const focusable = interactive || (isRemovable && !disabled);
+  const content = children ?? label;
+
+  const classes = [
+    "ui-chip",
+    `ui-tone--${severity}`,
+    `ui-variant--${variant}`,
+    shade !== "default" ? `ui-shade--${shade}` : "",
+    size !== "md" ? `ui-chip--${size}` : "",
+    selected ? "ui-chip--selected" : "",
+    interactive ? "ui-chip--clickable" : "",
+    disabled ? "ui-chip--disabled" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLSpanElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || disabled) return;
+
+    if (
+      interactive &&
+      (e.key === "Enter" || e.key === " ") &&
+      e.target === e.currentTarget
+    ) {
+      e.preventDefault();
+      onClick?.(e as unknown as ReactMouseEvent<HTMLSpanElement>);
+    } else if (
+      isRemovable &&
+      onRemove &&
+      (e.key === "Delete" || e.key === "Backspace") &&
+      e.target === e.currentTarget
+    ) {
+      e.preventDefault();
+      onRemove();
+    }
+  };
 
   return (
     <span
-      role={interactive ? "button" : undefined}
-      tabIndex={interactive ? 0 : undefined}
+      ref={ref}
+      role={role ?? (interactive ? "button" : undefined)}
+      tabIndex={tabIndex ?? (focusable ? 0 : undefined)}
+      aria-pressed={role === undefined && interactive ? selected : undefined}
+      aria-description={
+        ariaDescription ??
+        (isRemovable && onRemove && !disabled
+          ? `${removeChipTitle} with Delete or Backspace`
+          : undefined)
+      }
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
-      onKeyDown={(e) => {
-        onKeyDown?.(e);
-        if (interactive && (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) {
-          e.preventDefault();
-          onClick?.(e as unknown as ReactMouseEvent<HTMLSpanElement>);
-        }
-      }}
-      className={`ui-chip ${selected ? "ui-chip--selected" : ""} ${
-        interactive ? "ui-chip--clickable" : ""
-      } ${disabled ? "ui-chip--disabled" : ""} ${className}`.trim()}
+      onKeyDown={handleKeyDown}
+      className={classes}
       style={style}
       {...rest}
     >
-      {icon}
-      <span>{label}</span>
-      {removable ? (
-        <button
-          type="button"
-          disabled={disabled}
-          aria-label="Remove"
+      {icon !== undefined && icon !== null ? (
+        typeof icon === "string" ? (
+          <Icon name={icon} size={ICON_SIZES[size]} className="ui-chip__icon" />
+        ) : (
+          <span className="ui-chip__icon">{icon}</span>
+        )
+      ) : null}
+      {content !== undefined && content !== null ? (
+        <span className="ui-chip__label">{content}</span>
+      ) : null}
+      {isRemovable ? (
+        <span
+          className="ui-chip__remove"
+          title={removeChipTitle}
+          aria-hidden="true"
           onClick={(e) => {
             e.stopPropagation();
-            onRemove?.();
+            if (!disabled) onRemove?.();
           }}
-          className="ui-chip__remove"
         >
-          <Icon name="close" size={12} />
-        </button>
+          <Icon name="close" size={REMOVE_ICON_SIZES[size]} />
+        </span>
       ) : null}
     </span>
   );
