@@ -1,9 +1,11 @@
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type HTMLAttributes,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { Button } from "../forms/Button.js";
@@ -141,6 +143,51 @@ export function Scheduler({
     date: Date;
     events: SchedulerEvent[];
   } | null>(null);
+  const morePopoverRef = useRef<HTMLDivElement>(null);
+  const moreCloseBtnRef = useRef<HTMLButtonElement>(null);
+  const moreTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const wasMoreOpenRef = useRef(false);
+  const pointerDragCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(
+    () => () => {
+      pointerDragCleanupRef.current?.();
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (morePopover) {
+      wasMoreOpenRef.current = true;
+      moreCloseBtnRef.current?.focus();
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setMorePopover(null);
+        }
+      };
+      const onPointerDown = (e: PointerEvent) => {
+        const target = e.target as Node | null;
+        if (
+          target &&
+          !morePopoverRef.current?.contains(target) &&
+          !moreTriggerRef.current?.contains(target)
+        ) {
+          setMorePopover(null);
+        }
+      };
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("pointerdown", onPointerDown);
+      return () => {
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("pointerdown", onPointerDown);
+      };
+    }
+    if (wasMoreOpenRef.current) {
+      wasMoreOpenRef.current = false;
+      moreTriggerRef.current?.focus();
+    }
+  }, [morePopover]);
 
   const cursor = controlledDate ?? internalCursor;
   const activeView = controlledView ?? internalView;
@@ -332,12 +379,7 @@ export function Scheduler({
     });
   }, [activeView, year, cursor, weekDays, multiDays]);
 
-  const handleDropOnTarget = (targetDate: Date, keepTime = false) => {
-    if (!allowMove || !draggedEventId) return;
-    const ev = events.find((e) => e.id === draggedEventId);
-    setDraggedEventId(null);
-    if (!ev) return;
-
+  const moveEventToDate = (ev: SchedulerEvent, targetDate: Date, keepTime = false) => {
     const durationMs = ev.end ? Math.max(0, ev.end.getTime() - ev.start.getTime()) : 3600000;
     const nextStart = new Date(targetDate);
     if (keepTime) {
@@ -345,6 +387,54 @@ export function Scheduler({
     }
     const nextEnd = new Date(nextStart.getTime() + durationMs);
     onEventMove?.(ev, nextStart, nextEnd);
+  };
+
+  const handleDropOnTarget = (targetDate: Date, keepTime = false) => {
+    if (!allowMove || !draggedEventId) return;
+    const ev = events.find((e) => e.id === draggedEventId);
+    setDraggedEventId(null);
+    if (!ev) return;
+    moveEventToDate(ev, targetDate, keepTime);
+  };
+
+  const startEventPointerDrag = (e: ReactPointerEvent<HTMLDivElement>, ev: SchedulerEvent) => {
+    if (!allowMove || e.button !== 0 || e.pointerType === "mouse") return;
+    pointerDragCleanupRef.current?.();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    let moved = false;
+    const onMove = (moveEv: PointerEvent) => {
+      if (Math.hypot(moveEv.clientX - startX, moveEv.clientY - startY) > 4) {
+        moved = true;
+      }
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      if (pointerDragCleanupRef.current === cleanup) {
+        pointerDragCleanupRef.current = null;
+      }
+    };
+    const onUp = (upEv: PointerEvent) => {
+      cleanup();
+      if (!moved) return;
+      const el = document.elementFromPoint(upEv.clientX, upEv.clientY);
+      const dropEl = el?.closest("[data-drop-date]");
+      const dropIso = dropEl?.getAttribute("data-drop-date");
+      if (!dropIso) return;
+      const parsed = new Date(dropIso);
+      if (Number.isNaN(parsed.getTime())) return;
+      const keepTime = dropEl?.getAttribute("data-drop-keep-time") === "true";
+      moveEventToDate(ev, parsed, keepTime);
+    };
+    const onCancel = () => {
+      cleanup();
+    };
+    pointerDragCleanupRef.current = cleanup;
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
   };
 
   const handleResizeEvent = (ev: SchedulerEvent, deltaHours: number) => {
@@ -386,6 +476,7 @@ export function Scheduler({
             : undefined
         }
         onDragEnd={allowMove ? () => setDraggedEventId(null) : undefined}
+        onPointerDown={allowMove ? (e) => startEventPointerDrag(e, ev) : undefined}
         className={`ui-scheduler__event-wrap ${ev.allDay ? "ui-scheduler__event-wrap--allday" : ""} ${
           allowMove ? "ui-scheduler__event-wrap--draggable" : ""
         }`.trim()}
@@ -396,6 +487,22 @@ export function Scheduler({
             e.stopPropagation();
             onSelectEvent?.(ev);
           }}
+          onKeyDown={
+            allowMove
+              ? (e) => {
+                  if (!e.altKey) return;
+                  let deltaMs = 0;
+                  if (e.key === "ArrowLeft") deltaMs = -86_400_000;
+                  else if (e.key === "ArrowRight") deltaMs = 86_400_000;
+                  else if (e.key === "ArrowUp") deltaMs = -3_600_000;
+                  else if (e.key === "ArrowDown") deltaMs = 3_600_000;
+                  if (deltaMs === 0) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  moveEventToDate(ev, new Date(ev.start.getTime() + deltaMs), false);
+                }
+              : undefined
+          }
           className={`ui-scheduler__event ${customAttrs?.className ?? ""}`.trim()}
           style={mergedStyle}
         >
@@ -456,6 +563,8 @@ export function Scheduler({
             return (
               <div
                 key={`allday-${k}`}
+                data-drop-date={allowMove ? day.toISOString() : undefined}
+                data-drop-keep-time={allowMove ? "true" : undefined}
                 className="ui-scheduler__slot ui-scheduler__slot--allday"
                 onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                 onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
@@ -487,6 +596,8 @@ export function Scheduler({
                 return (
                   <div
                     key={`${k}-${hour}`}
+                    data-drop-date={allowMove ? slotDate.toISOString() : undefined}
+                    data-drop-keep-time={allowMove ? "false" : undefined}
                     onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                     onDrop={allowMove ? () => handleDropOnTarget(slotDate, false) : undefined}
                     className={`ui-scheduler__slot ${
@@ -706,6 +817,8 @@ export function Scheduler({
               return (
                 <div
                   key={k}
+                  data-drop-date={allowMove ? day.toISOString() : undefined}
+                  data-drop-keep-time={allowMove ? "true" : undefined}
                   onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                   onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
                   onClick={
@@ -742,6 +855,7 @@ export function Scheduler({
                       className="ui-scheduler__more-btn"
                       onClick={(e) => {
                         e.stopPropagation();
+                        moreTriggerRef.current = e.currentTarget;
                         onMoreSelect?.(day, dayEvents);
                         setMorePopover((prev) =>
                           prev?.key === k ? null : { key: k, date: day, events: dayEvents },
@@ -753,6 +867,7 @@ export function Scheduler({
                   ) : null}
                   {morePopover?.key === k ? (
                     <div
+                      ref={morePopoverRef}
                       className="ui-scheduler__more-popover"
                       role="dialog"
                       aria-label={`Events on ${day.toLocaleDateString()}`}
@@ -763,6 +878,7 @@ export function Scheduler({
                           {day.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                         </strong>
                         <button
+                          ref={moreCloseBtnRef}
                           type="button"
                           className="ui-scheduler__more-close"
                           aria-label="Close"
@@ -829,6 +945,8 @@ export function Scheduler({
                     return (
                       <div
                         key={`${res.id}-${k}`}
+                        data-drop-date={allowMove ? day.toISOString() : undefined}
+                        data-drop-keep-time={allowMove ? "true" : undefined}
                         className="ui-scheduler__slot"
                         onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                         onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
