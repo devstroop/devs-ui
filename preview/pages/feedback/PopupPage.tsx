@@ -128,7 +128,7 @@ export function PopupPage() {
                 autoFocus={false}
                 syncWidth
                 trigger={
-                  <div style={{ width: 380 }}>
+                  <div style={{ width: "100%", maxWidth: 380 }}>
                     <TextBox
                       value={gridQuery}
                       onChange={(val) => {
