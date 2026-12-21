@@ -490,7 +490,7 @@ export function Menu({
     <nav
       ref={navRef}
       role={isContextMenu ? "menu" : "menubar"}
-      aria-orientation={orientation}
+      aria-orientation={isHorizontal ? "horizontal" : "vertical"}
       className={rootClasses}
       style={style}
       {...rest}
