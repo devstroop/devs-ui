@@ -173,6 +173,8 @@ export function Avatar({
   };
 
   const hasStaticLabel = !isClickable && Boolean(resolvedAriaLabel);
+  const wrapHasSeparateChildren =
+    hasStaticLabel && (Boolean(badge) || (Boolean(status) && !wrapperAnnouncesStatus));
 
   const interactiveProps = isClickable
     ? {
@@ -182,7 +184,7 @@ export function Avatar({
         onKeyDown: handleKeyDown,
       }
     : {
-        role: role ?? (hasStaticLabel ? "img" : undefined),
+        role: role ?? (hasStaticLabel && !wrapHasSeparateChildren ? "img" : undefined),
         tabIndex,
         onKeyDown,
       };
@@ -226,11 +228,17 @@ export function Avatar({
     <div
       className={`ui-avatar-wrap ${isClickable ? "ui-avatar-wrap--clickable" : ""} ${className}`.trim()}
       style={style}
-      aria-label={resolvedAriaLabel}
+      aria-label={wrapHasSeparateChildren ? undefined : resolvedAriaLabel}
       {...interactiveProps}
       {...rest}
     >
-      <div className={baseClasses}>{content}</div>
+      <div
+        className={baseClasses}
+        role={wrapHasSeparateChildren ? "img" : undefined}
+        aria-label={wrapHasSeparateChildren ? resolvedAriaLabel : undefined}
+      >
+        {content}
+      </div>
       {status ? (
         <span
           className={`ui-avatar__status ui-avatar__status--${status}`}
