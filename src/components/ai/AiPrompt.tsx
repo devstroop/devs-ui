@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type FormEvent,
@@ -90,6 +91,7 @@ export function AiPrompt({
   const [copied, setCopied] = useState(false);
   const prevDefaultRef = useRef(defaultModel);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const contextId = useId();
   const currentValue = controlledValue ?? internalValue;
 
   const modelsKey = models.join("\u0000");
@@ -124,8 +126,8 @@ export function AiPrompt({
     const trimmed = (overridePrompt ?? currentValue).trim();
     if (!trimmed || disabled || isGenerating) return;
     onSubmit(trimmed, selectedModel || undefined);
-    // Controlled parents own the value and reset it themselves; uncontrolled clears locally.
-    if (controlledValue === undefined) {
+    // Controlled parents own the value; override submissions preserve any unsubmitted draft.
+    if (overridePrompt === undefined && controlledValue === undefined) {
       setInternalValue("");
     }
   };
@@ -142,20 +144,30 @@ export function AiPrompt({
     }
   };
 
-  const handleCopy = () => {
-    const text = typeof output === "string" ? output : "";
-    if (text && typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(text).catch(() => {});
+  const copyableText = typeof output === "string" && output.length > 0 ? output : null;
+
+  const handleCopy = async () => {
+    if (!copyableText) return;
+    const writeText =
+      typeof navigator !== "undefined" ? navigator.clipboard?.writeText : undefined;
+    if (!writeText) {
+      onCopy?.(copyableText);
+      return;
     }
-    onCopy?.(text);
-    setCopied(true);
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => setCopied(false), 1800);
+    try {
+      await writeText.call(navigator.clipboard, copyableText);
+      onCopy?.(copyableText);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard write failed; do not report Copied.
+    }
   };
 
   const hasOutput =
     showOutput ?? (output !== undefined && output !== null && output !== "");
-  const showCopyButton = typeof output === "string" || Boolean(onCopy);
+  const showCopyButton = copyableText !== null;
   const showContext = context !== undefined || Boolean(onContextChange);
 
   return (
@@ -167,15 +179,17 @@ export function AiPrompt({
     >
       {showContext ? (
         <div className="ui-ai-prompt__context">
-          <label className="ui-ai-prompt__context-label">{contextLabel}</label>
+          <label htmlFor={contextId} className="ui-ai-prompt__context-label">
+            {contextLabel}
+          </label>
           <textarea
+            id={contextId}
             rows={3}
             value={context ?? ""}
             disabled={disabled || isGenerating}
             readOnly={!onContextChange}
             onChange={(e) => onContextChange?.(e.target.value)}
             placeholder={contextPlaceholder}
-            aria-label={contextLabel}
             className="ui-ai-prompt__context-input"
           />
         </div>
