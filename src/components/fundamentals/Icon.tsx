@@ -3,12 +3,20 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 export type IconVariant = "inherit" | "primary" | "muted" | "brand" | "ok" | "warn" | "err";
 export type IconSize = "sm" | "md" | "lg" | number | string;
 export type IconWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700;
+export type IconStyle = "outlined" | "rounded" | "sharp";
 
 export interface IconProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
   /** Material Symbols snake_case ligature name (e.g. "home", "settings", "check_circle"). */
   name: string;
   size?: IconSize;
   variant?: IconVariant;
+  /**
+   * Material Symbols font style variant (`outlined` | `rounded` | `sharp`). Defaults to `"outlined"`.
+   * Note: Only `"Material Symbols Outlined"` is bundled by `@devstroop/devs-ui`; load
+   * `"Material Symbols Rounded"` or `"Material Symbols Sharp"` in your host app to use those styles
+   * (otherwise they gracefully fall back to Outlined).
+   */
+  iconStyle?: IconStyle;
   /** Custom foreground color override. */
   color?: string;
   /** Render the filled variation (FILL = 1). */
@@ -27,6 +35,7 @@ export function Icon({
   name,
   size,
   variant = "inherit",
+  iconStyle = "outlined",
   color,
   filled = false,
   weight,
@@ -37,9 +46,12 @@ export function Icon({
   style,
   ...rest
 }: IconProps) {
-  const classes = ["ui-icon"];
+  const classes = ["ui-icon", "notranslate"];
   if (size === "sm" || size === "md" || size === "lg") {
     classes.push(`ui-icon--${size}`);
+  }
+  if (iconStyle && iconStyle !== "outlined") {
+    classes.push(`ui-icon--${iconStyle}`);
   }
   if (filled) {
     classes.push("ui-icon--filled");
