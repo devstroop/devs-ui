@@ -7,6 +7,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { EmptyState } from "../feedback/EmptyState.js";
@@ -322,6 +323,64 @@ function getColumnPinSide<T>(col: DataGridColumn<T>): "left" | "right" | undefin
   return col.frozen ?? col.pinned;
 }
 
+function areStringArraysEqual(a?: string[], b?: string[]): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((v, i) => v === b[i]);
+}
+
+function areStringRecordsEqual(a?: Record<string, string>, b?: Record<string, string>): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every((k) => a[k] === b[k]);
+}
+
+function areNumberRecordsEqual(a?: Record<string, number>, b?: Record<string, number>): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every((k) => a[k] === b[k]);
+}
+
+function areStringArrayRecordsEqual(
+  a?: Record<string, string[]>,
+  b?: Record<string, string[]>,
+): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every((k) => areStringArraysEqual(a[k], b[k]));
+}
+
+function areSortsEqual(a?: DataGridSortDescriptor[], b?: DataGridSortDescriptor[]): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((s, i) => s.key === b[i].key && s.dir === b[i].dir);
+}
+
+function areSettingsEqual(a?: DataGridSettings | null, b?: DataGridSettings | null): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return (
+    a.query === b.query &&
+    a.page === b.page &&
+    a.pageSize === b.pageSize &&
+    areSortsEqual(a.sorts, b.sorts) &&
+    areStringRecordsEqual(a.colFilters, b.colFilters) &&
+    areStringArrayRecordsEqual(a.checkboxFilters, b.checkboxFilters) &&
+    areStringArraysEqual(a.columnOrder, b.columnOrder) &&
+    areStringArraysEqual(a.hiddenColumns, b.hiddenColumns) &&
+    areNumberRecordsEqual(a.colWidths, b.colWidths)
+  );
+}
+
 export function DataGrid<T>({
   rows,
   columns,
@@ -429,14 +488,20 @@ export function DataGrid<T>({
   const scrollWrapRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableElement>(null);
   const resizeCleanupRef = useRef<(() => void) | null>(null);
+  const rowReorderCleanupRef = useRef<(() => void) | null>(null);
   const prevColVisibleRef = useRef<Map<string, boolean | undefined>>(
     new Map(leafColumns.map((c) => [c.key, c.visible])),
   );
   const lastAppliedSettingsRef = useRef<DataGridSettings | undefined>(settings);
+  const lastEmittedSettingsRef = useRef<DataGridSettings | null>(null);
+  const prevExpandAllRowsRef = useRef<boolean | undefined>(expandAllRows);
+  const prevExpandAllGroupsRef = useRef<boolean | undefined>(expandAllGroups);
+  const prevGroupKeysSigRef = useRef<string | null>(null);
 
   useEffect(
     () => () => {
       resizeCleanupRef.current?.();
+      rowReorderCleanupRef.current?.();
     },
     [],
   );
@@ -445,19 +510,52 @@ export function DataGrid<T>({
     setPageSize(initialPageSize);
   }, [initialPageSize]);
 
-  // Sync external settings when provided as a new object
+  // Sync external settings when provided as a new object with changed values
   useEffect(() => {
     if (!settings || settings === lastAppliedSettingsRef.current) return;
     lastAppliedSettingsRef.current = settings;
-    if (settings.query !== undefined) setQuery(settings.query);
-    if (settings.colFilters !== undefined) setColFilters(settings.colFilters);
-    if (settings.checkboxFilters !== undefined) setCheckboxFilters(settings.checkboxFilters);
-    if (settings.sorts !== undefined) setSorts(settings.sorts);
-    if (settings.page !== undefined) setPage(settings.page);
-    if (settings.pageSize !== undefined) setPageSize(settings.pageSize);
-    if (settings.columnOrder !== undefined) setColumnOrder(settings.columnOrder);
-    if (settings.hiddenColumns !== undefined) setHiddenCols(new Set(settings.hiddenColumns));
-    if (settings.colWidths !== undefined) setColWidths(settings.colWidths);
+    if (areSettingsEqual(settings, lastEmittedSettingsRef.current)) return;
+    if (settings.query !== undefined) {
+      setQuery((prev) => (prev === settings.query ? prev : settings.query!));
+    }
+    if (settings.colFilters !== undefined) {
+      setColFilters((prev) =>
+        areStringRecordsEqual(prev, settings.colFilters) ? prev : settings.colFilters!,
+      );
+    }
+    if (settings.checkboxFilters !== undefined) {
+      setCheckboxFilters((prev) =>
+        areStringArrayRecordsEqual(prev, settings.checkboxFilters)
+          ? prev
+          : settings.checkboxFilters!,
+      );
+    }
+    if (settings.sorts !== undefined) {
+      setSorts((prev) => (areSortsEqual(prev, settings.sorts) ? prev : settings.sorts!));
+    }
+    if (settings.page !== undefined) {
+      setPage((prev) => (prev === settings.page ? prev : settings.page!));
+    }
+    if (settings.pageSize !== undefined) {
+      setPageSize((prev) => (prev === settings.pageSize ? prev : settings.pageSize!));
+    }
+    if (settings.columnOrder !== undefined) {
+      setColumnOrder((prev) =>
+        areStringArraysEqual(prev, settings.columnOrder) ? prev : settings.columnOrder!,
+      );
+    }
+    if (settings.hiddenColumns !== undefined) {
+      setHiddenCols((prev) => {
+        const incoming = settings.hiddenColumns!;
+        if (prev.size === incoming.length && incoming.every((k) => prev.has(k))) return prev;
+        return new Set(incoming);
+      });
+    }
+    if (settings.colWidths !== undefined) {
+      setColWidths((prev) =>
+        areNumberRecordsEqual(prev, settings.colWidths) ? prev : settings.colWidths!,
+      );
+    }
   }, [settings]);
 
   // Notify settings changes
@@ -468,7 +566,7 @@ export function DataGrid<T>({
       return;
     }
     if (!onSettingsChange) return;
-    onSettingsChange({
+    const nextSettings: DataGridSettings = {
       sorts,
       colFilters,
       checkboxFilters,
@@ -478,7 +576,10 @@ export function DataGrid<T>({
       columnOrder,
       hiddenColumns: Array.from(hiddenCols),
       colWidths,
-    });
+    };
+    if (areSettingsEqual(nextSettings, lastEmittedSettingsRef.current)) return;
+    lastEmittedSettingsRef.current = nextSettings;
+    onSettingsChange(nextSettings);
   }, [
     sorts,
     colFilters,
@@ -494,10 +595,12 @@ export function DataGrid<T>({
 
   useEffect(() => {
     if (expandAllRows === undefined) return;
+    if (prevExpandAllRowsRef.current === expandAllRows) return;
+    prevExpandAllRowsRef.current = expandAllRows;
     const next = expandAllRows ? rows.map((r, i) => getRowKey(r, i)) : [];
     if (controlledExpandedKeys === undefined) setInternalExpanded(next);
     onExpandedKeysChange?.(next);
-  }, [expandAllRows, rows, getRowKey]);
+  }, [expandAllRows, rows, getRowKey, controlledExpandedKeys, onExpandedKeysChange]);
 
   useEffect(() => {
     setColumnOrder((prev) => {
@@ -739,14 +842,10 @@ export function DataGrid<T>({
     setDragColKey(null);
   };
 
-  const handleRowDrop = (targetKey: string) => {
-    if (!dragRowKey || dragRowKey === targetKey) {
-      setDragRowKey(null);
-      setDragOverRowKey(null);
-      return;
-    }
+  const reorderRowByKeys = (sourceKey: string, targetKey: string) => {
+    if (!sourceKey || sourceKey === targetKey) return;
     const allKeys = rows.map((r, i) => getRowKey(r, i));
-    const fromIdx = allKeys.indexOf(dragRowKey);
+    const fromIdx = allKeys.indexOf(sourceKey);
     const toIdx = allKeys.indexOf(targetKey);
     if (fromIdx >= 0 && toIdx >= 0) {
       const nextRows = [...rows];
@@ -754,8 +853,51 @@ export function DataGrid<T>({
       nextRows.splice(toIdx, 0, moved);
       onRowReorder?.(fromIdx, toIdx, nextRows);
     }
+  };
+
+  const handleRowDrop = (targetKey: string) => {
+    if (dragRowKey) reorderRowByKeys(dragRowKey, targetKey);
     setDragRowKey(null);
     setDragOverRowKey(null);
+  };
+
+  const startRowPointerDrag = (e: ReactPointerEvent<HTMLButtonElement>, sourceKey: string) => {
+    if (!allowRowReorder || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    rowReorderCleanupRef.current?.();
+    setDragRowKey(sourceKey);
+    let lastTargetKey: string | null = null;
+    const onMove = (ev: PointerEvent) => {
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      const rowEl = el?.closest("tr[data-row-key]");
+      const targetKey = rowEl?.getAttribute("data-row-key") ?? null;
+      lastTargetKey = targetKey;
+      setDragOverRowKey(targetKey);
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      if (rowReorderCleanupRef.current === cleanup) {
+        rowReorderCleanupRef.current = null;
+      }
+    };
+    const onUp = () => {
+      cleanup();
+      if (lastTargetKey) reorderRowByKeys(sourceKey, lastTargetKey);
+      setDragRowKey(null);
+      setDragOverRowKey(null);
+    };
+    const onCancel = () => {
+      cleanup();
+      setDragRowKey(null);
+      setDragOverRowKey(null);
+    };
+    rowReorderCleanupRef.current = cleanup;
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
   };
 
   const filteredRows = useMemo(() => {
@@ -929,14 +1071,24 @@ export function DataGrid<T>({
     return Array.from(map.entries());
   }, [groupBy, leafColumns, pagedRows, visibleKeys]);
 
+  const groupKeysSig = groupedEntries ? groupedEntries.map(([gKey]) => gKey).join("\0") : null;
   useEffect(() => {
-    if (expandAllGroups === undefined || !groupedEntries) return;
-    if (expandAllGroups) {
-      setCollapsedGroups(new Set());
-    } else {
-      setCollapsedGroups(new Set(groupedEntries.map(([gKey]) => gKey)));
+    if (expandAllGroups === undefined || groupKeysSig === null) return;
+    if (
+      prevExpandAllGroupsRef.current === expandAllGroups &&
+      prevGroupKeysSigRef.current === groupKeysSig
+    ) {
+      return;
     }
-  }, [expandAllGroups, groupedEntries]);
+    prevExpandAllGroupsRef.current = expandAllGroups;
+    prevGroupKeysSigRef.current = groupKeysSig;
+    if (expandAllGroups) {
+      setCollapsedGroups((prev) => (prev.size === 0 ? prev : new Set()));
+    } else {
+      const keys = groupKeysSig ? groupKeysSig.split("\0") : [];
+      setCollapsedGroups(new Set(keys));
+    }
+  }, [expandAllGroups, groupKeysSig]);
 
   const totalColSpan =
     visibleColumns.length +
@@ -1146,6 +1298,7 @@ export function DataGrid<T>({
     return (
       <Fragment key={key}>
         <tr
+          data-row-key={allowRowReorder ? key : undefined}
           className={rowClasses || undefined}
           style={useVirtualWindow ? { height: rowHeight } : undefined}
           aria-selected={selectionMode !== "none" ? isSelected : undefined}
@@ -1203,11 +1356,29 @@ export function DataGrid<T>({
               className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
               style={{ insetInlineStart: dragColOffset }}
               onClick={(e) => e.stopPropagation()}
-              title="Drag to reorder row"
+              title="Drag or use arrow keys to reorder row"
             >
-              <span className="ui-datagrid__drag-handle" aria-hidden="true">
+              <button
+                type="button"
+                className="ui-datagrid__drag-handle"
+                aria-label="Reorder row. Press ArrowUp or ArrowDown to move."
+                onPointerDown={(e) => startRowPointerDrag(e, key)}
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const allKeys = rows.map((r, i) => getRowKey(r, i));
+                  const fromIdx = allKeys.indexOf(key);
+                  const toIdx = fromIdx + (e.key === "ArrowUp" ? -1 : 1);
+                  if (fromIdx < 0 || toIdx < 0 || toIdx >= rows.length) return;
+                  const nextRows = [...rows];
+                  const [moved] = nextRows.splice(fromIdx, 1);
+                  nextRows.splice(toIdx, 0, moved);
+                  onRowReorder?.(fromIdx, toIdx, nextRows);
+                }}
+              >
                 <Icon name="drag_indicator" size={14} />
-              </span>
+              </button>
             </td>
           ) : null}
           {showExpandCol ? (
