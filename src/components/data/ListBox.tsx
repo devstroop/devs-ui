@@ -96,7 +96,13 @@ export function ListBox<T = string>({
   const [internalQuery, setInternalQuery] = useState("");
   const [scrollTop, setScrollTop] = useState(0);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const listRef = useRef<HTMLDivElement>(null);
   const query = filterValue ?? internalQuery;
+
+  useEffect(() => {
+    setScrollTop(0);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [query]);
 
   const isFirstLoadRef = useRef(true);
   useEffect(() => {
@@ -197,7 +203,9 @@ export function ListBox<T = string>({
 
   const useVirtual = allowVirtualization && filtered.length > 0;
   const overscan = 4;
-  const startIdx = useVirtual ? Math.max(0, Math.floor(scrollTop / itemHeight) - overscan) : 0;
+  const maxScrollTop = useVirtual ? Math.max(0, filtered.length * itemHeight - maxHeight) : 0;
+  const effectiveScrollTop = useVirtual ? Math.min(scrollTop, maxScrollTop) : 0;
+  const startIdx = useVirtual ? Math.max(0, Math.floor(effectiveScrollTop / itemHeight) - overscan) : 0;
   const visibleCount = useVirtual
     ? Math.ceil(maxHeight / itemHeight) + overscan * 2
     : filtered.length;
@@ -262,6 +270,7 @@ export function ListBox<T = string>({
       ) : null}
 
       <div
+        ref={listRef}
         role="listbox"
         aria-multiselectable={multiple || undefined}
         aria-disabled={disabled || undefined}
