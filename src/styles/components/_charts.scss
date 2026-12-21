@@ -25,6 +25,26 @@
       }
     }
 
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    &--legend-left &__body,
+    &--legend-right &__body {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    &--legend-left &__legend,
+    &--legend-right &__legend {
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
     &__toolbar {
       display: flex;
       align-items: center;
@@ -34,6 +54,8 @@
 
     &__canvas {
       position: relative;
+      flex: 1;
+      min-width: 0;
       width: 100%;
     }
 

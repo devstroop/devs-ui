@@ -1,4 +1,4 @@
-/* @devstroop/devs-ui — Enterprise Visualization Components (RangeNavigator, Sankey, Spider) */
+/* @devstroop/devs-ui — Enterprise Visualization Components (RangeNavigator, Sankey, Spider, LinearGauge, Heatmap, Treemap) */
 @use "../mixins" as mx;
 
 @layer ui.components {
@@ -12,18 +12,26 @@
     border-radius: var(--ui-radius-md);
     background: var(--ui-surface-card);
 
+    &--compact {
+      padding: 4px;
+      gap: 4px;
+    }
+
     &__chart {
       position: relative;
       width: 100%;
       overflow: hidden;
       border-radius: var(--ui-radius-sm);
       background: var(--ui-surface-subtle);
+      cursor: crosshair;
+      touch-action: none;
     }
 
     &__svg {
       width: 100%;
       height: 100%;
       display: block;
+      pointer-events: none;
     }
 
     &__area {
@@ -41,8 +49,33 @@
       inset-block: 0;
       border-inline: 2px solid var(--ui-brand);
       background: var(--ui-brand-soft);
-      opacity: 0.38;
-      pointer-events: none;
+      opacity: 0.42;
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    &__handle {
+      position: absolute;
+      inset-block: 0;
+      width: 8px;
+      background: var(--ui-brand);
+      opacity: 0.65;
+      cursor: ew-resize;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &--start {
+        inset-inline-start: -4px;
+      }
+
+      &--end {
+        inset-inline-end: -4px;
+      }
     }
 
     &__sliders {
@@ -79,9 +112,379 @@
       cursor: pointer;
     }
 
+    &__node--interactive {
+      cursor: pointer;
+    }
+
     &__status {
       font-size: var(--ui-text-xs);
       color: var(--ui-ink-secondary);
+    }
+  }
+
+  @keyframes ui-sankey-flow {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .ui-sankey--animated .ui-sankey__link {
+    stroke-dasharray: 8 4;
+    animation: ui-sankey-flow 1.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-sankey--animated .ui-sankey__link {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+
+  .ui-spider {
+    &.ui-chart--legend-left,
+    &.ui-chart--legend-right {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    &.ui-chart--legend-left .ui-chart__legend,
+    &.ui-chart--legend-right .ui-chart__legend {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* LinearGauge */
+  .ui-linear-gauge {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--ui-text-xs);
+    }
+
+    &__label {
+      color: var(--ui-ink-secondary);
+    }
+
+    &__value {
+      font-family: var(--ui-mono);
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-primary);
+    }
+
+    &__track {
+      position: relative;
+      border-radius: var(--ui-radius-pill);
+      background: var(--ui-border-hairline);
+      overflow: visible;
+    }
+
+    &--draggable &__track {
+      cursor: pointer;
+      touch-action: none;
+      @include mx.focus-ring;
+    }
+
+    &__fill,
+    &__range {
+      position: absolute;
+      border-radius: var(--ui-radius-pill);
+    }
+
+    &--horizontal &__fill,
+    &--horizontal &__range {
+      inset-block: 0;
+      inset-inline-start: 0;
+    }
+
+    &--vertical &__fill,
+    &--vertical &__range {
+      inset-inline: 0;
+      bottom: 0;
+    }
+
+    &__pointer {
+      position: absolute;
+      border-radius: var(--ui-radius-pill);
+      border: 2px solid var(--ui-surface-page);
+      box-shadow: var(--ui-shadow-sm);
+    }
+
+    &--horizontal &__pointer {
+      top: 50%;
+      width: 6px;
+      height: calc(100% + 6px);
+      transform: translate(-50%, -50%);
+    }
+
+    &--vertical &__pointer {
+      inset-inline-start: 50%;
+      height: 6px;
+      width: calc(100% + 6px);
+      transform: translate(-50%, 50%);
+    }
+
+    &__ticks {
+      position: relative;
+      font-size: var(--ui-text-xs);
+      font-family: var(--ui-mono);
+      color: var(--ui-ink-muted);
+    }
+
+    &--horizontal &__ticks {
+      height: 16px;
+    }
+
+    &--horizontal &__tick {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    &--vertical {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    &--vertical &__ticks {
+      width: 32px;
+    }
+
+    &--vertical &__tick {
+      position: absolute;
+      inset-inline-start: 0;
+      transform: translateY(50%);
+    }
+  }
+
+  /* Heatmap & Treemap */
+  .ui-heatmap,
+  .ui-treemap {
+    width: 100%;
+
+    &__svg {
+      width: 100%;
+      display: block;
+    }
+
+    &__cell,
+    &__node {
+      cursor: pointer;
+      transition: fill-opacity var(--ui-duration-fast) var(--ui-ease);
+    }
+  }
+
+  /* Map (OpenStreetMap slippy tiles) */
+  .ui-map {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-subtle);
+    box-shadow: var(--ui-shadow-sm);
+    user-select: none;
+
+    &--interactive {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    &--dragging {
+      cursor: grabbing;
+    }
+
+    &__tiles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    &__tile {
+      position: absolute;
+      width: 256px;
+      height: 256px;
+      max-width: none;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    &__overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    &__markers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    &__marker {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      line-height: 0;
+      transition: transform var(--ui-duration-fast) var(--ui-ease);
+      @include mx.focus-ring;
+
+      &:hover {
+        transform: translate(-50%, -100%) scale(1.1);
+      }
+
+      &--circle {
+        transform: translate(-50%, -50%);
+
+        &:hover {
+          transform: translate(-50%, -50%) scale(1.15);
+        }
+      }
+
+      &--active {
+        z-index: var(--ui-z-sticky);
+      }
+    }
+
+    &__interactive-shape {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    &__popup {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      min-width: 150px;
+      max-width: 240px;
+      padding: 8px 11px;
+      border: 1px solid var(--ui-border-hairline);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-card);
+      color: var(--ui-ink-primary);
+      box-shadow: var(--ui-shadow-elevated);
+      z-index: calc(var(--ui-z-sticky) + 1);
+      pointer-events: auto;
+    }
+
+    &__popup-title {
+      font-size: var(--ui-text-xs);
+      font-weight: var(--ui-weight-semibold);
+      color: var(--ui-ink-primary);
+    }
+
+    &__popup-desc {
+      margin-top: 2px;
+      font-size: var(--ui-text-xs);
+      color: var(--ui-ink-secondary);
+    }
+
+    &__popup-coords {
+      margin-top: 4px;
+      font-size: var(--ui-text-xs);
+      font-family: var(--ui-mono);
+      color: var(--ui-ink-muted);
+    }
+
+    &__controls {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: var(--ui-z-dropdown);
+    }
+
+    &__control-group {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--ui-border-hairline);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-card);
+      box-shadow: var(--ui-shadow-sm);
+      overflow: hidden;
+
+      .ui-map__control-btn {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+
+        & + .ui-map__control-btn {
+          border-top: 1px solid var(--ui-border-hairline);
+        }
+      }
+    }
+
+    &__control-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ui-border-hairline);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-card);
+      color: var(--ui-ink-primary);
+      font-size: 16px;
+      font-weight: var(--ui-weight-semibold);
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--ui-shadow-sm);
+      transition: background var(--ui-duration-fast) var(--ui-ease);
+      @include mx.focus-ring;
+
+      &:hover:not(:disabled) {
+        background: var(--ui-surface-hover);
+      }
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      &--reset {
+        font-size: 15px;
+      }
+    }
+
+    &__attribution {
+      position: absolute;
+      bottom: 6px;
+      inset-inline-end: 8px;
+      padding: 2px 6px;
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface-card);
+      border: 1px solid var(--ui-border-hairline);
+      color: var(--ui-ink-muted);
+      font-size: var(--ui-text-xs);
+      opacity: 0.92;
+      z-index: var(--ui-z-dropdown);
+
+      a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
     }
   }
 }
