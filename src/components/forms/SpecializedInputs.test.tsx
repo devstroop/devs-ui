@@ -114,7 +114,7 @@ describe("Pass 3 — Specialized Inputs", () => {
     );
 
     expect(screen.getByText("Sign here")).toBeInTheDocument();
-    expect(screen.getByRole("application", { name: "Signature pad" })).toHaveAttribute(
+    expect(screen.getByRole("img", { name: "Signature pad" })).toHaveAttribute(
       "aria-invalid",
       "true",
     );
@@ -123,11 +123,11 @@ describe("Pass 3 — Specialized Inputs", () => {
     expect(onChange).toHaveBeenCalledWith(null);
 
     rerender(<SignaturePad allowClear={false} readOnly ariaLabel="Read-only pad" />);
-    expect(screen.getByRole("application", { name: "Read-only pad" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Read-only pad" })).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
 
     rerender(<SignaturePad visible={false} ariaLabel="Hidden pad" />);
-    expect(screen.queryByRole("application", { name: "Hidden pad" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Hidden pad" })).not.toBeInTheDocument();
   });
 
   it("VirtualKeyboard supports popup mode, decimalSeparator, customLayout, and callbacks", () => {
