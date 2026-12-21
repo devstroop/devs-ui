@@ -41,6 +41,7 @@ const ChipListPage = lazy(() => import("./pages/forms/ChipListPage").then((m) =>
 const ChipPage = lazy(() => import("./pages/forms/ChipPage").then((m) => ({ default: m.ChipPage })));
 const ColorPickerPage = lazy(() => import("./pages/forms/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage })));
 const DatePickerPage = lazy(() => import("./pages/forms/DatePickerPage").then((m) => ({ default: m.DatePickerPage })));
+const DateRangePickerPage = lazy(() => import("./pages/forms/DateRangePickerPage").then((m) => ({ default: m.DateRangePickerPage })));
 const DropDownDataGridPage = lazy(() => import("./pages/forms/DropDownDataGridPage").then((m) => ({ default: m.DropDownDataGridPage })));
 const DropDownPage = lazy(() => import("./pages/forms/DropDownPage").then((m) => ({ default: m.DropDownPage })));
 const FabMenuPage = lazy(() => import("./pages/forms/FabMenuPage").then((m) => ({ default: m.FabMenuPage })));
@@ -260,6 +261,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "forms/color-picker", label: "ColorPicker", icon: "palette" },
       { key: "forms/security-code", label: "SecurityCode", icon: "key" },
       { key: "forms/date-picker", label: "DatePicker", icon: "calendar_today" },
+      { key: "forms/date-range-picker", label: "DateRangePicker", icon: "date_range" },
       { key: "forms/time-span-picker", label: "TimeSpanPicker", icon: "schedule" },
       { key: "forms/file-input", label: "FileInput", icon: "attach_file" },
       { key: "forms/file-upload", label: "FileUpload", icon: "cloud_upload" },
@@ -737,6 +739,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "forms/date-picker",
     title: "DatePicker",
     render: () => <DatePickerPage />,
+  },
+  "forms/date-range-picker": {
+    key: "forms/date-range-picker",
+    title: "DateRangePicker",
+    render: () => <DateRangePickerPage />,
   },
   "forms/time-span-picker": {
     key: "forms/time-span-picker",
