@@ -1,60 +1,183 @@
-/* @devstroop/devs-ui — Chip, CheckBox, RadioButtonList, Switch, Slider & Rating */
+/* @devstroop/devs-ui — Chip, ChipList, CheckBox, CheckBoxList, RadioButtonList, Switch, SelectBar, Slider & Rating */
 @use "../mixins" as mx;
 
 @layer ui.components {
-  /* Chip */
+  /* Chip — composes .ui-tone--<severity>, .ui-shade--<shade>, .ui-variant--<variant> */
   .ui-chip {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 3px 10px;
+    padding: 4px 10px;
+    min-height: 28px;
     border-radius: var(--ui-chip-radius);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--ui-surface-band);
-    color: var(--ui-ink-primary);
+    border: 1px solid transparent;
+    background: var(--_tone-bg, var(--ui-surface-band));
+    color: var(--_tone-fg, var(--ui-ink-primary));
     font-size: var(--ui-text-sm);
     font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     cursor: default;
-    transition: var(--ui-transition-colors);
+    user-select: none;
+    transition: var(--ui-transition-colors), filter var(--ui-duration-fast) var(--ui-ease);
 
-    &:hover:not([aria-disabled="true"]) {
-      border-color: var(--ui-ink-muted);
+    @include mx.focus-ring(var(--ui-focus-offset), var(--ui-chip-radius));
+
+    &.ui-variant--filled {
+      background: var(--_tone-bg, var(--ui-surface-band));
+      color: var(--_tone-fg, var(--ui-ink-primary));
+      border-color: transparent;
+      box-shadow: var(--ui-btn-filled-shadow);
+
+      &.ui-tone--base {
+        border-color: var(--ui-border-strong);
+      }
     }
 
-    &--selected {
-      border-color: var(--ui-brand);
-      background: var(--ui-brand-soft);
-      color: var(--ui-brand-text);
+    &.ui-variant--flat {
+      background: var(--_tone-bg, var(--ui-surface-band));
+      color: var(--_tone-fg, var(--ui-ink-primary));
+      border-color: transparent;
+      box-shadow: none;
+    }
 
-      &:hover:not([aria-disabled="true"]) {
-        border-color: var(--ui-brand);
+    &.ui-variant--outlined {
+      background: transparent;
+      color: var(--_tone-text, var(--ui-ink-primary));
+      border-color: var(--_tone-border, var(--ui-border-strong));
+      box-shadow: none;
+    }
+
+    &.ui-variant--text {
+      background: transparent;
+      color: var(--_tone-text, var(--ui-ink-primary));
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    &--xs {
+      gap: 4px;
+      padding: 2px 7px;
+      min-height: 20px;
+      font-size: var(--ui-text-xs);
+
+      .ui-chip__remove {
+        width: 14px;
+        height: 14px;
+        margin-inline-end: -3px;
+      }
+    }
+
+    &--sm {
+      gap: 5px;
+      padding: 3px 8px;
+      min-height: 24px;
+      font-size: var(--ui-text-xs);
+
+      .ui-chip__remove {
+        width: 16px;
+        height: 16px;
+        margin-inline-end: -3px;
       }
     }
 
     &--clickable {
       cursor: pointer;
+
+      &:hover:not([aria-disabled="true"]) {
+        filter: brightness(0.92);
+      }
+
+      &:active:not([aria-disabled="true"]) {
+        filter: brightness(0.86);
+      }
+
+      &.ui-variant--outlined,
+      &.ui-variant--text {
+        &:hover:not([aria-disabled="true"]),
+        &:active:not([aria-disabled="true"]) {
+          background: var(--_tone-soft, var(--ui-surface-hover));
+          filter: none;
+        }
+      }
+    }
+
+    &--selected {
+      &.ui-tone--base {
+        border-color: var(--ui-brand);
+        box-shadow: inset 0 0 0 1px var(--ui-brand);
+        background: var(--ui-brand-soft);
+        color: var(--ui-brand-text);
+      }
+
+      &.ui-variant--outlined:not(.ui-tone--base),
+      &.ui-variant--text:not(.ui-tone--base) {
+        background: var(--_tone-soft, var(--ui-surface-hover));
+        border-color: var(--_tone-border, var(--ui-brand));
+        box-shadow: inset 0 0 0 1px var(--_tone-border, var(--ui-brand));
+      }
+
+      &.ui-variant--filled:not(.ui-tone--base),
+      &.ui-variant--flat:not(.ui-tone--base) {
+        box-shadow: 0 0 0 2px var(--ui-surface-page), 0 0 0 4px var(--_tone-border, var(--ui-brand));
+
+        &:focus-visible {
+          outline-offset: 5px;
+        }
+      }
     }
 
     &--disabled {
       @include mx.disabled;
     }
 
-    button {
-      @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-pill));
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-inline-start: -2px;
+    }
+
+    &__label {
+      display: inline-flex;
+      align-items: center;
     }
 
     &__remove {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      padding: 0;
+      width: 18px;
+      height: 18px;
+      margin-inline-end: -4px;
+      border-radius: var(--ui-radius-pill);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
       cursor: pointer;
+      opacity: 0.75;
+      transition: var(--ui-transition-colors);
 
-      &:disabled {
-        cursor: not-allowed;
+      &:hover {
+        opacity: 1;
+        background: color-mix(in srgb, currentColor 14%, transparent);
       }
+    }
+
+    &--disabled .ui-chip__remove {
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+
+  /* ChipList */
+  .ui-chip-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    &--disabled {
+      opacity: var(--ui-disabled-opacity);
     }
   }
 
@@ -70,6 +193,10 @@
 
     &--disabled {
       @include mx.disabled;
+    }
+
+    &--readonly {
+      cursor: default;
     }
 
     input {
@@ -103,14 +230,10 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-  }
 
-  /* ChipList */
-  .ui-chip-list {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+    &__select-all {
+      font-weight: 600;
+    }
   }
 
   /* RadioButtonList */
@@ -173,6 +296,10 @@
       @include mx.disabled;
     }
 
+    &--readonly {
+      cursor: default;
+    }
+
     button {
       @include mx.focus-ring;
     }
@@ -212,6 +339,171 @@
       background: var(--ui-surface-page);
       box-shadow: var(--ui-shadow-card);
       transition: left var(--ui-duration-fast) var(--ui-ease);
+    }
+  }
+
+  /* SelectBar — Radzen Blazor parity (button-sized segments, hairline outline seams, soft active fill) */
+  .ui-selectbar {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    border-radius: var(--ui-btn-radius);
+
+    &__option {
+      appearance: none;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--ui-space-2);
+      padding: var(--ui-btn-padding-y) var(--ui-btn-padding-x);
+      min-height: var(--ui-control-md);
+      border: none;
+      outline: 1px solid var(--ui-border-strong);
+      outline-offset: -1px;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--ui-surface-page);
+      color: var(--ui-ink-primary);
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-base);
+      font-weight: var(--ui-btn-font-weight);
+      line-height: var(--ui-leading-tight);
+      cursor: pointer;
+      position: relative;
+      transition: var(--ui-transition-colors);
+
+      &:first-child {
+        border-start-start-radius: var(--ui-btn-radius);
+        border-end-start-radius: var(--ui-btn-radius);
+      }
+
+      &:not(:first-child) {
+        margin-inline-start: -1px;
+      }
+
+      &:last-child {
+        border-start-end-radius: var(--ui-btn-radius);
+        border-end-end-radius: var(--ui-btn-radius);
+      }
+
+      &:hover:not(:disabled):not(.ui-selectbar__option--active) {
+        background: var(--ui-surface-hover);
+      }
+
+      &--active {
+        background: var(--ui-brand-soft);
+        color: var(--ui-brand-text);
+        outline: 1px solid color-mix(in srgb, var(--ui-brand) 30%, transparent);
+        outline-offset: -1px;
+        z-index: var(--ui-z-sticky);
+      }
+
+      &:focus-visible {
+        outline: var(--ui-focus-ring);
+        outline-offset: -2px;
+        z-index: var(--ui-z-dropdown);
+      }
+
+      &:disabled {
+        @include mx.disabled;
+      }
+
+      &--icon-only {
+        padding: 0;
+        width: var(--ui-control-md);
+        min-width: var(--ui-control-md);
+      }
+    }
+
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    &__image {
+      width: 16px;
+      height: 16px;
+      object-fit: cover;
+      border-radius: var(--ui-radius-sm);
+      flex-shrink: 0;
+    }
+
+    &--vertical {
+      flex-direction: column;
+
+      .ui-selectbar__option {
+        justify-content: center;
+        text-align: center;
+        margin-inline-start: 0;
+        border-radius: 0;
+
+        &:not(:first-child) {
+          margin-inline-start: 0;
+          margin-block-start: -1px;
+        }
+
+        &:first-child {
+          border-start-start-radius: var(--ui-btn-radius);
+          border-start-end-radius: var(--ui-btn-radius);
+        }
+
+        &:last-child {
+          border-end-start-radius: var(--ui-btn-radius);
+          border-end-end-radius: var(--ui-btn-radius);
+        }
+
+        &:first-child:not(:last-child) {
+          border-end-start-radius: 0;
+          border-end-end-radius: 0;
+        }
+
+        &:last-child:not(:first-child) {
+          border-start-start-radius: 0;
+          border-start-end-radius: 0;
+        }
+      }
+    }
+
+    &--xs .ui-selectbar__option {
+      padding: 2px 6px;
+      min-height: var(--ui-control-xs);
+      font-size: var(--ui-text-xs);
+      gap: var(--ui-space-1);
+
+      &.ui-selectbar__option--icon-only {
+        padding: 0;
+        width: var(--ui-control-xs);
+        min-width: var(--ui-control-xs);
+      }
+    }
+
+    &--sm .ui-selectbar__option {
+      padding: 4px 10px;
+      min-height: var(--ui-control-sm);
+      font-size: var(--ui-text-sm);
+      gap: 6px;
+
+      &.ui-selectbar__option--icon-only {
+        padding: 0;
+        width: var(--ui-control-sm);
+        min-width: var(--ui-control-sm);
+      }
+    }
+
+    &--lg .ui-selectbar__option {
+      padding: 8px 18px;
+      min-height: var(--ui-control-lg);
+      font-size: var(--ui-text-md);
+      gap: var(--ui-space-2);
+
+      &.ui-selectbar__option--icon-only {
+        padding: 0;
+        width: var(--ui-control-lg);
+        min-width: var(--ui-control-lg);
+      }
     }
   }
 
@@ -383,35 +675,3 @@
     }
   }
 }
-
-
-  /* SelectBar */
-  .ui-selectbar {
-    display: inline-flex;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-
-  .ui-selectbar__option {
-    padding: 6px 12px;
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--ui-radius-sm);
-    background: var(--ui-surface-band);
-    color: var(--ui-ink-primary);
-    cursor: pointer;
-    transition: var(--ui-transition-colors);
-
-    &:hover:not(:disabled) {
-      border-color: var(--ui-ink-muted);
-    }
-
-    &--active {
-      border-color: var(--ui-brand);
-      background: var(--ui-brand-soft);
-      color: var(--ui-brand-text);
-    }
-
-    &:disabled {
-      @include mx.disabled;
-    }
-  }

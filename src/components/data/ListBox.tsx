@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { Icon } from "../fundamentals/Icon.js";
-import { Check } from "../fundamentals/Icons.js";
 
 export interface ListBoxOption<T = string> {
   value: T;
@@ -165,7 +164,7 @@ export function ListBox<T = string>({
               }`.trim()}
             >
               {allFilteredSelected ? (
-                <Check size={10} />
+                <Icon name="check" size={10} />
               ) : someFilteredSelected ? (
                 <span className="ui-listbox__indeterminate" />
               ) : null}
@@ -206,7 +205,7 @@ export function ListBox<T = string>({
                     selected ? "ui-listbox__checkbox--checked" : ""
                   }`.trim()}
                 >
-                  {selected ? <Check size={10} /> : null}
+                  {selected ? <Icon name="check" size={10} /> : null}
                 </span>
               ) : null}
               <span className="ui-listbox__label">

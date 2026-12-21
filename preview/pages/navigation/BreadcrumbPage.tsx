@@ -1,4 +1,10 @@
-import { Breadcrumb, Globe, Server, Stack, Text, Toc } from "../../../src";
+import {
+  Breadcrumb,
+  Stack,
+  Text,
+  Toc,
+  Icon,
+} from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
 export function BreadcrumbPage({ onAction }: { onAction: (msg: string) => void }) {
@@ -33,8 +39,8 @@ export function BreadcrumbPage({ onAction }: { onAction: (msg: string) => void }
             <DemoSection id="breadcrumb-with-icons" title="Breadcrumb (With Icons)">
               <Breadcrumb
                 items={[
-                  { label: "Network", icon: <Globe size={13} />, onClick: () => onAction("Breadcrumb: Network") },
-                  { label: "PoPs", icon: <Server size={13} />, onClick: () => onAction("Breadcrumb: PoPs") },
+                  { label: "Network", icon: <Icon name="language" size={13} />, onClick: () => onAction("Breadcrumb: Network") },
+                  { label: "PoPs", icon: <Icon name="dns" size={13} />, onClick: () => onAction("Breadcrumb: PoPs") },
                   { label: "ap-south-1" },
                 ]}
               />

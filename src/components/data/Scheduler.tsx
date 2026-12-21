@@ -1,6 +1,6 @@
 import { useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
 import { Button } from "../forms/Button.js";
-import { ChevronLeft, ChevronRight } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type SchedulerView = "year" | "month" | "week" | "day";
 
@@ -279,7 +279,7 @@ export function Scheduler({
             onClick={() => shiftCursor(-1)}
             aria-label={`Previous ${activeView}`}
           >
-            <ChevronLeft size={14} />
+            <Icon name="chevron_left" size={14} />
           </Button>
           <Button size="sm" onClick={() => setCursor(new Date())}>
             Today
@@ -289,7 +289,7 @@ export function Scheduler({
             onClick={() => shiftCursor(1)}
             aria-label={`Next ${activeView}`}
           >
-            <ChevronRight size={14} />
+            <Icon name="chevron_right" size={14} />
           </Button>
         </div>
         <strong className="ui-scheduler__month">{titleLabel}</strong>
@@ -298,7 +298,8 @@ export function Scheduler({
             <Button
               key={v}
               size="sm"
-              variant={activeView === v ? "primary" : "default"}
+              variant={activeView === v ? "filled" : "outlined"}
+              severity={activeView === v ? "primary" : "base"}
               onClick={() => setView(v)}
               aria-pressed={activeView === v}
             >

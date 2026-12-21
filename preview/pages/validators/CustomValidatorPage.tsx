@@ -45,7 +45,7 @@ export function CustomValidatorPage({ onAction }: { onAction: (msg: string) => v
           {status === "valid" ? (
             <Alert severity="success">Origin URL uses HTTPS.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Origin URL failed custom HTTPS check.</Alert>
+            <Alert severity="danger">Origin URL failed custom HTTPS check.</Alert>
           ) : null}
 
           <FormField label="Origin URL (must start with https://)">
@@ -57,7 +57,7 @@ export function CustomValidatorPage({ onAction }: { onAction: (msg: string) => v
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

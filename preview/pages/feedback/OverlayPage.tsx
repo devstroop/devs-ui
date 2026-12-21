@@ -1,21 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState } from "react";
 import {
   Breadcrumb,
   Button,
   Card,
   DataGrid,
-  Download,
   FormField,
-  Lock,
   Numeric,
   Overlay,
-  Refresh,
   Row,
   Stack,
   Text,
   Toc,
-  Upload,
-  Zap,
+  Icon,
 } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
@@ -91,15 +90,15 @@ export function OverlayPage() {
                 <div className="ui-preview-toolbar">
                   <Stack orientation="horizontal" gap={12} align="end" wrap>
                     <Button
-                      variant="primary"
+                      variant="filled" severity="primary"
                       disabled={loading}
                       onClick={() => triggerReload(2000)}
                     >
-                      <Refresh size={14} />
+                      <Icon name="refresh" size={14} />
                       <span>Reload (2s)</span>
                     </Button>
                     <Button disabled={loading} onClick={() => triggerReload(100)}>
-                      <Zap size={14} />
+                      <Icon name="bolt" size={14} />
                       <span>Quick reload (100ms)</span>
                     </Button>
                     <div style={{ width: 140 }}>
@@ -143,9 +142,9 @@ export function OverlayPage() {
                   blur
                   template={
                     <>
-                      <Lock size={22} />
+                      <Icon name="lock" size={22} />
                       <Text variant="subtitle2">Upgrade to view this report</Text>
-                      <Button variant="primary" size="sm" onClick={() => setLocked(false)}>
+                      <Button variant="filled" severity="primary" size="sm" onClick={() => setLocked(false)}>
                         Unlock
                       </Button>
                     </>
@@ -165,7 +164,7 @@ export function OverlayPage() {
                       </Text>
                       <div>
                         <Button size="sm">
-                          <Download size={14} />
+                          <Icon name="download" size={14} />
                           <span>Download CSV</span>
                         </Button>
                       </div>
@@ -196,8 +195,8 @@ export function OverlayPage() {
 
             <DemoSection id="fullscreen-overlay" title="FullScreen Overlay">
               <Stack orientation="horizontal" gap={12} align="center">
-                <Button variant="primary" disabled={importing} onClick={triggerImport}>
-                  <Upload size={14} />
+                <Button variant="filled" severity="primary" disabled={importing} onClick={triggerImport}>
+                  <Icon name="upload" size={14} />
                   <span>Import snapshot (3s)</span>
                 </Button>
                 <Text variant="body2" muted>

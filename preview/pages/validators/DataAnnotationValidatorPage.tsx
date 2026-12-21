@@ -45,7 +45,7 @@ export function DataAnnotationValidatorPage({ onAction }: { onAction: (msg: stri
           {status === "valid" ? (
             <Alert severity="success">All data annotation rules passed.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Value violates annotation rules.</Alert>
+            <Alert severity="danger">Value violates annotation rules.</Alert>
           ) : null}
 
           <FormField label="Control Endpoint (required, minLength 10)" required>
@@ -57,7 +57,7 @@ export function DataAnnotationValidatorPage({ onAction }: { onAction: (msg: stri
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type CarouselPagerPosition = "bottom" | "top";
 
@@ -100,7 +100,7 @@ export function Carousel({
           aria-label={prevAriaLabel}
           onClick={() => setIndex(safeIdx - 1)}
         >
-          <ChevronLeft size={14} />
+          <Icon name="chevron_left" size={14} />
         </button>
       ) : (
         <span aria-hidden="true" />
@@ -126,7 +126,7 @@ export function Carousel({
           aria-label={nextAriaLabel}
           onClick={() => setIndex(safeIdx + 1)}
         >
-          <ChevronRight size={14} />
+          <Icon name="chevron_right" size={14} />
         </button>
       ) : (
         <span aria-hidden="true" />

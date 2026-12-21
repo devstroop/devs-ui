@@ -62,7 +62,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
         header: "Status",
         filterable: true,
         render: (r) => (
-          <StatusPill tone={r.status === "online" ? "ok" : r.status === "degraded" ? "warn" : "err"}>
+          <StatusPill severity={r.status === "online" ? "success" : r.status === "degraded" ? "warning" : "danger"} shade="lighter" pill>
             {r.status}
           </StatusPill>
         ),
@@ -77,7 +77,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
             onClick={() => onAction(`Inspect ${r.name}`)}
             items={[
               { key: "drain", label: "Drain", onClick: () => onAction(`Drain ${r.name}`) },
-              { key: "rm", label: "Remove", variant: "danger", onClick: () => onAction(`Remove ${r.name}`) },
+              { key: "rm", label: "Remove", severity: "danger", onClick: () => onAction(`Remove ${r.name}`) },
             ]}
           />
         ),

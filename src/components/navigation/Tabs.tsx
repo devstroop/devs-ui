@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type DragEvent, type HTMLAttributes, type KeyboardEvent } from "react";
-import { Close } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type TabPosition = "top" | "bottom" | "left" | "right";
 
@@ -235,7 +235,7 @@ export function Tabs({
                 onCloseTab?.(tab.id);
               }}
             >
-              <Close size={12} />
+              <Icon name="close" size={12} />
             </button>
           </span>
         );

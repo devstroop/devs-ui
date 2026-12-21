@@ -1,11 +1,9 @@
 import {
   Breadcrumb,
-  Globe,
   NavMenu,
-  Server,
-  Settings,
   Stack,
   Text,
+  Icon,
 } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
@@ -30,17 +28,17 @@ export function MenuPage({ onAction }: { onAction: (msg: string) => void }) {
           activeKey="edges"
           onSelectItem={(item) => onAction(`NavMenu: ${item.label}`)}
           items={[
-            { key: "overview", label: "Overview", icon: <Globe size={14} /> },
+            { key: "overview", label: "Overview", icon: <Icon name="language" size={14} /> },
             {
               key: "edges",
               label: "Infrastructure",
-              icon: <Server size={14} />,
+              icon: <Icon name="dns" size={14} />,
               items: [
                 { key: "pops", label: "Edge PoPs", badge: 3 },
                 { key: "origins", label: "Origins", badge: 12 },
               ],
             },
-            { key: "settings", label: "Settings", icon: <Settings size={14} /> },
+            { key: "settings", label: "Settings", icon: <Icon name="settings" size={14} /> },
           ]}
         />
       </DemoSection>

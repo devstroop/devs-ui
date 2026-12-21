@@ -1,0 +1,144 @@
+/* @devstroop/devs-ui — Orthogonal Variant x Severity x Shade Engine (Radzen Blazor parity)
+ *
+ * Every theme-aware primitive (Button, ToggleButton, SplitButton, Badge, Alert, etc.)
+ * composes three independent modifier classes:
+ *   .ui-tone--<severity>   (primary | secondary | base | info | success | warning | danger | light | dark)
+ *   .ui-shade--<shade>     (lighter | light | dark | darker; default omits class)
+ *   .ui-variant--<variant> (filled | flat | outlined | text)
+ *
+ * Source vars (--_t-*) are set by .ui-tone--*; resolved vars (--_tone-*) are derived
+ * without self-referencing cycles using CSS color-mix() against semantic --ui-* tokens.
+ */
+
+@layer ui.components {
+  /* 1. Severity source tokens */
+  .ui-tone--primary {
+    --_t-bg: var(--ui-brand);
+    --_t-fg: var(--ui-on-brand);
+    --_t-text: var(--ui-brand-text);
+    --_t-soft: var(--ui-brand-soft);
+    --_t-border: var(--ui-brand);
+  }
+
+  .ui-tone--secondary {
+    --_t-bg: var(--ui-secondary);
+    --_t-fg: var(--ui-on-secondary);
+    --_t-text: var(--ui-ink-secondary);
+    --_t-soft: var(--ui-surface-hover);
+    --_t-border: var(--ui-secondary);
+  }
+
+  .ui-tone--base {
+    --_t-bg: var(--ui-surface-band);
+    --_t-fg: var(--ui-ink-primary);
+    --_t-text: var(--ui-ink-primary);
+    --_t-soft: var(--ui-surface-hover);
+    --_t-border: var(--ui-border-strong);
+  }
+
+  .ui-tone--info {
+    --_t-bg: var(--ui-info-dot);
+    --_t-fg: var(--ui-on-info);
+    --_t-text: var(--ui-info-text);
+    --_t-soft: var(--ui-info-bg);
+    --_t-border: var(--ui-info-dot);
+  }
+
+  .ui-tone--success {
+    --_t-bg: var(--ui-ok-dot);
+    --_t-fg: var(--ui-on-ok);
+    --_t-text: var(--ui-ok-text);
+    --_t-soft: var(--ui-ok-bg);
+    --_t-border: var(--ui-ok-dot);
+  }
+
+  .ui-tone--warning {
+    --_t-bg: var(--ui-warn-dot);
+    --_t-fg: var(--ui-on-warn);
+    --_t-text: var(--ui-warn-text);
+    --_t-soft: var(--ui-warn-bg);
+    --_t-border: var(--ui-warn-dot);
+  }
+
+  .ui-tone--danger {
+    --_t-bg: var(--ui-err-dot);
+    --_t-fg: var(--ui-on-err);
+    --_t-text: var(--ui-err-text);
+    --_t-soft: var(--ui-err-bg);
+    --_t-border: var(--ui-err-dot);
+  }
+
+  .ui-tone--light {
+    --_t-bg: var(--ui-light);
+    --_t-fg: var(--ui-on-light);
+    --_t-text: var(--ui-light-text);
+    --_t-soft: color-mix(in srgb, var(--ui-light-text) 14%, transparent);
+    --_t-border: var(--ui-border-hairline);
+  }
+
+  .ui-tone--dark {
+    --_t-bg: var(--ui-dark);
+    --_t-fg: var(--ui-on-dark);
+    --_t-text: var(--ui-ink-primary);
+    --_t-soft: var(--ui-surface-active);
+    --_t-border: var(--ui-dark);
+  }
+
+  /* Default (unshaded) resolution */
+  :is(
+    .ui-tone--primary,
+    .ui-tone--secondary,
+    .ui-tone--base,
+    .ui-tone--info,
+    .ui-tone--success,
+    .ui-tone--warning,
+    .ui-tone--danger,
+    .ui-tone--light,
+    .ui-tone--dark
+  ) {
+    --_tone-bg: var(--_t-bg);
+    --_tone-fg: var(--_t-fg);
+    --_tone-text: var(--_t-text);
+    --_tone-soft: var(--_t-soft);
+    --_tone-border: var(--_t-border);
+  }
+
+  /* Outlined Light uses light border (Radzen parity: designed for dark/colored surfaces) */
+  .ui-tone--light.ui-variant--outlined {
+    --_tone-border: var(--ui-light-text);
+  }
+
+  /* 2. Shade modifiers (Radzen parity: ignored on light & dark severities) */
+  :is(
+    .ui-tone--primary,
+    .ui-tone--secondary,
+    .ui-tone--base,
+    .ui-tone--info,
+    .ui-tone--success,
+    .ui-tone--warning,
+    .ui-tone--danger
+  ) {
+    &.ui-shade--lighter {
+      --_tone-bg: var(--_t-soft);
+      --_tone-fg: var(--_t-text);
+      --_tone-border: color-mix(in srgb, var(--_t-text) 35%, transparent);
+    }
+
+    &.ui-shade--light {
+      --_tone-bg: color-mix(in srgb, var(--_t-bg) 78%, var(--ui-surface-page));
+      --_tone-border: color-mix(in srgb, var(--_t-border) 78%, var(--ui-surface-page));
+    }
+
+    &.ui-shade--dark {
+      --_tone-bg: color-mix(in srgb, var(--_t-bg) 82%, var(--ui-ink-primary));
+      --_tone-border: color-mix(in srgb, var(--_t-border) 82%, var(--ui-ink-primary));
+      --_tone-text: color-mix(in srgb, var(--_t-text) 82%, var(--ui-ink-primary));
+    }
+
+    &.ui-shade--darker {
+      --_tone-bg: color-mix(in srgb, var(--_t-bg) 65%, var(--ui-ink-primary));
+      --_tone-border: color-mix(in srgb, var(--_t-border) 65%, var(--ui-ink-primary));
+      --_tone-text: color-mix(in srgb, var(--_t-text) 65%, var(--ui-ink-primary));
+    }
+  }
+}

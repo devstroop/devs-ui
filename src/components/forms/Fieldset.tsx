@@ -1,5 +1,5 @@
 import { useState, type FieldsetHTMLAttributes, type ReactNode } from "react";
-import { ChevronDown } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface FieldsetProps extends FieldsetHTMLAttributes<HTMLFieldSetElement> {
   legend?: ReactNode;
@@ -33,7 +33,7 @@ export function Fieldset({
               <span
                 className={`ui-fieldset__chevron ${collapsed ? "ui-fieldset__chevron--collapsed" : ""}`.trim()}
               >
-                <ChevronDown size={13} />
+                <Icon name="keyboard_arrow_down" size={13} />
               </span>
               <span>{legend}</span>
             </button>

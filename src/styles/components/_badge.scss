@@ -1,59 +1,91 @@
-/* @devstroop/devs-ui — Badges & Status Pills */
+/* @devstroop/devs-ui — Badges & Status Pills (Radzen Blazor orthogonal parity) */
 
 @layer ui.components {
   .ui-badge {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 2px 10px;
-    border-radius: var(--ui-badge-radius);
-    font-size: var(--ui-text-sm);
-    font-weight: 600;
-    line-height: 1.4;
+    justify-content: center;
+    gap: 5px;
+    padding: 2px 7px;
+    border-radius: var(--ui-radius-sm);
     border: 1px solid transparent;
-    background: var(--ui-surface-band);
-    color: var(--ui-ink-secondary);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-semibold);
+    line-height: 1.35;
+    white-space: nowrap;
+    vertical-align: middle;
 
-    &--ok {
-      background: var(--ui-ok-bg);
-      color: var(--ui-ok-text);
+    &--pill {
+      border-radius: var(--ui-badge-radius);
+      padding-inline: 10px;
+    }
 
-      .ui-status-dot {
-        background: var(--ui-ok-dot);
+    /* Size tiers (xs | sm | md | lg | xl) */
+    &--xs {
+      padding: 1px 5px;
+      font-size: var(--ui-text-xs);
+      gap: 4px;
+
+      &.ui-badge--pill {
+        padding-inline: 7px;
       }
     }
 
-    &--warn {
-      background: var(--ui-warn-bg);
-      color: var(--ui-warn-text);
+    &--sm {
+      padding: 1px 6px;
+      font-size: var(--ui-text-xs);
+      gap: 4px;
 
-      .ui-status-dot {
-        background: var(--ui-warn-dot);
+      &.ui-badge--pill {
+        padding-inline: 8px;
       }
     }
 
-    &--err {
-      background: var(--ui-err-bg);
-      color: var(--ui-err-text);
+    &--lg {
+      padding: 3px 10px;
+      font-size: var(--ui-text-base);
+      gap: 6px;
 
-      .ui-status-dot {
-        background: var(--ui-err-dot);
+      &.ui-badge--pill {
+        padding-inline: 12px;
       }
     }
 
-    &--info {
-      background: var(--ui-brand-soft);
-      color: var(--ui-brand-text);
+    &--xl {
+      padding: 4px 12px;
+      font-size: var(--ui-text-md);
+      gap: 7px;
 
-      .ui-status-dot {
-        background: var(--ui-brand);
+      &.ui-badge--pill {
+        padding-inline: 14px;
       }
     }
 
-    &--neutral {
-      .ui-status-dot {
-        background: var(--ui-ink-muted);
-      }
+    /* Orthogonal surface variants consuming --_tone-* from _variants.scss */
+    &.ui-variant--filled {
+      background: var(--_tone-bg);
+      border-color: var(--_tone-border);
+      color: var(--_tone-fg);
+    }
+
+    &.ui-variant--flat {
+      background: var(--_tone-bg);
+      border-color: var(--_tone-border);
+      color: var(--_tone-fg);
+      box-shadow: none;
+    }
+
+    &.ui-variant--outlined {
+      background: transparent;
+      border-color: var(--_tone-border);
+      color: var(--_tone-text);
+    }
+
+    &.ui-variant--text {
+      background: transparent;
+      border-color: transparent;
+      color: var(--_tone-text);
     }
   }
 
@@ -61,6 +93,13 @@
     width: 6px;
     height: 6px;
     border-radius: var(--ui-radius-pill);
+    background: currentColor;
     flex-shrink: 0;
+  }
+
+  .ui-status-pill.ui-shade--lighter .ui-status-dot,
+  .ui-status-pill.ui-variant--outlined .ui-status-dot,
+  .ui-status-pill.ui-variant--text .ui-status-dot {
+    background: var(--_t-bg);
   }
 }

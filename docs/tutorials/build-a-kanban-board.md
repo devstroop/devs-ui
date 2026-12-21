@@ -114,7 +114,7 @@ Pass `data`, `itemSelector`, `getItemKey`, and `renderItem` to `DropZoneContaine
               <Text variant="caption" muted>
                 {task.assignee}
               </Text>
-              <Badge tone={task.priority === "high" ? "err" : "neutral"}>
+              <Badge severity={task.priority === "high" ? "danger" : "base"} shade="lighter" pill>
                 {task.priority}
               </Badge>
             </Stack>

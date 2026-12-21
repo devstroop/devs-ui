@@ -20,7 +20,7 @@ export function EmptyStatePage({ onAction }: { onAction: (msg: string) => void }
         title="No routes configured"
         description="Create a hostname mapping to route traffic to an origin tunnel."
         action={
-          <Button variant="primary" size="sm" onClick={() => onAction("EmptyState CTA")}>
+          <Button variant="filled" severity="primary" size="sm" onClick={() => onAction("EmptyState CTA")}>
             Add route
           </Button>
         }

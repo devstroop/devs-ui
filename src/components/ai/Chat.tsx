@@ -117,7 +117,7 @@ export function Chat({
             aria-label={placeholder}
             className="ui-input ui-chat__input"
           />
-          <Button type="submit" variant="primary" size="sm" disabled={disabled || loading || !draft.trim()}>
+          <Button type="submit" variant="filled" severity="primary" size="sm" disabled={disabled || loading || !draft.trim()}>
             {sendLabel}
           </Button>
         </form>

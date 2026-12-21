@@ -25,8 +25,8 @@
 
 .ui-brand-logo {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -51,19 +51,6 @@
   line-height: 1;
   color: var(--ui-ink-muted);
   white-space: nowrap;
-}
-
-.ui-preview-version-picker {
-  width: auto;
-  min-width: 84px;
-}
-
-.ui-preview-version-picker .ui-dropdown__trigger {
-  min-height: var(--ui-control-md);
-  padding-inline: var(--ui-space-2);
-  font-family: var(--ui-mono);
-  font-size: var(--ui-text-xs);
-  font-weight: var(--ui-weight-medium);
 }
 
 .ui-preview-loading {
@@ -335,16 +322,6 @@
 
   .ui-preview-header-controls {
     gap: 6px !important;
-  }
-
-  .ui-preview-version-picker {
-    min-width: 0;
-    flex-shrink: 0;
-  }
-
-  .ui-preview-version-picker .ui-dropdown__trigger {
-    padding-inline: 8px;
-    gap: 4px;
   }
 
   .ui-preview-theme-picker {

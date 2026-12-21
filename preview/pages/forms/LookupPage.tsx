@@ -51,7 +51,7 @@ export function LookupPage() {
             renderItem={(c) => (
               <Stack orientation="horizontal" justify="space-between" align="center" gap={8}>
                 <span>{c.name}</span>
-                <Badge tone="info">{c.region}</Badge>
+                <Badge severity="info" shade="lighter" pill>{c.region}</Badge>
               </Stack>
             )}
           />

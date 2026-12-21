@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { ExternalLink } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   icon?: ReactNode;
@@ -46,7 +46,7 @@ export function Link({
     >
       {icon}
       <span>{children}</span>
-      {external ? <ExternalLink size={12} /> : null}
+      {external ? <Icon name="open_in_new" size={12} /> : null}
     </a>
   );
 }

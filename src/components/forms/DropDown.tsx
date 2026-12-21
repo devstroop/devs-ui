@@ -11,7 +11,6 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "../fundamentals/Icon.js";
-import { ChevronDown, Close } from "../fundamentals/Icons.js";
 
 export interface DropDownOption<T = string> {
   value: T;
@@ -278,7 +277,7 @@ export function DropDown<T = string>({
                 : placeholder}
           </span>
           <span className="ui-dropdown__actions">
-            <ChevronDown size={14} />
+            <Icon name="keyboard_arrow_down" size={14} />
           </span>
         </button>
         {showClear ? (
@@ -291,7 +290,7 @@ export function DropDown<T = string>({
             }}
             className="ui-dropdown__clear"
           >
-            <Close size={13} />
+            <Icon name="close" size={13} />
           </button>
         ) : null}
       </div>
@@ -308,7 +307,7 @@ export function DropDown<T = string>({
                   className="ui-chip__remove"
                   onClick={() => toggleMulti(opt.value)}
                 >
-                  <Close size={11} />
+                  <Icon name="close" size={11} />
                 </button>
               ) : null}
             </span>

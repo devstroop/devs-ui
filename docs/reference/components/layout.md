@@ -22,8 +22,8 @@ Application shells, grids, cards, overlays, drag-and-drop zones, and structural 
 | `Stack` | `orientation?: "vertical" \| "horizontal"`, `gap?`, `align?: "stretch" \| "start" \| "center" \| "end"`, `justify?: "start" \| "center" \| "end" \| "space-between"`, `wrap?`, `children` | Flex container with consistent spacing. |
 | `Row` | `columns?`, `minColumnWidth?`, `gap?`, `children` | Responsive CSS grid row. |
 | `Column` | `span?`, `children` | Grid cell spanning `span` columns inside `Row`. |
-| `Card` | `title?`, `action?`, `variant?`, `padding?`, `children` | Elevated surface container. |
-| `CardGroup` | `responsive?`, `gap?`, `children` | Multi-card grid container. |
+| `Card` | `title?`, `action?`, `variant?: "filled" \| "flat" \| "outlined" \| "text"`, `padding?: "none" \| "sm" \| "md" \| "lg"`, `visible?`, `ref?`, `children` | Surface container with theme-driven elevation on `filled` (default) and optional header/action slots. |
+| `CardGroup` | `responsive?` (default `true`), `visible?`, `ref?`, `children` | Connected flex container joining sibling `Card`s with shared outer radii, variant-aware inner seams, and vertical stacking below `576px`. |
 | `Divider` | `orientation?: "horizontal" \| "vertical"` | Hairline separator using `--ui-border-hairline`. |
 | `Splitter` | `orientation?: "horizontal" \| "vertical"`, `sizes?: [string, string]`, `minSize?`, `maxSize?`, `height?`, `onResize?`, `first`, `second` | Resizable two-pane split view. |
 | `Carousel` | `items: ReactNode[]`, `showDots?` | Slide deck with navigation controls. |

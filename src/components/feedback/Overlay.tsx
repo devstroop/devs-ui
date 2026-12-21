@@ -5,7 +5,7 @@ import { ProgressBarCircular } from "./ProgressBarCircular.js";
 export interface OverlayProps extends HTMLAttributes<HTMLDivElement> {
   /** Whether the overlay is active. */
   isBusy?: boolean;
-  /** Alias for `isBusy` for backwards compatibility. */
+  /** @deprecated Alias for `isBusy` (backwards compatibility). */
   open?: boolean;
   /** Optional status text shown below the busy indicator. */
   text?: string;
@@ -23,7 +23,7 @@ export interface OverlayProps extends HTMLAttributes<HTMLDivElement> {
   fullScreen?: boolean;
   /** Close when clicking the overlay surface (or pressing Escape). */
   closeOnClick?: boolean;
-  /** Alias for `closeOnClick`. */
+  /** @deprecated Alias for `closeOnClick` (backwards compatibility). */
   dismissible?: boolean;
   /** Delay in ms before showing the overlay (avoids flicker on fast operations). */
   delay?: number;

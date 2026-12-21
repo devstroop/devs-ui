@@ -10,7 +10,6 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "../fundamentals/Icon.js";
-import { ChevronDown, Close } from "../fundamentals/Icons.js";
 
 export interface DropDownDataGridColumn<T> {
   key: string;
@@ -286,7 +285,7 @@ export function DropDownDataGrid<T>({
                 : placeholder}
           </span>
           <span className="ui-dropdown__actions">
-            <ChevronDown size={14} />
+            <Icon name="keyboard_arrow_down" size={14} />
           </span>
         </button>
         {showClear ? (
@@ -299,7 +298,7 @@ export function DropDownDataGrid<T>({
             }}
             className="ui-dropdown__clear"
           >
-            <Close size={13} />
+            <Icon name="close" size={13} />
           </button>
         ) : null}
       </div>
@@ -319,7 +318,7 @@ export function DropDownDataGrid<T>({
                     className="ui-chip__remove"
                     onClick={() => toggleMulti(key)}
                   >
-                    <Close size={11} />
+                    <Icon name="close" size={11} />
                   </button>
                 ) : null}
               </span>

@@ -45,7 +45,7 @@ export function RegexValidatorPage({ onAction }: { onAction: (msg: string) => vo
           {status === "valid" ? (
             <Alert severity="success">Slug matches ^[a-z0-9-]+$.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Slug does not match the required pattern.</Alert>
+            <Alert severity="danger">Slug does not match the required pattern.</Alert>
           ) : null}
 
           <FormField label="Route Slug (lowercase letters, digits, hyphens)">
@@ -58,7 +58,7 @@ export function RegexValidatorPage({ onAction }: { onAction: (msg: string) => vo
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

@@ -1,6 +1,7 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+import type { UiVariant } from "../../types.js";
 
-export type CardVariant = "elevated" | "outlined" | "filled" | "flat";
+export type CardVariant = UiVariant;
 export type CardPadding = "none" | "sm" | "md" | "lg";
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
@@ -8,22 +9,28 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   action?: ReactNode;
   variant?: CardVariant;
   padding?: CardPadding;
+  visible?: boolean;
+  ref?: Ref<HTMLElement>;
   children: ReactNode;
 }
 
 export function Card({
   title,
   action,
-  variant = "elevated",
+  variant = "filled",
   padding = "md",
+  visible = true,
+  ref,
   className = "",
   style,
   children,
   ...rest
 }: CardProps) {
+  if (!visible) return null;
+
   const classes = [
     "ui-card",
-    variant !== "elevated" ? `ui-card--${variant}` : "",
+    `ui-card--${variant}`,
     padding !== "md" ? `ui-card--pad-${padding}` : "",
     className,
   ]
@@ -31,7 +38,7 @@ export function Card({
     .join(" ");
 
   return (
-    <section className={classes} style={style} {...rest}>
+    <section ref={ref} className={classes} style={style} {...rest}>
       {title || action ? (
         <div className="ui-card-header">
           {title ? <h2 className="ui-card-title">{title}</h2> : <span />}

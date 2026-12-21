@@ -1,5 +1,5 @@
 import { useState, type InputHTMLAttributes } from "react";
-import { ChevronDown, ChevronUp } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type NumericFormat = "decimal" | "currency" | "percent";
 
@@ -136,7 +136,7 @@ export function Numeric({
             onClick={() => bump(step)}
             className="ui-numeric__step ui-numeric__step--up"
           >
-            <ChevronUp size={11} />
+            <Icon name="keyboard_arrow_up" size={11} />
           </button>
           <button
             type="button"
@@ -145,7 +145,7 @@ export function Numeric({
             onClick={() => bump(-step)}
             className="ui-numeric__step"
           >
-            <ChevronDown size={11} />
+            <Icon name="keyboard_arrow_down" size={11} />
           </button>
         </div>
       ) : null}

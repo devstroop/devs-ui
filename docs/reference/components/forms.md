@@ -6,13 +6,13 @@
 
 | Component | Key props |
 | :--- | :--- |
-| `Button` | `variant?: "default" \| "primary" \| "danger"`, `size?: "md" \| "sm"`, `iconOnly?`, `icon?`, `endIcon?` |
-| `ButtonGroup` | `orientation?: "horizontal" \| "vertical"`, `children` |
-| `SplitButton` | `label`, `onClick`, `disabled?`, `variant?: "default" \| "primary" \| "danger"`, `size?: "md" \| "sm"`, `items: SplitButtonItem[]`, `menuLabel?` |
-| `ToggleButton` | `pressed`, `onPressedChange?`, `size?: "md" \| "sm"`, `variant?: "default" \| "primary"`, `iconOnly?`, `children` |
-| `Fab` | `icon`, `label?`, `size?: "sm" \| "md" \| "lg"` |
-| `FabMenu` | `items: FabMenuItem[]`, `icon?`, `direction?: "up" \| "down" \| "left" \| "right"` |
-| `Toolbar` | `children` (paired with `ToolbarSeparator` and `ToolbarSpacer`) |
+| `Button` | `variant?: UiVariant`, `severity?: UiSeverity`, `shade?: UiShade`, `size?: UiSize`, `iconOnly?`, `icon?`, `endIcon?`, `isBusy?`, `busyText?`, `href?`, `visible?` |
+| `ButtonGroup` | `orientation?: "horizontal" \| "vertical"`, `variant?`, `severity?`, `shade?`, `size?`, `stretch?`, `disabled?`, `children` |
+| `SplitButton` | `label?`, `icon?`, `iconColor?`, `dropDownIcon?`, `alwaysOpenPopup?`, `onClick?`, `disabled?`, `isBusy?`, `busyText?`, `variant?`, `severity?`, `shade?`, `size?`, `items: SplitButtonItem[]`, `menuLabel?`, `visible?` |
+| `ToggleButton` | `pressed?`, `defaultPressed?`, `onPressedChange?`, `text?`, `variant?`, `severity?`, `shade?`, `toggleVariant?`, `toggleSeverity?`, `toggleShade?`, `icon?`, `toggleIcon?`, `size?`, `iconOnly?`, `visible?`, `children` |
+| `Fab` | `icon?`, `label?`, `floating?`, `variant?`, `severity?`, `shade?`, `size?: UiSize`, `isBusy?`, `busyText?`, `visible?`, `href?` (composes `Button`) |
+| `FabMenu` | `items: FabMenuItem[]`, `open?`, `defaultOpen?`, `onOpenChange?`, `icon?`, `toggleIcon?`, `variant?`, `severity?`, `shade?`, `toggleSeverity?`, `toggleShade?`, `size?`, `direction?: "top" \| "bottom" \| "left" \| "right" \| "start" \| "end"`, `floating?`, `ariaLabel?`, `disabled?`, `visible?` |
+| `Toolbar` | `variant?: UiVariant`, `orientation?: "horizontal" \| "vertical"`, `overflowMode?: "wrap" \| "scroll" \| "menu"`, `overflowButtonAriaLabel?`, `visible?`, `children` (paired with `ToolbarItem`, `ToolbarSeparator`, and `ToolbarSpacer`) |
 
 ## Text, numeric, and masked inputs
 
@@ -33,24 +33,26 @@
 | :--- | :--- |
 | `DropDown<T>` | `options`, `value`, `placeholder?`, `searchable?`, `clearable?`, `disabled?`, `onChange` |
 | `DropDownDataGrid<T>` | `rows`, `columns`, `getRowKey`, `getRowLabel`, `value`, `placeholder?`, `disabled?`, `onChange(key, row)` |
-| `CheckBox` | `checked?`, `indeterminate?`, `label?`, `onChange?` |
-| `CheckBoxList<T>` | `options`, `value: T[]`, `orientation?: "horizontal" \| "vertical"`, `disabled?`, `onChange` |
-| `RadioButtonList<T>` | `name?`, `options`, `value`, `orientation?: "horizontal" \| "vertical"`, `disabled?`, `onChange` |
-| `Switch` | `checked`, `onChange`, `label?`, `disabled?`, `"aria-label"?` |
-| `SelectBar<T>` | `options`, `value: T \| T[]`, `multiple?`, `onChange` |
-| `Chip` | `label`, `icon?`, `selected?`, `disabled?`, `removable?`, `onRemove?` |
-| `ChipList<T>` | `items`, `selectedValues?`, `multiple?`, `removable?`, `onSelectChange?`, `onRemove?` |
+| `CheckBox` | `checked?`, `triState?`, `indeterminate?`, `label?`, `disabled?`, `readOnly?`, `visible?`, `onChange?` |
+| `CheckBoxList<T>` | `options`, `value: T[]`, `orientation?: "horizontal" \| "vertical"`, `gap?`, `align?`, `justify?`, `wrap?`, `allowSelectAll?`, `selectAllText?`, `renderOption?`, `disabled?`, `readOnly?`, `visible?`, `onChange` |
+| `RadioButtonList<T>` | `name?`, `options`, `value`, `orientation?: "horizontal" \| "vertical"`, `gap?`, `align?`, `justify?`, `wrap?`, `renderOption?`, `disabled?`, `readOnly?`, `visible?`, `onChange` |
+| `Switch` | `checked?`, `defaultChecked?`, `onChange?`, `label?`, `disabled?`, `readOnly?`, `visible?`, `"aria-label"?` |
+| `SelectBar<T>` | `options`, `value: T \| T[]`, `multiple?`, `size?: "xs" \| "sm" \| "md" \| "lg"`, `orientation?: "horizontal" \| "vertical"`, `renderOption?`, `disabled?`, `readOnly?`, `visible?`, `onChange` |
+| `Chip` | `label?`, `variant?: UiVariant`, `severity?: UiSeverity`, `shade?: UiShade`, `size?: "xs" \| "sm" \| "md"`, `icon?`, `selected?`, `disabled?`, `removable?`, `removeChipTitle?`, `visible?`, `onRemove?` |
+| `ChipList<T>` | `items`, `selectedValues?`, `multiple?`, `removable?`, `disabled?`, `variant?`, `severity?`, `shade?`, `size?`, `removeChipTitle?`, `renderItem?`, `visible?`, `onSelectChange?`, `onRemove?` |
 
 ## Pickers, sliders, and ratings
 
 | Component | Key props |
 | :--- | :--- |
-| `DatePicker` | `value`, `min?`, `max?`, `showTime?`, `disabled?`, `invalid?`, `onChange` |
-| `DateRangePicker` | `value: DateRangeValue`, `min?`, `max?`, `disabled?`, `onChange` |
-| `TimeSpanPicker` | `value: TimeSpanValue`, `showSeconds?`, `disabled?`, `onChange` |
-| `ColorPicker` | `value`, `swatches?`, `disabled?`, `onChange` |
+| `DatePicker` | `value`, `multiple?`, `min?`, `max?`, `size?`, `inline?`, `showDays?`, `showTime?`, `timeOnly?`, `showSeconds?`, `hourFormat?`, `hoursStep?`, `minutesStep?`, `secondsStep?`, `navigationMode?`, `yearRange?`, `showCalendarWeek?`, `showButton?`, `showInput?`, `allowClear?`, `immediate?`, `dateFormat?`, `parseInput?`, `disabledDates?`, `dateRender?`, `footerTemplate?`, `disabled?`, `readOnly?`, `invalid?`, `visible?`, `onChange` |
+| `DateRangePicker` | `value: DateRangeValue`, `min?`, `max?`, `displayMonths?`, `separator?`, `navigationMode?`, `inline?`, `allowClear?`, `showButton?`, `size?`, `dateFormat?`, `parseInput?`, `disabledDates?`, `dateRender?`, `footerTemplate?`, `disabled?`, `readOnly?`, `invalid?`, `visible?`, `onChange` |
+| `TimeSpanPicker` | `value: TimeSpanValue`, `min?`, `max?`, `allowNegative?`, `fieldPrecision?`, `showDays?`, `showSeconds?`, `padTimeValues?`, `daysStep?`, `hoursStep?`, `minutesStep?`, `secondsStep?`, `millisecondsStep?`, `inline?`, `showPopupButton?`, `showConfirmationButton?`, `allowClear?`, `size?`, `format?`, `parseInput?`, `disabled?`, `readOnly?`, `invalid?`, `visible?`, `onChange` |
+| `ColorPicker` | `value?`, `defaultValue?`, `onChange?`, `showHSV?`, `showRGBA?`, `showColors?`, `showButton?`, `showArrow?`, `buttonText?`, `size?: "xs" \| "sm" \| "md" \| "lg"`, `icon?`, `iconColor?`, `swatches?`, `disabled?`, `visible?`, `onOpen?`, `onClose?`, `children` (paired with `ColorPickerItem`) |
 | `Slider` | `value`, `min?`, `max?`, `step?`, `disabled?`, `showValue?`, `onChange` |
 | `Rating` | `value`, `stars?`, `readOnly?`, `disabled?`, `onChange` |
+
+> Note: `DatePicker` and `DateRangePicker` always render a custom text input and calendar popup (native `<input type="date">` fallback has been removed; the deprecated `calendarPopup` prop is accepted as a no-op for compatibility).
 
 ## Rich editors, signatures, and file uploads
 

@@ -1,28 +1,46 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Button, type ButtonProps } from "./Button.js";
 
-export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  icon: ReactNode;
+export type FabProps = ButtonProps & {
+  /** Optional text label for an extended pill FAB (alias for children). */
   label?: string;
-  size?: "sm" | "md" | "lg";
-}
+  /** Position absolutely using `--ui-fab-inset-*` tokens inside a positioned container. */
+  floating?: boolean;
+};
 
 export function Fab({
-  icon,
+  variant = "filled",
+  severity = "primary",
+  shade = "default",
+  size = "lg",
   label,
-  size = "md",
+  floating = false,
   className = "",
-  style,
+  children,
   ...rest
 }: FabProps) {
+  const content: ReactNode = children ?? label;
+  const isExtended = Boolean(content);
+
+  const classes = [
+    "ui-fab",
+    isExtended ? "ui-fab--extended" : "",
+    floating ? "ui-fab--floating" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <button
-      type="button"
-      className={`ui-fab ui-fab--${size} ${label ? "ui-fab--extended" : ""} ${className}`.trim()}
-      style={style}
-      {...rest}
+    <Button
+      variant={variant}
+      severity={severity}
+      shade={shade}
+      size={size}
+      className={classes}
+      {...(rest as ButtonProps)}
     >
-      {icon}
-      {label ? <span>{label}</span> : null}
-    </button>
+      {content}
+    </Button>
   );
 }

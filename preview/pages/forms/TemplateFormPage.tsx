@@ -49,7 +49,7 @@ export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void
             {status === "valid" ? (
               <Alert severity="success">Form passed validation and submitted.</Alert>
             ) : status === "invalid" ? (
-              <Alert severity="error">Fix the highlighted validation errors below.</Alert>
+              <Alert severity="danger">Fix the highlighted validation errors below.</Alert>
             ) : null}
 
             <FormField label="Tunnel Name" required>
@@ -65,7 +65,7 @@ export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void
             </FormField>
 
             <div>
-              <Button type="submit" variant="primary" icon="check">
+              <Button type="submit" variant="filled" severity="primary" icon="check">
                 Submit
               </Button>
             </div>

@@ -1,32 +1,33 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
 
 export interface CardGroupProps extends HTMLAttributes<HTMLDivElement> {
   responsive?: boolean;
-  gap?: number;
+  visible?: boolean;
+  ref?: Ref<HTMLDivElement>;
   children: ReactNode;
 }
 
 export function CardGroup({
   responsive = true,
-  gap = 12,
+  visible = true,
+  ref,
   className = "",
   style,
   children,
   ...rest
 }: CardGroupProps) {
+  if (!visible) return null;
+
+  const classes = [
+    "ui-card-group",
+    responsive ? "ui-card-group--responsive" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div
-      className={`ui-card-group ${className}`.trim()}
-      style={{
-        display: "grid",
-        gridTemplateColumns: responsive
-          ? "repeat(auto-fit, minmax(min(220px, 100%), 1fr))"
-          : "repeat(2, minmax(0, 1fr))",
-        gap,
-        ...style,
-      }}
-      {...rest}
-    >
+    <div ref={ref} className={classes} style={style} {...rest}>
       {children}
     </div>
   );

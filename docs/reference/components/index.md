@@ -4,7 +4,7 @@
 
 | Category | Page | Highlights |
 | :--- | :--- | :--- |
-| **Fundamentals** | [Fundamentals](fundamentals.md) | `Text`, `Icon`, `SvgIcon`, `Skeleton`, `Highlighter`, `Shortcut` |
+| **Fundamentals** | [Fundamentals](fundamentals.md) | `Text`, `Icon`, `Skeleton`, `Highlighter`, `Shortcut` |
 | **Images** | [Images](images.md) | `Avatar`, `Gravatar`, `Image` |
 | **Layout** | [Layout](layout.md) | `Layout`, `AppShell`, `SidebarShell`, `Card`, `Panel`, `Expander`, `TileLayout`, `Stack`, `Row`, `Dialog`, `Drawer`, `DropZone` |
 | **Forms** | [Forms](forms.md) | `Button`, `TextBox`, `DropDown`, `DatePicker`, `Switch`, `Slider`, `Login`, `Lookup`, `TemplateForm`, `FormField`, `FileUpload` |

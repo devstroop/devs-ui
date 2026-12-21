@@ -19,11 +19,11 @@ export function OverlayPanelPage({ onAction }: { onAction: (msg: string) => void
       <DemoSection title="Anchored Popover Panels">
         <Stack orientation="horizontal" gap={12} wrap>
           <OverlayPanel
-            trigger={<Button variant="primary">Open Bottom-Start</Button>}
+            trigger={<Button variant="filled" severity="primary">Open Bottom-Start</Button>}
             header="Quick Inspector"
             showCloseButton
             footer={
-              <Button size="sm" variant="primary" onClick={() => onAction("Applied inspector changes")}>
+              <Button size="sm" variant="filled" severity="primary" onClick={() => onAction("Applied inspector changes")}>
                 Apply
               </Button>
             }

@@ -27,78 +27,80 @@
     }
   }
 
-  /* Alert */
+  /* Alert — Radzen Blazor orthogonal Variant x Severity x Shade x Size */
   .ui-alert {
+    box-sizing: border-box;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 14px;
+    width: 100%;
+    padding: 12px 14px;
     border-radius: var(--ui-alert-radius);
     border: 1px solid var(--ui-alert-border);
     font-size: var(--ui-text-base);
+    line-height: var(--ui-leading-normal);
 
-    &--info {
-      background: var(--ui-info-bg);
-      color: var(--ui-info-text);
+    /* Size tiers (xs | sm | md | lg | xl) */
+    &--xs {
+      padding: 4px 8px;
+      gap: 6px;
+      font-size: var(--ui-text-xs);
     }
 
-    &--success {
-      background: var(--ui-ok-bg);
-      color: var(--ui-ok-text);
+    &--sm {
+      padding: 8px 10px;
+      gap: 8px;
+      font-size: var(--ui-text-sm);
     }
 
-    &--warning {
-      background: var(--ui-warn-bg);
-      color: var(--ui-warn-text);
+    &--lg {
+      padding: 16px 18px;
+      gap: 14px;
+      font-size: var(--ui-text-md);
     }
 
-    &--error {
-      background: var(--ui-err-bg);
-      color: var(--ui-err-text);
+    &--xl {
+      padding: 20px 22px;
+      gap: 16px;
+      font-size: var(--ui-text-lg);
     }
 
-    &--outlined {
-      background: var(--ui-surface-card);
-
-      &.ui-alert--info {
-        border-color: var(--ui-alert-info-border);
-      }
-
-      &.ui-alert--success {
-        border-color: var(--ui-alert-success-border);
-      }
-
-      &.ui-alert--warning {
-        border-color: var(--ui-alert-warning-border);
-      }
-
-      &.ui-alert--error {
-        border-color: var(--ui-alert-error-border);
-      }
+    /* Orthogonal surface variants consuming --_tone-* from _variants.scss */
+    &.ui-variant--filled {
+      background: var(--_tone-bg);
+      border-color: var(--_tone-border);
+      color: var(--_tone-fg);
+      box-shadow: var(--ui-alert-filled-shadow);
     }
 
-    &--filled {
+    &.ui-variant--flat {
+      background: var(--_tone-bg);
+      border-color: var(--_tone-border);
+      color: var(--_tone-fg);
+      box-shadow: none;
+    }
+
+    &.ui-variant--outlined {
+      background: transparent;
+      border-color: var(--_tone-border);
+      color: var(--_tone-text);
+      box-shadow: none;
+    }
+
+    &.ui-variant--text {
+      background: transparent;
       border-color: transparent;
+      color: var(--_tone-text);
+      padding: 0;
+      gap: 8px;
+      box-shadow: none;
 
-      &.ui-alert--info {
-        background: var(--ui-info-dot);
-        color: var(--ui-on-brand);
-      }
-
-      &.ui-alert--success {
-        background: var(--ui-ok-dot);
-        color: var(--ui-on-brand);
-      }
-
-      &.ui-alert--warning {
-        background: var(--ui-warn-dot);
-        color: var(--ui-on-brand);
-      }
-
-      &.ui-alert--error {
-        background: var(--ui-err-dot);
-        color: var(--ui-on-brand);
+      .ui-alert__body {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px;
       }
     }
 
@@ -125,7 +127,11 @@
     }
 
     &__title {
-      font-weight: 600;
+      font-weight: var(--ui-weight-semibold);
+    }
+
+    &__content {
+      min-width: 0;
     }
 
     &__close {
@@ -136,10 +142,13 @@
       padding: 2px;
       border-radius: var(--ui-radius-sm);
       display: inline-flex;
-      transition: var(--ui-transition-colors);
+      flex-shrink: 0;
+      opacity: 0.8;
+      transition: var(--ui-transition-colors), opacity var(--ui-duration-fast) var(--ui-ease);
 
       &:hover {
-        background: var(--ui-surface-hover);
+        opacity: 1;
+        background: color-mix(in srgb, currentColor 12%, transparent);
       }
 
       @include mx.focus-ring;

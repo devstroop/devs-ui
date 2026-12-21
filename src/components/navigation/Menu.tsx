@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { ChevronDown, Menu as MenuIcon } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 import { MenuItem, type MenuItemData } from "./MenuItem.js";
 
 export type MenuTriggerMode = "click" | "hover";
@@ -263,7 +263,7 @@ export function Menu({
           aria-label={menuLabel}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          <MenuIcon size={16} />
+          <Icon name="menu" size={16} />
           <span>{menuLabel}</span>
         </button>
       ) : null}
@@ -338,7 +338,7 @@ export function Menu({
                   {item.icon}
                   <span>{item.label}</span>
                 </span>
-                <ChevronDown size={12} />
+                <Icon name="keyboard_arrow_down" size={12} />
               </button>
               {isOpen ? (
                 <div role="menu" className="ui-menu__submenu">

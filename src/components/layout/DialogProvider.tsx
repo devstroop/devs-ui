@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import type { UiSeverity } from "../../types.js";
 import { ConfirmDialog, Dialog } from "./Dialog.js";
 
 export interface DialogRenderContext<T = unknown> {
@@ -32,7 +33,7 @@ export interface ConfirmDialogOptions {
   description: ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
-  variant?: "primary" | "danger";
+  severity?: UiSeverity;
   className?: string;
   style?: CSSProperties;
 }
@@ -159,7 +160,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
               description={options.description}
               confirmLabel={options.confirmLabel}
               cancelLabel={options.cancelLabel}
-              variant={options.variant}
+              severity={options.severity}
               className={options.className}
               style={options.style}
               onClose={() => removeAndResolve(entry.id, false)}

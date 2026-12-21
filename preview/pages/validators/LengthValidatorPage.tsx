@@ -45,7 +45,7 @@ export function LengthValidatorPage({ onAction }: { onAction: (msg: string) => v
           {status === "valid" ? (
             <Alert severity="success">Length is between 3 and 32 characters.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Value length is out of bounds.</Alert>
+            <Alert severity="danger">Value length is out of bounds.</Alert>
           ) : null}
 
           <FormField label="Tunnel Name (3..32 characters)">
@@ -54,7 +54,7 @@ export function LengthValidatorPage({ onAction }: { onAction: (msg: string) => v
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

@@ -109,7 +109,7 @@ export function Lookup<T>({
             </Button>
             <Button
               size="sm"
-              variant="primary"
+              variant="filled" severity="primary"
               disabled={!pending && selectedKey === null}
               onClick={() => {
                 onChange(pending);

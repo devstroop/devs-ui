@@ -45,7 +45,7 @@ export function NumericRangeValidatorPage({ onAction }: { onAction: (msg: string
           {status === "valid" ? (
             <Alert severity="success">Port is within 1..65535.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Port must be between 1 and 65535.</Alert>
+            <Alert severity="danger">Port must be between 1 and 65535.</Alert>
           ) : null}
 
           <FormField label="Port (1..65535)">
@@ -54,7 +54,7 @@ export function NumericRangeValidatorPage({ onAction }: { onAction: (msg: string
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

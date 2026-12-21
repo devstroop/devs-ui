@@ -208,7 +208,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
                       <Text variant="subtitle2">Not started</Text>
-                      <Badge tone="warn">
+                      <Badge severity="warning" shade="lighter" pill>
                         {kanbanTasks.filter((t) => t.status === TaskStatus.NotStarted).length}
                       </Badge>
                     </Stack>
@@ -222,7 +222,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
                       <Text variant="subtitle2">Started</Text>
-                      <Badge tone="info">
+                      <Badge severity="info" shade="lighter" pill>
                         {kanbanTasks.filter((t) => t.status === TaskStatus.Started).length}
                       </Badge>
                     </Stack>
@@ -236,7 +236,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
                       <Text variant="subtitle2">Completed</Text>
-                      <Badge tone="ok">
+                      <Badge severity="success" shade="lighter" pill>
                         {kanbanTasks.filter((t) => t.status === TaskStatus.Completed).length}
                       </Badge>
                     </Stack>
@@ -359,7 +359,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                     emptyContent="No pending tasks"
                     footer={
                       <div className="ui-preview-dz-footer">
-                        <Button size="sm" variant="primary" onClick={addFooterTask}>
+                        <Button size="sm" variant="filled" severity="primary" onClick={addFooterTask}>
                           <Icon name="add" size={14} />
                           Add Task
                         </Button>

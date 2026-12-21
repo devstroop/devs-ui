@@ -1,6 +1,6 @@
 import { useState, type HTMLAttributes } from "react";
 import { Button } from "../forms/Button.js";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 import { ListBox, type ListBoxOption } from "./ListBox.js";
 
 export interface PickListProps<T = string> extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
@@ -126,7 +126,7 @@ export function PickList<T = string>({
           onClick={moveToTarget}
           aria-label="Move selected right"
         >
-          <ChevronRight size={14} />
+          <Icon name="chevron_right" size={14} />
         </Button>
         <Button
           size="sm"
@@ -142,7 +142,7 @@ export function PickList<T = string>({
           onClick={moveToSource}
           aria-label="Move selected left"
         >
-          <ChevronLeft size={14} />
+          <Icon name="chevron_left" size={14} />
         </Button>
         <Button
           size="sm"
@@ -176,7 +176,7 @@ export function PickList<T = string>({
             onClick={() => reorderTarget(-1)}
             aria-label="Move selected up"
           >
-            <ChevronUp size={14} />
+            <Icon name="keyboard_arrow_up" size={14} />
           </Button>
           <Button
             size="sm"
@@ -184,7 +184,7 @@ export function PickList<T = string>({
             onClick={() => reorderTarget(1)}
             aria-label="Move selected down"
           >
-            <ChevronDown size={14} />
+            <Icon name="keyboard_arrow_down" size={14} />
           </Button>
         </div>
       ) : null}

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Close } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
@@ -121,7 +121,7 @@ export function Drawer({
               onClick={onClose}
               aria-label="Close drawer"
             >
-              <Close size={14} />
+              <Icon name="close" size={14} />
             </button>
           ) : null}
         </div>

@@ -1,5 +1,5 @@
 import { useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronRight } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface TreeNode {
   id: string;
@@ -85,9 +85,9 @@ function TreeBranch({
             {isLoading ? (
               <span className="ui-tree__spinner" aria-hidden="true" />
             ) : isOpen ? (
-              <ChevronDown size={13} />
+              <Icon name="keyboard_arrow_down" size={13} />
             ) : (
-              <ChevronRight size={13} />
+              <Icon name="chevron_right" size={13} />
             )}
           </button>
         ) : (
@@ -103,7 +103,7 @@ function TreeBranch({
             className={`ui-tree__checkbox ${isChecked ? "ui-tree__checkbox--checked" : ""}`.trim()}
           >
             <span className="ui-tree__checkbox-box" aria-hidden="true">
-              {isChecked ? <Check size={10} /> : null}
+              {isChecked ? <Icon name="check" size={10} /> : null}
             </span>
           </button>
         ) : null}

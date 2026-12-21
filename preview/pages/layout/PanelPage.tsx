@@ -29,7 +29,7 @@ export function PanelPage({ onAction }: { onAction: (msg: string) => void }) {
           }
           summary={
             <Stack orientation="horizontal" gap={8} align="center">
-              <Badge tone="ok">Healthy</Badge>
+              <Badge severity="success" shade="lighter" pill>Healthy</Badge>
               <Text variant="caption" muted>
                 Collapsed summary visible while body is hidden.
               </Text>

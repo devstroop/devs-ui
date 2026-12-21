@@ -1,5 +1,5 @@
 import { useMemo, type MouseEvent } from "react";
-import { Breadcrumb, Markdown, Stack } from "../../../src";
+import { Breadcrumb, Markdown, Stack, Text, Toc, createHeadingSlugger, type TocItem } from "../../../src";
 import { BASE_URL, extractDocRouteKey } from "../../basePath";
 import { getDocContent, rewriteDocLinks, type DocEntry } from "./docsRegistry";
 
@@ -8,11 +8,41 @@ export interface DocPageProps {
   onNavigate: (key: string) => void;
 }
 
+function extractTocItems(markdown: string): TocItem[] {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const makeHeadingId = createHeadingSlugger();
+  const items: TocItem[] = [];
+  let inCodeFence = false;
+
+  for (const line of lines) {
+    if (line.startsWith("```")) {
+      inCodeFence = !inCodeFence;
+      continue;
+    }
+    if (inCodeFence) continue;
+
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (!heading) continue;
+
+    const level = heading[1].length;
+    const raw = heading[2];
+    const cleanLabel = raw.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*_]/g, "").trim();
+    const id = makeHeadingId(raw);
+
+    if (level === 2 || level === 3) {
+      items.push({ id, label: cleanLabel, level: level === 2 ? 2 : 3 });
+    }
+  }
+  return items;
+}
+
 export function DocPage({ entry, onNavigate }: DocPageProps) {
   const renderedMarkdown = useMemo(() => {
     const raw = getDocContent(entry.docPath);
     return rewriteDocLinks(raw, entry.docPath, BASE_URL);
   }, [entry.docPath]);
+
+  const tocItems = useMemo(() => extractTocItems(renderedMarkdown), [renderedMarkdown]);
 
   const handleLinkClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -42,6 +72,14 @@ export function DocPage({ entry, onNavigate }: DocPageProps) {
           <Markdown content={renderedMarkdown} />
         </Stack>
       </div>
+      {tocItems.length >= 2 ? (
+        <aside className="ui-preview-toc" aria-label="On this page">
+          <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+            On this page
+          </Text>
+          <Toc scrollContainer=".ui-body" items={tocItems} />
+        </aside>
+      ) : null}
     </div>
   );
 }

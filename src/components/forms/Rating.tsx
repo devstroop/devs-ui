@@ -1,5 +1,5 @@
 import { useRef, useState, type HTMLAttributes, type KeyboardEvent } from "react";
-import { Close } from "../fundamentals/Icons.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export interface RatingProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   value: number;
@@ -68,7 +68,7 @@ export function Rating({
           disabled={disabled || value === 0}
           onClick={() => !disabled && !readOnly && onChange?.(0)}
         >
-          <Close size={13} />
+          <Icon name="close" size={13} />
         </button>
       ) : null}
       {Array.from({ length: stars }, (_, idx) => {

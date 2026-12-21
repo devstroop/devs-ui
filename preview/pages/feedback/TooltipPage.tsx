@@ -44,7 +44,7 @@ export function TooltipPage() {
                   delay={500}
                   duration={4000}
                 >
-                  <Button variant="primary">Delay (500ms) &amp; Duration (4s)</Button>
+                  <Button variant="filled" severity="primary">Delay (500ms) &amp; Duration (4s)</Button>
                 </Tooltip>
                 <Tooltip
                   text="Click this button to dismiss immediately."
@@ -83,7 +83,7 @@ export function TooltipPage() {
                   <Button>Warning Tooltip</Button>
                 </Tooltip>
                 <Tooltip tone="err" text="Tunnel heartbeat missed on pop-3.">
-                  <Button variant="danger">Error Tooltip</Button>
+                  <Button variant="filled" severity="danger">Error Tooltip</Button>
                 </Tooltip>
               </Stack>
             </DemoSection>

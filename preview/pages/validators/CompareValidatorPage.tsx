@@ -47,7 +47,7 @@ export function CompareValidatorPage({ onAction }: { onAction: (msg: string) => 
           {status === "valid" ? (
             <Alert severity="success">Passwords match.</Alert>
           ) : status === "invalid" ? (
-            <Alert severity="error">Passwords do not match.</Alert>
+            <Alert severity="danger">Passwords do not match.</Alert>
           ) : null}
 
           <FormField label="Password &amp; Confirmation">
@@ -59,7 +59,7 @@ export function CompareValidatorPage({ onAction }: { onAction: (msg: string) => 
           </FormField>
 
           <div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="filled" severity="primary">
               Validate
             </Button>
           </div>

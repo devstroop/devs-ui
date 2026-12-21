@@ -99,7 +99,7 @@ export function ToastProvider({
 
   const error = useCallback(
     (detail: string, summary?: string, customDuration?: number) =>
-      show({ severity: "error", detail, summary, duration: customDuration }),
+      show({ severity: "danger", detail, summary, duration: customDuration }),
     [show],
   );
 

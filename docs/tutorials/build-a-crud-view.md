@@ -110,7 +110,7 @@ export function TeamDirectory() {
       header: "Role",
       sortable: true,
       sortValue: (row) => row.role,
-      render: (row) => <Badge tone="neutral">{row.role}</Badge>,
+      render: (row) => <Badge severity="base" shade="lighter" pill>{row.role}</Badge>,
     },
     {
       key: "status",
@@ -118,7 +118,7 @@ export function TeamDirectory() {
       sortable: true,
       sortValue: (row) => row.status,
       render: (row) => (
-        <Badge tone={row.status === "Active" ? "ok" : "warn"}>{row.status}</Badge>
+        <Badge severity={row.status === "Active" ? "success" : "warning"} shade="lighter" pill>{row.status}</Badge>
       ),
     },
     {
@@ -130,7 +130,7 @@ export function TeamDirectory() {
           <Button size="sm" onClick={() => openEdit(row)}>
             Edit
           </Button>
-          <Button size="sm" variant="danger" onClick={() => setDeleteTarget(row)}>
+          <Button size="sm" variant="filled" severity="danger" onClick={() => setDeleteTarget(row)}>
             Delete
           </Button>
         </Stack>
@@ -184,7 +184,7 @@ Return the composed layout. `DataGrid` provides built-in search (`searchable`) a
           <Text as="h1" variant="h4">Team Directory</Text>
           <Text variant="body2" muted>Manage workspace members, roles, and invitations.</Text>
         </Stack>
-        <Button variant="primary" onClick={openCreate}>
+        <Button variant="filled" severity="primary" onClick={openCreate}>
           Add member
         </Button>
       </Stack>
@@ -243,7 +243,7 @@ Return the composed layout. `DataGrid` provides built-in search (`searchable`) a
               <Button type="button" onClick={() => setDrawerOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" variant="primary">
+              <Button type="submit" variant="filled" severity="primary">
                 {editingId ? "Save changes" : "Send invite"}
               </Button>
             </Stack>
