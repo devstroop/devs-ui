@@ -170,6 +170,21 @@
       width: 20px;
       height: 20px;
       font-size: 9px;
+
+      &.ui-avatar--clickable {
+        position: relative;
+        overflow: visible;
+
+        > .ui-avatar__img {
+          border-radius: inherit;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: -2px;
+        }
+      }
     }
 
     &--sm {
