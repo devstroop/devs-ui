@@ -147,6 +147,7 @@ export function AlertsPage({ onAction }: { onAction: (msg: string) => void }) {
                     Variant
                   </Text>
                   <SelectBar
+                    aria-label="Variant"
                     value={variant}
                     onChange={(v) => setVariant(v as UiVariant)}
                     options={VARIANTS}
@@ -157,6 +158,7 @@ export function AlertsPage({ onAction }: { onAction: (msg: string) => void }) {
                     Size
                   </Text>
                   <SelectBar
+                    aria-label="Size"
                     value={size}
                     onChange={(v) => setSize(v as UiSize)}
                     options={SIZES}

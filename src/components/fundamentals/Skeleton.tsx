@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react";
 
-export type SkeletonVariant = "text" | "circular" | "rectangular";
+export type SkeletonVariant = "text" | "circular" | "rectangular" | "rounded";
 export type SkeletonAnimation = "wave" | "pulse" | "none";
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {

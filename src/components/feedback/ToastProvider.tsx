@@ -1,30 +1,54 @@
 import {
   createContext,
+  isValidElement,
   useCallback,
   useContext,
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
-import type { AlertSeverity } from "./Alert.js";
+import type { AlertSeverity, AlertShade, AlertVariant } from "./Alert.js";
 import { Notification, type NotificationItem, type NotificationPosition } from "./Notification.js";
 
 export interface ToastOptions {
   id?: string;
   severity?: AlertSeverity;
-  summary?: string;
-  detail: string;
+  variant?: AlertVariant;
+  shade?: AlertShade;
+  summary?: ReactNode;
+  detail: ReactNode;
   duration?: number;
+  showProgress?: boolean;
+  onClick?: (item: NotificationItem) => void;
+  closeOnClick?: boolean;
+  payload?: unknown;
+  onClose?: (item: NotificationItem) => void;
+  style?: CSSProperties;
+  className?: string;
+  closeAriaLabel?: string;
+}
+
+export type ToastShorthandOptions = Omit<ToastOptions, "severity" | "detail">;
+
+export interface ToastShorthandFn {
+  (detail: ReactNode, options?: ToastShorthandOptions): string;
+  (
+    detail: ReactNode,
+    summary?: ReactNode,
+    durationOrOptions?: number | ToastShorthandOptions,
+    options?: ToastShorthandOptions,
+  ): string;
 }
 
 export interface ToastContextValue {
   items: NotificationItem[];
   show: (options: ToastOptions) => string;
-  info: (detail: string, summary?: string, duration?: number) => string;
-  success: (detail: string, summary?: string, duration?: number) => string;
-  warning: (detail: string, summary?: string, duration?: number) => string;
-  error: (detail: string, summary?: string, duration?: number) => string;
+  info: ToastShorthandFn;
+  success: ToastShorthandFn;
+  warning: ToastShorthandFn;
+  error: ToastShorthandFn;
   dismiss: (id: string) => void;
   clear: () => void;
 }
@@ -36,14 +60,56 @@ export interface ToastProviderProps {
   position?: NotificationPosition;
   /** Default auto-dismiss duration in ms (0 disables auto-dismiss). Default: 4000. */
   duration?: number;
+  /** Default countdown progress bar visibility for timed toasts. */
+  showProgress?: boolean;
+  /** Default click-to-close behavior for toasts. */
+  closeOnClick?: boolean;
   /** Maximum number of visible toasts retained at once. Default: 5. */
   maxItems?: number;
+}
+
+function isOptionsObject(value: unknown): value is ToastShorthandOptions {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    !isValidElement(value)
+  );
+}
+
+function normalizeShorthandArgs(
+  severity: AlertSeverity,
+  detail: ReactNode,
+  summaryOrOptions?: ReactNode | ToastShorthandOptions,
+  durationOrOptions?: number | ToastShorthandOptions,
+  trailingOptions?: ToastShorthandOptions,
+): ToastOptions {
+  if (isOptionsObject(summaryOrOptions)) {
+    return { ...summaryOrOptions, severity, detail };
+  }
+  if (isOptionsObject(durationOrOptions)) {
+    return {
+      ...durationOrOptions,
+      severity,
+      detail,
+      summary: summaryOrOptions ?? durationOrOptions.summary,
+    };
+  }
+  return {
+    ...trailingOptions,
+    severity,
+    detail,
+    summary: summaryOrOptions ?? trailingOptions?.summary,
+    duration: durationOrOptions ?? trailingOptions?.duration,
+  };
 }
 
 export function ToastProvider({
   children,
   position = "top-right",
   duration = 4000,
+  showProgress = false,
+  closeOnClick = false,
   maxItems = 5,
 }: ToastProviderProps) {
   const [items, setItems] = useState<NotificationItem[]>([]);
@@ -64,10 +130,20 @@ export function ToastProvider({
       const nextItem: NotificationItem = {
         id,
         severity: options.severity ?? "info",
+        variant: options.variant,
+        shade: options.shade,
         summary: options.summary,
         detail: options.detail,
         duration: options.duration,
-         nonce: ++instanceRef.current,
+        showProgress: options.showProgress,
+        onClick: options.onClick,
+        closeOnClick: options.closeOnClick,
+        payload: options.payload,
+        onClose: options.onClose,
+        style: options.style,
+        className: options.className,
+        closeAriaLabel: options.closeAriaLabel,
+        nonce: ++instanceRef.current,
       };
       setItems((prev) => {
         const filtered = prev.filter((item) => item.id !== id);
@@ -79,27 +155,46 @@ export function ToastProvider({
     [maxItems],
   );
 
-  const info = useCallback(
-    (detail: string, summary?: string, customDuration?: number) =>
-      show({ severity: "info", detail, summary, duration: customDuration }),
+  const info = useCallback<ToastShorthandFn>(
+    (
+      detail: ReactNode,
+      summaryOrOptions?: ReactNode | ToastShorthandOptions,
+      durationOrOptions?: number | ToastShorthandOptions,
+      options?: ToastShorthandOptions,
+    ) => show(normalizeShorthandArgs("info", detail, summaryOrOptions, durationOrOptions, options)),
     [show],
   );
 
-  const success = useCallback(
-    (detail: string, summary?: string, customDuration?: number) =>
-      show({ severity: "success", detail, summary, duration: customDuration }),
+  const success = useCallback<ToastShorthandFn>(
+    (
+      detail: ReactNode,
+      summaryOrOptions?: ReactNode | ToastShorthandOptions,
+      durationOrOptions?: number | ToastShorthandOptions,
+      options?: ToastShorthandOptions,
+    ) =>
+      show(normalizeShorthandArgs("success", detail, summaryOrOptions, durationOrOptions, options)),
     [show],
   );
 
-  const warning = useCallback(
-    (detail: string, summary?: string, customDuration?: number) =>
-      show({ severity: "warning", detail, summary, duration: customDuration }),
+  const warning = useCallback<ToastShorthandFn>(
+    (
+      detail: ReactNode,
+      summaryOrOptions?: ReactNode | ToastShorthandOptions,
+      durationOrOptions?: number | ToastShorthandOptions,
+      options?: ToastShorthandOptions,
+    ) =>
+      show(normalizeShorthandArgs("warning", detail, summaryOrOptions, durationOrOptions, options)),
     [show],
   );
 
-  const error = useCallback(
-    (detail: string, summary?: string, customDuration?: number) =>
-      show({ severity: "danger", detail, summary, duration: customDuration }),
+  const error = useCallback<ToastShorthandFn>(
+    (
+      detail: ReactNode,
+      summaryOrOptions?: ReactNode | ToastShorthandOptions,
+      durationOrOptions?: number | ToastShorthandOptions,
+      options?: ToastShorthandOptions,
+    ) =>
+      show(normalizeShorthandArgs("danger", detail, summaryOrOptions, durationOrOptions, options)),
     [show],
   );
 
@@ -115,6 +210,8 @@ export function ToastProvider({
         items={items}
         position={position}
         duration={duration > 0 ? duration : undefined}
+        showProgress={showProgress}
+        closeOnClick={closeOnClick}
         onDismiss={dismiss}
       />
     </ToastContext.Provider>

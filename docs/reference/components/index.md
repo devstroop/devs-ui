@@ -4,8 +4,8 @@
 
 | Category | Page | Highlights |
 | :--- | :--- | :--- |
-| **Fundamentals** | [Fundamentals](fundamentals.md) | `Text`, `Icon`, `Skeleton`, `Highlighter`, `Shortcut` |
-| **Images** | [Images](images.md) | `Avatar`, `Gravatar`, `Image` |
+| **Fundamentals** | [Fundamentals](fundamentals.md) | `Text`, `Icon`, `Skeleton`, `Highlighter`, `Shortcut`, `AppearanceToggle`, `MediaQuery` |
+| **Images** | [Images](images.md) | `Avatar`, `AvatarGroup`, `Gravatar`, `Image` |
 | **Layout** | [Layout](layout.md) | `Layout`, `AppShell`, `SidebarShell`, `Card`, `Panel`, `Expander`, `TileLayout`, `Stack`, `Row`, `Dialog`, `Drawer`, `DropZone` |
 | **Forms** | [Forms](forms.md) | `Button`, `TextBox`, `DropDown`, `DatePicker`, `Switch`, `Slider`, `Login`, `Lookup`, `TemplateForm`, `FormField`, `FileUpload` |
 | **Validators** | [Validators](validators.md) | `RequiredValidator`, `EmailValidator`, `LengthValidator`, `RegexValidator`, `CompareValidator`, `CustomValidator` |

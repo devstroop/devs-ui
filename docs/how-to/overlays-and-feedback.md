@@ -122,38 +122,37 @@ export function BusyCard({ saving }: { saving: boolean }) {
 
 Pass `fullScreen` when an operation must lock the entire viewport.
 
-## Manage toast queues with `Notification`
+## Manage toast queues with `Notification` or `ToastProvider`
 
-Keep an array of `NotificationItem` objects in state and pass `items` + `onDismiss` to `Notification`.
+Wrap your app in `ToastProvider` to trigger toasts via `useToast()` (with optional countdown progress bars, click handlers, rich `ReactNode` content, and payloads), or manage `NotificationItem[]` state directly with `Notification`.
 
 ```tsx
-import { useState } from "react";
-import { Button, Notification, type NotificationItem } from "@devstroop/devs-ui";
+import { Button, ToastProvider, useToast } from "@devstroop/devs-ui";
 
-export function ToastDemo() {
-  const [items, setItems] = useState<NotificationItem[]>([]);
-
-  const notify = () => {
-    const id = String(Date.now());
-    setItems((prev) => [
-      ...prev,
-      {
-        id,
-        severity: "success",
-        summary: "Saved",
-        detail: "Configuration synced to edge nodes.",
-      },
-    ]);
-  };
+function SaveButton() {
+  const toast = useToast();
 
   return (
-    <>
-      <Button onClick={notify}>Trigger toast</Button>
-      <Notification
-        items={items}
-        onDismiss={(id) => setItems((prev) => prev.filter((item) => item.id !== id))}
-      />
-    </>
+    <Button
+      onClick={() =>
+        toast.success("Configuration synced to edge nodes.", "Saved", 4000, {
+          showProgress: true,
+          closeOnClick: true,
+          payload: { syncId: 42 },
+          onClick: (item) => console.log("Inspect sync:", item.payload),
+        })
+      }
+    >
+      Trigger toast
+    </Button>
+  );
+}
+
+export function ToastDemo() {
+  return (
+    <ToastProvider position="top-right" showProgress>
+      <SaveButton />
+    </ToastProvider>
   );
 }
 ```

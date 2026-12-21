@@ -454,7 +454,7 @@ export function DateRangePicker({
               <Icon name="chevron_right" size={16} />
             </button>
           </div>
-          <div className="ui-datepicker__months" role="grid">
+          <div className="ui-datepicker__months" role="group" aria-label="Months">
             {MONTH_SHORT.map((label, mIdx) => (
               <button
                 key={label}
@@ -497,7 +497,7 @@ export function DateRangePicker({
               <Icon name="chevron_right" size={16} />
             </button>
           </div>
-          <div className="ui-datepicker__years" role="grid">
+          <div className="ui-datepicker__years" role="group" aria-label="Years">
             {Array.from({ length: 12 }, (_, i) => decadeStart + i).map((y) => (
               <button
                 key={y}
@@ -515,6 +515,30 @@ export function DateRangePicker({
           </div>
         </>
       );
+    }
+
+    const visibleDays = monthPanels.flatMap((p) =>
+      p.weeks.flatMap((w) => w.days.filter((d): d is string => d !== null)),
+    );
+    const focusedIdx = visibleDays.indexOf(focusedDate);
+    let tabStopIso = "";
+    if (focusedIdx >= 0 && !isCellDisabled(focusedDate)) {
+      tabStopIso = focusedDate;
+    } else if (focusedIdx >= 0) {
+      for (let dist = 1; dist < visibleDays.length; dist++) {
+        const after = visibleDays[focusedIdx + dist];
+        if (after && !isCellDisabled(after)) {
+          tabStopIso = after;
+          break;
+        }
+        const before = visibleDays[focusedIdx - dist];
+        if (before && !isCellDisabled(before)) {
+          tabStopIso = before;
+          break;
+        }
+      }
+    } else {
+      tabStopIso = visibleDays.find((iso) => !isCellDisabled(iso)) ?? "";
     }
 
     return (
@@ -643,7 +667,7 @@ export function DateRangePicker({
                         activeStart && activeEnd && iso > activeStart && iso < activeEnd,
                       );
                       const isToday = iso === todayIso;
-                      const isFocused = iso === focusedDate;
+                      const isFocused = iso === tabStopIso;
                       return (
                         <button
                           key={iso}

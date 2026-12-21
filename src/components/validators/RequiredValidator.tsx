@@ -1,19 +1,31 @@
-import { useEffect, useId, type HTMLAttributes } from "react";
-import { useTemplateForm } from "./formContext.js";
+import type { HTMLAttributes } from "react";
+import {
+  useFormValidator,
+  ValidatorMessage,
+  type ValidatorBaseProps,
+} from "./ValidatorBase.js";
 
 export interface RequiredValidatorProps
-  extends Omit<HTMLAttributes<HTMLSpanElement>, "defaultValue"> {
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "defaultValue">,
+    ValidatorBaseProps {
   value: unknown;
-  /** Sentinel primitive value treated as empty (compared with `===`, e.g. `0` for an unselected ID). */
+  /** Sentinel value treated as empty (e.g. `0` for an unselected ID or a default `Date`). */
   defaultValue?: unknown;
-  validateOnChange?: boolean;
   text?: string;
-  visible?: boolean;
+}
+
+function isEqualDefault(a: unknown, b: unknown): boolean {
+  if (a instanceof Date && b instanceof Date) {
+    return Object.is(a.getTime(), b.getTime());
+  }
+  return Object.is(a, b);
 }
 
 function isPresent(value: unknown, defaultValue?: unknown): boolean {
   if (value === null || value === undefined) return false;
-  if (defaultValue !== undefined && value === defaultValue) return false;
+  if (typeof value === "number" && Number.isNaN(value)) return false;
+  if (value instanceof Date && Number.isNaN(value.getTime())) return false;
+  if (defaultValue !== undefined && isEqualDefault(value, defaultValue)) return false;
   if (typeof value === "string") return value.trim().length > 0;
   if (Array.isArray(value)) return value.length > 0;
   return true;
@@ -24,28 +36,31 @@ export function RequiredValidator({
   defaultValue,
   validateOnChange,
   text = "This field is required",
-  visible,
+  visible = true,
+  popup = false,
+  popupPosition = "bottom",
   className = "",
   style,
   ...rest
 }: RequiredValidatorProps) {
-  const id = useId();
-  const form = useTemplateForm();
   const valid = isPresent(value, defaultValue);
+  const { shouldDisplay } = useFormValidator({
+    validate: () => isPresent(value, defaultValue),
+    getMessage: () => text,
+    validateOnChange,
+    visible,
+  });
 
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(id, () => isPresent(value, defaultValue));
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, defaultValue]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || valid) return null;
+  if (!shouldDisplay || valid) return null;
 
   return (
-    <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {text}
-    </span>
+    <ValidatorMessage
+      message={text}
+      popup={popup}
+      popupPosition={popupPosition}
+      className={className}
+      style={style}
+      {...rest}
+    />
   );
 }
