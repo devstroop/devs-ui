@@ -27,7 +27,7 @@ const ICON_SIZES: Record<UiSize, number> = {
   xl: 22,
 };
 
-export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** Semantic color role & default contextual icon (9 Radzen AlertStyle severities). */
   severity?: AlertSeverity;
   /** Surface variant: filled | flat | outlined | text. Defaults to `filled`. */
@@ -43,11 +43,13 @@ export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
   /** Whether to display the leading icon. Defaults to `true` (Radzen ShowIcon parity). */
   showIcon?: boolean;
   /** Optional prominent heading displayed above the message. */
-  title?: string;
+  title?: ReactNode;
   /** Body text (overridden by `children` when provided). */
   text?: string;
   /** Render nothing when false (Radzen Visible parity). Defaults to `true`. */
   visible?: boolean;
+  /** Called when visibility changes (e.g. dismissed via the close button). */
+  onVisibleChange?: (visible: boolean) => void;
   /** Show a dismiss button in the top-right corner. */
   allowClose?: boolean;
   /** Accessible label for the close button. Defaults to `"Close alert"`. */
@@ -70,6 +72,7 @@ export function Alert({
   title,
   text,
   visible = true,
+  onVisibleChange,
   allowClose = false,
   closeAriaLabel = "Close alert",
   onClose,
@@ -80,6 +83,14 @@ export function Alert({
   ...rest
 }: AlertProps) {
   const [dismissed, setDismissed] = useState(false);
+  const [prevVisible, setPrevVisible] = useState(visible);
+
+  if (visible !== prevVisible) {
+    setPrevVisible(visible);
+    if (visible) {
+      setDismissed(false);
+    }
+  }
 
   if (visible === false || dismissed) return null;
 
@@ -89,6 +100,7 @@ export function Alert({
     } else {
       setDismissed(true);
     }
+    onVisibleChange?.(false);
   };
 
   const unshaded = severity === "light" || severity === "dark";
@@ -126,7 +138,9 @@ export function Alert({
           </span>
         ) : null}
         <div className="ui-alert__body">
-          {title ? <strong className="ui-alert__title">{title}</strong> : null}
+          {title !== undefined && title !== null && title !== "" ? (
+            <strong className="ui-alert__title">{title}</strong>
+          ) : null}
           {bodyContent !== undefined && bodyContent !== null ? (
             <div className="ui-alert__content">{bodyContent}</div>
           ) : null}

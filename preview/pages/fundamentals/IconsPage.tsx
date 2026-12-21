@@ -219,6 +219,19 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
                       </Text>
                     </Stack>
                   ))}
+                  <Stack orientation="horizontal" align="center" gap={6}>
+                    <Icon
+                      name="palette"
+                      color="var(--ui-series-8)"
+                      label="Custom token color"
+                      filled={filled}
+                      weight={weight}
+                      size={size}
+                    />
+                    <Text variant="caption" muted>
+                      custom color + label
+                    </Text>
+                  </Stack>
                 </Stack>
 
                 <Stack orientation="horizontal" align="center" gap={8} wrap>

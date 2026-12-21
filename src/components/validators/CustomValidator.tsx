@@ -1,11 +1,15 @@
-import { useEffect, useId, useRef, type HTMLAttributes } from "react";
-import { useTemplateForm } from "./formContext.js";
+import type { HTMLAttributes } from "react";
+import {
+  useFormValidator,
+  ValidatorMessage,
+  type ValidatorBaseProps,
+} from "./ValidatorBase.js";
 
-export interface CustomValidatorProps extends HTMLAttributes<HTMLSpanElement> {
+export interface CustomValidatorProps
+  extends HTMLAttributes<HTMLSpanElement>,
+    ValidatorBaseProps {
   validate: () => boolean;
-  validateOnChange?: boolean;
-  text: string;
-  visible?: boolean;
+  text?: string;
 }
 
 function runValidate(fn: () => boolean): boolean {
@@ -19,37 +23,31 @@ function runValidate(fn: () => boolean): boolean {
 export function CustomValidator({
   validate,
   validateOnChange,
-  text,
-  visible,
+  text = "Invalid value",
+  visible = true,
+  popup = false,
+  popupPosition = "bottom",
   className = "",
   style,
   ...rest
 }: CustomValidatorProps) {
-  const id = useId();
-  const form = useTemplateForm();
-  const validateRef = useRef(validate);
+  const { shouldDisplay } = useFormValidator({
+    validate: () => runValidate(validate),
+    getMessage: () => text,
+    validateOnChange,
+    visible,
+  });
 
-  useEffect(() => {
-    validateRef.current = validate;
-  }, [validate]);
-
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(
-      id,
-      () => runValidate(validateRef.current),
-      () => (runValidate(validateRef.current) ? null : text),
-    );
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, text]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || runValidate(validate)) return null;
+  if (!shouldDisplay || runValidate(validate)) return null;
 
   return (
-    <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {text}
-    </span>
+    <ValidatorMessage
+      message={text}
+      popup={popup}
+      popupPosition={popupPosition}
+      className={className}
+      style={style}
+      {...rest}
+    />
   );
 }

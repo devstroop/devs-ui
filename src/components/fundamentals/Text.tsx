@@ -3,6 +3,10 @@ import type { HTMLAttributes, ReactNode } from "react";
 export type TextStyle =
   | "display1"
   | "display2"
+  | "display3"
+  | "display4"
+  | "display5"
+  | "display6"
   | "h1"
   | "h2"
   | "h3"
@@ -17,13 +21,37 @@ export type TextStyle =
   | "caption"
   | "overline";
 
-export type TextAlign = "start" | "center" | "end" | "justify";
+export type TextAlign =
+  | "start"
+  | "center"
+  | "end"
+  | "justify"
+  | "left"
+  | "right"
+  | "justifyAll";
+
+export type TextTag =
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "h5"
+  | "h6"
+  | "p"
+  | "span"
+  | "div"
+  | "small"
+  | "a"
+  | "button"
+  | "pre";
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {
-  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div" | "small";
+  as?: TextTag;
   variant?: TextStyle;
   align?: TextAlign;
   anchor?: boolean | string;
+  /** Custom accessible label for the deep-link anchor element. */
+  anchorAriaLabel?: string;
   muted?: boolean;
   mono?: boolean;
   truncate?: boolean;
@@ -31,7 +59,27 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
 }
 
-const HEADING_VARIANTS = new Set<TextStyle>(["h1", "h2", "h3", "h4", "h5", "h6"]);
+const DEFAULT_TAG_BY_VARIANT: Record<TextStyle, TextTag> = {
+  display1: "h1",
+  display2: "h2",
+  display3: "h3",
+  display4: "h4",
+  display5: "h5",
+  display6: "h6",
+  h1: "h1",
+  h2: "h2",
+  h3: "h3",
+  h4: "h4",
+  h5: "h5",
+  h6: "h6",
+  subtitle1: "h6",
+  subtitle2: "h6",
+  body1: "p",
+  body2: "p",
+  button: "span",
+  caption: "span",
+  overline: "span",
+};
 
 function slugify(value: ReactNode): string {
   if (typeof value !== "string" && typeof value !== "number") return "";
@@ -47,6 +95,7 @@ export function Text({
   variant = "body1",
   align,
   anchor,
+  anchorAriaLabel,
   muted = false,
   mono = false,
   truncate = false,
@@ -57,13 +106,7 @@ export function Text({
   children,
   ...rest
 }: TextProps) {
-  const defaultTag =
-    variant === "display1" || variant === "display2"
-      ? "h1"
-      : HEADING_VARIANTS.has(variant)
-        ? (variant as "h1" | "h2" | "h3" | "h4" | "h5" | "h6")
-        : "p";
-  const Tag = as ?? defaultTag;
+  const Tag = as ?? DEFAULT_TAG_BY_VARIANT[variant];
 
   const resolvedId =
     id ??
@@ -90,7 +133,9 @@ export function Text({
         <a
           href={`#${resolvedId}`}
           className="ui-text__anchor"
-          aria-label={`Link to ${typeof children === "string" ? children : resolvedId}`}
+          aria-label={
+            anchorAriaLabel ?? `Link to ${typeof children === "string" ? children : resolvedId}`
+          }
         >
           #
         </a>

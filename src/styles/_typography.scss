@@ -22,6 +22,38 @@
       color: var(--ui-ink-heading);
     }
 
+    &--display3 {
+      font-size: var(--ui-text-display-3);
+      font-weight: var(--ui-weight-bold);
+      line-height: var(--ui-leading-tight);
+      letter-spacing: var(--ui-tracking-tighter);
+      color: var(--ui-ink-heading);
+    }
+
+    &--display4 {
+      font-size: var(--ui-text-display-4);
+      font-weight: var(--ui-weight-bold);
+      line-height: var(--ui-leading-tight);
+      letter-spacing: var(--ui-tracking-tighter);
+      color: var(--ui-ink-heading);
+    }
+
+    &--display5 {
+      font-size: var(--ui-text-display-5);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
+    &--display6 {
+      font-size: var(--ui-text-display-6);
+      font-weight: var(--ui-weight-semibold);
+      line-height: var(--ui-leading-snug);
+      letter-spacing: var(--ui-tracking-tight);
+      color: var(--ui-ink-heading);
+    }
+
     &--h1 {
       font-size: var(--ui-text-3xl);
       font-weight: var(--ui-weight-bold);
@@ -141,6 +173,19 @@
 
     &--align-justify {
       text-align: justify;
+    }
+
+    &--align-left {
+      text-align: left;
+    }
+
+    &--align-right {
+      text-align: right;
+    }
+
+    &--align-justifyAll {
+      text-align: justify;
+      text-align-last: justify;
     }
 
     &--muted {

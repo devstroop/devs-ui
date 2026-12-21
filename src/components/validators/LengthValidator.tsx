@@ -1,28 +1,45 @@
-import { useEffect, useId, type HTMLAttributes } from "react";
-import { useTemplateForm } from "./formContext.js";
+import type { HTMLAttributes } from "react";
+import {
+  useFormValidator,
+  ValidatorMessage,
+  type ValidatorBaseProps,
+} from "./ValidatorBase.js";
 
-export interface LengthValidatorProps extends HTMLAttributes<HTMLSpanElement> {
-  value: string;
+export interface LengthValidatorProps
+  extends HTMLAttributes<HTMLSpanElement>,
+    ValidatorBaseProps {
+  value: string | null | undefined;
   min?: number;
   max?: number;
   /** Whether an empty string is treated as valid (default `true`; pair with `RequiredValidator` or set `false` to enforce `min` on empty input). */
   allowEmpty?: boolean;
-  validateOnChange?: boolean;
   text?: string;
-  visible?: boolean;
 }
 
 function isValidLength(
-  value: string,
+  value: string | null | undefined,
   min?: number,
   max?: number,
   allowEmpty = true,
 ): boolean {
-  const len = value.length;
+  const len = (value ?? "").length;
   if (len === 0) return allowEmpty;
   if (min !== undefined && len < min) return false;
   if (max !== undefined && len > max) return false;
   return true;
+}
+
+function getFallbackMessage(min?: number, max?: number): string {
+  if (min !== undefined && max !== undefined) {
+    return `Must be between ${min} and ${max} characters`;
+  }
+  if (min !== undefined) {
+    return `Must be at least ${min} characters`;
+  }
+  if (max !== undefined) {
+    return `Must be at most ${max} characters`;
+  }
+  return "Invalid length";
 }
 
 export function LengthValidator({
@@ -32,42 +49,32 @@ export function LengthValidator({
   allowEmpty = true,
   validateOnChange,
   text,
-  visible,
+  visible = true,
+  popup = false,
+  popupPosition = "bottom",
   className = "",
   style,
   ...rest
 }: LengthValidatorProps) {
-  const id = useId();
-  const form = useTemplateForm();
   const valid = isValidLength(value, min, max, allowEmpty);
+  const message = text ?? getFallbackMessage(min, max);
+  const { shouldDisplay } = useFormValidator({
+    validate: () => isValidLength(value, min, max, allowEmpty),
+    getMessage: () => message,
+    validateOnChange,
+    visible,
+  });
 
-  const fallback =
-    min !== undefined && max !== undefined
-      ? `Must be between ${min} and ${max} characters`
-      : min !== undefined
-        ? `Must be at least ${min} characters`
-        : max !== undefined
-          ? `Must be at most ${max} characters`
-          : "Invalid length";
-  const message = text ?? fallback;
-
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(
-      id,
-      () => isValidLength(value, min, max, allowEmpty),
-      () => (isValidLength(value, min, max, allowEmpty) ? null : message),
-    );
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, min, max, allowEmpty, message]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || valid) return null;
+  if (!shouldDisplay || valid) return null;
 
   return (
-    <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {message}
-    </span>
+    <ValidatorMessage
+      message={message}
+      popup={popup}
+      popupPosition={popupPosition}
+      className={className}
+      style={style}
+      {...rest}
+    />
   );
 }

@@ -1,5 +1,10 @@
-import { useEffect, useId, type HTMLAttributes } from "react";
-import { useTemplateForm } from "./formContext.js";
+import type { HTMLAttributes } from "react";
+import {
+  toComparableNumber,
+  useFormValidator,
+  ValidatorMessage,
+  type ValidatorBaseProps,
+} from "./ValidatorBase.js";
 
 export type CompareOperator =
   | "equal"
@@ -9,93 +14,93 @@ export type CompareOperator =
   | "lessThan"
   | "lessThanOrEqual";
 
-export interface CompareValidatorProps<T = string | number> extends HTMLAttributes<HTMLSpanElement> {
+export interface CompareValidatorProps<T = string | number | Date>
+  extends HTMLAttributes<HTMLSpanElement>,
+    ValidatorBaseProps {
   value: T;
   compareTo: T;
-  /** Comparison operator. `equal`/`notEqual` use strict equality (`===`/`!==`); ordering operators compare numeric/date values. */
+  /** Comparison operator. `equal`/`notEqual` compare `Date` timestamps or strict equality; ordering operators compare numeric/date values with ordinal string fallback. */
   operator?: CompareOperator;
-  validateOnChange?: boolean;
   text?: string;
-  visible?: boolean;
 }
 
-function toComparableNumber(val: unknown): number {
-  if (val instanceof Date) return val.getTime();
-  if (typeof val === "number") return val;
-  if (typeof val === "string") {
-    const trimmed = val.trim();
-    if (trimmed === "") return Number.NaN;
-    const num = Number(trimmed);
-    if (!Number.isNaN(num)) return num;
-    const parsedDate = Date.parse(trimmed);
-    if (!Number.isNaN(parsedDate)) return parsedDate;
+function areEqual(a: unknown, b: unknown): boolean {
+  if (a instanceof Date && b instanceof Date) {
+    return a.getTime() === b.getTime();
   }
-  return Number.NaN;
+  return a === b;
+}
+
+function compareOrdering(a: unknown, b: unknown): number | null {
+  const na = toComparableNumber(a);
+  const nb = toComparableNumber(b);
+  if (!Number.isNaN(na) && !Number.isNaN(nb)) {
+    return na < nb ? -1 : na > nb ? 1 : 0;
+  }
+  if (typeof a === "string" && typeof b === "string") {
+    return a < b ? -1 : a > b ? 1 : 0;
+  }
+  return null;
 }
 
 function compareValues<T>(a: T, b: T, op: CompareOperator): boolean {
   switch (op) {
     case "equal":
-      return a === b;
+      return areEqual(a, b);
     case "notEqual":
-      return a !== b;
+      return !areEqual(a, b);
     case "greaterThan": {
-      const na = toComparableNumber(a);
-      const nb = toComparableNumber(b);
-      return !Number.isNaN(na) && !Number.isNaN(nb) && na > nb;
+      const cmp = compareOrdering(a, b);
+      return cmp !== null && cmp > 0;
     }
     case "greaterThanOrEqual": {
-      const na = toComparableNumber(a);
-      const nb = toComparableNumber(b);
-      return !Number.isNaN(na) && !Number.isNaN(nb) && na >= nb;
+      const cmp = compareOrdering(a, b);
+      return cmp !== null && cmp >= 0;
     }
     case "lessThan": {
-      const na = toComparableNumber(a);
-      const nb = toComparableNumber(b);
-      return !Number.isNaN(na) && !Number.isNaN(nb) && na < nb;
+      const cmp = compareOrdering(a, b);
+      return cmp !== null && cmp < 0;
     }
     case "lessThanOrEqual": {
-      const na = toComparableNumber(a);
-      const nb = toComparableNumber(b);
-      return !Number.isNaN(na) && !Number.isNaN(nb) && na <= nb;
+      const cmp = compareOrdering(a, b);
+      return cmp !== null && cmp <= 0;
     }
     default:
       return false;
   }
 }
 
-export function CompareValidator<T = string | number>({
+export function CompareValidator<T = string | number | Date>({
   value,
   compareTo,
   operator = "equal",
   validateOnChange,
   text = "Values do not match",
-  visible,
+  visible = true,
+  popup = false,
+  popupPosition = "bottom",
   className = "",
   style,
   ...rest
 }: CompareValidatorProps<T>) {
-  const id = useId();
-  const form = useTemplateForm();
   const valid = compareValues(value, compareTo, operator);
+  const { shouldDisplay } = useFormValidator({
+    validate: () => compareValues(value, compareTo, operator),
+    getMessage: () => text,
+    validateOnChange,
+    visible,
+  });
 
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(
-      id,
-      () => compareValues(value, compareTo, operator),
-      () => (compareValues(value, compareTo, operator) ? null : text),
-    );
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, compareTo, operator, text]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || valid) return null;
+  if (!shouldDisplay || valid) return null;
 
   return (
-    <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {text}
-    </span>
+    <ValidatorMessage
+      message={text}
+      popup={popup}
+      popupPosition={popupPosition}
+      className={className}
+      style={style}
+      {...rest}
+    />
   );
 }
