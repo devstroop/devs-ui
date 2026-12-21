@@ -402,12 +402,16 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
                   <button
                     key={s.token}
                     type="button"
-                    className="ui-preview-swatch"
-                    style={{ background: s.value, color: "var(--ui-on-brand)" }}
+                    className="ui-preview-series-item"
                     onClick={() => handleCopy(`var(${s.token})`)}
                     title={`Copy var(${s.token})`}
                   >
-                    <span>{s.token}</span>
+                    <span
+                      className="ui-preview-series-chip"
+                      style={{ background: s.value }}
+                      aria-hidden="true"
+                    />
+                    <span className="ui-preview-series-label">{s.token}</span>
                   </button>
                 ))}
               </div>
