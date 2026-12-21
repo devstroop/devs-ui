@@ -271,6 +271,7 @@ export function AvatarGroup({
   const groupRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
+  const wasPopupOpenRef = useRef(false);
 
   const items = Children.toArray(children);
   const visible = max !== undefined && max > 0 ? items.slice(0, max) : items;
@@ -312,6 +313,16 @@ export function AvatarGroup({
   }, [popupOpen, updatePopupPosition]);
 
   useEffect(() => {
+    const wasOpen = wasPopupOpenRef.current;
+    wasPopupOpenRef.current = popupOpen;
+    if (popupOpen && !wasOpen) {
+      popupRef.current?.focus();
+    } else if (!popupOpen && wasOpen) {
+      triggerRef.current?.focus();
+    }
+  }, [popupOpen]);
+
+  useEffect(() => {
     if (!popupOpen) return;
     const handlePointerDown = (e: PointerEvent) => {
       const targetNode = e.target as Node;
@@ -350,6 +361,7 @@ export function AvatarGroup({
             <div
               ref={popupRef}
               role="dialog"
+              tabIndex={-1}
               aria-label="More avatars"
               className="ui-avatar-group__popup"
               style={
