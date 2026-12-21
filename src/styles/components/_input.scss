@@ -39,9 +39,9 @@
     }
 
     &:focus {
-      outline: var(--ui-focus-ring);
-      outline-offset: var(--ui-focus-offset);
+      outline: none;
       border-color: var(--ui-brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-brand) 18%, transparent);
     }
 
     &:disabled {
@@ -52,8 +52,9 @@
       border-color: var(--ui-err-dot);
 
       &:focus {
-        outline: 2px solid var(--ui-err-dot);
-        outline-offset: var(--ui-focus-offset);
+        outline: none;
+        border-color: var(--ui-err-dot);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-err-dot) 18%, transparent);
       }
     }
   }
@@ -110,18 +111,18 @@
     }
 
     &:focus-within {
-      outline: var(--ui-focus-ring);
-      outline-offset: var(--ui-focus-offset);
+      outline: none;
       border-color: var(--ui-brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-brand) 18%, transparent);
     }
 
     &--invalid {
       border-color: var(--ui-err-dot);
 
       &:focus-within {
-        outline: 2px solid var(--ui-err-dot);
-        outline-offset: var(--ui-focus-offset);
+        outline: none;
         border-color: var(--ui-err-dot);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-err-dot) 18%, transparent);
       }
     }
 
@@ -186,9 +187,9 @@
     }
 
     &:focus-within {
-      outline: var(--ui-focus-ring);
-      outline-offset: var(--ui-focus-offset);
+      outline: none;
       border-color: var(--ui-brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-brand) 18%, transparent);
     }
 
     &__input {
