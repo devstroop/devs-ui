@@ -163,7 +163,7 @@
     &__hue,
     &__alpha {
       position: relative;
-      height: var(--ui-colorpicker-handle-size);
+      height: max(24px, var(--ui-colorpicker-handle-size));
       border-radius: var(--ui-radius-sm);
       touch-action: none;
       cursor: ew-resize;
