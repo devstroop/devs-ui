@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Rating } from "./Rating.js";
 import { SecurityCode } from "./SecurityCode.js";
@@ -155,8 +155,12 @@ describe("Pass 3 — Specialized Inputs", () => {
 
     const kb = screen.getByRole("group", { name: "Num pad" });
     expect(kb).toHaveClass("ui-virtual-keyboard--popup", "ui-virtual-keyboard--top");
-    fireEvent.click(screen.getByRole("button", { name: "," }));
+    const commaBtn = screen.getByRole("button", { name: "," });
+    expect(commaBtn).toHaveAttribute("tabindex", "-1");
+    fireEvent.click(commaBtn);
     expect(onKey).toHaveBeenCalledWith(",");
+    fireEvent.click(screen.getByRole("button", { name: "-" }));
+    expect(onKey).toHaveBeenCalledWith("-");
     fireEvent.click(screen.getByRole("button", { name: "Clear input" }));
     expect(onClear).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Next field" }));
@@ -169,12 +173,73 @@ describe("Pass 3 — Specialized Inputs", () => {
       <VirtualKeyboard ref={ref} layout="qwertz" ariaLabel="German pad" onKey={onKey} />,
     );
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    expect(screen.getByRole("button", { name: "z" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ü" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ß" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Shift" }));
+    expect(screen.getByRole("button", { name: "§" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ü" })).toBeInTheDocument();
 
-    rerender(<VirtualKeyboard layout="azerty" ariaLabel="French pad" onKey={onKey} />);
-    expect(screen.getByRole("button", { name: "a" })).toBeInTheDocument();
+    rerender(<VirtualKeyboard layout="azerty" defaultShifted ariaLabel="French pad" onKey={onKey} />);
+    expect(screen.getByRole("button", { name: "A" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "&" })).toBeInTheDocument();
+
+    rerender(<VirtualKeyboard layout="all" ariaLabel="Combined pad" onKey={onKey} />);
+    expect(
+      screen.getByRole("group", { name: "Combined pad" }).querySelectorAll(".ui-virtual-keyboard__section"),
+    ).toHaveLength(2);
+
+    const onEnter = vi.fn();
+    const onBackspace = vi.fn();
+    rerender(
+      <VirtualKeyboard
+        customLayout={[["7", "{decimal}", "{backspace}", "{enter}"]]}
+        decimalSeparator=","
+        ariaLabel="Token pad"
+        onKey={onKey}
+        onBackspace={onBackspace}
+        onEnter={onEnter}
+      />,
+    );
+    const tokenPad = within(screen.getByRole("group", { name: "Token pad" }));
+    fireEvent.click(tokenPad.getByRole("button", { name: "," }));
+    expect(onKey).toHaveBeenLastCalledWith(",");
+    fireEvent.click(tokenPad.getByRole("button", { name: "Backspace" }));
+    expect(onBackspace).toHaveBeenCalledTimes(1);
+    fireEvent.click(tokenPad.getByRole("button", { name: "Enter" }));
+    expect(onEnter).toHaveBeenCalledTimes(1);
 
     rerender(<VirtualKeyboard visible={false} ariaLabel="Hidden pad" onKey={onKey} />);
     expect(screen.queryByRole("group", { name: "Hidden pad" })).not.toBeInTheDocument();
+  });
+
+  it("VirtualKeyboard wraps inputs with auto-attach popup, auto placement, dual caps, and inline default target", () => {
+    const { container } = render(
+      <VirtualKeyboard type="popup" placement="auto" layout="numeric" ariaLabel="Popup pad">
+        <input aria-label="Operator" defaultValue="" />
+      </VirtualKeyboard>,
+    );
+
+    expect(screen.queryByRole("group", { name: "Popup pad" })).not.toBeInTheDocument();
+    const input = screen.getByLabelText("Operator") as HTMLInputElement;
+    fireEvent.focus(input);
+    const pad = screen.getByRole("group", { name: "Popup pad" });
+    expect(pad).toHaveClass("ui-virtual-keyboard--popup", "ui-virtual-keyboard--auto");
+    fireEvent.click(within(pad).getByRole("button", { name: "7" }));
+    expect(input.value).toBe("7");
+    fireEvent.click(within(pad).getByRole("button", { name: "Backspace" }));
+    expect(input.value).toBe("");
+    fireEvent.click(within(pad).getByRole("button", { name: "Close keyboard" }));
+    expect(screen.queryByRole("group", { name: "Popup pad" })).not.toBeInTheDocument();
+    expect(container.querySelector(".ui-virtual-keyboard-host")).toBeInTheDocument();
+
+    render(
+      <VirtualKeyboard type="inline" layout="qwerty" ariaLabel="Inline alpha">
+        <input aria-label="PIN" defaultValue="" />
+      </VirtualKeyboard>,
+    );
+    const alpha = screen.getByRole("group", { name: "Inline alpha" });
+    expect(alpha.querySelectorAll(".ui-virtual-keyboard__cap-shift").length).toBeGreaterThan(0);
+    fireEvent.click(within(alpha).getByRole("button", { name: "q" }));
+    expect((screen.getByLabelText("PIN") as HTMLInputElement).value).toBe("q");
   });
 });
