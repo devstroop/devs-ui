@@ -367,7 +367,21 @@
       gap: 2px;
     }
 
+    &__divider {
+      height: 1px;
+      margin: 4px 6px;
+      background: var(--ui-border-hairline);
+    }
+
     &__item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-primary);
+      font-family: var(--ui-font);
+      font-size: var(--ui-text-base);
+      text-decoration: none;
+      cursor: pointer;
       display: flex;
       align-items: center;
       gap: var(--ui-space-2);
