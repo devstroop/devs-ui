@@ -166,18 +166,22 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
   );
   const [systemMode, setSystemMode] = useState<ResolvedColorMode>(() => getSystemColorMode());
   const wasEnabledRef = useRef(enabled);
+  const explicitModeChangeRef = useRef(false);
 
   useEffect(() => {
     const wasEnabled = wasEnabledRef.current;
     wasEnabledRef.current = enabled;
     if (!enabled) return;
     if (!wasEnabled) {
-      const current = readDocumentMode();
-      if (current && current !== mode) {
-        setModeState(current);
-        return;
+      if (!explicitModeChangeRef.current) {
+        const current = readDocumentMode();
+        if (current && current !== mode) {
+          setModeState(current);
+          return;
+        }
       }
     }
+    explicitModeChangeRef.current = false;
     setColorMode(mode);
     if (storageKey && typeof window !== "undefined") {
       try {
@@ -214,10 +218,12 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
   const resolvedMode: ResolvedColorMode = mode === "system" ? systemMode : mode;
 
   const setMode = useCallback((next: ColorMode) => {
+    explicitModeChangeRef.current = true;
     setModeState(next);
   }, []);
 
   const toggle = useCallback(() => {
+    explicitModeChangeRef.current = true;
     setModeState((prev) => {
       const current = prev === "system" ? getSystemColorMode() : prev;
       return current === "dark" ? "light" : "dark";
