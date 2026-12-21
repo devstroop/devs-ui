@@ -293,6 +293,7 @@ export function ProfileMenu({
                   item.onClick();
                 }
                 setOpen(false);
+                triggerRef.current?.focus();
               }}
             >
               {inner}
