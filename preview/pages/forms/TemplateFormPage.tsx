@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import {
   Breadcrumb,
   Button,
+  Card,
   EmailValidator,
   Fieldset,
   FormField,
@@ -20,9 +21,16 @@ import { DemoSection } from "../../components/DemoSection";
 export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [actionQuery, setActionQuery] = useState("");
   const [floatingVal, setFloatingVal] = useState("");
   const [collapsed, setCollapsed] = useState(false);
+  const [events, setEvents] = useState<string[]>([]);
   const formRef = useRef<TemplateFormHandle>(null);
+
+  const log = (msg: string) => {
+    setEvents((prev) => [msg, ...prev].slice(0, 6));
+    onAction(msg);
+  };
 
   return (
     <div className="ui-preview-grid">
@@ -49,47 +57,117 @@ export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void
               title="TemplateForm Validation & Imperative Ref"
               description="Coordinate child validators on submit, trigger ref.validate() / ref.reset(), and handle valid or invalid submission callbacks."
             >
-              <TemplateForm
-                ref={formRef}
-                onValidSubmit={() => onAction(`Valid submit for ${name} <${email}>`)}
-                onInvalidSubmit={({ invalidCount }) =>
-                  onAction(`Validation failed (${invalidCount} invalid)`)
-                }
-                onReset={() => {
-                  setName("");
-                  setEmail("");
-                  onAction("Form reset");
-                }}
-              >
-                <Fieldset
-                  legend="Contact Details"
-                  icon="person"
-                  collapsible
-                  collapsed={collapsed}
-                  onCollapsedChange={setCollapsed}
-                  summaryTemplate={<Label text="Expand to edit contact details" muted />}
+              <Stack gap={12}>
+                <TemplateForm
+                  ref={formRef}
+                  onValidSubmit={() => log(`Valid submit: ${name} <${email}>`)}
+                  onInvalidSubmit={({ invalidCount, errors }) =>
+                    log(
+                      `Invalid submit (${invalidCount}): ${errors.length ? errors.join(", ") : "no messages"}`,
+                    )
+                  }
+                  onReset={() => {
+                    setName("");
+                    setEmail("");
+                    log("Form reset");
+                  }}
                 >
-                  <Stack gap={12}>
-                    <FormField label="Full Name" required focusOnClick>
-                      <TextBox value={name} onChange={setName} placeholder="Jane Doe" />
-                      <RequiredValidator value={name} text="Name is required" />
-                    </FormField>
-                    <FormField textTemplate={<span>Work Email</span>} required focusOnClick>
-                      <TextBox value={email} onChange={setEmail} placeholder="jane@example.com" />
-                      <RequiredValidator value={email} text="Email is required" />
-                      <EmailValidator value={email} text="Enter a valid email" />
-                    </FormField>
+                  <Fieldset
+                    legend="Contact Details"
+                    icon="person"
+                    collapsible
+                    collapsed={collapsed}
+                    onCollapsedChange={setCollapsed}
+                    summaryTemplate={<Label text="Expand to edit contact details" muted />}
+                  >
+                    <Stack gap={12}>
+                      <FormField label="Full Name" htmlFor="tf-name" required focusOnClick>
+                        <TextBox id="tf-name" value={name} onChange={setName} placeholder="Jane Doe" />
+                        <RequiredValidator value={name} text="Name is required" />
+                      </FormField>
+                      <FormField
+                        textTemplate={<span>Work Email</span>}
+                        htmlFor="tf-email"
+                        required
+                        focusOnClick
+                      >
+                        <TextBox
+                          id="tf-email"
+                          value={email}
+                          onChange={setEmail}
+                          placeholder="jane@example.com"
+                        />
+                        <RequiredValidator value={email} text="Email is required" />
+                        <EmailValidator value={email} text="Enter a valid email" />
+                      </FormField>
+                    </Stack>
+                  </Fieldset>
+                  <Stack orientation="horizontal" gap={8}>
+                    <Button type="submit" variant="filled" severity="primary">
+                      Submit
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        const valid = formRef.current?.validate() ?? false;
+                        log(`ref.validate() → ${valid ? "valid" : "invalid"}`);
+                      }}
+                    >
+                      Validate via Ref
+                    </Button>
+                    <Button type="button" onClick={() => formRef.current?.reset()}>
+                      Reset
+                    </Button>
                   </Stack>
-                </Fieldset>
+                </TemplateForm>
+
+                <Card>
+                  <Stack gap={6}>
+                    <Text variant="overline" muted>
+                      Event Console
+                    </Text>
+                    {events.length === 0 ? (
+                      <Text variant="caption" muted>
+                        Submit, validate, or reset the form to inspect events.
+                      </Text>
+                    ) : (
+                      events.map((evt, idx) => (
+                        <Text key={`${idx}-${evt}`} variant="body2">
+                          {evt}
+                        </Text>
+                      ))
+                    )}
+                  </Stack>
+                </Card>
+              </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="form-action"
+              title="Form Action (Native Submit)"
+              description="When action is set, TemplateForm blocks invalid submits and lets the browser submit natively once all validators pass."
+            >
+              <TemplateForm
+                action="/search"
+                method="get"
+                onValidSubmit={() => log(`Native submit allowed: q=${actionQuery}`)}
+                onInvalidSubmit={({ errors }) =>
+                  log(`Native submit blocked: ${errors.join(", ")}`)
+                }
+              >
+                <FormField label="Search Query" htmlFor="tf-action-query" required focusOnClick>
+                  <TextBox
+                    id="tf-action-query"
+                    name="q"
+                    value={actionQuery}
+                    onChange={setActionQuery}
+                    placeholder="Enter search term…"
+                  />
+                  <RequiredValidator value={actionQuery} text="Query is required" />
+                </FormField>
                 <Stack orientation="horizontal" gap={8}>
                   <Button type="submit" variant="filled" severity="primary">
-                    Submit
-                  </Button>
-                  <Button type="button" onClick={() => formRef.current?.validate()}>
-                    Validate via Ref
-                  </Button>
-                  <Button type="button" onClick={() => formRef.current?.reset()}>
-                    Reset
+                    Submit to /search
                   </Button>
                 </Stack>
               </TemplateForm>
@@ -128,25 +206,36 @@ export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void
               <Stack gap={12}>
                 <FormField
                   label="Outlined with Start/End"
+                  htmlFor="tf-outlined"
                   variant="outlined"
                   start={<Icon name="search" size={14} />}
-                  end={<Text variant="caption" muted>⌘K</Text>}
+                  end={
+                    <Text variant="caption" muted>
+                      ⌘K
+                    </Text>
+                  }
                   helperText="Press Enter to search"
                 >
-                  <TextBox value="" onChange={() => {}} placeholder="Search…" />
+                  <TextBox id="tf-outlined" value="" onChange={() => {}} placeholder="Search…" />
                 </FormField>
-                <FormField label="Filled Variant" variant="filled">
-                  <TextBox value="" onChange={() => {}} placeholder="Company name" />
+                <FormField label="Filled Variant" htmlFor="tf-filled" variant="filled">
+                  <TextBox id="tf-filled" value="" onChange={() => {}} placeholder="Company name" />
                 </FormField>
-                <FormField label="Flat Variant" variant="flat" error="This field is required">
-                  <TextBox value="" onChange={() => {}} placeholder="API key" />
+                <FormField
+                  label="Flat Variant"
+                  htmlFor="tf-flat"
+                  variant="flat"
+                  error="This field is required"
+                >
+                  <TextBox id="tf-flat" value="" onChange={() => {}} placeholder="API key" />
                 </FormField>
                 <FormField
                   label="Floating Label"
+                  htmlFor="tf-floating"
                   allowFloatingLabel
                   hasValue={floatingVal.length > 0}
                 >
-                  <TextBox value={floatingVal} onChange={setFloatingVal} />
+                  <TextBox id="tf-floating" value={floatingVal} onChange={setFloatingVal} />
                 </FormField>
               </Stack>
             </DemoSection>
@@ -174,6 +263,7 @@ export function TemplateFormPage({ onAction }: { onAction: (msg: string) => void
           scrollContainer=".ui-body"
           items={[
             { id: "validation-and-ref", label: "Validation & Ref" },
+            { id: "form-action", label: "Form Action" },
             { id: "fieldset-variants", label: "Fieldset Variants" },
             { id: "form-field-variants", label: "FormField Variants" },
             { id: "labels", label: "Label Styles" },

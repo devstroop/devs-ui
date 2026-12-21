@@ -111,10 +111,16 @@ export const TemplateForm = forwardRef<TemplateFormHandle, TemplateFormProps>(
     if (!visible) return null;
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
       const { valid, failedIds, errors } = runValidation();
-      if (valid) onValidSubmit?.();
-      else onInvalidSubmit?.({ invalidCount: failedIds.length, failedIds, errors });
+      if (!valid) {
+        e.preventDefault();
+        onInvalidSubmit?.({ invalidCount: failedIds.length, failedIds, errors });
+        return;
+      }
+      if (!rest.action) {
+        e.preventDefault();
+      }
+      onValidSubmit?.();
     };
 
     return (
