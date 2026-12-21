@@ -96,6 +96,7 @@ export * from "./layout/Panel.js";
 export * from "./layout/Row.js";
 export * from "./layout/Sidebar.js";
 export * from "./layout/SidebarShell.js";
+export * from "./layout/SidebarToggle.js";
 export * from "./layout/Splitter.js";
 export * from "./layout/Stack.js";
 export * from "./layout/TileLayout.js";

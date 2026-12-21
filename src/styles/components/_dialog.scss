@@ -1,4 +1,4 @@
-/* @devstroop/devs-ui — Dialog & ConfirmDialog */
+/* @devstroop/devs-ui — Dialog, ConfirmDialog & AlertDialog */
 
 @layer ui.components {
   .ui-dialog-backdrop {
@@ -11,9 +11,20 @@
     align-items: center;
     justify-content: center;
     padding: var(--ui-space-4);
+
+    &--no-mask {
+      background: transparent;
+      backdrop-filter: none;
+      pointer-events: none;
+
+      > .ui-dialog {
+        pointer-events: auto;
+      }
+    }
   }
 
   .ui-dialog {
+    position: relative;
     width: 100%;
     background: var(--ui-surface-card);
     color: var(--ui-ink-primary);
@@ -23,6 +34,56 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+
+    &--draggable .ui-dialog-head {
+      cursor: move;
+      user-select: none;
+      touch-action: none;
+    }
+
+    &--dragging,
+    &--resizing {
+      user-select: none;
+    }
+
+    &--resizable .ui-dialog-body {
+      flex: 1 1 auto;
+      max-height: none;
+    }
+
+    &__resize-handle {
+      position: absolute;
+      inset-inline-end: 0;
+      bottom: 0;
+      width: 16px;
+      height: 16px;
+      cursor: nwse-resize;
+      touch-action: none;
+      z-index: var(--ui-z-sticky);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline-end: 4px;
+        bottom: 4px;
+        width: 7px;
+        height: 7px;
+        border-inline-end: 2px solid var(--ui-border-strong);
+        border-bottom: 2px solid var(--ui-border-strong);
+        border-end-end-radius: 1px;
+        transition: var(--ui-transition-colors);
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        border-color: var(--ui-brand);
+      }
+
+      &:focus-visible {
+        outline: var(--ui-focus-ring);
+        outline-offset: -2px;
+      }
+    }
   }
 
   .ui-dialog-head {
@@ -32,6 +93,26 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--ui-space-3);
+
+    &__main {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--ui-space-2);
+      min-width: 0;
+    }
+
+    &__titles {
+      min-width: 0;
+    }
+  }
+
+  .ui-dialog-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--ui-ink-secondary);
   }
 
   .ui-dialog-title {
@@ -52,6 +133,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: var(--ui-control-sm);
     height: var(--ui-control-sm);
     border: 0;
@@ -63,9 +145,14 @@
     border-radius: var(--ui-radius-sm);
     cursor: pointer;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: var(--ui-surface-band);
       color: var(--ui-ink-primary);
+    }
+
+    &:disabled {
+      opacity: var(--ui-disabled-opacity);
+      cursor: not-allowed;
     }
   }
 
@@ -88,7 +175,7 @@
     gap: var(--ui-space-2);
   }
 
-  /* ConfirmDialog */
+  /* ConfirmDialog & AlertDialog */
   .ui-confirm-dialog {
     &__description {
       color: var(--ui-ink-secondary);

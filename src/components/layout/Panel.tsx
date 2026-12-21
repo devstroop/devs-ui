@@ -1,10 +1,11 @@
 import { useId, useState, type HTMLAttributes, type ReactNode } from "react";
-import { Icon } from "../fundamentals/Icon.js";
+import { Icon, renderIcon } from "../fundamentals/Icon.js";
 
 export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   header?: ReactNode;
   subtitle?: ReactNode;
-  icon?: ReactNode;
+  icon?: string | ReactNode;
+  iconColor?: string;
   actions?: ReactNode;
   summary?: ReactNode;
   footer?: ReactNode;
@@ -13,6 +14,8 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   defaultCollapsed?: boolean;
   collapseAriaLabel?: string;
   expandAriaLabel?: string;
+  collapseTitle?: string;
+  expandTitle?: string;
   onCollapsedChange?: (collapsed: boolean) => void;
   children?: ReactNode;
 }
@@ -21,6 +24,7 @@ export function Panel({
   header,
   subtitle,
   icon,
+  iconColor,
   actions,
   summary,
   footer,
@@ -29,6 +33,8 @@ export function Panel({
   defaultCollapsed = false,
   collapseAriaLabel = "Collapse panel",
   expandAriaLabel = "Expand panel",
+  collapseTitle,
+  expandTitle,
   onCollapsedChange,
   children,
   className = "",
@@ -48,16 +54,22 @@ export function Panel({
     onCollapsedChange?.(next);
   };
 
+  const iconNode = renderIcon(icon, { size: 18, color: iconColor });
+
   return (
     <section
       className={`ui-panel ${isCollapsed ? "ui-panel--collapsed" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
-      {header || actions || collapsible ? (
+      {header || subtitle || iconNode || actions || collapsible ? (
         <div className="ui-panel__header">
           <div className="ui-panel__heading" id={headerId}>
-            {icon ? <span className="ui-panel__icon">{icon}</span> : null}
+            {iconNode ? (
+              <span className="ui-panel__icon" style={iconColor ? { color: iconColor } : undefined}>
+                {iconNode}
+              </span>
+            ) : null}
             <div className="ui-panel__titles">
               {header ? <div className="ui-panel__title">{header}</div> : null}
               {subtitle ? <div className="ui-panel__subtitle">{subtitle}</div> : null}
@@ -72,6 +84,7 @@ export function Panel({
                 aria-expanded={!isCollapsed}
                 aria-controls={contentId}
                 aria-label={isCollapsed ? expandAriaLabel : collapseAriaLabel}
+                title={isCollapsed ? (expandTitle ?? expandAriaLabel) : (collapseTitle ?? collapseAriaLabel)}
                 onClick={toggle}
               >
                 {isCollapsed ? <Icon name="chevron_right" size={15} /> : <Icon name="keyboard_arrow_down" size={15} />}
