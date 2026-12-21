@@ -280,6 +280,7 @@ export function AvatarGroup({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const wasPopupOpenRef = useRef(false);
+  const restoreFocusOnCloseRef = useRef(false);
 
   const items = Children.toArray(children);
   const visible = max !== undefined && max > 0 ? items.slice(0, max) : items;
@@ -326,7 +327,10 @@ export function AvatarGroup({
     if (popupOpen && !wasOpen) {
       popupRef.current?.focus();
     } else if (!popupOpen && wasOpen) {
-      triggerRef.current?.focus();
+      if (restoreFocusOnCloseRef.current) {
+        triggerRef.current?.focus();
+      }
+      restoreFocusOnCloseRef.current = false;
     }
   }, [popupOpen]);
 
@@ -337,11 +341,15 @@ export function AvatarGroup({
       const inGroup = groupRef.current?.contains(targetNode);
       const inPopup = popupRef.current?.contains(targetNode);
       if (!inGroup && !inPopup) {
+        restoreFocusOnCloseRef.current = false;
         setPopupOpen(false);
       }
     };
     const handleKeyDown = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") setPopupOpen(false);
+      if (e.key === "Escape") {
+        restoreFocusOnCloseRef.current = true;
+        setPopupOpen(false);
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -410,7 +418,12 @@ export function AvatarGroup({
                 aria-expanded={popupOpen}
                 aria-haspopup="dialog"
                 aria-label={`${overflow} more avatars`}
-                onClick={() => setPopupOpen((prev) => !prev)}
+                onClick={() => {
+                  if (popupOpen) {
+                    restoreFocusOnCloseRef.current = true;
+                  }
+                  setPopupOpen((prev) => !prev);
+                }}
               >
                 +{overflow}
               </button>
