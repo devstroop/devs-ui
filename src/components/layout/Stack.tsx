@@ -1,12 +1,22 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
+export type StackAlign = "stretch" | "start" | "center" | "end" | "baseline";
+export type StackJustify =
+  | "start"
+  | "center"
+  | "end"
+  | "space-between"
+  | "space-around"
+  | "space-evenly";
+export type StackWrap = boolean | "nowrap" | "wrap" | "wrap-reverse";
+
 export interface StackProps extends HTMLAttributes<HTMLDivElement> {
   orientation?: "vertical" | "horizontal";
   reverse?: boolean;
-  gap?: number;
-  align?: "stretch" | "start" | "center" | "end";
-  justify?: "start" | "center" | "end" | "space-between";
-  wrap?: boolean;
+  gap?: number | string;
+  align?: StackAlign;
+  justify?: StackJustify;
+  wrap?: StackWrap;
   children: ReactNode;
 }
 
@@ -31,6 +41,8 @@ export function Stack({
         ? "column-reverse"
         : "column";
 
+  const flexWrap = typeof wrap === "boolean" ? (wrap ? "wrap" : "nowrap") : wrap;
+
   return (
     <div
       className={`ui-stack ${className}`.trim()}
@@ -40,7 +52,7 @@ export function Stack({
         gap,
         alignItems: align,
         justifyContent: justify,
-        flexWrap: wrap ? "wrap" : "nowrap",
+        flexWrap,
         ...style,
       }}
       {...rest}
