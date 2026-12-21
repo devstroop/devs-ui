@@ -149,8 +149,12 @@
       color: inherit;
       cursor: pointer;
       padding: 2px;
+      min-width: 24px;
+      min-height: 24px;
       border-radius: var(--ui-radius-sm);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       opacity: 0.8;
       transition: var(--ui-transition-colors), opacity var(--ui-duration-fast) var(--ui-ease);
