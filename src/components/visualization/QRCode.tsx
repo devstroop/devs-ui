@@ -160,13 +160,20 @@ function encodeBytes(input: string): number[] {
   return Array.from(input, (ch) => ch.charCodeAt(0) & 0xff);
 }
 
-function buildQRMatrix(value: string, level: QRCodeErrorCorrection): boolean[][] {
+interface QRMatrixResult {
+  modules: boolean[][];
+  truncated: boolean;
+  maxBytes: number;
+}
+
+function buildQRMatrix(value: string, level: QRCodeErrorCorrection): QRMatrixResult {
   const bytes = encodeBytes(value);
   const candidates = VERSION_SPECS[level];
   const spec =
     candidates.find((v) => bytes.length + 2 <= v.totalData) ??
     candidates[candidates.length - 1];
   const maxBytes = spec.totalData - 2;
+  const truncated = bytes.length > maxBytes;
   const payload = bytes.slice(0, maxBytes);
 
   // Bitstream: mode 0100 (byte), 8-bit length, payload, terminator, pad bytes
@@ -315,7 +322,7 @@ function buildQRMatrix(value: string, level: QRCodeErrorCorrection): boolean[][]
   for (let i = 0; i < 8; i += 1) modules[8][n - 1 - i] = formatBit(i);
   for (let i = 0; i < 7; i += 1) modules[n - 1 - i][8] = formatBit(14 - i);
 
-  return modules;
+  return { modules, truncated, maxBytes };
 }
 
 export function QRCode({
@@ -330,7 +337,10 @@ export function QRCode({
   style,
   ...rest
 }: QRCodeProps) {
-  const matrix = useMemo(() => buildQRMatrix(value ?? "", level), [value, level]);
+  const { modules: matrix, truncated, maxBytes } = useMemo(
+    () => buildQRMatrix(value ?? "", level),
+    [value, level],
+  );
   const modCount = matrix.length;
   const viewSize = modCount + margin * 2;
 
@@ -344,6 +354,11 @@ export function QRCode({
     return out;
   }, [matrix, modCount, margin]);
 
+  const baseAriaLabel = label ? `QR code for ${label}` : `QR code for ${value}`;
+  const ariaLabel = truncated
+    ? `${baseAriaLabel} (truncated to ${maxBytes} bytes)`
+    : baseAriaLabel;
+
   return (
     <div
       className={`ui-qrcode ${className}`.trim()}
@@ -356,7 +371,8 @@ export function QRCode({
         viewBox={`0 0 ${viewSize} ${viewSize}`}
         shapeRendering="crispEdges"
         role="img"
-        aria-label={label ? `QR code for ${label}` : `QR code for ${value}`}
+        aria-label={ariaLabel}
+        data-truncated={truncated ? "true" : undefined}
         className="ui-qrcode__svg"
       >
         <rect x={0} y={0} width={viewSize} height={viewSize} fill={bgColor} />
