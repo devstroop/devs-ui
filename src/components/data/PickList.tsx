@@ -79,10 +79,10 @@ export function PickList<T = string>({
   moveAllToTargetIcon,
   moveToSourceIcon,
   moveAllToSourceIcon,
-  moveToTargetTitle = "Move selected right",
-  moveAllToTargetTitle = "Move all right",
-  moveToSourceTitle = "Move selected left",
-  moveAllToSourceTitle = "Move all left",
+  moveToTargetTitle,
+  moveAllToTargetTitle,
+  moveToSourceTitle,
+  moveAllToSourceTitle,
   onMove,
   onChange,
   className = "",
@@ -189,6 +189,14 @@ export function PickList<T = string>({
     );
 
   const isVertical = orientation === "vertical";
+  const effMoveToTargetTitle =
+    moveToTargetTitle ?? (isVertical ? "Move selected down" : "Move selected right");
+  const effMoveAllToTargetTitle =
+    moveAllToTargetTitle ?? (isVertical ? "Move all down" : "Move all right");
+  const effMoveToSourceTitle =
+    moveToSourceTitle ?? (isVertical ? "Move selected up" : "Move selected left");
+  const effMoveAllToSourceTitle =
+    moveAllToSourceTitle ?? (isVertical ? "Move all up" : "Move all left");
 
   return (
     <div
@@ -227,8 +235,8 @@ export function PickList<T = string>({
           severity={buttonSeverity}
           disabled={disabled || sourceSel.length === 0}
           onClick={moveToTarget}
-          aria-label={moveToTargetTitle}
-          title={moveToTargetTitle}
+          aria-label={effMoveToTargetTitle}
+          title={effMoveToTargetTitle}
         >
           {moveToTargetIcon !== undefined ? (
             renderIcon(moveToTargetIcon, { size: 14 })
@@ -243,8 +251,8 @@ export function PickList<T = string>({
             severity={buttonSeverity}
             disabled={!hasMovableSource}
             onClick={moveAllToTarget}
-            aria-label={moveAllToTargetTitle}
-            title={moveAllToTargetTitle}
+            aria-label={effMoveAllToTargetTitle}
+            title={effMoveAllToTargetTitle}
           >
             {moveAllToTargetIcon !== undefined ? (
               renderIcon(moveAllToTargetIcon, { size: 14 })
@@ -261,8 +269,8 @@ export function PickList<T = string>({
           severity={buttonSeverity}
           disabled={disabled || targetSel.length === 0}
           onClick={moveToSource}
-          aria-label={moveToSourceTitle}
-          title={moveToSourceTitle}
+          aria-label={effMoveToSourceTitle}
+          title={effMoveToSourceTitle}
         >
           {moveToSourceIcon !== undefined ? (
             renderIcon(moveToSourceIcon, { size: 14 })
@@ -277,8 +285,8 @@ export function PickList<T = string>({
             severity={buttonSeverity}
             disabled={!hasMovableTarget}
             onClick={moveAllToSource}
-            aria-label={moveAllToSourceTitle}
-            title={moveAllToSourceTitle}
+            aria-label={effMoveAllToSourceTitle}
+            title={effMoveAllToSourceTitle}
           >
             {moveAllToSourceIcon !== undefined ? (
               renderIcon(moveAllToSourceIcon, { size: 14 })

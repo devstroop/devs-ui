@@ -28,7 +28,7 @@ describe("PickList", () => {
 
     const searchInputs = screen.getAllByLabelText("Filter…");
     fireEvent.change(searchInputs[0], { target: { value: "Alpha" } });
-    fireEvent.click(screen.getByRole("button", { name: "Move all right" }));
+    fireEvent.click(screen.getByRole("button", { name: "Move all down" }));
 
     expect(onChange).toHaveBeenCalledWith(
       [{ value: "b", label: "Beta" }],
