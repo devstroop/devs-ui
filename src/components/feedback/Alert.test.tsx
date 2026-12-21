@@ -62,4 +62,45 @@ describe("Alert — Orthogonal Variant x Severity x Shade x Size", () => {
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(ref.current?.getAttribute("role")).toBe("alert");
   });
+
+  it("supports ReactNode title, calls onVisibleChange, and resets dismissed when visible flips false -> true", () => {
+    const onVisibleChange = vi.fn();
+    const { rerender } = render(
+      <Alert
+        visible={true}
+        allowClose
+        onVisibleChange={onVisibleChange}
+        title={<span data-testid="rich-title">Rich Heading</span>}
+        text="Body copy"
+      />,
+    );
+
+    expect(screen.getByTestId("rich-title")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close alert" }));
+    expect(onVisibleChange).toHaveBeenCalledWith(false);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    rerender(
+      <Alert
+        visible={false}
+        allowClose
+        onVisibleChange={onVisibleChange}
+        title={<span data-testid="rich-title">Rich Heading</span>}
+        text="Body copy"
+      />,
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    rerender(
+      <Alert
+        visible={true}
+        allowClose
+        onVisibleChange={onVisibleChange}
+        title={<span data-testid="rich-title">Rich Heading</span>}
+        text="Body copy"
+      />,
+    );
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByTestId("rich-title")).toBeInTheDocument();
+  });
 });
