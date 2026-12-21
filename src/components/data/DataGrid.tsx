@@ -1,4 +1,14 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { EmptyState } from "../feedback/EmptyState.js";
 import { ProgressBarCircular } from "../feedback/ProgressBarCircular.js";
 import { Button } from "../forms/Button.js";
@@ -12,18 +22,38 @@ export interface DataGridSortDescriptor {
   dir: "asc" | "desc";
 }
 
+export type DataGridFilterMode = "simple" | "checkboxList";
+export type DataGridEditMode = "row" | "cell";
+
+export interface DataGridSettings {
+  sorts?: DataGridSortDescriptor[];
+  colFilters?: Record<string, string>;
+  checkboxFilters?: Record<string, string[]>;
+  query?: string;
+  page?: number;
+  pageSize?: number;
+  columnOrder?: string[];
+  hiddenColumns?: string[];
+  colWidths?: Record<string, number>;
+}
+
 export interface DataGridColumn<T> {
   key: string;
   header: ReactNode;
   headerTooltip?: string;
   sortable?: boolean;
   filterable?: boolean;
+  filterMode?: DataGridFilterMode;
   filterLabel?: string;
   filterValue?: (row: T) => string;
   filterRender?: (value: string, onChange: (value: string) => void) => ReactNode;
   visible?: boolean;
   resizable?: boolean;
   pinned?: "left" | "right";
+  /** Alias for `pinned` ("left" | "right"). */
+  frozen?: "left" | "right";
+  /** Nested child columns for composite/banded headers. */
+  children?: DataGridColumn<T>[];
   exportable?: boolean;
   exportValue?: (row: T) => string | number | boolean | Date | null | undefined;
   editable?: boolean;
@@ -36,7 +66,7 @@ export interface DataGridColumn<T> {
   headerClassName?: string;
   footer?: ReactNode;
   sortValue?: (row: T) => DataGridSortValue;
-  render: (row: T) => ReactNode;
+  render?: (row: T) => ReactNode;
 }
 
 export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
@@ -60,20 +90,36 @@ export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "
   onSelectionChange?: (keys: string[]) => void;
   allowRowSelectOnClick?: boolean;
   onRowClick?: (row: T) => void;
+  onRowDoubleClick?: (row: T) => void;
+  onCellClick?: (row: T, column: DataGridColumn<T>, rowIndex: number, colIndex: number) => void;
+  onCellContextMenu?: (
+    row: T,
+    column: DataGridColumn<T>,
+    event: MouseEvent<HTMLTableCellElement>,
+  ) => void;
   allowColumnResize?: boolean;
   allowColumnReorder?: boolean;
   onColumnOrderChange?: (columnKeys: string[]) => void;
   allowColumnPicking?: boolean;
   allowMultiColumnSorting?: boolean;
+  showMultiColumnSortingIndex?: boolean;
+  filterMode?: DataGridFilterMode;
+  allowRowReorder?: boolean;
+  onRowReorder?: (fromIndex: number, toIndex: number, reorderedRows: T[]) => void;
   expandable?: boolean;
   renderExpandedRow?: (row: T) => ReactNode;
   expandedKeys?: string[];
   onExpandedKeysChange?: (keys: string[]) => void;
+  expandAllRows?: boolean;
   groupBy?: string;
   renderGroupHeader?: (groupKey: string, groupRows: T[]) => ReactNode;
+  expandAllGroups?: boolean;
   editable?: boolean;
+  editMode?: DataGridEditMode;
   onRowSave?: (row: T, updatedValues: Record<string, unknown>) => void;
   onRowCancel?: (row: T) => void;
+  settings?: DataGridSettings;
+  onSettingsChange?: (settings: DataGridSettings) => void;
   virtualize?: boolean;
   rowHeight?: number;
   overscan?: number;
@@ -86,13 +132,73 @@ export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "
   ariaLabel?: string;
 }
 
+function flattenLeafColumns<T>(cols: DataGridColumn<T>[]): DataGridColumn<T>[] {
+  const result: DataGridColumn<T>[] = [];
+  for (const col of cols) {
+    if (col.children && col.children.length > 0) {
+      result.push(...flattenLeafColumns(col.children));
+    } else {
+      result.push(col);
+    }
+  }
+  return result;
+}
+
+function getMaxColumnDepth<T>(cols: DataGridColumn<T>[]): number {
+  let max = 1;
+  for (const col of cols) {
+    if (col.children && col.children.length > 0) {
+      max = Math.max(max, 1 + getMaxColumnDepth(col.children));
+    }
+  }
+  return max;
+}
+
+interface HeaderCellNode<T> {
+  col: DataGridColumn<T>;
+  colSpan: number;
+  rowSpan: number;
+  isLeaf: boolean;
+}
+
+function buildHeaderMatrix<T>(
+  cols: DataGridColumn<T>[],
+  hiddenCols: Set<string>,
+): HeaderCellNode<T>[][] {
+  const countVisibleLeaves = (c: DataGridColumn<T>): number => {
+    if (c.children && c.children.length > 0) {
+      return c.children.reduce((acc, child) => acc + countVisibleLeaves(child), 0);
+    }
+    return hiddenCols.has(c.key) ? 0 : 1;
+  };
+
+  const depth = getMaxColumnDepth(cols);
+  const rows: HeaderCellNode<T>[][] = Array.from({ length: depth }, () => []);
+
+  const walk = (list: DataGridColumn<T>[], level: number) => {
+    for (const col of list) {
+      const leafCount = countVisibleLeaves(col);
+      if (leafCount === 0) continue;
+      if (col.children && col.children.length > 0) {
+        rows[level].push({ col, colSpan: leafCount, rowSpan: 1, isLeaf: false });
+        walk(col.children, level + 1);
+      } else {
+        rows[level].push({ col, colSpan: 1, rowSpan: depth - level, isLeaf: true });
+      }
+    }
+  };
+
+  walk(cols, 0);
+  return rows;
+}
+
 function escapeCsvCell(value: unknown): string {
   if (value === null || value === undefined) return "";
   let raw = value instanceof Date ? value.toISOString() : String(value);
   const leading = raw.match(/^\s*/)?.[0] ?? "";
   const rest = raw.slice(leading.length);
   const firstSignificant = rest.charAt(0);
-  let dangerous = false;
+  let dangerous = raw.startsWith("\t") || raw.startsWith("\r");
   if (firstSignificant === "=" || firstSignificant === "@") {
     dangerous = true;
   } else if (firstSignificant === "+" || firstSignificant === "-") {
@@ -112,7 +218,8 @@ function escapeCsvCell(value: unknown): string {
 }
 
 export function formatDataGridCsv<T>(rows: T[], columns: DataGridColumn<T>[]): string {
-  const exportCols = columns.filter((col) => col.exportable !== false);
+  const leafCols = flattenLeafColumns(columns);
+  const exportCols = leafCols.filter((col) => col.exportable !== false);
   const headerLine = exportCols
     .map((col) => escapeCsvCell(typeof col.header === "string" ? col.header : col.key))
     .join(",");
@@ -164,6 +271,11 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
   );
 }
 
+function isEditingInputTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(target.closest("input, select, textarea, [contenteditable='true']"));
+}
+
 function matchesDefaultSearch(row: unknown, query: string): boolean {
   if (row === null || row === undefined) return false;
   if (typeof row !== "object") return String(row).toLowerCase().includes(query);
@@ -178,6 +290,7 @@ function matchesDefaultSearch(row: unknown, query: string): boolean {
   return false;
 }
 
+const DATA_GRID_DRAG_COL_WIDTH = 32;
 const DATA_GRID_EXPAND_COL_WIDTH = 34;
 const DATA_GRID_SELECT_COL_WIDTH = 36;
 const DATA_GRID_ACTIONS_COL_WIDTH = 120;
@@ -205,6 +318,10 @@ function parseDataGridPx(v?: number | string): number | undefined {
   return num;
 }
 
+function getColumnPinSide<T>(col: DataGridColumn<T>): "left" | "right" | undefined {
+  return col.frozen ?? col.pinned;
+}
+
 export function DataGrid<T>({
   rows,
   columns,
@@ -226,20 +343,32 @@ export function DataGrid<T>({
   onSelectionChange,
   allowRowSelectOnClick = false,
   onRowClick,
+  onRowDoubleClick,
+  onCellClick,
+  onCellContextMenu,
   allowColumnResize = false,
   allowColumnReorder = false,
   onColumnOrderChange,
   allowColumnPicking = false,
   allowMultiColumnSorting = false,
+  showMultiColumnSortingIndex = true,
+  filterMode = "simple",
+  allowRowReorder = false,
+  onRowReorder,
   expandable = false,
   renderExpandedRow,
   expandedKeys: controlledExpandedKeys,
   onExpandedKeysChange,
+  expandAllRows,
   groupBy,
   renderGroupHeader,
+  expandAllGroups,
   editable = false,
+  editMode = "row",
   onRowSave,
   onRowCancel,
+  settings,
+  onSettingsChange,
   virtualize = false,
   rowHeight = 40,
   overscan = 5,
@@ -254,44 +383,125 @@ export function DataGrid<T>({
   style,
   ...rest
 }: DataGridProps<T>) {
-  const [query, setQuery] = useState("");
-  const [colFilters, setColFilters] = useState<Record<string, string>>({});
-  const [sorts, setSorts] = useState<DataGridSortDescriptor[]>([]);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(initialPageSize);
-  const [internalSelected, setInternalSelected] = useState<string[]>([]);
-  const [internalExpanded, setInternalExpanded] = useState<string[]>([]);
-  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set());
-  const [columnOrder, setColumnOrder] = useState<string[]>(() => columns.map((c) => c.key));
-  const [hiddenCols, setHiddenCols] = useState<Set<string>>(
-    () => new Set(columns.filter((c) => c.visible === false).map((c) => c.key)),
+  const leafColumns = useMemo(() => flattenLeafColumns(columns), [columns]);
+  const hasBandedHeaders = useMemo(
+    () => columns.some((c) => c.children && c.children.length > 0),
+    [columns],
   );
-  const [colWidths, setColWidths] = useState<Record<string, number>>({});
+
+  const [query, setQuery] = useState(settings?.query ?? "");
+  const [colFilters, setColFilters] = useState<Record<string, string>>(settings?.colFilters ?? {});
+  const [checkboxFilters, setCheckboxFilters] = useState<Record<string, string[]>>(
+    settings?.checkboxFilters ?? {},
+  );
+  const [openCheckboxFilterKey, setOpenCheckboxFilterKey] = useState<string | null>(null);
+  const [sorts, setSorts] = useState<DataGridSortDescriptor[]>(settings?.sorts ?? []);
+  const [page, setPage] = useState(settings?.page ?? 1);
+  const [pageSize, setPageSize] = useState(settings?.pageSize ?? initialPageSize);
+  const [internalSelected, setInternalSelected] = useState<string[]>([]);
+  const [internalExpanded, setInternalExpanded] = useState<string[]>(() =>
+    expandAllRows ? rows.map((r, i) => getRowKey(r, i)) : [],
+  );
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set());
+  const [columnOrder, setColumnOrder] = useState<string[]>(
+    () => settings?.columnOrder ?? leafColumns.map((c) => c.key),
+  );
+  const [hiddenCols, setHiddenCols] = useState<Set<string>>(
+    () =>
+      new Set(
+        settings?.hiddenColumns ??
+          leafColumns.filter((c) => c.visible === false).map((c) => c.key),
+      ),
+  );
+  const [colWidths, setColWidths] = useState<Record<string, number>>(settings?.colWidths ?? {});
   const [pickerOpen, setPickerOpen] = useState(false);
   const [dragColKey, setDragColKey] = useState<string | null>(null);
+  const [dragRowKey, setDragRowKey] = useState<string | null>(null);
+  const [dragOverRowKey, setDragOverRowKey] = useState<string | null>(null);
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<Record<string, unknown>>({});
+  const [editingCell, setEditingCell] = useState<{ rowKey: string; colKey: string } | null>(null);
+  const [cellDraft, setCellDraft] = useState<unknown>(undefined);
   const [scrollTop, setScrollTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(400);
 
   const selectAllRef = useRef<HTMLInputElement>(null);
   const scrollWrapRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
   const resizeCleanupRef = useRef<(() => void) | null>(null);
   const prevColVisibleRef = useRef<Map<string, boolean | undefined>>(
-    new Map(columns.map((c) => [c.key, c.visible])),
+    new Map(leafColumns.map((c) => [c.key, c.visible])),
   );
+  const lastAppliedSettingsRef = useRef<DataGridSettings | undefined>(settings);
 
-  useEffect(() => () => {
-    resizeCleanupRef.current?.();
-  }, []);
+  useEffect(
+    () => () => {
+      resizeCleanupRef.current?.();
+    },
+    [],
+  );
 
   useEffect(() => {
     setPageSize(initialPageSize);
   }, [initialPageSize]);
 
+  // Sync external settings when provided as a new object
+  useEffect(() => {
+    if (!settings || settings === lastAppliedSettingsRef.current) return;
+    lastAppliedSettingsRef.current = settings;
+    if (settings.query !== undefined) setQuery(settings.query);
+    if (settings.colFilters !== undefined) setColFilters(settings.colFilters);
+    if (settings.checkboxFilters !== undefined) setCheckboxFilters(settings.checkboxFilters);
+    if (settings.sorts !== undefined) setSorts(settings.sorts);
+    if (settings.page !== undefined) setPage(settings.page);
+    if (settings.pageSize !== undefined) setPageSize(settings.pageSize);
+    if (settings.columnOrder !== undefined) setColumnOrder(settings.columnOrder);
+    if (settings.hiddenColumns !== undefined) setHiddenCols(new Set(settings.hiddenColumns));
+    if (settings.colWidths !== undefined) setColWidths(settings.colWidths);
+  }, [settings]);
+
+  // Notify settings changes
+  const isFirstRenderRef = useRef(true);
+  useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+    if (!onSettingsChange) return;
+    onSettingsChange({
+      sorts,
+      colFilters,
+      checkboxFilters,
+      query,
+      page,
+      pageSize,
+      columnOrder,
+      hiddenColumns: Array.from(hiddenCols),
+      colWidths,
+    });
+  }, [
+    sorts,
+    colFilters,
+    checkboxFilters,
+    query,
+    page,
+    pageSize,
+    columnOrder,
+    hiddenCols,
+    colWidths,
+    onSettingsChange,
+  ]);
+
+  useEffect(() => {
+    if (expandAllRows === undefined) return;
+    const next = expandAllRows ? rows.map((r, i) => getRowKey(r, i)) : [];
+    if (controlledExpandedKeys === undefined) setInternalExpanded(next);
+    onExpandedKeysChange?.(next);
+  }, [expandAllRows, rows, getRowKey]);
+
   useEffect(() => {
     setColumnOrder((prev) => {
-      const incoming = columns.map((c) => c.key);
+      const incoming = leafColumns.map((c) => c.key);
       const kept = prev.filter((k) => incoming.includes(k));
       const added = incoming.filter((k) => !kept.includes(k));
       return [...kept, ...added];
@@ -300,7 +510,7 @@ export function DataGrid<T>({
       const prevVisible = prevColVisibleRef.current;
       const nextVisible = new Map<string, boolean | undefined>();
       const next = new Set<string>();
-      for (const col of columns) {
+      for (const col of leafColumns) {
         nextVisible.set(col.key, col.visible);
         if (!prevVisible.has(col.key)) {
           if (col.visible === false) next.add(col.key);
@@ -316,7 +526,7 @@ export function DataGrid<T>({
       }
       return next;
     });
-  }, [columns]);
+  }, [leafColumns]);
 
   useEffect(() => {
     if (!virtualize || !scrollWrapRef.current) return;
@@ -333,22 +543,48 @@ export function DataGrid<T>({
   }, [virtualize]);
 
   const orderedColumns = useMemo(() => {
-    const colMap = new Map(columns.map((c) => [c.key, c]));
+    if (hasBandedHeaders) return leafColumns;
+    const colMap = new Map(leafColumns.map((c) => [c.key, c]));
     return columnOrder
       .map((k) => colMap.get(k))
       .filter((c): c is DataGridColumn<T> => Boolean(c));
-  }, [columns, columnOrder]);
+  }, [leafColumns, columnOrder, hasBandedHeaders]);
 
   const visibleColumns = useMemo(
     () => orderedColumns.filter((c) => !hiddenCols.has(c.key)),
     [orderedColumns, hiddenCols],
   );
 
+  const headerMatrix = useMemo(() => {
+    if (!hasBandedHeaders) return null;
+    return buildHeaderMatrix(columns, hiddenCols);
+  }, [hasBandedHeaders, columns, hiddenCols]);
+
   const selected = selectedKeys ?? internalSelected;
   const expanded = controlledExpandedKeys ?? internalExpanded;
   const hasColumnFilters = visibleColumns.some((c) => c.filterable);
   const hasFooter = visibleColumns.some((c) => c.footer !== undefined);
   const showExpandCol = expandable && Boolean(renderExpandedRow);
+  const showRowActionsCol = editable && editMode === "row";
+
+  // Distinct values per column for checkboxList filter mode
+  const distinctColumnValues = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const col of visibleColumns) {
+      if (!col.filterable) continue;
+      const mode = col.filterMode ?? filterMode;
+      if (mode !== "checkboxList") continue;
+      const set = new Set<string>();
+      for (const row of rows) {
+        const val = col.filterValue
+          ? col.filterValue(row)
+          : String((row as Record<string, unknown>)[col.key] ?? "");
+        set.add(val);
+      }
+      map.set(col.key, Array.from(set).sort((a, b) => a.localeCompare(b)));
+    }
+    return map;
+  }, [rows, visibleColumns, filterMode]);
 
   const pinMeta = useMemo(() => {
     const widths = new Map<string, number>();
@@ -360,10 +596,13 @@ export function DataGrid<T>({
     }
 
     const leftOffsets = new Map<string, number>();
-    let leftCursor = (showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0) + (selectionMode !== "none" ? DATA_GRID_SELECT_COL_WIDTH : 0);
+    let leftCursor =
+      (allowRowReorder ? DATA_GRID_DRAG_COL_WIDTH : 0) +
+      (showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0) +
+      (selectionMode !== "none" ? DATA_GRID_SELECT_COL_WIDTH : 0);
     let lastLeftKey: string | null = null;
     for (const col of visibleColumns) {
-      if (col.pinned === "left") {
+      if (getColumnPinSide(col) === "left") {
         leftOffsets.set(col.key, leftCursor);
         leftCursor += widths.get(col.key) ?? 140;
         lastLeftKey = col.key;
@@ -371,11 +610,11 @@ export function DataGrid<T>({
     }
 
     const rightOffsets = new Map<string, number>();
-    let rightCursor = editable ? DATA_GRID_ACTIONS_COL_WIDTH : 0;
+    let rightCursor = showRowActionsCol ? DATA_GRID_ACTIONS_COL_WIDTH : 0;
     let firstRightKey: string | null = null;
     for (let i = visibleColumns.length - 1; i >= 0; i -= 1) {
       const col = visibleColumns[i];
-      if (col.pinned === "right") {
+      if (getColumnPinSide(col) === "right") {
         rightOffsets.set(col.key, rightCursor);
         rightCursor += widths.get(col.key) ?? 140;
         firstRightKey = col.key;
@@ -383,17 +622,18 @@ export function DataGrid<T>({
     }
 
     return { leftOffsets, rightOffsets, lastLeftKey, firstRightKey };
-  }, [visibleColumns, colWidths, showExpandCol, selectionMode, editable]);
+  }, [visibleColumns, colWidths, allowRowReorder, showExpandCol, selectionMode, showRowActionsCol]);
 
   const getPinnedCellProps = (col: DataGridColumn<T>) => {
-    if (col.pinned === "left") {
+    const side = getColumnPinSide(col);
+    if (side === "left") {
       const isEdge = pinMeta.lastLeftKey === col.key;
       return {
         className: `ui-datagrid__cell--pinned-left ${isEdge ? "ui-datagrid__cell--pinned-left-edge" : ""}`.trim(),
         style: { insetInlineStart: pinMeta.leftOffsets.get(col.key) ?? 0 },
       };
     }
-    if (col.pinned === "right") {
+    if (side === "right") {
       const isEdge = pinMeta.firstRightKey === col.key;
       return {
         className: `ui-datagrid__cell--pinned-right ${isEdge ? "ui-datagrid__cell--pinned-right-edge" : ""}`.trim(),
@@ -431,7 +671,10 @@ export function DataGrid<T>({
   const getColBounds = (col: DataGridColumn<T>) => {
     const minW = Math.max(64, parseDataGridPx(col.minWidth) ?? 64);
     const maxW = Math.max(minW, parseDataGridPx(col.maxWidth) ?? 800);
-    const fallbackW = Math.max(parseDataGridPx(col.width) ?? 140, parseDataGridPx(col.minWidth) ?? 0);
+    const fallbackW = Math.max(
+      parseDataGridPx(col.width) ?? 140,
+      parseDataGridPx(col.minWidth) ?? 0,
+    );
     return { minW, maxW, fallbackW };
   };
 
@@ -440,7 +683,10 @@ export function DataGrid<T>({
     const { minW, maxW, fallbackW } = getColBounds(col);
     const initialWidth = colWidths[col.key] ?? thEl?.getBoundingClientRect().width ?? fallbackW;
     const onMove = (ev: PointerEvent) => {
-      const nextWidth = Math.min(maxW, Math.max(minW, Math.round(initialWidth + (ev.clientX - startX))));
+      const nextWidth = Math.min(
+        maxW,
+        Math.max(minW, Math.round(initialWidth + (ev.clientX - startX))),
+      );
       setColWidths((prev) => ({ ...prev, [col.key]: nextWidth }));
     };
     const cleanup = () => {
@@ -464,7 +710,9 @@ export function DataGrid<T>({
   ) => {
     const { minW, maxW, fallbackW } = getColBounds(col);
     const measured = thEl?.getBoundingClientRect().width;
-    const current = Math.round(colWidths[col.key] ?? (measured && measured > 0 ? measured : fallbackW));
+    const current = Math.round(
+      colWidths[col.key] ?? (measured && measured > 0 ? measured : fallbackW),
+    );
     const step = e.shiftKey ? 40 : 12;
     let next: number | null = null;
     if (e.key === "ArrowLeft") next = current - step;
@@ -491,20 +739,38 @@ export function DataGrid<T>({
     setDragColKey(null);
   };
 
+  const handleRowDrop = (targetKey: string) => {
+    if (!dragRowKey || dragRowKey === targetKey) {
+      setDragRowKey(null);
+      setDragOverRowKey(null);
+      return;
+    }
+    const allKeys = rows.map((r, i) => getRowKey(r, i));
+    const fromIdx = allKeys.indexOf(dragRowKey);
+    const toIdx = allKeys.indexOf(targetKey);
+    if (fromIdx >= 0 && toIdx >= 0) {
+      const nextRows = [...rows];
+      const [moved] = nextRows.splice(fromIdx, 1);
+      nextRows.splice(toIdx, 0, moved);
+      onRowReorder?.(fromIdx, toIdx, nextRows);
+    }
+    setDragRowKey(null);
+    setDragOverRowKey(null);
+  };
+
   const filteredRows = useMemo(() => {
     const q = query.trim().toLowerCase();
     const activeColFilters = Object.entries(colFilters).filter(([, v]) => v.trim() !== "");
+    const activeCheckboxFilters = Object.entries(checkboxFilters).filter(([, arr]) => arr.length > 0);
 
     return rows.filter((row) => {
       if (q) {
-        const matchesSearch = searchFilter
-          ? searchFilter(row, q)
-          : matchesDefaultSearch(row, q);
+        const matchesSearch = searchFilter ? searchFilter(row, q) : matchesDefaultSearch(row, q);
         if (!matchesSearch) return false;
       }
 
       for (const [colKey, filterText] of activeColFilters) {
-        const col = columns.find((c) => c.key === colKey);
+        const col = leafColumns.find((c) => c.key === colKey);
         const raw = col?.filterValue
           ? col.filterValue(row)
           : String((row as Record<string, unknown>)[colKey] ?? "");
@@ -513,30 +779,36 @@ export function DataGrid<T>({
         }
       }
 
+      for (const [colKey, allowedValues] of activeCheckboxFilters) {
+        const col = leafColumns.find((c) => c.key === colKey);
+        const raw = col?.filterValue
+          ? col.filterValue(row)
+          : String((row as Record<string, unknown>)[colKey] ?? "");
+        if (!allowedValues.includes(raw)) {
+          return false;
+        }
+      }
+
       return true;
     });
-  }, [rows, query, searchFilter, colFilters, columns]);
+  }, [rows, query, searchFilter, colFilters, checkboxFilters, leafColumns]);
 
   const sortedRows = useMemo(() => {
     if (sorts.length === 0) return filteredRows;
     const copy = [...filteredRows];
     copy.sort((a, b) => {
       for (const s of sorts) {
-        const col = columns.find((c) => c.key === s.key);
+        const col = leafColumns.find((c) => c.key === s.key);
         if (!col) continue;
-        const av = col.sortValue
-          ? col.sortValue(a)
-          : (a as Record<string, unknown>)[col.key];
-        const bv = col.sortValue
-          ? col.sortValue(b)
-          : (b as Record<string, unknown>)[col.key];
+        const av = col.sortValue ? col.sortValue(a) : (a as Record<string, unknown>)[col.key];
+        const bv = col.sortValue ? col.sortValue(b) : (b as Record<string, unknown>)[col.key];
         const cmp = compareSortValues(av, bv);
         if (cmp !== 0) return s.dir === "asc" ? cmp : -cmp;
       }
       return 0;
     });
     return copy;
-  }, [filteredRows, sorts, columns]);
+  }, [filteredRows, sorts, leafColumns]);
 
   const effectivePaginated = paginated && !virtualize;
   const totalPages = Math.max(1, Math.ceil(sortedRows.length / Math.max(1, pageSize)));
@@ -597,9 +869,7 @@ export function DataGrid<T>({
       return;
     }
     setSelected(
-      selected.includes(key)
-        ? selected.filter((k) => k !== key)
-        : [...selected, key],
+      selected.includes(key) ? selected.filter((k) => k !== key) : [...selected, key],
     );
   };
 
@@ -626,14 +896,30 @@ export function DataGrid<T>({
     setEditDraft({});
   };
 
+  const startCellEdit = (row: T, rowKey: string, col: DataGridColumn<T>) => {
+    if (!editable || editMode !== "cell" || col.editable === false) return;
+    setEditingCell({ rowKey, colKey: col.key });
+    setCellDraft((row as Record<string, unknown>)[col.key]);
+  };
+
+  const saveCellEdit = (row: T, colKey: string) => {
+    onRowSave?.(row, { [colKey]: cellDraft });
+    setEditingCell(null);
+    setCellDraft(undefined);
+  };
+
+  const cancelCellEdit = (row: T) => {
+    onRowCancel?.(row);
+    setEditingCell(null);
+    setCellDraft(undefined);
+  };
+
   const groupedEntries = useMemo(() => {
     if (!groupBy) return null;
-    const col = columns.find((c) => c.key === groupBy);
+    const col = leafColumns.find((c) => c.key === groupBy);
     const map = new Map<string, Array<{ row: T; key: string }>>();
     pagedRows.forEach((row, idx) => {
-      const raw = col?.sortValue
-        ? col.sortValue(row)
-        : (row as Record<string, unknown>)[groupBy];
+      const raw = col?.sortValue ? col.sortValue(row) : (row as Record<string, unknown>)[groupBy];
       const gKey = raw === null || raw === undefined || raw === "" ? "(Empty)" : String(raw);
       const list = map.get(gKey);
       const entry = { row, key: visibleKeys[idx] };
@@ -641,13 +927,23 @@ export function DataGrid<T>({
       else map.set(gKey, [entry]);
     });
     return Array.from(map.entries());
-  }, [groupBy, columns, pagedRows, visibleKeys]);
+  }, [groupBy, leafColumns, pagedRows, visibleKeys]);
+
+  useEffect(() => {
+    if (expandAllGroups === undefined || !groupedEntries) return;
+    if (expandAllGroups) {
+      setCollapsedGroups(new Set());
+    } else {
+      setCollapsedGroups(new Set(groupedEntries.map(([gKey]) => gKey)));
+    }
+  }, [expandAllGroups, groupedEntries]);
 
   const totalColSpan =
     visibleColumns.length +
+    (allowRowReorder ? 1 : 0) +
     (selectionMode !== "none" ? 1 : 0) +
     (showExpandCol ? 1 : 0) +
-    (editable ? 1 : 0);
+    (showRowActionsCol ? 1 : 0);
 
   const effectiveMaxHeight = maxHeight ?? (virtualize ? 400 : undefined);
   const useVirtualWindow = virtualize && !groupBy && pagedRows.length > 0;
@@ -685,13 +981,164 @@ export function DataGrid<T>({
   const resolvedEmpty = emptyContent ?? <EmptyState title={emptyLabel} />;
   const rowClickable = Boolean(onRowClick) || (allowRowSelectOnClick && selectionMode !== "none");
 
-  const renderDataRow = (row: T, key: string) => {
+  const focusCellAt = (rowIdx: number, colIdx: number) => {
+    const el = tableRef.current?.querySelector<HTMLElement>(
+      `[data-grid-row="${rowIdx}"][data-grid-col="${colIdx}"]`,
+    );
+    el?.focus();
+  };
+
+  const handleCellKeyDown = (
+    e: KeyboardEvent<HTMLTableCellElement>,
+    row: T,
+    rowKey: string,
+    col: DataGridColumn<T>,
+    rowIndex: number,
+    colIndex: number,
+  ) => {
+    if (isEditingInputTarget(e.target)) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      focusCellAt(rowIndex, Math.min(visibleColumns.length - 1, colIndex + 1));
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      focusCellAt(rowIndex, Math.max(0, colIndex - 1));
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      focusCellAt(Math.min(pagedRows.length - 1, rowIndex + 1), colIndex);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      focusCellAt(Math.max(0, rowIndex - 1), colIndex);
+    } else if (e.key === "Enter") {
+      if (editable && editMode === "cell" && col.editable !== false) {
+        e.preventDefault();
+        startCellEdit(row, rowKey, col);
+      } else if (onCellClick) {
+        e.preventDefault();
+        onCellClick(row, col, rowIndex, colIndex);
+      }
+    }
+  };
+
+  const dragColOffset = 0;
+  const expandColOffset = allowRowReorder ? DATA_GRID_DRAG_COL_WIDTH : 0;
+  const selectColOffset = expandColOffset + (showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0);
+
+  const renderLeafHeaderCell = (col: DataGridColumn<T>, rowSpan = 1) => {
+    const sortIndex = sorts.findIndex((s) => s.key === col.key);
+    const activeSort = sortIndex >= 0 ? sorts[sortIndex] : null;
+    const isSorted = Boolean(activeSort);
+    const ariaSort = col.sortable
+      ? activeSort
+        ? activeSort.dir === "asc"
+          ? "ascending"
+          : "descending"
+        : "none"
+      : undefined;
+    const sortIconName = !activeSort
+      ? "unfold_more"
+      : activeSort.dir === "asc"
+        ? "arrow_upward"
+        : "arrow_downward";
+    const canResize = allowColumnResize && col.resizable !== false;
+    const pinned = getPinnedCellProps(col);
+
+    return (
+      <th
+        key={col.key}
+        rowSpan={rowSpan > 1 ? rowSpan : undefined}
+        aria-sort={ariaSort}
+        title={col.headerTooltip}
+        draggable={allowColumnReorder && !hasBandedHeaders}
+        onDragStart={
+          allowColumnReorder && !hasBandedHeaders ? () => setDragColKey(col.key) : undefined
+        }
+        onDragOver={allowColumnReorder && !hasBandedHeaders ? (e) => e.preventDefault() : undefined}
+        onDrop={allowColumnReorder && !hasBandedHeaders ? () => handleColumnDrop(col.key) : undefined}
+        className={`${col.headerClassName ?? ""} ${
+          allowColumnReorder && !hasBandedHeaders ? "ui-datagrid__th--reorderable" : ""
+        } ${pinned.className}`.trim()}
+        style={{
+          width: colWidths[col.key] ?? col.width,
+          minWidth: col.minWidth,
+          maxWidth: col.maxWidth,
+          textAlign: col.align,
+          ...pinned.style,
+        }}
+      >
+        {col.sortable ? (
+          typeof col.header === "string" ? (
+            <button
+              type="button"
+              onClick={(e) => toggleSort(col.key, e.shiftKey)}
+              className="ui-datagrid__sort-btn"
+            >
+              <span>{col.header}</span>
+              <span
+                className={`ui-datagrid__sort-icon ${isSorted ? "ui-datagrid__sort-icon--active" : ""}`.trim()}
+              >
+                <Icon name={sortIconName} size={14} />
+                {showMultiColumnSortingIndex && sorts.length > 1 && isSorted ? (
+                  <span className="ui-datagrid__sort-badge">{sortIndex + 1}</span>
+                ) : null}
+              </span>
+            </button>
+          ) : (
+            <span className="ui-datagrid__sort-btn">
+              <span>{col.header}</span>
+              <button
+                type="button"
+                aria-label={`Sort by ${col.filterLabel ?? col.key}`}
+                onClick={(e) => toggleSort(col.key, e.shiftKey)}
+                className={`ui-datagrid__sort-icon ${isSorted ? "ui-datagrid__sort-icon--active" : ""}`.trim()}
+              >
+                <Icon name={sortIconName} size={14} />
+                {showMultiColumnSortingIndex && sorts.length > 1 && isSorted ? (
+                  <span className="ui-datagrid__sort-badge">{sortIndex + 1}</span>
+                ) : null}
+              </button>
+            </span>
+          )
+        ) : (
+          col.header
+        )}
+        {canResize
+          ? (() => {
+              const { minW, maxW, fallbackW } = getColBounds(col);
+              const currentW = Math.round(colWidths[col.key] ?? fallbackW);
+              return (
+                <span
+                  role="separator"
+                  tabIndex={0}
+                  aria-orientation="vertical"
+                  aria-valuemin={minW}
+                  aria-valuemax={maxW}
+                  aria-valuenow={currentW}
+                  aria-label={`Resize ${typeof col.header === "string" ? col.header : col.key} column`}
+                  className="ui-datagrid__resizer"
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleResizeStart(col, e.clientX, e.currentTarget.parentElement);
+                  }}
+                  onKeyDown={(e) => handleResizeKeyDown(col, e, e.currentTarget.parentElement)}
+                />
+              );
+            })()
+          : null}
+      </th>
+    );
+  };
+
+  const renderDataRow = (row: T, key: string, rowIndex: number) => {
     const isSelected = selected.includes(key);
     const isExpanded = showExpandCol && expanded.includes(key);
-    const isEditing = editable && editingKey === key;
+    const isEditingRow = showRowActionsCol && editingKey === key;
+    const isDragOver = allowRowReorder && dragOverRowKey === key;
     const rowClasses = [
       isSelected ? "ui-datagrid__row--selected" : "",
       rowClickable ? "ui-datagrid__row--clickable" : "",
+      isDragOver ? "ui-datagrid__row--drag-over" : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -702,14 +1149,41 @@ export function DataGrid<T>({
           className={rowClasses || undefined}
           style={useVirtualWindow ? { height: rowHeight } : undefined}
           aria-selected={selectionMode !== "none" ? isSelected : undefined}
+          draggable={allowRowReorder || undefined}
+          onDragStart={allowRowReorder ? () => setDragRowKey(key) : undefined}
+          onDragOver={
+            allowRowReorder
+              ? (e) => {
+                  e.preventDefault();
+                  setDragOverRowKey(key);
+                }
+              : undefined
+          }
+          onDragLeave={
+            allowRowReorder
+              ? () => setDragOverRowKey((prev) => (prev === key ? null : prev))
+              : undefined
+          }
+          onDrop={allowRowReorder ? () => handleRowDrop(key) : undefined}
+          onDragEnd={
+            allowRowReorder
+              ? () => {
+                  setDragRowKey(null);
+                  setDragOverRowKey(null);
+                }
+              : undefined
+          }
           tabIndex={onRowClick || allowRowSelectOnClick ? 0 : undefined}
           onKeyDown={(e) => {
+            if (isEditingInputTarget(e.target)) return;
             if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              if (allowRowSelectOnClick && selectionMode !== "none") {
-                toggleRow(key);
+              if (e.target === e.currentTarget) {
+                e.preventDefault();
+                if (allowRowSelectOnClick && selectionMode !== "none") {
+                  toggleRow(key);
+                }
+                onRowClick?.(row);
               }
-              onRowClick?.(row);
             }
           }}
           onClick={(e) => {
@@ -719,11 +1193,27 @@ export function DataGrid<T>({
             }
             onRowClick?.(row);
           }}
+          onDoubleClick={(e) => {
+            if (isInteractiveTarget(e.target)) return;
+            onRowDoubleClick?.(row);
+          }}
         >
+          {allowRowReorder ? (
+            <td
+              className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
+              style={{ insetInlineStart: dragColOffset }}
+              onClick={(e) => e.stopPropagation()}
+              title="Drag to reorder row"
+            >
+              <span className="ui-datagrid__drag-handle" aria-hidden="true">
+                <Icon name="drag_indicator" size={14} />
+              </span>
+            </td>
+          ) : null}
           {showExpandCol ? (
             <td
               className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
-              style={{ insetInlineStart: 0 }}
+              style={{ insetInlineStart: expandColOffset }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -733,14 +1223,18 @@ export function DataGrid<T>({
                 aria-label={isExpanded ? "Collapse row" : "Expand row"}
                 onClick={() => toggleExpand(key)}
               >
-                {isExpanded ? <Icon name="keyboard_arrow_down" size={14} /> : <Icon name="chevron_right" size={14} />}
+                {isExpanded ? (
+                  <Icon name="keyboard_arrow_down" size={14} />
+                ) : (
+                  <Icon name="chevron_right" size={14} />
+                )}
               </button>
             </td>
           ) : null}
           {selectionMode !== "none" ? (
             <td
               className="ui-datagrid__cell--pinned-left"
-              style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+              style={{ insetInlineStart: selectColOffset }}
               onClick={(e) => e.stopPropagation()}
             >
               <input
@@ -751,14 +1245,37 @@ export function DataGrid<T>({
               />
             </td>
           ) : null}
-          {visibleColumns.map((col) => {
-            const canEditCell = isEditing && col.editable !== false;
-            const cellVal = editDraft[col.key];
+          {visibleColumns.map((col, colIndex) => {
+            const isCellEditing =
+              editable &&
+              editMode === "cell" &&
+              editingCell?.rowKey === key &&
+              editingCell?.colKey === col.key;
+            const canEditCell = (isEditingRow || isCellEditing) && col.editable !== false;
+            const cellVal = isCellEditing ? cellDraft : editDraft[col.key];
             const pinned = getPinnedCellProps(col);
+            const isCellEditableTarget = editable && editMode === "cell" && col.editable !== false;
+
             return (
               <td
                 key={col.key}
-                className={`${col.className ?? ""} ${pinned.className}`.trim() || undefined}
+                data-grid-row={rowIndex}
+                data-grid-col={colIndex}
+                tabIndex={onCellClick || isCellEditableTarget ? 0 : undefined}
+                onKeyDown={(e) => handleCellKeyDown(e, row, key, col, rowIndex, colIndex)}
+                onClick={(e) => {
+                  if (isCellEditableTarget && !isCellEditing) {
+                    e.stopPropagation();
+                    startCellEdit(row, key, col);
+                  }
+                  onCellClick?.(row, col, rowIndex, colIndex);
+                }}
+                onContextMenu={
+                  onCellContextMenu ? (e) => onCellContextMenu(row, col, e) : undefined
+                }
+                className={`${col.className ?? ""} ${pinned.className} ${
+                  isCellEditableTarget ? "ui-datagrid__cell--editable" : ""
+                }`.trim() || undefined}
                 style={{
                   minWidth: col.minWidth,
                   maxWidth: col.maxWidth,
@@ -768,35 +1285,59 @@ export function DataGrid<T>({
               >
                 {canEditCell ? (
                   col.renderEdit ? (
-                    col.renderEdit(row, cellVal, (v) =>
-                      setEditDraft((prev) => ({ ...prev, [col.key]: v })),
-                    )
+                    col.renderEdit(row, cellVal, (v) => {
+                      if (isCellEditing) setCellDraft(v);
+                      else setEditDraft((prev) => ({ ...prev, [col.key]: v }));
+                    })
                   ) : (
                     <input
                       type="text"
+                      autoFocus={isCellEditing}
                       value={String(cellVal ?? "")}
-                      onChange={(e) =>
-                        setEditDraft((prev) => ({ ...prev, [col.key]: e.target.value }))
+                      onChange={(e) => {
+                        if (isCellEditing) setCellDraft(e.target.value);
+                        else setEditDraft((prev) => ({ ...prev, [col.key]: e.target.value }));
+                      }}
+                      onBlur={isCellEditing ? () => saveCellEdit(row, col.key) : undefined}
+                      onKeyDown={
+                        isCellEditing
+                          ? (e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                saveCellEdit(row, col.key);
+                              } else if (e.key === "Escape") {
+                                e.preventDefault();
+                                cancelCellEdit(row);
+                              }
+                            }
+                          : undefined
                       }
                       aria-label={`Edit ${typeof col.header === "string" ? col.header : col.key}`}
                       className="ui-input ui-datagrid__edit-input"
                     />
                   )
-                ) : (
+                ) : col.render ? (
                   col.render(row)
+                ) : (
+                  String((row as Record<string, unknown>)[col.key] ?? "")
                 )}
               </td>
             );
           })}
-          {editable ? (
+          {showRowActionsCol ? (
             <td
               className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
               style={{ insetInlineEnd: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
-              {isEditing ? (
+              {isEditingRow ? (
                 <div className="ui-datagrid__edit-actions">
-                  <Button size="sm" variant="filled" severity="primary" onClick={() => saveEdit(row)}>
+                  <Button
+                    size="sm"
+                    variant="filled"
+                    severity="primary"
+                    onClick={() => saveEdit(row)}
+                  >
                     Save
                   </Button>
                   <Button size="sm" onClick={() => cancelEdit(row)}>
@@ -819,6 +1360,8 @@ export function DataGrid<T>({
       </Fragment>
     );
   };
+
+  const headerRowCount = headerMatrix ? headerMatrix.length : 1;
 
   return (
     <div className={gridClasses} style={style} aria-busy={loading || undefined} {...rest}>
@@ -854,7 +1397,11 @@ export function DataGrid<T>({
                     onExportCsv(csv, sortedRows);
                     return;
                   }
-                  if (typeof document !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+                  if (
+                    typeof document !== "undefined" &&
+                    typeof URL !== "undefined" &&
+                    typeof URL.createObjectURL === "function"
+                  ) {
                     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement("a");
@@ -915,164 +1462,147 @@ export function DataGrid<T>({
           onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
         >
           <table
+            ref={tableRef}
             className={tableClasses}
             role={selectionMode !== "none" ? "grid" : undefined}
             aria-label={ariaLabel}
           >
             <thead>
-              <tr>
-                {showExpandCol ? (
-                  <th
-                    className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
-                    style={{ insetInlineStart: 0 }}
-                  />
-                ) : null}
-                {selectionMode !== "none" ? (
-                  <th
-                    className="ui-datagrid__select-col ui-datagrid__cell--pinned-left"
-                    style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
-                  >
-                    {selectionMode === "multiple" ? (
-                      <input
-                        ref={selectAllRef}
-                        type="checkbox"
-                        checked={allVisibleSelected}
-                        onChange={toggleSelectAll}
-                        aria-label="Select all visible rows"
+              {headerMatrix ? (
+                headerMatrix.map((rowCells, levelIdx) => (
+                  <tr key={`hdr-lvl-${levelIdx}`}>
+                    {levelIdx === 0 && allowRowReorder ? (
+                      <th
+                        rowSpan={headerRowCount}
+                        className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
+                        style={{ insetInlineStart: dragColOffset }}
                       />
                     ) : null}
-                  </th>
-                ) : null}
-                {visibleColumns.map((col) => {
-                  const sortIndex = sorts.findIndex((s) => s.key === col.key);
-                  const activeSort = sortIndex >= 0 ? sorts[sortIndex] : null;
-                  const isSorted = Boolean(activeSort);
-                  const ariaSort = col.sortable
-                    ? activeSort
-                      ? activeSort.dir === "asc"
-                        ? "ascending"
-                        : "descending"
-                      : "none"
-                    : undefined;
-                  const sortIconName = !activeSort
-                    ? "unfold_more"
-                    : activeSort.dir === "asc"
-                      ? "arrow_upward"
-                      : "arrow_downward";
-                  const canResize = allowColumnResize && col.resizable !== false;
-                  const pinned = getPinnedCellProps(col);
-
-                  return (
-                    <th
-                      key={col.key}
-                      aria-sort={ariaSort}
-                      title={col.headerTooltip}
-                      draggable={allowColumnReorder}
-                      onDragStart={allowColumnReorder ? () => setDragColKey(col.key) : undefined}
-                      onDragOver={allowColumnReorder ? (e) => e.preventDefault() : undefined}
-                      onDrop={allowColumnReorder ? () => handleColumnDrop(col.key) : undefined}
-                      className={`${col.headerClassName ?? ""} ${
-                        allowColumnReorder ? "ui-datagrid__th--reorderable" : ""
-                      } ${pinned.className}`.trim()}
-                      style={{
-                        width: colWidths[col.key] ?? col.width,
-                        minWidth: col.minWidth,
-                        maxWidth: col.maxWidth,
-                        textAlign: col.align,
-                        ...pinned.style,
-                      }}
-                    >
-                      {col.sortable ? (
-                        typeof col.header === "string" ? (
-                          <button
-                            type="button"
-                            onClick={(e) => toggleSort(col.key, e.shiftKey)}
-                            className="ui-datagrid__sort-btn"
-                          >
-                            <span>{col.header}</span>
-                            <span
-                              className={`ui-datagrid__sort-icon ${isSorted ? "ui-datagrid__sort-icon--active" : ""}`.trim()}
-                            >
-                              <Icon name={sortIconName} size={14} />
-                              {sorts.length > 1 && isSorted ? (
-                                <span className="ui-datagrid__sort-badge">{sortIndex + 1}</span>
-                              ) : null}
-                            </span>
-                          </button>
-                        ) : (
-                          <span className="ui-datagrid__sort-btn">
-                            <span>{col.header}</span>
-                            <button
-                              type="button"
-                              aria-label={`Sort by ${col.filterLabel ?? col.key}`}
-                              onClick={(e) => toggleSort(col.key, e.shiftKey)}
-                              className={`ui-datagrid__sort-icon ${isSorted ? "ui-datagrid__sort-icon--active" : ""}`.trim()}
-                            >
-                              <Icon name={sortIconName} size={14} />
-                              {sorts.length > 1 && isSorted ? (
-                                <span className="ui-datagrid__sort-badge">{sortIndex + 1}</span>
-                              ) : null}
-                            </button>
-                          </span>
-                        )
-                      ) : (
-                        col.header
-                      )}
-                      {canResize ? (() => {
-                        const { minW, maxW, fallbackW } = getColBounds(col);
-                        const currentW = Math.round(colWidths[col.key] ?? fallbackW);
-                        return (
-                          <span
-                            role="separator"
-                            tabIndex={0}
-                            aria-orientation="vertical"
-                            aria-valuemin={minW}
-                            aria-valuemax={maxW}
-                            aria-valuenow={currentW}
-                            aria-label={`Resize ${typeof col.header === "string" ? col.header : col.key} column`}
-                            className="ui-datagrid__resizer"
-                            onPointerDown={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              handleResizeStart(col, e.clientX, e.currentTarget.parentElement);
-                            }}
-                            onKeyDown={(e) => handleResizeKeyDown(col, e, e.currentTarget.parentElement)}
+                    {levelIdx === 0 && showExpandCol ? (
+                      <th
+                        rowSpan={headerRowCount}
+                        className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+                        style={{ insetInlineStart: expandColOffset }}
+                      />
+                    ) : null}
+                    {levelIdx === 0 && selectionMode !== "none" ? (
+                      <th
+                        rowSpan={headerRowCount}
+                        className="ui-datagrid__select-col ui-datagrid__cell--pinned-left"
+                        style={{ insetInlineStart: selectColOffset }}
+                      >
+                        {selectionMode === "multiple" ? (
+                          <input
+                            ref={selectAllRef}
+                            type="checkbox"
+                            checked={allVisibleSelected}
+                            onChange={toggleSelectAll}
+                            aria-label="Select all visible rows"
                           />
-                        );
-                      })() : null}
+                        ) : null}
+                      </th>
+                    ) : null}
+                    {rowCells.map((cell) =>
+                      cell.isLeaf ? (
+                        renderLeafHeaderCell(cell.col, cell.rowSpan)
+                      ) : (
+                        <th
+                          key={`band-${cell.col.key}`}
+                          colSpan={cell.colSpan}
+                          className={`ui-datagrid__band-header ${cell.col.headerClassName ?? ""}`.trim()}
+                          style={{ textAlign: cell.col.align ?? "center" }}
+                        >
+                          {cell.col.header}
+                        </th>
+                      ),
+                    )}
+                    {levelIdx === 0 && showRowActionsCol ? (
+                      <th
+                        rowSpan={headerRowCount}
+                        className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+                        style={{ insetInlineEnd: 0 }}
+                      >
+                        Actions
+                      </th>
+                    ) : null}
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  {allowRowReorder ? (
+                    <th
+                      className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: dragColOffset }}
+                    />
+                  ) : null}
+                  {showExpandCol ? (
+                    <th
+                      className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: expandColOffset }}
+                    />
+                  ) : null}
+                  {selectionMode !== "none" ? (
+                    <th
+                      className="ui-datagrid__select-col ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: selectColOffset }}
+                    >
+                      {selectionMode === "multiple" ? (
+                        <input
+                          ref={selectAllRef}
+                          type="checkbox"
+                          checked={allVisibleSelected}
+                          onChange={toggleSelectAll}
+                          aria-label="Select all visible rows"
+                        />
+                      ) : null}
                     </th>
-                  );
-                })}
-                {editable ? (
-                  <th
-                    className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
-                    style={{ insetInlineEnd: 0 }}
-                  >
-                    Actions
-                  </th>
-                ) : null}
-              </tr>
+                  ) : null}
+                  {visibleColumns.map((col) => renderLeafHeaderCell(col))}
+                  {showRowActionsCol ? (
+                    <th
+                      className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+                      style={{ insetInlineEnd: 0 }}
+                    >
+                      Actions
+                    </th>
+                  ) : null}
+                </tr>
+              )}
               {hasColumnFilters ? (
                 <tr className="ui-datagrid__filter-row">
+                  {allowRowReorder ? (
+                    <th
+                      className="ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: dragColOffset }}
+                    />
+                  ) : null}
                   {showExpandCol ? (
-                    <th className="ui-datagrid__cell--pinned-left" style={{ insetInlineStart: 0 }} />
+                    <th
+                      className="ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: expandColOffset }}
+                    />
                   ) : null}
                   {selectionMode !== "none" ? (
                     <th
                       className="ui-datagrid__cell--pinned-left"
-                      style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+                      style={{ insetInlineStart: selectColOffset }}
                     />
                   ) : null}
                   {visibleColumns.map((col) => {
                     const label =
                       col.filterLabel ?? (typeof col.header === "string" ? col.header : col.key);
                     const value = colFilters[col.key] ?? "";
+                    const effectiveColFilterMode = col.filterMode ?? filterMode;
                     const handleChange = (val: string) => {
                       setColFilters((prev) => ({ ...prev, [col.key]: val }));
                       setPage(1);
                     };
 
                     const pinned = getPinnedCellProps(col);
+                    const distinctVals = distinctColumnValues.get(col.key) ?? [];
+                    const selectedVals = checkboxFilters[col.key] ?? [];
+                    const isMenuOpen = openCheckboxFilterKey === col.key;
+
                     return (
                       <th
                         key={`filter-${col.key}`}
@@ -1082,6 +1612,91 @@ export function DataGrid<T>({
                         {col.filterable ? (
                           col.filterRender ? (
                             col.filterRender(value, handleChange)
+                          ) : effectiveColFilterMode === "checkboxList" ? (
+                            <div className="ui-datagrid__cb-filter">
+                              <button
+                                type="button"
+                                className={`ui-datagrid__cb-filter-trigger ${
+                                  selectedVals.length > 0
+                                    ? "ui-datagrid__cb-filter-trigger--active"
+                                    : ""
+                                }`.trim()}
+                                aria-expanded={isMenuOpen}
+                                aria-label={`Filter ${label}`}
+                                onClick={() =>
+                                  setOpenCheckboxFilterKey((prev) =>
+                                    prev === col.key ? null : col.key,
+                                  )
+                                }
+                              >
+                                <Icon name="filter_list" size={14} />
+                                <span>
+                                  {selectedVals.length > 0
+                                    ? `${selectedVals.length} selected`
+                                    : `Filter ${label}`}
+                                </span>
+                              </button>
+                              {isMenuOpen ? (
+                                <div
+                                  className="ui-datagrid__cb-filter-menu"
+                                  role="group"
+                                  aria-label={`Filter options for ${label}`}
+                                >
+                                  <div className="ui-datagrid__cb-filter-actions">
+                                    <button
+                                      type="button"
+                                      className="ui-datagrid__cb-filter-link"
+                                      onClick={() => {
+                                        setCheckboxFilters((prev) => ({
+                                          ...prev,
+                                          [col.key]: [...distinctVals],
+                                        }));
+                                        setPage(1);
+                                      }}
+                                    >
+                                      All
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="ui-datagrid__cb-filter-link"
+                                      onClick={() => {
+                                        setCheckboxFilters((prev) => ({
+                                          ...prev,
+                                          [col.key]: [],
+                                        }));
+                                        setPage(1);
+                                      }}
+                                    >
+                                      Clear
+                                    </button>
+                                  </div>
+                                  <div className="ui-datagrid__cb-filter-list">
+                                    {distinctVals.map((opt) => {
+                                      const checked = selectedVals.includes(opt);
+                                      return (
+                                        <label key={opt} className="ui-datagrid__picker-item">
+                                          <input
+                                            type="checkbox"
+                                            checked={checked}
+                                            onChange={() => {
+                                              const next = checked
+                                                ? selectedVals.filter((v) => v !== opt)
+                                                : [...selectedVals, opt];
+                                              setCheckboxFilters((prev) => ({
+                                                ...prev,
+                                                [col.key]: next,
+                                              }));
+                                              setPage(1);
+                                            }}
+                                          />
+                                          <span>{opt || "(Empty)"}</span>
+                                        </label>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ) : null}
+                            </div>
                           ) : (
                             <input
                               type="search"
@@ -1096,7 +1711,7 @@ export function DataGrid<T>({
                       </th>
                     );
                   })}
-                  {editable ? (
+                  {showRowActionsCol ? (
                     <th className="ui-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
                   ) : null}
                 </tr>
@@ -1108,38 +1723,51 @@ export function DataGrid<T>({
                   <td colSpan={totalColSpan}>{resolvedEmpty}</td>
                 </tr>
               ) : groupedEntries ? (
-                groupedEntries.map(([gKey, entries]) => {
-                  const isCollapsed = collapsedGroups.has(gKey);
-                  const groupRows = entries.map((e) => e.row);
-                  return (
-                    <Fragment key={`group-${gKey}`}>
-                      <tr className="ui-datagrid__group-row">
-                        <td colSpan={totalColSpan}>
-                          <button
-                            type="button"
-                            className="ui-datagrid__group-toggle"
-                            aria-expanded={!isCollapsed}
-                            onClick={() =>
-                              setCollapsedGroups((prev) => {
-                                const next = new Set(prev);
-                                if (next.has(gKey)) next.delete(gKey);
-                                else next.add(gKey);
-                                return next;
-                              })
-                            }
-                          >
-                            {isCollapsed ? <Icon name="chevron_right" size={14} /> : <Icon name="keyboard_arrow_down" size={14} />}
-                            <span>
-                              {renderGroupHeader ? renderGroupHeader(gKey, groupRows) : gKey}
-                            </span>
-                            <span className="ui-datagrid__group-count">{entries.length}</span>
-                          </button>
-                        </td>
-                      </tr>
-                      {!isCollapsed ? entries.map((e) => renderDataRow(e.row, e.key)) : null}
-                    </Fragment>
-                  );
-                })
+                (() => {
+                  let globalRowIndex = 0;
+                  return groupedEntries.map(([gKey, entries]) => {
+                    const isCollapsed = collapsedGroups.has(gKey);
+                    const groupRows = entries.map((e) => e.row);
+                    const groupStartIndex = globalRowIndex;
+                    globalRowIndex += entries.length;
+                    return (
+                      <Fragment key={`group-${gKey}`}>
+                        <tr className="ui-datagrid__group-row">
+                          <td colSpan={totalColSpan}>
+                            <button
+                              type="button"
+                              className="ui-datagrid__group-toggle"
+                              aria-expanded={!isCollapsed}
+                              onClick={() =>
+                                setCollapsedGroups((prev) => {
+                                  const next = new Set(prev);
+                                  if (next.has(gKey)) next.delete(gKey);
+                                  else next.add(gKey);
+                                  return next;
+                                })
+                              }
+                            >
+                              {isCollapsed ? (
+                                <Icon name="chevron_right" size={14} />
+                              ) : (
+                                <Icon name="keyboard_arrow_down" size={14} />
+                              )}
+                              <span>
+                                {renderGroupHeader ? renderGroupHeader(gKey, groupRows) : gKey}
+                              </span>
+                              <span className="ui-datagrid__group-count">{entries.length}</span>
+                            </button>
+                          </td>
+                        </tr>
+                        {!isCollapsed
+                          ? entries.map((e, eIdx) =>
+                              renderDataRow(e.row, e.key, groupStartIndex + eIdx),
+                            )
+                          : null}
+                      </Fragment>
+                    );
+                  });
+                })()
               ) : (
                 <>
                   {topSpacerHeight > 0 ? (
@@ -1149,7 +1777,9 @@ export function DataGrid<T>({
                   ) : null}
                   {pagedRows
                     .slice(startIdx, endIdx)
-                    .map((row, sliceIdx) => renderDataRow(row, visibleKeys[startIdx + sliceIdx]))}
+                    .map((row, sliceIdx) =>
+                      renderDataRow(row, visibleKeys[startIdx + sliceIdx], startIdx + sliceIdx),
+                    )}
                   {bottomSpacerHeight > 0 ? (
                     <tr aria-hidden="true" className="ui-datagrid__spacer-row">
                       <td colSpan={totalColSpan} style={{ height: bottomSpacerHeight, padding: 0 }} />
@@ -1161,13 +1791,22 @@ export function DataGrid<T>({
             {hasFooter ? (
               <tfoot>
                 <tr>
+                  {allowRowReorder ? (
+                    <td
+                      className="ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: dragColOffset }}
+                    />
+                  ) : null}
                   {showExpandCol ? (
-                    <td className="ui-datagrid__cell--pinned-left" style={{ insetInlineStart: 0 }} />
+                    <td
+                      className="ui-datagrid__cell--pinned-left"
+                      style={{ insetInlineStart: expandColOffset }}
+                    />
                   ) : null}
                   {selectionMode !== "none" ? (
                     <td
                       className="ui-datagrid__cell--pinned-left"
-                      style={{ insetInlineStart: showExpandCol ? DATA_GRID_EXPAND_COL_WIDTH : 0 }}
+                      style={{ insetInlineStart: selectColOffset }}
                     />
                   ) : null}
                   {visibleColumns.map((col) => {
@@ -1182,7 +1821,7 @@ export function DataGrid<T>({
                       </td>
                     );
                   })}
-                  {editable ? (
+                  {showRowActionsCol ? (
                     <td className="ui-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
                   ) : null}
                 </tr>
