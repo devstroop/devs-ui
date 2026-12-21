@@ -111,6 +111,17 @@
       @include mx.focus-ring(var(--ui-focus-offset), var(--ui-radius-sm));
     }
 
+    &__disabled {
+      color: var(--ui-ink-muted);
+      cursor: not-allowed;
+      opacity: var(--ui-disabled-opacity);
+    }
+
+    &__ellipsis {
+      padding: 0 2px;
+      letter-spacing: 1px;
+    }
+
     &__sep {
       display: inline-flex;
       color: var(--ui-ink-muted);
