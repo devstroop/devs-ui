@@ -74,16 +74,17 @@ export function ArcGauge({
   const span = max > min ? max - min : 1;
   const ratio = max > min ? (clamped - min) / span : 0;
   const sweep = Math.max(10, endAngle - startAngle);
+  const effectiveEnd = startAngle + sweep;
   const isSemi = startAngle >= -95 && endAngle <= 95;
 
   const r = (size - strokeWidth - (showTicks ? 44 : 0)) / 2;
   const cx = size / 2;
-  const svgH = isSemi ? size * 0.64 : size * 0.94;
+  const svgH = isSemi ? size * 0.64 : size;
   const cy = isSemi ? size / 2 + 8 : size / 2;
 
   const arcLen = (Math.PI * 2 * r * sweep) / 360;
   const dashOffset = arcLen * (1 - ratio);
-  const trackD = describeArc(cx, cy, r, startAngle, endAngle);
+  const trackD = describeArc(cx, cy, r, startAngle, effectiveEnd);
 
   const matchedRange = ranges?.find((rg) => clamped >= rg.from && clamped <= rg.to);
   const activeColor = color ?? matchedRange?.color ?? "var(--ui-brand)";
