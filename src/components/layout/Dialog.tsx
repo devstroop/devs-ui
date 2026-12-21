@@ -626,6 +626,25 @@ export function AlertDialog({
   className,
   style,
 }: AlertDialogProps) {
+  const closingRef = useRef(false);
+  const handleOk = async () => {
+    if (closingRef.current) return;
+    if (canClose) {
+      closingRef.current = true;
+      try {
+        const allowed = await canClose();
+        if (!allowed) return;
+        onClose();
+      } catch {
+        return;
+      } finally {
+        closingRef.current = false;
+      }
+      return;
+    }
+    onClose();
+  };
+
   return (
     <Dialog
       open={open}
@@ -643,7 +662,7 @@ export function AlertDialog({
       className={className}
       style={style}
       footer={
-        <Button size="sm" variant="filled" severity={severity} onClick={onClose}>
+        <Button size="sm" variant="filled" severity={severity} onClick={() => void handleOk()}>
           {okLabel}
         </Button>
       }
