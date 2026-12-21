@@ -28,7 +28,7 @@ export function ModalExamples() {
   return (
     <Stack orientation="horizontal" gap={8}>
       <Button onClick={() => setInfoOpen(true)}>Open dialog</Button>
-      <Button variant="danger" onClick={() => setConfirmOpen(true)}>
+      <Button variant="filled" severity="danger" onClick={() => setConfirmOpen(true)}>
         Reset workspace
       </Button>
 
@@ -39,7 +39,7 @@ export function ModalExamples() {
         subtitle="Choose how reports are packaged."
         maxWidth={520}
         footer={
-          <Button variant="primary" onClick={() => setInfoOpen(false)}>
+          <Button variant="filled" severity="primary" onClick={() => setInfoOpen(false)}>
             Done
           </Button>
         }
@@ -81,7 +81,7 @@ export function PopoverAndTooltip() {
             <Button size="sm" onClick={close}>
               Duplicate item
             </Button>
-            <Button size="sm" variant="danger" onClick={close}>
+            <Button size="sm" variant="filled" severity="danger" onClick={close}>
               Archive item
             </Button>
           </Stack>

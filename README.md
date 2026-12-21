@@ -24,7 +24,7 @@ export function App() {
             <Text variant="body2" muted>
               Swap themes by changing a single stylesheet import, scope subtrees with data-ui-theme, or toggle dark mode via data-theme="dark".
             </Text>
-            <Button variant="primary">Get started</Button>
+            <Button variant="filled" severity="primary">Get started</Button>
           </Stack>
         </Card>
       </Body>

@@ -100,7 +100,7 @@ export function SignupForm({ onSuccess }: { onSuccess: () => void }) {
         </FormField>
 
         <div>
-          <Button type="submit" variant="primary">
+          <Button type="submit" variant="filled" severity="primary">
             Create account
           </Button>
         </div>

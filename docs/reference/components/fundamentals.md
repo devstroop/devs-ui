@@ -20,11 +20,6 @@ Renders a Material Symbols Outlined glyph using `--ui-icon-*` tokens.
 
 `renderIcon(icon, defaults)` accepts either a string icon name or a `ReactNode` and returns a rendered `<Icon />` or the node as-is.
 
-## `SvgIcon` and legacy icon aliases (`Icons.tsx`)
-
-- `SvgIcon`: Lightweight SVG wrapper accepting `size?: number` and standard SVG attributes.
-- Named icon components (66 aliases, including `ChevronDown`, `ChevronUp`, `ChevronLeft`, `ChevronRight`, `Menu`, `Close`, `PanelLeft`, `ExternalLink`, `ArrowRight`, `ArrowUpDown`, `Search`, `Filter`, `Plus`, `Trash`, `Pencil`, `Refresh`, `Copy`, `Check`, `Download`, `Upload`, `Sun`, `Moon`, `Settings`, `Shield`, `Lock`, `Terminal`, `Code`, `Bell`, `Folder`, and more) accept `LegacyIconProps`: `size?`, `color?`, `variant?`, `filled?`, `weight?`.
-
 ## `Skeleton`
 
 Animated placeholder block for loading states.

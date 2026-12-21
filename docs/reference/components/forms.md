@@ -6,13 +6,13 @@
 
 | Component | Key props |
 | :--- | :--- |
-| `Button` | `variant?: "default" \| "primary" \| "danger"`, `size?: "md" \| "sm"`, `iconOnly?`, `icon?`, `endIcon?` |
-| `ButtonGroup` | `orientation?: "horizontal" \| "vertical"`, `children` |
-| `SplitButton` | `label`, `onClick`, `disabled?`, `variant?: "default" \| "primary" \| "danger"`, `size?: "md" \| "sm"`, `items: SplitButtonItem[]`, `menuLabel?` |
-| `ToggleButton` | `pressed`, `onPressedChange?`, `size?: "md" \| "sm"`, `variant?: "default" \| "primary"`, `iconOnly?`, `children` |
-| `Fab` | `icon`, `label?`, `size?: "sm" \| "md" \| "lg"` |
-| `FabMenu` | `items: FabMenuItem[]`, `icon?`, `direction?: "up" \| "down" \| "left" \| "right"` |
-| `Toolbar` | `children` (paired with `ToolbarSeparator` and `ToolbarSpacer`) |
+| `Button` | `variant?: UiVariant`, `severity?: UiSeverity`, `shade?: UiShade`, `size?: UiSize`, `iconOnly?`, `icon?`, `endIcon?`, `isBusy?`, `busyText?`, `href?`, `visible?` |
+| `ButtonGroup` | `orientation?: "horizontal" \| "vertical"`, `variant?`, `severity?`, `shade?`, `size?`, `stretch?`, `disabled?`, `children` |
+| `SplitButton` | `label?`, `icon?`, `iconColor?`, `dropDownIcon?`, `alwaysOpenPopup?`, `onClick?`, `disabled?`, `isBusy?`, `busyText?`, `variant?`, `severity?`, `shade?`, `size?`, `items: SplitButtonItem[]`, `menuLabel?`, `visible?` |
+| `ToggleButton` | `pressed?`, `defaultPressed?`, `onPressedChange?`, `text?`, `variant?`, `severity?`, `shade?`, `toggleVariant?`, `toggleSeverity?`, `toggleShade?`, `icon?`, `toggleIcon?`, `size?`, `iconOnly?`, `visible?`, `children` |
+| `Fab` | `icon?`, `label?`, `floating?`, `variant?`, `severity?`, `shade?`, `size?: UiSize`, `isBusy?`, `busyText?`, `visible?`, `href?` (composes `Button`) |
+| `FabMenu` | `items: FabMenuItem[]`, `open?`, `defaultOpen?`, `onOpenChange?`, `icon?`, `toggleIcon?`, `variant?`, `severity?`, `shade?`, `toggleSeverity?`, `toggleShade?`, `size?`, `direction?: "top" \| "bottom" \| "left" \| "right" \| "start" \| "end"`, `floating?`, `ariaLabel?`, `disabled?`, `visible?` |
+| `Toolbar` | `variant?: UiVariant`, `orientation?: "horizontal" \| "vertical"`, `overflowMode?: "wrap" \| "scroll" \| "menu"`, `overflowButtonAriaLabel?`, `visible?`, `children` (paired with `ToolbarItem`, `ToolbarSeparator`, and `ToolbarSpacer`) |
 
 ## Text, numeric, and masked inputs
 

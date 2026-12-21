@@ -34,7 +34,7 @@ const COLUMNS: DataGridColumn<Invoice>[] = [
     sortable: true,
     sortValue: (r) => r.status,
     render: (r) => (
-      <Badge tone={r.status === "Paid" ? "ok" : r.status === "Pending" ? "warn" : "err"}>
+      <Badge severity={r.status === "Paid" ? "success" : r.status === "Pending" ? "warning" : "danger"} shade="lighter" pill>
         {r.status}
       </Badge>
     ),

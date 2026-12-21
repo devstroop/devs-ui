@@ -13,7 +13,6 @@ Declared in `package.json`:
 | `@devstroop/devs-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer ui.tokens, ui.base, ui.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
 | `@devstroop/devs-ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
 | `@devstroop/devs-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer ui.theme` |
-| `@devstroop/devs-ui/tokens.css` | `./dist/base.css` | Deprecated compatibility alias mapped to `dist/base.css` (prefer `@devstroop/devs-ui/base.css`) |
 
 ## Loading styles in an application
 
