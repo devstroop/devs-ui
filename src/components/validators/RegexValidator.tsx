@@ -1,21 +1,31 @@
-import { useEffect, useId, type HTMLAttributes } from "react";
-import { useTemplateForm } from "./formContext.js";
+import type { HTMLAttributes } from "react";
+import {
+  useFormValidator,
+  ValidatorMessage,
+  type ValidatorBaseProps,
+} from "./ValidatorBase.js";
 
-export interface RegexValidatorProps extends HTMLAttributes<HTMLSpanElement> {
-  value: string;
+export interface RegexValidatorProps
+  extends HTMLAttributes<HTMLSpanElement>,
+    ValidatorBaseProps {
+  value: string | null | undefined;
   pattern: string | RegExp;
-  validateOnChange?: boolean;
+  /** When `true`, anchors the pattern as `^(?:pattern)$` to require a full-string match (matching .NET `RegularExpressionAttribute`). Defaults to `false`. */
+  fullMatch?: boolean;
   text?: string;
-  visible?: boolean;
 }
 
-function matchesPattern(value: string, pattern: string | RegExp): boolean {
+function matchesPattern(
+  value: string | null | undefined,
+  pattern: string | RegExp,
+  fullMatch = false,
+): boolean {
   if (value == null || value === "") return true;
   try {
-    const re =
-      typeof pattern === "string"
-        ? new RegExp(pattern)
-        : new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, ""));
+    const rawSource = typeof pattern === "string" ? pattern : pattern.source;
+    const flags = typeof pattern === "string" ? "" : pattern.flags.replace(/[gy]/g, "");
+    const source = fullMatch ? `^(?:${rawSource})$` : rawSource;
+    const re = new RegExp(source, flags);
     return re.test(value);
   } catch {
     return false;
@@ -25,30 +35,34 @@ function matchesPattern(value: string, pattern: string | RegExp): boolean {
 export function RegexValidator({
   value,
   pattern,
+  fullMatch = false,
   validateOnChange,
   text = "Invalid format",
-  visible,
+  visible = true,
+  popup = false,
+  popupPosition = "bottom",
   className = "",
   style,
   ...rest
 }: RegexValidatorProps) {
-  const id = useId();
-  const form = useTemplateForm();
-  const valid = matchesPattern(value, pattern);
+  const valid = matchesPattern(value, pattern, fullMatch);
+  const { shouldDisplay } = useFormValidator({
+    validate: () => matchesPattern(value, pattern, fullMatch),
+    getMessage: () => text,
+    validateOnChange,
+    visible,
+  });
 
-  useEffect(() => {
-    if (!form) return;
-    const unregister = form.registerValidator(id, () => matchesPattern(value, pattern));
-    return typeof unregister === "function" ? unregister : undefined;
-  }, [form, id, value, pattern]);
-
-  const live = validateOnChange ?? Boolean(form?.validateOnChange);
-  const show = visible ?? (Boolean(form?.submitted) || live);
-  if (!show || valid) return null;
+  if (!shouldDisplay || valid) return null;
 
   return (
-    <span role="alert" className={`ui-validator ${className}`.trim()} style={style} {...rest}>
-      {text}
-    </span>
+    <ValidatorMessage
+      message={text}
+      popup={popup}
+      popupPosition={popupPosition}
+      className={className}
+      style={style}
+      {...rest}
+    />
   );
 }

@@ -106,6 +106,7 @@ export * from "./validators/LengthValidator.js";
 export * from "./validators/NumericRangeValidator.js";
 export * from "./validators/RegexValidator.js";
 export * from "./validators/RequiredValidator.js";
+export * from "./validators/ValidatorBase.js";
 export * from "./validators/formContext.js";
 export * from "./visualization/ArcGauge.js";
 export * from "./visualization/Chart.js";
