@@ -1,4 +1,4 @@
-import { useState, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { Icon, renderIcon } from "../fundamentals/Icon.js";
 
 export interface BreadcrumbItem {
@@ -35,6 +35,22 @@ export function Breadcrumb({
   ...rest
 }: BreadcrumbProps) {
   const [expanded, setExpanded] = useState(false);
+  const itemRefs = useRef<Array<HTMLElement | null>>([]);
+  const pendingFocusRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    itemRefs.current.length = items.length;
+  }, [items.length]);
+
+  useEffect(() => {
+    if (!expanded || pendingFocusRef.current === null) return;
+    const idx = pendingFocusRef.current;
+    pendingFocusRef.current = null;
+    const target = itemRefs.current[idx];
+    if (target?.isConnected) {
+      target.focus();
+    }
+  }, [expanded]);
 
   const shouldCollapse =
     !expanded &&
@@ -74,7 +90,10 @@ export function Breadcrumb({
                   type="button"
                   aria-label="Show all breadcrumb items"
                   className="ui-breadcrumb__btn ui-breadcrumb__btn--interactive ui-breadcrumb__ellipsis"
-                  onClick={() => setExpanded(true)}
+                  onClick={() => {
+                    pendingFocusRef.current = 1;
+                    setExpanded(true);
+                  }}
                 >
                   …
                 </button>
@@ -117,6 +136,9 @@ export function Breadcrumb({
                 </span>
               ) : item.href ? (
                 <a
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
                   href={item.href}
                   className="ui-breadcrumb__link"
                   onClick={(e) => {
@@ -130,6 +152,9 @@ export function Breadcrumb({
                 </a>
               ) : (
                 <button
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
                   type="button"
                   onClick={item.onClick}
                   className={`ui-breadcrumb__btn ${
