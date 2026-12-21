@@ -173,8 +173,13 @@ function buildQRMatrix(value: string, level: QRCodeErrorCorrection): QRMatrixRes
     candidates.find((v) => bytes.length + 2 <= v.totalData) ??
     candidates[candidates.length - 1];
   const maxBytes = spec.totalData - 2;
-  const truncated = bytes.length > maxBytes;
-  const payload = bytes.slice(0, maxBytes);
+  if (bytes.length > maxBytes) {
+    throw new Error(
+      `QRCode value exceeds version 6 capacity for error correction level ${level} (${maxBytes} bytes)`,
+    );
+  }
+  const truncated = false;
+  const payload = bytes;
 
   // Bitstream: mode 0100 (byte), 8-bit length, payload, terminator, pad bytes
   const bits: number[] = [];
@@ -337,7 +342,7 @@ export function QRCode({
   style,
   ...rest
 }: QRCodeProps) {
-  const { modules: matrix, truncated, maxBytes } = useMemo(
+  const { modules: matrix } = useMemo(
     () => buildQRMatrix(value ?? "", level),
     [value, level],
   );
@@ -355,9 +360,7 @@ export function QRCode({
   }, [matrix, modCount, margin]);
 
   const baseAriaLabel = label ? `QR code for ${label}` : `QR code for ${value}`;
-  const ariaLabel = truncated
-    ? `${baseAriaLabel} (truncated to ${maxBytes} bytes)`
-    : baseAriaLabel;
+  const ariaLabel = baseAriaLabel;
 
   return (
     <div
@@ -372,7 +375,6 @@ export function QRCode({
         shapeRendering="crispEdges"
         role="img"
         aria-label={ariaLabel}
-        data-truncated={truncated ? "true" : undefined}
         className="ui-qrcode__svg"
       >
         <rect x={0} y={0} width={viewSize} height={viewSize} fill={bgColor} />
