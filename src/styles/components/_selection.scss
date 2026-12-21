@@ -145,6 +145,10 @@
     }
 
     &__remove {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
       width: 18px;
       height: 18px;
       margin-inline-end: -4px;

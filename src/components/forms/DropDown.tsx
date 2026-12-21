@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ButtonHTMLAttributes,
   type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -69,7 +70,14 @@ export interface DropDownProps<T = string> extends Omit<HTMLAttributes<HTMLDivEl
   loadingTemplate?: ReactNode;
   showValueTemplateOnEmpty?: boolean;
   popupStyle?: CSSProperties;
+  virtualize?: boolean;
+  itemHeight?: number;
+  overscan?: number;
   isOptionEqual?: (a: T, b: T) => boolean;
+  getOptionProps?: (
+    option: DropDownOption<T>,
+    selected: boolean,
+  ) => ButtonHTMLAttributes<HTMLButtonElement>;
   renderOption?: (option: DropDownOption<T>, selected: boolean) => ReactNode;
   renderValue?: (selected: DropDownOption<T> | DropDownOption<T>[] | null) => ReactNode;
   renderGroupHeader?: (group: string) => ReactNode;
@@ -153,7 +161,11 @@ function DropDownInner<T = string>(
     loadingTemplate,
     showValueTemplateOnEmpty = false,
     popupStyle,
+    virtualize = false,
+    itemHeight = 34,
+    overscan = 5,
     isOptionEqual,
+    getOptionProps,
     renderOption,
     renderValue,
     renderGroupHeader,
@@ -173,12 +185,14 @@ function DropDownInner<T = string>(
   const [innerQuery, setInnerQuery] = useState("");
   const [remoteOptions, setRemoteOptions] = useState<DropDownOption<T>[] | null>(null);
   const [remoteLoading, setRemoteLoading] = useState(false);
+  const [scrollTop, setScrollTop] = useState(0);
   const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const editableRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const wasOpenRef = useRef(false);
   const listId = useId();
@@ -225,6 +239,7 @@ function DropDownInner<T = string>(
       onOpen?.();
     } else if (!open && wasOpenRef.current) {
       wasOpenRef.current = false;
+      setScrollTop(0);
       onClose?.();
     }
   }, [open, onOpen, onClose]);
@@ -424,11 +439,11 @@ function DropDownInner<T = string>(
       e.preventDefault();
       setOpen(false);
       focusTrigger();
-    } else if (e.key === "ArrowDown") {
+    } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault();
       const next = findNext(1);
       if (next >= 0) optionRefs.current[next]?.focus();
-    } else if (e.key === "ArrowUp") {
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault();
       const prev = findNext(-1);
       if (prev >= 0) optionRefs.current[prev]?.focus();
@@ -483,21 +498,36 @@ function DropDownInner<T = string>(
       toggleSelectAll();
       return;
     }
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (
+      e.key === "ArrowDown" ||
+      e.key === "ArrowUp" ||
+      e.key === "ArrowRight" ||
+      e.key === "ArrowLeft"
+    ) {
       e.preventDefault();
+      const forward = e.key === "ArrowDown" || e.key === "ArrowRight";
       if (open) {
-        const idx =
-          e.key === "ArrowDown"
-            ? filtered.findIndex((o) => !o.disabled)
-            : (() => {
-                for (let i = filtered.length - 1; i >= 0; i -= 1) {
-                  if (!filtered[i].disabled) return i;
-                }
-                return -1;
-              })();
+        const idx = forward
+          ? filtered.findIndex((o) => !o.disabled)
+          : (() => {
+              for (let i = filtered.length - 1; i >= 0; i -= 1) {
+                if (!filtered[i].disabled) return i;
+              }
+              return -1;
+            })();
         if (idx >= 0) optionRefs.current[idx]?.focus();
       } else if (!multiple && enabledFiltered.length > 0) {
-        setOpen(true);
+        const currentIdx = selected
+          ? enabledFiltered.findIndex((o) => equals(o.value, selected.value))
+          : -1;
+        const nextIdx =
+          currentIdx < 0
+            ? forward
+              ? 0
+              : enabledFiltered.length - 1
+            : (currentIdx + (forward ? 1 : -1) + enabledFiltered.length) %
+              enabledFiltered.length;
+        onChange?.(enabledFiltered[nextIdx].value);
       } else {
         setOpen(true);
       }
@@ -570,6 +600,69 @@ function DropDownInner<T = string>(
           ? "ui-input--md"
           : "";
 
+  const renderOptionRow = (opt: DropDownOption<T>, idx: number, showGroupHeader: boolean) => {
+    const isSelected = multiple
+      ? values.some((v) => equals(v, opt.value))
+      : value !== null && equals(opt.value, value);
+    const extraProps = getOptionProps?.(opt, isSelected);
+    const {
+      className: extraClass = "",
+      onClick: extraClick,
+      onKeyDown: extraKeyDown,
+      ...restOptionProps
+    } = extraProps ?? {};
+
+    return (
+      <div key={`${String(opt.value)}-${idx}`}>
+        {showGroupHeader ? (
+          <div className="ui-dropdown__group-header" role="presentation">
+            {renderGroupHeader ? renderGroupHeader(opt.group!) : opt.group}
+          </div>
+        ) : null}
+        <button
+          ref={(el) => {
+            optionRefs.current[idx] = el;
+          }}
+          type="button"
+          role="option"
+          aria-selected={isSelected}
+          disabled={opt.disabled}
+          onKeyDown={(e) => {
+            extraKeyDown?.(e);
+            if (!e.defaultPrevented) handleOptionKeyDown(e, idx);
+          }}
+          onClick={(e) => {
+            extraClick?.(e);
+            if (e.defaultPrevented) return;
+            if (multiple) {
+              toggleMulti(opt.value);
+              if (clearSearchAfterSelection && query) setQuery("");
+            } else {
+              onChange?.(opt.value);
+              setOpen(false);
+              if (clearSearchAfterSelection) setQuery("");
+              focusTrigger();
+            }
+          }}
+          className={`ui-option ${isSelected ? "ui-option--selected" : ""} ${extraClass}`.trim()}
+          {...restOptionProps}
+        >
+          {multiple ? (
+            <span
+              aria-hidden="true"
+              className={`ui-dropdown__checkbox ${isSelected ? "ui-dropdown__checkbox--checked" : ""}`.trim()}
+            >
+              {isSelected ? <Icon name="check" size={12} /> : null}
+            </span>
+          ) : null}
+          <span className="ui-dropdown__option-content">
+            {renderOption ? renderOption(opt, isSelected) : opt.label}
+          </span>
+        </button>
+      </div>
+    );
+  };
+
   const renderOptionsList = () => {
     if (loading) {
       return <div className="ui-dropdown__empty">{loadingTemplate ?? "Loading…"}</div>;
@@ -578,57 +671,29 @@ function DropDownInner<T = string>(
       return <div className="ui-dropdown__empty">{emptyTemplate ?? "No matches"}</div>;
     }
 
+    if (virtualize && !hasGroups && filtered.length > 0) {
+      const viewportHeight = listRef.current?.clientHeight || 220;
+      const startIdx = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
+      const visibleCount = Math.ceil(viewportHeight / itemHeight) + overscan * 2;
+      const endIdx = Math.min(filtered.length, startIdx + visibleCount);
+      const topSpacer = startIdx * itemHeight;
+      const bottomSpacer = Math.max(0, (filtered.length - endIdx) * itemHeight);
+      return (
+        <>
+          {topSpacer > 0 ? <div style={{ height: topSpacer }} aria-hidden="true" /> : null}
+          {filtered.slice(startIdx, endIdx).map((opt, localIdx) =>
+            renderOptionRow(opt, startIdx + localIdx, false),
+          )}
+          {bottomSpacer > 0 ? <div style={{ height: bottomSpacer }} aria-hidden="true" /> : null}
+        </>
+      );
+    }
+
     let lastGroup: string | undefined = undefined;
     return filtered.map((opt, idx) => {
-      const isSelected = multiple
-        ? values.some((v) => equals(v, opt.value))
-        : value !== null && equals(opt.value, value);
       const showGroupHeader = hasGroups && opt.group !== lastGroup && opt.group !== undefined;
       if (opt.group !== undefined) lastGroup = opt.group;
-
-      return (
-        <div key={`${String(opt.value)}-${idx}`}>
-          {showGroupHeader ? (
-            <div className="ui-dropdown__group-header" role="presentation">
-              {renderGroupHeader ? renderGroupHeader(opt.group!) : opt.group}
-            </div>
-          ) : null}
-          <button
-            ref={(el) => {
-              optionRefs.current[idx] = el;
-            }}
-            type="button"
-            role="option"
-            aria-selected={isSelected}
-            disabled={opt.disabled}
-            onKeyDown={(e) => handleOptionKeyDown(e, idx)}
-            onClick={() => {
-              if (multiple) {
-                toggleMulti(opt.value);
-                if (clearSearchAfterSelection && query) setQuery("");
-              } else {
-                onChange?.(opt.value);
-                setOpen(false);
-                if (clearSearchAfterSelection) setQuery("");
-                focusTrigger();
-              }
-            }}
-            className={`ui-option ${isSelected ? "ui-option--selected" : ""}`.trim()}
-          >
-            {multiple ? (
-              <span
-                aria-hidden="true"
-                className={`ui-dropdown__checkbox ${isSelected ? "ui-dropdown__checkbox--checked" : ""}`.trim()}
-              >
-                {isSelected ? <Icon name="check" size={12} /> : null}
-              </span>
-            ) : null}
-            <span className="ui-dropdown__option-content">
-              {renderOption ? renderOption(opt, isSelected) : opt.label}
-            </span>
-          </button>
-        </div>
-      );
+      return renderOptionRow(opt, idx, showGroupHeader);
     });
   };
 
@@ -667,7 +732,10 @@ function DropDownInner<T = string>(
                 ref={searchInputRef}
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setScrollTop(0);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "ArrowDown") {
                     e.preventDefault();
@@ -683,7 +751,13 @@ function DropDownInner<T = string>(
           ) : null}
         </div>
       ) : null}
-      <div className="ui-dropdown__list">{renderOptionsList()}</div>
+      <div
+        ref={listRef}
+        className="ui-dropdown__list"
+        onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
+      >
+        {renderOptionsList()}
+      </div>
       {footerTemplate ? <div className="ui-dropdown__footer">{footerTemplate}</div> : null}
     </div>
   );

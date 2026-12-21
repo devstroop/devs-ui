@@ -70,6 +70,22 @@ const PLANS: DropDownOption<string>[] = [
   { value: "legacy", label: "Legacy (Unavailable)", disabled: true },
 ];
 
+interface RegionObj {
+  code: string;
+  name: string;
+}
+
+const REGION_OBJECTS: DropDownOption<RegionObj>[] = [
+  { value: { code: "us-east", name: "US East" }, label: "US East (Virginia)" },
+  { value: { code: "eu-central", name: "EU Central" }, label: "EU Central (Frankfurt)" },
+  { value: { code: "ap-south", name: "AP South" }, label: "AP South (Mumbai)" },
+];
+
+const LARGE_ITEMS: DropDownOption<string>[] = Array.from({ length: 500 }, (_, i) => ({
+  value: `item-${i + 1}`,
+  label: `Item #${String(i + 1).padStart(3, "0")} — Sensor Node`,
+}));
+
 const SIZES: { label: string; size: DropDownSize }[] = [
   { label: "Large (lg)", size: "lg" },
   { label: "Medium (md)", size: "md" },
@@ -81,7 +97,16 @@ const KEYBOARD_SHORTCUTS = [
   { key: "Alt + ArrowDown", action: "Open the DropDown popup." },
   { key: "Alt + ArrowUp", action: "Close the DropDown popup." },
   { key: "Enter / Space (closed)", action: "Toggle the DropDown popup." },
-  { key: "ArrowDown / ArrowUp", action: "Open popup or move focus between enabled options." },
+  {
+    key: "ArrowDown / ArrowRight (closed)",
+    action: "Single selection: select the next enabled option. Multiple: open the popup.",
+  },
+  {
+    key: "ArrowUp / ArrowLeft (closed)",
+    action: "Single selection: select the previous enabled option. Multiple: open the popup.",
+  },
+  { key: "ArrowDown / ArrowRight (open)", action: "Focus the next enabled option." },
+  { key: "ArrowUp / ArrowLeft (open)", action: "Focus the previous enabled option." },
   { key: "Home / End", action: "Focus the first or last enabled option." },
   { key: "Enter / Space (open)", action: "Select (single) or toggle (multiple) the focused option." },
   { key: "Escape / Tab", action: "Close the popup and return focus." },
@@ -101,6 +126,10 @@ export function DropDownPage() {
   const [caseSensitive, setCaseSensitive] = useState(false);
   const [filterVal, setFilterVal] = useState<string | null>(null);
   const [remoteVal, setRemoteVal] = useState<string | null>(null);
+  const [isLoadingDemo, setIsLoadingDemo] = useState(true);
+  const [loadingVal, setLoadingVal] = useState<string | null>(null);
+  const [virtualVal, setVirtualVal] = useState<string | null>("item-42");
+  const [objVal, setObjVal] = useState<RegionObj | null>({ code: "eu-central", name: "EU Central" });
   const [templateVal, setTemplateVal] = useState<string | null>("pro");
   const [editableVal, setEditableVal] = useState<string | null>("us-east");
   const [eventVal, setEventVal] = useState<string | null>("starter");
@@ -136,7 +165,7 @@ export function DropDownPage() {
               DropDown
             </Text>
             <Text variant="body2" muted>
-              Select and combobox control with single or multiple selection, inline removable chips, option grouping, configurable filtering, async LoadData, custom templates, editable input, and full keyboard navigation.
+              Select and combobox control with single or multiple selection, inline removable chips, option grouping, configurable filtering, async LoadData, virtualization, custom object equality, templates, editable input, and full keyboard navigation.
             </Text>
           </Stack>
 
@@ -323,6 +352,74 @@ export function DropDownPage() {
                     placeholder="Open to fetch regions…"
                   />
                 </FormField>
+              </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="loading"
+              title="Loading Indicator"
+              description="Toggle isLoading with loadingTemplate to show a custom loading state while data is being fetched."
+            >
+              <Stack gap={10}>
+                <CheckBox
+                  checked={isLoadingDemo}
+                  onChange={setIsLoadingDemo}
+                  label="Simulate loading state"
+                />
+                <FormField label="Regions">
+                  <DropDown
+                    isLoading={isLoadingDemo}
+                    loadingTemplate="Loading available regions…"
+                    options={REGIONS}
+                    value={loadingVal}
+                    onChange={setLoadingVal}
+                    placeholder="Open to inspect loading state…"
+                  />
+                </FormField>
+              </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="virtualization"
+              title="Virtualization (500 items)"
+              description="Enable virtualize to window large flat option lists so only visible rows are mounted in the DOM."
+            >
+              <Stack gap={8}>
+                <FormField label="Sensor Node">
+                  <DropDown
+                    virtualize
+                    searchable
+                    clearable
+                    options={LARGE_ITEMS}
+                    value={virtualVal}
+                    onChange={setVirtualVal}
+                    placeholder="Select from 500 items…"
+                  />
+                </FormField>
+                <Text variant="caption" muted>
+                  Selected: <code>{virtualVal ?? "null"}</code>
+                </Text>
+              </Stack>
+            </DemoSection>
+
+            <DemoSection
+              id="custom-objects"
+              title="Custom Objects & isOptionEqual"
+              description="Bind object values directly and pass isOptionEqual so newly allocated object instances still match the active option."
+            >
+              <Stack gap={8}>
+                <FormField label="Region Object">
+                  <DropDown<RegionObj>
+                    clearable
+                    options={REGION_OBJECTS}
+                    value={objVal}
+                    onChange={setObjVal}
+                    isOptionEqual={(a, b) => a.code === b.code}
+                  />
+                </FormField>
+                <Text variant="caption" muted>
+                  Selected code: <code>{objVal?.code ?? "null"}</code>
+                </Text>
               </Stack>
             </DemoSection>
 
@@ -519,6 +616,9 @@ export function DropDownPage() {
             { id: "multiple-summary", label: "Summary & Select All" },
             { id: "grouping", label: "Option Grouping" },
             { id: "filtering-and-loaddata", label: "Filtering & LoadData" },
+            { id: "loading", label: "Loading Indicator" },
+            { id: "virtualization", label: "Virtualization" },
+            { id: "custom-objects", label: "Custom Objects" },
             { id: "templates", label: "Templates" },
             { id: "editable", label: "Editable Combobox" },
             { id: "events-and-states", label: "Events, Ref & States" },

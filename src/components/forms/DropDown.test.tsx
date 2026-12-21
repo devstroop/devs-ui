@@ -159,6 +159,46 @@ describe("DropDown", () => {
     rerender(<DropDown options={nonContiguous} value={null} visible={false} onChange={onChange} />);
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
   });
+
+  it("supports closed-popup arrow cycling, open-popup Left/Right, virtualize, getOptionProps, and isLoading", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <DropDown options={OPTIONS} value="us" onChange={onChange} />,
+    );
+
+    const trigger = screen.getByRole("combobox", { name: "US East" });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    expect(onChange).toHaveBeenLastCalledWith("eu");
+    fireEvent.keyDown(trigger, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenLastCalledWith("eu");
+    fireEvent.keyDown(trigger, { key: "ArrowUp" });
+    expect(onChange).toHaveBeenLastCalledWith("jp");
+    fireEvent.keyDown(trigger, { key: "ArrowLeft" });
+    expect(onChange).toHaveBeenLastCalledWith("jp");
+
+    const many: DropDownOption<string>[] = Array.from({ length: 200 }, (_, i) => ({
+      value: `v-${i}`,
+      label: `Option ${i}`,
+    }));
+    rerender(
+      <DropDown
+        options={many}
+        value="v-0"
+        virtualize
+        getOptionProps={(opt) => ({ title: opt.value })}
+        onChange={onChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox", { name: "Option 0" }));
+    const rendered = screen.getAllByRole("option");
+    expect(rendered.length).toBeLessThan(many.length);
+    expect(rendered[0]).toHaveAttribute("title", "v-0");
+
+    rerender(
+      <DropDown options={OPTIONS} value={null} isLoading loadingTemplate="Fetching…" onChange={onChange} />,
+    );
+    expect(screen.getByText("Fetching…")).toBeInTheDocument();
+  });
 });
 
 describe("AutoComplete", () => {

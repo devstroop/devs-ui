@@ -63,16 +63,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-inline-end: 34px;
       text-align: start;
       cursor: pointer;
+
+      &.ui-input--sm,
+      &.ui-input--xs {
+        padding-inline-end: 30px;
+      }
 
       &--chips {
         height: auto;
         padding-block: 4px;
+        padding-inline-start: 6px;
       }
 
       &--clearable {
-        padding-inline-end: 48px;
+        padding-inline-end: 54px;
+
+        &.ui-input--sm,
+        &.ui-input--xs {
+          padding-inline-end: 50px;
+        }
       }
 
       &:disabled,
@@ -94,7 +106,21 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding-inline-end: 6px;
+      padding-inline-end: 34px;
+
+      &.ui-input--sm,
+      &.ui-input--xs {
+        padding-inline-end: 30px;
+      }
+
+      &.ui-dropdown__trigger--clearable {
+        padding-inline-end: 54px;
+
+        &.ui-input--sm,
+        &.ui-input--xs {
+          padding-inline-end: 50px;
+        }
+      }
 
       &:focus-within {
         outline: var(--ui-focus-ring);
@@ -119,6 +145,10 @@
     }
 
     &__caret {
+      position: absolute;
+      inset-inline-end: 10px;
+      top: 50%;
+      transform: translateY(-50%);
       appearance: none;
       border: 0;
       background: transparent;
@@ -126,7 +156,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 2px;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border-radius: var(--ui-radius-sm);
       cursor: pointer;
       flex-shrink: 0;
 
@@ -147,20 +180,31 @@
     }
 
     &__actions {
+      position: absolute;
+      inset-inline-end: 10px;
+      top: 50%;
+      transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
       flex-shrink: 0;
       color: var(--ui-ink-muted);
     }
 
     &__clear {
       position: absolute;
-      right: 28px;
+      inset-inline-end: 30px;
+      top: 50%;
+      transform: translateY(-50%);
       appearance: none;
       border: 0;
       background: transparent;
-      padding: 2px;
+      width: 18px;
+      height: 18px;
+      padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -174,6 +218,18 @@
       }
 
       @include mx.focus-ring;
+    }
+
+    &__control:has(.ui-input--sm),
+    &__control:has(.ui-input--xs) {
+      .ui-dropdown__actions,
+      .ui-dropdown__caret {
+        inset-inline-end: 6px;
+      }
+
+      .ui-dropdown__clear {
+        inset-inline-end: 26px;
+      }
     }
 
     &__panel {
