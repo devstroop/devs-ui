@@ -1,45 +1,90 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import { useCallback, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
 
-export interface CheckBoxProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "onChange"> {
-  checked?: boolean;
+type CheckBoxBaseProps = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "type" | "onChange" | "checked" | "ref"
+> & {
   indeterminate?: boolean;
   label?: ReactNode;
   readOnly?: boolean;
-  onChange?: (checked: boolean) => void;
-}
+  visible?: boolean;
+  ref?: Ref<HTMLInputElement>;
+};
+
+export type CheckBoxProps =
+  | (CheckBoxBaseProps & {
+      triState?: false;
+      checked?: boolean;
+      onChange?: (checked: boolean) => void;
+    })
+  | (CheckBoxBaseProps & {
+      triState: true;
+      checked?: boolean | null;
+      onChange?: (checked: boolean | null) => void;
+    });
 
 export function CheckBox({
+  triState = false,
   checked = false,
   indeterminate = false,
   label,
   disabled = false,
   readOnly = false,
+  visible = true,
+  ref,
   onChange,
   className = "",
   style,
   ...rest
 }: CheckBoxProps) {
+  const isIndeterminate = triState ? checked === null || indeterminate : indeterminate;
+  const isChecked = checked === true;
+
+  const setInputRef = useCallback(
+    (el: HTMLInputElement | null) => {
+      if (el) {
+        el.indeterminate = isIndeterminate;
+      }
+      if (typeof ref === "function") {
+        ref(el);
+      } else if (ref && typeof ref === "object") {
+        (ref as { current: HTMLInputElement | null }).current = el;
+      }
+    },
+    [isIndeterminate, ref],
+  );
+
+  if (!visible) return null;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (readOnly || disabled) return;
+    if (triState) {
+      // Radzen tri-state cycle: false -> null -> true -> false
+      const next: boolean | null =
+        checked === false ? null : checked === null ? true : false;
+      (onChange as ((value: boolean | null) => void) | undefined)?.(next);
+    } else {
+      (onChange as ((value: boolean) => void) | undefined)?.(e.target.checked);
+    }
+  };
+
   return (
     <label
-      className={`ui-checkbox ${disabled ? "ui-checkbox--disabled" : ""} ${className}`.trim()}
+      className={`ui-checkbox ${disabled ? "ui-checkbox--disabled" : ""} ${readOnly ? "ui-checkbox--readonly" : ""} ${className}`.trim()}
       style={style}
     >
       <input
         type="checkbox"
-        checked={checked}
+        checked={isChecked}
         disabled={disabled}
+        aria-checked={isIndeterminate ? "mixed" : undefined}
         aria-readonly={readOnly || undefined}
-        ref={(el) => {
-          if (el) el.indeterminate = indeterminate;
-        }}
-        onChange={(e) => {
-          if (!readOnly && !disabled) onChange?.(e.target.checked);
-        }}
+        ref={setInputRef}
+        onChange={handleChange}
         className="ui-checkbox__input"
         {...rest}
       />
-      {label ? <span>{label}</span> : null}
+      {label ? <span className="ui-checkbox__label">{label}</span> : null}
     </label>
   );
 }

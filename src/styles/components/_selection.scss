@@ -72,6 +72,10 @@
       @include mx.disabled;
     }
 
+    &--readonly {
+      cursor: default;
+    }
+
     input {
       @include mx.focus-ring;
     }
@@ -103,14 +107,10 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-  }
 
-  /* ChipList */
-  .ui-chip-list {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+    &__select-all {
+      font-weight: 600;
+    }
   }
 
   /* RadioButtonList */
