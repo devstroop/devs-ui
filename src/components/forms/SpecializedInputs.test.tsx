@@ -98,12 +98,14 @@ describe("Pass 3 — Specialized Inputs", () => {
     expect(screen.queryByRole("group", { name: "Hidden code" })).not.toBeInTheDocument();
   });
 
-  it("SignaturePad supports readOnly, allowClear, clearLabel, and imperative ref", () => {
+  it("SignaturePad supports placeholder, invalid, readOnly, allowClear, clearLabel, and imperative ref", () => {
     const onChange = vi.fn();
     const ref = createRef<SignaturePadHandle>();
     const { rerender } = render(
       <SignaturePad
         ref={ref}
+        placeholder="Sign here"
+        invalid
         allowClear
         clearLabel="Wipe"
         clearAriaLabel="Wipe signature"
@@ -111,6 +113,11 @@ describe("Pass 3 — Specialized Inputs", () => {
       />,
     );
 
+    expect(screen.getByText("Sign here")).toBeInTheDocument();
+    expect(screen.getByRole("application", { name: "Signature pad" })).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
     expect(screen.getByRole("button", { name: "Wipe signature" })).toHaveTextContent("Wipe");
     ref.current?.clear();
     expect(onChange).toHaveBeenCalledWith(null);

@@ -145,12 +145,33 @@
     flex-direction: column;
     gap: 6px;
 
+    &__canvas-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
     &__canvas {
       border: 1px solid var(--ui-border-strong);
       border-radius: var(--ui-radius-md);
       background: var(--ui-surface-page);
       touch-action: none;
       cursor: crosshair;
+    }
+
+    &__placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ui-ink-muted);
+      font-size: var(--ui-text-sm);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    &--invalid .ui-signature-pad__canvas {
+      border-color: var(--ui-err-dot);
     }
 
     &--disabled .ui-signature-pad__canvas {

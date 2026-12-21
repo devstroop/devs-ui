@@ -114,6 +114,7 @@ export function SignaturePadPage({ onAction }: { onAction: (msg: string) => void
                   value={sig}
                   width={480}
                   height={180}
+                  placeholder="Sign here"
                   strokeColor={strokeColor}
                   strokeWidth={strokeWidth ?? 2}
                   disabled={disabled}

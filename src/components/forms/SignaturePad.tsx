@@ -21,6 +21,8 @@ export interface SignaturePadProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   height?: number;
   strokeColor?: string;
   strokeWidth?: number;
+  placeholder?: string;
+  invalid?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
   visible?: boolean;
@@ -39,6 +41,8 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
       height = 140,
       strokeColor,
       strokeWidth = 2,
+      placeholder,
+      invalid = false,
       disabled = false,
       readOnly = false,
       visible = true,
@@ -55,6 +59,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
   ) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [drawing, setDrawing] = useState(false);
+    const [hasStroke, setHasStroke] = useState(Boolean(value));
 
     const clearCanvas = useCallback(() => {
       const canvas = canvasRef.current;
@@ -66,6 +71,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
     const clear = useCallback(() => {
       if (disabled || readOnly) return;
       clearCanvas();
+      setHasStroke(false);
       onChange?.(null);
     }, [disabled, readOnly, clearCanvas, onChange]);
 
@@ -74,6 +80,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
       () => ({
         clear: () => {
           clearCanvas();
+          setHasStroke(false);
           onChange?.(null);
         },
         toDataURL: (type = "image/png") => canvasRef.current?.toDataURL(type) ?? null,
@@ -83,6 +90,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
 
     useEffect(() => {
       if (value === undefined) return;
+      setHasStroke(Boolean(value));
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext("2d");
       if (!canvas || !ctx) return;
@@ -120,6 +128,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
       ctx.moveTo(p.x, p.y);
       e.currentTarget.setPointerCapture(e.pointerId);
       setDrawing(true);
+      setHasStroke(true);
     };
 
     const handleMove = (e: PointerEvent<HTMLCanvasElement>) => {
@@ -139,32 +148,54 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
 
     if (!visible) return null;
 
+    const showPlaceholder = Boolean(placeholder && !hasStroke && !value);
+
     return (
       <div
-        className={`ui-signature-pad ${disabled ? "ui-signature-pad--disabled" : ""} ${className}`.trim()}
+        className={[
+          "ui-signature-pad",
+          invalid ? "ui-signature-pad--invalid" : "",
+          disabled ? "ui-signature-pad--disabled" : "",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
         style={style}
         {...rest}
       >
-        <canvas
-          ref={canvasRef}
-          role="application"
-          aria-label={ariaLabel}
-          aria-readonly={readOnly || undefined}
-          tabIndex={disabled ? -1 : 0}
-          onKeyDown={(e) => {
-            if (!disabled && !readOnly && allowClear && (e.key === "Delete" || e.key === "Backspace")) {
-              e.preventDefault();
-              clear();
-            }
-          }}
-          width={width}
-          height={height}
-          onPointerDown={handleDown}
-          onPointerMove={handleMove}
-          onPointerUp={handleUp}
-          onPointerCancel={handleUp}
-          className="ui-signature-pad__canvas"
-        />
+        <div className="ui-signature-pad__canvas-wrap">
+          <canvas
+            ref={canvasRef}
+            role="application"
+            aria-label={ariaLabel}
+            aria-readonly={readOnly || undefined}
+            aria-invalid={invalid || undefined}
+            tabIndex={disabled ? -1 : 0}
+            onKeyDown={(e) => {
+              if (
+                !disabled &&
+                !readOnly &&
+                allowClear &&
+                (e.key === "Delete" || e.key === "Backspace")
+              ) {
+                e.preventDefault();
+                clear();
+              }
+            }}
+            width={width}
+            height={height}
+            onPointerDown={handleDown}
+            onPointerMove={handleMove}
+            onPointerUp={handleUp}
+            onPointerCancel={handleUp}
+            className="ui-signature-pad__canvas"
+          />
+          {showPlaceholder ? (
+            <span aria-hidden="true" className="ui-signature-pad__placeholder">
+              {placeholder}
+            </span>
+          ) : null}
+        </div>
         {allowClear ? (
           <div className="ui-signature-pad__actions">
             <Button
