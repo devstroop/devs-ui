@@ -1,17 +1,26 @@
-import { useState, type InputHTMLAttributes } from "react";
+import { forwardRef, useState, type InputHTMLAttributes } from "react";
 import { Icon } from "../fundamentals/Icon.js";
 
 export type NumericFormat = "decimal" | "currency" | "percent";
+export type NumericSize = "xs" | "sm" | "md" | "lg";
 
 export interface NumericProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "onChange"> {
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "onChange" | "size"> {
   value?: number | null;
   min?: number;
   max?: number;
   step?: number;
   format?: NumericFormat;
+  formatValue?: (value: number) => string;
   currency?: string;
   locale?: string;
+  size?: NumericSize;
+  visible?: boolean;
+  textAlign?: "left" | "center" | "right";
+  convertValue?: (raw: string) => number | null;
+  upAriaLabel?: string;
+  downAriaLabel?: string;
+  immediate?: boolean;
   showUpDown?: boolean;
   invalid?: boolean;
   onChange?: (value: number | null) => void;

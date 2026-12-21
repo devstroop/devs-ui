@@ -64,39 +64,94 @@ function applyMask(raw: string, mask: string, pattern?: string, characterPattern
   return out;
 }
 
-export function Mask({
-  mask,
-  value = "",
-  invalid = false,
-  onChange,
-  placeholder,
-  className = "",
-  style,
-  ...rest
-}: MaskProps) {
+export const Mask = forwardRef<HTMLInputElement, MaskProps>(function Mask(
+  {
+    mask,
+    value = "",
+    invalid = false,
+    visible = true,
+    size = "lg",
+    pattern,
+    characterPattern,
+    immediate = true,
+    disabled,
+    readOnly,
+    onChange,
+    onBlur,
+    onKeyDown,
+    placeholder,
+    className = "",
+    style,
+    ...rest
+  },
+  ref,
+) {
+  const [draft, setDraft] = useState(value);
+
+  useEffect(() => {
+    setDraft(value);
+  }, [value]);
+
+  if (!visible) return null;
+
+  const current = immediate ? value : draft;
+
   const handleChange = (raw: string) => {
-    let next = applyMask(raw, mask);
-    if (raw.length < value.length && next === value) {
+    if (readOnly) return;
+    let next = applyMask(raw, mask, pattern, characterPattern);
+    if (raw.length < current.length && next === current) {
       let diffIdx = 0;
-      while (diffIdx < raw.length && raw[diffIdx] === value[diffIdx]) diffIdx += 1;
-      const charIdx = raw.slice(0, diffIdx).replace(/[^a-zA-Z0-9]/g, "").length;
-      const stripped = raw.replace(/[^a-zA-Z0-9]/g, "");
+      while (diffIdx < raw.length && raw[diffIdx] === current[diffIdx]) diffIdx += 1;
+      const charIdx = stripChars(raw.slice(0, diffIdx), pattern, characterPattern).length;
+      const stripped = stripChars(raw, pattern, characterPattern);
       const removeIdx = charIdx > 0 ? charIdx - 1 : 0;
-      next = applyMask(stripped.slice(0, removeIdx) + stripped.slice(removeIdx + 1), mask);
+      next = applyMask(
+        stripped.slice(0, removeIdx) + stripped.slice(removeIdx + 1),
+        mask,
+        pattern,
+        characterPattern,
+      );
     }
-    onChange?.(next);
+    setDraft(next);
+    if (immediate) onChange?.(next);
   };
+
+  const sizeClass =
+    size === "xs"
+      ? "ui-input--xs"
+      : size === "sm"
+        ? "ui-input--sm"
+        : size === "md"
+          ? "ui-input--md"
+          : "";
 
   return (
     <input
+      ref={ref}
       type="text"
-      value={value}
+      value={current}
+      disabled={disabled}
+      readOnly={readOnly}
       placeholder={placeholder ?? mask.replace(/[9a*]/g, "_")}
       aria-invalid={invalid || undefined}
       onChange={(e) => handleChange(e.target.value)}
-      className={`ui-input ui-input--mono ${className}`.trim()}
+      onBlur={(e) => {
+        if (!immediate && !readOnly && !disabled && draft !== value) {
+          onChange?.(draft);
+        }
+        onBlur?.(e);
+      }}
+      onKeyDown={(e) => {
+        if (!immediate && !readOnly && !disabled && e.key === "Enter" && draft !== value) {
+          onChange?.(draft);
+        }
+        onKeyDown?.(e);
+      }}
+      className={`ui-input ui-input--mono ${sizeClass} ${className}`.trim()}
       style={style}
       {...rest}
     />
   );
-}
+});
+
+Mask.displayName = "Mask";
