@@ -10,10 +10,11 @@ import {
   useColorMode,
 } from "./theme.js";
 
-function ModeHarness({ storageKey }: { storageKey?: string }) {
+function ModeHarness({ storageKey, attribute }: { storageKey?: string; attribute?: string }) {
   const { mode, resolvedMode, setMode, toggle } = useColorMode({
     defaultMode: "light",
     storageKey,
+    attribute,
   });
   return (
     <div>
@@ -76,5 +77,31 @@ describe("theme helpers", () => {
     fireEvent.click(screen.getByRole("button", { name: "System" }));
     expect(screen.getByTestId("mode")).toHaveTextContent("system");
     expect(document.documentElement.dataset.theme).toBe("system");
+  });
+
+  it("supports custom attribute names in setColorMode and useColorMode", () => {
+    const el = document.createElement("div");
+    setColorMode("light", el);
+    expect(el.dataset.theme).toBe("light");
+    expect(el.dataset.resolvedTheme).toBe("light");
+
+    setColorMode("dark", el, "data-color-mode");
+    expect(el.getAttribute("data-color-mode")).toBe("dark");
+    expect(el.dataset.theme).toBeUndefined();
+    expect(el.dataset.resolvedTheme).toBeUndefined();
+
+    setColorMode("light", el);
+    expect(el.getAttribute("data-color-mode")).toBeNull();
+    expect(el.dataset.theme).toBe("light");
+    expect(el.dataset.resolvedTheme).toBe("light");
+
+    document.documentElement.removeAttribute("data-app-mode");
+    render(<ModeHarness attribute="data-app-mode" />);
+    expect(document.documentElement.getAttribute("data-app-mode")).toBe("light");
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
+    expect(document.documentElement.getAttribute("data-app-mode")).toBe("dark");
+    document.documentElement.removeAttribute("data-app-mode");
   });
 });
