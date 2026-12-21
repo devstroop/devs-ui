@@ -102,9 +102,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build preview bundle
-        run: pnpm build:preview
-
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 

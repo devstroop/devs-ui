@@ -22,8 +22,9 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      "pnpm exec vite preview --config preview/vite.config.ts --host 127.0.0.1 --port 4173 --strictPort",
+      "pnpm build:preview && pnpm exec vite preview --config preview/vite.config.ts --host 127.0.0.1 --port 4173 --strictPort",
     url: BASE_URL,
-    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    reuseExistingServer: false,
   },
 });
