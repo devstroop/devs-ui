@@ -429,6 +429,28 @@
       font-family: var(--ui-mono);
       color: var(--ui-ink-muted);
     }
+
+    &__image {
+      width: 16px;
+      height: 16px;
+      object-fit: cover;
+      border-radius: var(--ui-radius-sm);
+      flex-shrink: 0;
+    }
+
+    &__submenu-host {
+      position: relative;
+    }
+
+    &__submenu {
+      position: absolute;
+      top: -4px;
+      inset-inline-start: calc(100% + 4px);
+    }
+
+    &--custom {
+      padding: var(--ui-space-2);
+    }
   }
 
   /* Menu */
