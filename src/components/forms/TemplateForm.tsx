@@ -9,7 +9,8 @@ import {
   TemplateFormContext,
   useTemplateForm,
   type TemplateFormContextValue,
-  type ValidatorFn,
+  type ValidatorEntry,
+  type ValidatorRegistration,
 } from "../validators/formContext.js";
 
 export { useTemplateForm, type TemplateFormContextValue };
@@ -18,7 +19,7 @@ export interface TemplateFormProps
   extends Omit<FormHTMLAttributes<HTMLFormElement>, "onSubmit"> {
   validateOnChange?: boolean;
   onValidSubmit?: () => void;
-  onInvalidSubmit?: () => void;
+  onInvalidSubmit?: (errors: string[]) => void;
   children: ReactNode;
 }
 
@@ -32,24 +33,38 @@ export function TemplateForm({
   ...rest
 }: TemplateFormProps) {
   const [submitted, setSubmitted] = useState(false);
-  const validatorsRef = useRef<Map<string, ValidatorFn>>(new Map());
+  const validatorsRef = useRef<Map<string, ValidatorEntry>>(new Map());
 
-  const registerValidator = useCallback((id: string, fn: ValidatorFn) => {
-    validatorsRef.current.set(id, fn);
-    return () => {
-      validatorsRef.current.delete(id);
-    };
-  }, []);
+  const registerValidator = useCallback(
+    (
+      id: string,
+      validator: ValidatorRegistration,
+      getMessage?: () => string | null,
+    ) => {
+      const entry: ValidatorEntry =
+        typeof validator === "function" ? { validate: validator, getMessage } : validator;
+      validatorsRef.current.set(id, entry);
+      return () => {
+        validatorsRef.current.delete(id);
+      };
+    },
+    [],
+  );
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitted(true);
     let allValid = true;
-    for (const fn of validatorsRef.current.values()) {
-      if (!fn()) allValid = false;
+    const errors: string[] = [];
+    for (const entry of validatorsRef.current.values()) {
+      if (!entry.validate()) {
+        allValid = false;
+        const msg = entry.getMessage?.();
+        if (msg) errors.push(msg);
+      }
     }
     if (allValid) onValidSubmit?.();
-    else onInvalidSubmit?.();
+    else onInvalidSubmit?.(errors);
   };
 
   return (
