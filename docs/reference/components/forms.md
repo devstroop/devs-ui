@@ -33,13 +33,13 @@
 | :--- | :--- |
 | `DropDown<T>` | `options`, `value`, `placeholder?`, `searchable?`, `clearable?`, `disabled?`, `onChange` |
 | `DropDownDataGrid<T>` | `rows`, `columns`, `getRowKey`, `getRowLabel`, `value`, `placeholder?`, `disabled?`, `onChange(key, row)` |
-| `CheckBox` | `checked?`, `indeterminate?`, `label?`, `onChange?` |
-| `CheckBoxList<T>` | `options`, `value: T[]`, `orientation?: "horizontal" \| "vertical"`, `disabled?`, `onChange` |
-| `RadioButtonList<T>` | `name?`, `options`, `value`, `orientation?: "horizontal" \| "vertical"`, `disabled?`, `onChange` |
-| `Switch` | `checked`, `onChange`, `label?`, `disabled?`, `"aria-label"?` |
-| `SelectBar<T>` | `options`, `value: T \| T[]`, `multiple?`, `onChange` |
-| `Chip` | `label`, `icon?`, `selected?`, `disabled?`, `removable?`, `onRemove?` |
-| `ChipList<T>` | `items`, `selectedValues?`, `multiple?`, `removable?`, `onSelectChange?`, `onRemove?` |
+| `CheckBox` | `checked?`, `triState?`, `indeterminate?`, `label?`, `disabled?`, `readOnly?`, `visible?`, `onChange?` |
+| `CheckBoxList<T>` | `options`, `value: T[]`, `orientation?: "horizontal" \| "vertical"`, `gap?`, `align?`, `justify?`, `wrap?`, `allowSelectAll?`, `selectAllText?`, `renderOption?`, `disabled?`, `readOnly?`, `visible?`, `onChange` |
+| `RadioButtonList<T>` | `name?`, `options`, `value`, `orientation?: "horizontal" \| "vertical"`, `gap?`, `align?`, `justify?`, `wrap?`, `renderOption?`, `disabled?`, `readOnly?`, `visible?`, `onChange` |
+| `Switch` | `checked?`, `defaultChecked?`, `onChange?`, `label?`, `disabled?`, `readOnly?`, `visible?`, `"aria-label"?` |
+| `SelectBar<T>` | `options`, `value: T \| T[]`, `multiple?`, `size?: "xs" \| "sm" \| "md" \| "lg"`, `orientation?: "horizontal" \| "vertical"`, `renderOption?`, `disabled?`, `readOnly?`, `visible?`, `onChange` |
+| `Chip` | `label?`, `variant?: UiVariant`, `severity?: UiSeverity`, `shade?: UiShade`, `size?: "xs" \| "sm" \| "md"`, `icon?`, `selected?`, `disabled?`, `removable?`, `removeChipTitle?`, `visible?`, `onRemove?` |
+| `ChipList<T>` | `items`, `selectedValues?`, `multiple?`, `removable?`, `disabled?`, `variant?`, `severity?`, `shade?`, `size?`, `removeChipTitle?`, `renderItem?`, `visible?`, `onSelectChange?`, `onRemove?` |
 
 ## Pickers, sliders, and ratings
 
@@ -48,7 +48,7 @@
 | `DatePicker` | `value`, `min?`, `max?`, `showTime?`, `disabled?`, `invalid?`, `onChange` |
 | `DateRangePicker` | `value: DateRangeValue`, `min?`, `max?`, `disabled?`, `onChange` |
 | `TimeSpanPicker` | `value: TimeSpanValue`, `showSeconds?`, `disabled?`, `onChange` |
-| `ColorPicker` | `value`, `swatches?`, `disabled?`, `onChange` |
+| `ColorPicker` | `value?`, `defaultValue?`, `onChange?`, `showHSV?`, `showRGBA?`, `showColors?`, `showButton?`, `showArrow?`, `buttonText?`, `size?: "xs" \| "sm" \| "md" \| "lg"`, `icon?`, `iconColor?`, `swatches?`, `disabled?`, `visible?`, `onOpen?`, `onClose?`, `children` (paired with `ColorPickerItem`) |
 | `Slider` | `value`, `min?`, `max?`, `step?`, `disabled?`, `showValue?`, `onChange` |
 | `Rating` | `value`, `stars?`, `readOnly?`, `disabled?`, `onChange` |
 
