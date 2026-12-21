@@ -34,6 +34,7 @@ export interface OpenDialogOptions<T = unknown> {
   subtitle?: ReactNode;
   icon?: string | ReactNode;
   iconColor?: string;
+  iconStyle?: CSSProperties;
   content: ReactNode | ((ctx: DialogRenderContext<T>) => ReactNode);
   footer?: ReactNode | ((ctx: DialogRenderContext<T>) => ReactNode);
   width?: number | string;
@@ -71,6 +72,7 @@ export interface ConfirmDialogOptions {
   description: ReactNode;
   icon?: string | ReactNode;
   iconColor?: string;
+  iconStyle?: CSSProperties;
   confirmLabel?: string;
   cancelLabel?: string;
   severity?: UiSeverity;
@@ -88,6 +90,7 @@ export interface AlertDialogOptions {
   description: ReactNode;
   icon?: string | ReactNode;
   iconColor?: string;
+  iconStyle?: CSSProperties;
   okLabel?: string;
   severity?: UiSeverity;
   showClose?: boolean;
@@ -390,6 +393,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
               description={options.description}
               icon={options.icon}
               iconColor={options.iconColor}
+              iconStyle={options.iconStyle}
               confirmLabel={options.confirmLabel}
               cancelLabel={options.cancelLabel}
               severity={options.severity}
@@ -416,6 +420,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
               description={options.description}
               icon={options.icon}
               iconColor={options.iconColor}
+              iconStyle={options.iconStyle}
               okLabel={options.okLabel}
               severity={options.severity}
               showClose={options.showClose}
@@ -448,6 +453,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
             subtitle={options.subtitle}
             icon={options.icon}
             iconColor={options.iconColor}
+            iconStyle={options.iconStyle}
             width={options.width}
             height={options.height}
             maxWidth={options.maxWidth}

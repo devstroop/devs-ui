@@ -27,6 +27,7 @@ function ImperativeDialogDemo({ onAction }: { onAction: (msg: string) => void })
           await dialog.alert({
             title: "Deployment Complete",
             icon: "check_circle",
+            iconStyle: { color: "var(--ui-ok-dot)" },
             description: "All edge nodes are now serving release v2.4.0.",
             okLabel: "Got it",
           });
@@ -42,6 +43,7 @@ function ImperativeDialogDemo({ onAction }: { onAction: (msg: string) => void })
           const ok = await dialog.confirm({
             title: "Rotate API key?",
             icon: "warning",
+            iconStyle: { color: "var(--ui-err-dot)" },
             description: "Existing clients using the current key will need to reconnect.",
             confirmLabel: "Rotate",
           });

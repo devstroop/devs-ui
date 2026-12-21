@@ -41,6 +41,8 @@ export interface DialogProps {
   subtitle?: ReactNode;
   icon?: string | ReactNode;
   iconColor?: string;
+  /** Inline styles applied to the icon container; iconColor takes precedence on the icon element. */
+  iconStyle?: CSSProperties;
   children: ReactNode;
   footer?: ReactNode;
   width?: number | string;
@@ -82,6 +84,7 @@ export function Dialog({
   subtitle,
   icon,
   iconColor,
+  iconStyle,
   children,
   footer,
   width,
@@ -458,7 +461,7 @@ export function Dialog({
             onPointerCancel={handleHeaderPointerUp}
           >
             <div className="ui-dialog-head__main">
-              {showTitle && iconNode ? <span className="ui-dialog-icon">{iconNode}</span> : null}
+              {showTitle && iconNode ? <span className="ui-dialog-icon" style={iconStyle}>{iconNode}</span> : null}
               {showTitle ? (
                 <div className="ui-dialog-head__titles">
                   {hasVisibleTitle ? (
@@ -518,6 +521,7 @@ export interface ConfirmDialogProps {
   description: ReactNode;
   icon?: string | ReactNode;
   iconColor?: string;
+  iconStyle?: CSSProperties;
   confirmLabel?: string;
   cancelLabel?: string;
   severity?: UiSeverity;
@@ -539,6 +543,7 @@ export function ConfirmDialog({
   description,
   icon,
   iconColor,
+  iconStyle,
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
   severity = "danger",
@@ -565,6 +570,7 @@ export function ConfirmDialog({
       title={title}
       icon={icon}
       iconColor={iconColor}
+      iconStyle={iconStyle}
       maxWidth={440}
       className={className}
       style={style}
@@ -598,6 +604,7 @@ export interface AlertDialogProps {
   description: ReactNode;
   icon?: string | ReactNode;
   iconColor?: string;
+  iconStyle?: CSSProperties;
   okLabel?: string;
   severity?: UiSeverity;
   active?: boolean;
@@ -616,6 +623,7 @@ export function AlertDialog({
   description,
   icon,
   iconColor,
+  iconStyle,
   okLabel = "OK",
   severity = "primary",
   active = true,
@@ -658,6 +666,7 @@ export function AlertDialog({
       title={title}
       icon={icon}
       iconColor={iconColor}
+      iconStyle={iconStyle}
       maxWidth={440}
       className={className}
       style={style}
