@@ -107,10 +107,12 @@ export function TextBox({
           aria-label={clearLabel}
           title={clearLabel}
         >
-          <Icon name="close" size={14} />
+          <Icon name="close" size={size === "xs" ? 12 : 14} />
         </button>
       ) : null}
       {trailing ? <span className="ui-input-box__trailing">{trailing}</span> : null}
     </div>
   );
-}
+});
+
+TextBox.displayName = "TextBox";
