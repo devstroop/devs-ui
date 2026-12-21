@@ -1,8 +1,9 @@
-/* @devstroop/devs-ui — Buttons & Split Button */
+/* @devstroop/devs-ui — Buttons, ButtonGroup & SplitButton (Radzen Blazor parity) */
 
 @layer ui.components {
   .ui-btn {
     appearance: none;
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -17,35 +18,71 @@
     font-family: var(--ui-font);
     font-size: var(--ui-text-base);
     font-weight: var(--ui-btn-font-weight);
+    line-height: var(--ui-leading-tight);
+    text-decoration: none;
     box-shadow: var(--ui-btn-shadow);
     cursor: pointer;
-    transition: var(--ui-transition-colors);
-
-    &:hover:not(:disabled) {
-      background: var(--ui-surface-hover);
-    }
+    transition: var(--ui-transition-colors), box-shadow var(--ui-duration-fast) var(--ui-ease);
 
     &:focus-visible {
       outline: var(--ui-focus-ring);
       outline-offset: var(--ui-focus-offset);
     }
 
-    &:disabled {
+    &:disabled,
+    &[aria-disabled="true"] {
       opacity: var(--ui-disabled-opacity);
       cursor: not-allowed;
     }
 
+    &--full {
+      width: 100%;
+    }
+
+    /* Size tiers (Radzen ButtonSize: xs | sm | md | lg) */
+    &--xs {
+      padding: 2px 6px;
+      gap: var(--ui-space-1);
+      min-width: var(--ui-control-xs);
+      min-height: var(--ui-control-xs);
+      font-size: var(--ui-text-xs);
+    }
+
     &--sm {
       padding: 4px 10px;
+      gap: 6px;
       min-width: var(--ui-control-sm);
       min-height: var(--ui-control-sm);
       font-size: var(--ui-text-sm);
     }
 
+    &--lg {
+      padding: 8px 18px;
+      gap: var(--ui-space-2);
+      min-width: var(--ui-control-lg);
+      min-height: var(--ui-control-lg);
+      font-size: var(--ui-text-md);
+    }
+
+    &--xl {
+      padding: 10px 22px;
+      gap: var(--ui-space-2);
+      min-width: var(--ui-control-xl);
+      min-height: var(--ui-control-xl);
+      font-size: var(--ui-text-lg);
+    }
+
+    /* Square icon-only sizing across all 5 tiers */
     &--icon {
       padding: 0;
       width: var(--ui-control-md);
       height: var(--ui-control-md);
+    }
+
+    &--xs.ui-btn--icon {
+      padding: 0;
+      width: var(--ui-control-xs);
+      height: var(--ui-control-xs);
     }
 
     &--sm.ui-btn--icon {
@@ -54,49 +91,104 @@
       height: var(--ui-control-sm);
     }
 
-    &--primary {
-      background: var(--ui-btn-primary-bg);
-      border-color: var(--ui-btn-primary-border);
-      color: var(--ui-btn-primary-color);
-      box-shadow: var(--ui-btn-primary-shadow);
+    &--lg.ui-btn--icon {
+      padding: 0;
+      width: var(--ui-control-lg);
+      height: var(--ui-control-lg);
+    }
 
-      &:hover:not(:disabled) {
-        background: var(--ui-btn-primary-hover-bg);
-        border-color: var(--ui-btn-primary-hover-border);
+    &--xl.ui-btn--icon {
+      padding: 0;
+      width: var(--ui-control-xl);
+      height: var(--ui-control-xl);
+    }
+
+    /* Orthogonal surface variants consuming --_tone-* from _variants.scss */
+    &.ui-variant--filled {
+      background: var(--_tone-bg);
+      border-color: var(--_tone-border);
+      color: var(--_tone-fg);
+      box-shadow: var(--ui-btn-filled-shadow);
+
+      &:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--_tone-bg) 88%, var(--ui-ink-primary));
+        border-color: color-mix(in srgb, var(--_tone-border) 88%, var(--ui-ink-primary));
+        box-shadow: var(--ui-btn-filled-hover-shadow);
+      }
+
+      &:active:not(:disabled):not([aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--_tone-bg) 80%, var(--ui-ink-primary));
+        box-shadow: var(--ui-btn-filled-active-shadow);
+      }
+
+      &.ui-tone--primary:not(.ui-shade--lighter):not(.ui-shade--light):not(.ui-shade--dark):not(.ui-shade--darker) {
+        background: var(--ui-btn-primary-bg);
+        border-color: var(--ui-btn-primary-border);
+        color: var(--ui-btn-primary-color);
+
+        &:hover:not(:disabled):not([aria-disabled="true"]) {
+          background: var(--ui-btn-primary-hover-bg);
+          border-color: var(--ui-btn-primary-hover-border);
+        }
       }
     }
 
+    &.ui-variant--flat {
+      background: var(--_tone-bg);
+      border-color: var(--_tone-border);
+      color: var(--_tone-fg);
+      box-shadow: none;
+
+      &:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--_tone-bg) 88%, var(--ui-ink-primary));
+        border-color: color-mix(in srgb, var(--_tone-border) 88%, var(--ui-ink-primary));
+        box-shadow: none;
+      }
+
+      &:active:not(:disabled):not([aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--_tone-bg) 80%, var(--ui-ink-primary));
+        box-shadow: none;
+      }
+    }
+
+    &.ui-variant--outlined {
+      background: transparent;
+      border-color: var(--_tone-border);
+      color: var(--_tone-text);
+
+      &.ui-tone--base:not(.ui-shade--lighter):not(.ui-shade--light):not(.ui-shade--dark):not(.ui-shade--darker) {
+        background: var(--ui-surface-page);
+      }
+
+      &:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: var(--_tone-soft);
+      }
+
+      &:active:not(:disabled):not([aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--_tone-soft) 80%, var(--_tone-border));
+      }
+    }
+
+    &.ui-variant--text {
+      background: transparent;
+      border-color: transparent;
+      color: var(--_tone-text);
+      box-shadow: none;
+
+      &:hover:not(:disabled):not([aria-disabled="true"]) {
+        background: var(--_tone-soft);
+      }
+
+      &:active:not(:disabled):not([aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--_tone-soft) 80%, var(--_tone-border));
+      }
+    }
+
+    /* Active toggle highlight (default ToggleButton pressed state) */
     &--active {
       background: var(--ui-surface-band);
       border-color: var(--ui-brand);
       color: var(--ui-ink-primary);
-    }
-
-    &--danger {
-      background: var(--ui-err-bg);
-      border-color: var(--ui-border-hairline);
-      color: var(--ui-err-text);
-    }
-
-    &--outlined {
-      background: transparent;
-      border-color: var(--ui-brand);
-      color: var(--ui-brand-text);
-
-      &:hover:not(:disabled) {
-        background: var(--ui-brand-soft);
-      }
-    }
-
-    &--flat {
-      background: transparent;
-      border-color: transparent;
-      color: var(--ui-brand-text);
-      box-shadow: none;
-
-      &:hover:not(:disabled) {
-        background: var(--ui-surface-hover);
-      }
     }
 
     &__spinner {
@@ -107,6 +199,86 @@
       border-top-color: transparent;
       display: inline-block;
       flex-shrink: 0;
+    }
+  }
+
+  /* ButtonGroup — Radzen Blazor joined corners, RTL logical radii & stretch */
+  .ui-button-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    max-width: 100%;
+    gap: var(--ui-button-group-gap);
+    vertical-align: top;
+    border-radius: var(--ui-btn-radius);
+
+    > .ui-btn,
+    > .ui-split {
+      flex: 0 0 auto;
+    }
+
+    > .ui-btn[data-state="on"],
+    > .ui-btn--active {
+      position: relative;
+      z-index: var(--ui-z-sticky);
+    }
+
+    > .ui-btn:focus-visible,
+    > .ui-split:focus-within {
+      position: relative;
+      z-index: var(--ui-z-dropdown);
+    }
+
+    &--horizontal {
+      flex-direction: row;
+
+      > :not(:first-child),
+      > .ui-split:not(:first-child) > .ui-split__main {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+      }
+
+      > :not(:last-child),
+      > .ui-split:not(:last-child) > .ui-split__toggle {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      > :is(.ui-variant--outlined, .ui-split:has(> .ui-variant--outlined)) +
+        :is(.ui-variant--outlined, .ui-split:has(> .ui-variant--outlined)) {
+        margin-inline-start: calc(-1px - var(--ui-button-group-gap));
+      }
+    }
+
+    &--vertical {
+      flex-direction: column;
+
+      > :not(:first-child),
+      > .ui-split:not(:first-child) > .ui-btn {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+      }
+
+      > :not(:last-child),
+      > .ui-split:not(:last-child) > .ui-btn {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      > :is(.ui-variant--outlined, .ui-split:has(> .ui-variant--outlined)) +
+        :is(.ui-variant--outlined, .ui-split:has(> .ui-variant--outlined)) {
+        margin-block-start: calc(-1px - var(--ui-button-group-gap));
+      }
+    }
+
+    &--stretch {
+      display: flex;
+      width: 100%;
+
+      > .ui-btn,
+      > .ui-split {
+        flex: 1 1 0;
+        min-width: 0;
+      }
     }
   }
 
@@ -152,6 +324,9 @@
       font-size: var(--ui-text-sm);
       font-weight: 500;
       text-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ui-space-2);
       padding: 6px 10px;
       border-radius: var(--ui-option-radius);
       cursor: pointer;
@@ -163,6 +338,38 @@
       &:disabled {
         opacity: var(--ui-disabled-opacity);
         cursor: not-allowed;
+      }
+
+      &--primary {
+        color: var(--ui-brand-text);
+
+        &:hover:not(:disabled) {
+          background: var(--ui-brand-soft);
+        }
+      }
+
+      &--info {
+        color: var(--ui-info-text);
+
+        &:hover:not(:disabled) {
+          background: var(--ui-info-bg);
+        }
+      }
+
+      &--success {
+        color: var(--ui-ok-text);
+
+        &:hover:not(:disabled) {
+          background: var(--ui-ok-bg);
+        }
+      }
+
+      &--warning {
+        color: var(--ui-warn-text);
+
+        &:hover:not(:disabled) {
+          background: var(--ui-warn-bg);
+        }
       }
 
       &--danger {

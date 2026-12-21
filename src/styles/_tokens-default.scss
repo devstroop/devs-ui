@@ -70,10 +70,26 @@
     --ui-space-4: 16px;
     --ui-space-6: 24px;
 
+    /* Semantic severity bases & contrast foregrounds */
+    --ui-secondary: var(--ui-ink-secondary);
+    --ui-on-secondary: var(--ui-surface-page);
+    --ui-on-info: var(--ui-on-brand);
+    --ui-on-ok: var(--ui-on-brand);
+    --ui-on-warn: var(--ui-on-brand);
+    --ui-on-err: var(--ui-on-brand);
+    --ui-light: var(--ui-surface-subtle);
+    --ui-on-light: var(--ui-ink-primary);
+    --ui-light-text: #f3f4f6;
+    --ui-dark: var(--ui-ink-primary);
+    --ui-on-dark: var(--ui-surface-page);
+
     /* Control sizing */
+    --ui-control-xs: 24px;
     --ui-control-sm: 28px;
     --ui-control-md: 32px;
     --ui-control-lg: 38px;
+    --ui-control-xl: 44px;
+    --ui-button-group-gap: 1px;
     --ui-sidebar-width: 240px;
 
     /* Radius scale (unified Foundations + Edge Tokens) */
@@ -171,7 +187,9 @@
     --ui-btn-padding-y: 6px;
     --ui-btn-font-weight: var(--ui-weight-medium);
     --ui-btn-shadow: none;
-    --ui-btn-primary-shadow: none;
+    --ui-btn-filled-shadow: none;
+    --ui-btn-filled-hover-shadow: none;
+    --ui-btn-filled-active-shadow: none;
     --ui-btn-primary-bg: var(--ui-brand);
     --ui-btn-primary-hover-bg: var(--ui-brand-hover);
     --ui-btn-primary-border: var(--ui-brand);
@@ -228,10 +246,31 @@
 
     --ui-alert-radius: var(--ui-radius-sm);
     --ui-alert-border: var(--ui-border-hairline);
-    --ui-alert-info-border: var(--ui-info-dot);
-    --ui-alert-success-border: var(--ui-ok-dot);
-    --ui-alert-warning-border: var(--ui-warn-dot);
-    --ui-alert-error-border: var(--ui-err-dot);
+    --ui-alert-filled-shadow: none;
+
+    --ui-toolbar-padding: 6px 8px;
+    --ui-toolbar-gap: 6px;
+    --ui-toolbar-radius: var(--ui-radius-md);
+    --ui-toolbar-bg: var(--ui-surface-card);
+    --ui-toolbar-flat-bg: var(--ui-surface-band);
+    --ui-toolbar-border: var(--ui-border-hairline);
+    --ui-toolbar-filled-shadow: none;
+    --ui-toolbar-separator-color: var(--ui-border-strong);
+    --ui-toolbar-popup-bg: var(--ui-surface-card);
+    --ui-toolbar-popup-border: var(--ui-border-hairline);
+    --ui-toolbar-popup-radius: var(--ui-radius-md);
+    --ui-toolbar-popup-shadow: var(--ui-shadow-elevated);
+
+    --ui-fab-radius: var(--ui-radius-pill);
+    --ui-fab-active-radius: var(--ui-radius-lg);
+    --ui-fab-shadow: var(--ui-shadow-elevated);
+    --ui-fab-hover-shadow: var(--ui-shadow-lg);
+    --ui-fab-active-shadow: var(--ui-shadow-lg);
+    --ui-fab-inset-block-start: auto;
+    --ui-fab-inset-block-end: 1.5rem;
+    --ui-fab-inset-inline-start: auto;
+    --ui-fab-inset-inline-end: 1.5rem;
+    --ui-fab-menu-offset: 8px;
 
     --ui-progress-track-bg: var(--ui-surface-band);
     --ui-progress-fill-bg: var(--ui-brand);
