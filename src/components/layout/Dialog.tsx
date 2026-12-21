@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type RefObject,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -58,6 +59,8 @@ export interface DialogProps {
   closeOnOverlayClick?: boolean;
   closeOnEsc?: boolean;
   canClose?: () => boolean | Promise<boolean>;
+  /** Optional shared close guard ref, used to coordinate concurrent dismissal paths. */
+  closingRef?: RefObject<boolean>;
   autoFocusFirstElement?: boolean;
   draggable?: boolean;
   onDrag?: (position: DialogPositionPoint) => void;
@@ -100,6 +103,7 @@ export function Dialog({
   closeOnOverlayClick,
   closeOnEsc,
   canClose,
+  closingRef: externalClosingRef,
   autoFocusFirstElement = true,
   draggable = false,
   onDrag,
@@ -123,7 +127,8 @@ export function Dialog({
   onCloseRef.current = onClose;
   const canCloseRef = useRef(canClose);
   canCloseRef.current = canClose;
-  const closingRef = useRef(false);
+  const internalClosingRef = useRef(false);
+  const closingRef = externalClosingRef ?? internalClosingRef;
   const heldFocusRef = useRef(false);
   const prevActiveRef = useRef(active);
 
@@ -661,6 +666,7 @@ export function AlertDialog({
       closeOnOverlayClick={closeOnOverlayClick}
       closeOnEsc={closeOnEsc}
       canClose={canClose}
+      closingRef={closingRef}
       active={active}
       role="alertdialog"
       title={title}

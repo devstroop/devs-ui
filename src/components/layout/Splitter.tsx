@@ -55,10 +55,10 @@ interface ParsedSizeToken {
 
 function parseSizeToken(raw?: string): ParsedSizeToken | null {
   if (!raw) return null;
-  const match = raw.trim().match(/^(-?\d*\.?\d+)\s*(%|px)?$/i);
+  const match = raw.trim().match(/^(-?\d*\.?\d+)\s*(%|px|rem|em|fr)?$/i);
   if (!match) return null;
   const value = Number.parseFloat(match[1]);
-  if (!Number.isFinite(value) || value < 0) return null;
+  if (!Number.isFinite(value) || value <= 0) return null;
   return { value, unit: (match[2] ?? "").toLowerCase() };
 }
 

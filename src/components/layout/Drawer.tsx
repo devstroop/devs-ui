@@ -60,6 +60,22 @@ function toDimension(value: number | string, viewportUnit: "vw" | "vh"): string 
   return value;
 }
 
+function dimensionToPx(value: number | string, limit: number, fallback: number): number {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") {
+    const match = value.trim().match(/^(-?\d*\.?\d+)\s*(px|vw|vh|%)$/i);
+    if (match) {
+      const num = Number.parseFloat(match[1]);
+      const unit = match[2].toLowerCase();
+      if (Number.isFinite(num)) {
+        if (unit === "px") return num;
+        if (unit === "vw" || unit === "vh" || unit === "%") return (num / 100) * limit;
+      }
+    }
+  }
+  return fallback;
+}
+
 export function Drawer({
   open,
   onClose,
@@ -251,13 +267,12 @@ export function Drawer({
       // Ignore in synthetic environments
     }
     const rect = drawerRef.current.getBoundingClientRect();
+    const pointerLimit = isHorizontalDrawer
+      ? window?.innerHeight || 1200
+      : window?.innerWidth || 1600;
     const fallbackPx = isHorizontalDrawer
-      ? typeof height === "number"
-        ? height
-        : 320
-      : typeof width === "number"
-        ? width
-        : 380;
+      ? dimensionToPx(height, pointerLimit, 320)
+      : dimensionToPx(width, pointerLimit, 380);
     const startPx = resizedPx ?? ((isHorizontalDrawer ? rect.height : rect.width) || fallbackPx);
     setResizing(true);
     resizeStartRef.current = {
@@ -290,13 +305,12 @@ export function Drawer({
   const handleResizeKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (!resizable) return;
     const step = e.shiftKey ? 40 : 16;
+    const keyLimit = isHorizontalDrawer
+      ? window?.innerHeight || 1200
+      : window?.innerWidth || 1600;
     const fallbackPx = isHorizontalDrawer
-      ? typeof height === "number"
-        ? height
-        : 320
-      : typeof width === "number"
-        ? width
-        : 380;
+      ? dimensionToPx(height, keyLimit, 320)
+      : dimensionToPx(width, keyLimit, 380);
     const rect = drawerRef.current?.getBoundingClientRect();
     const currentPx = resizedPx ?? ((isHorizontalDrawer ? rect?.height : rect?.width) || fallbackPx);
 
@@ -321,12 +335,8 @@ export function Drawer({
       : 1600;
   const minLimit = isHorizontalDrawer ? minHeight : minWidth;
   const fallbackDimensionPx = isHorizontalDrawer
-    ? typeof height === "number"
-      ? height
-      : 320
-    : typeof width === "number"
-      ? width
-      : 380;
+    ? dimensionToPx(height, viewportLimit, 320)
+    : dimensionToPx(width, viewportLimit, 380);
   const currentDimensionPx = Math.round(
     Math.min(viewportLimit, Math.max(minLimit, resizedPx ?? fallbackDimensionPx)),
   );

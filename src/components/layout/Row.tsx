@@ -13,7 +13,7 @@ export interface RowProps extends HTMLAttributes<HTMLDivElement> {
   rowGap?: number | string;
   columnGap?: number | string;
   align?: CSSProperties["alignItems"];
-  justify?: CSSProperties["justifyContent"];
+  justify?: CSSProperties["justifyItems"];
   children: ReactNode;
 }
 
@@ -63,7 +63,7 @@ export function Row({
     ...(rowGap !== undefined ? { rowGap } : {}),
     ...(columnGap !== undefined ? { columnGap } : {}),
     ...(align !== undefined ? { alignItems: align } : {}),
-    ...(justify !== undefined ? { justifyContent: justify } : {}),
+    ...(justify !== undefined ? { justifyItems: justify } : {}),
     ...style,
   };
 
