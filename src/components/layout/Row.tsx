@@ -12,6 +12,8 @@ export interface RowProps extends HTMLAttributes<HTMLDivElement> {
   gap?: number | string;
   rowGap?: number | string;
   columnGap?: number | string;
+  align?: CSSProperties["alignItems"];
+  justify?: CSSProperties["justifyContent"];
   children: ReactNode;
 }
 
@@ -37,6 +39,8 @@ export function Row({
   gap = 12,
   rowGap,
   columnGap,
+  align,
+  justify,
   className = "",
   style,
   children,
@@ -58,6 +62,8 @@ export function Row({
     gap,
     ...(rowGap !== undefined ? { rowGap } : {}),
     ...(columnGap !== undefined ? { columnGap } : {}),
+    ...(align !== undefined ? { alignItems: align } : {}),
+    ...(justify !== undefined ? { justifyItems: justify } : {}),
     ...style,
   };
 
