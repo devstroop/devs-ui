@@ -1253,6 +1253,7 @@ export function Chart({
                             className="ui-chart__slice"
                             role="button"
                             tabIndex={0}
+                            aria-label={`${slice.label}: ${slice.value}`}
                             onMouseEnter={() => updateHover(slice.syncIdx)}
                             onClick={() =>
                               onSeriesClick?.({
@@ -1263,6 +1264,18 @@ export function Chart({
                                 value: slice.value,
                               })
                             }
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                onSeriesClick?.({
+                                  seriesIndex: slice.seriesIndex,
+                                  seriesName: slice.seriesName,
+                                  categoryIndex: slice.categoryIndex,
+                                  category: slice.label,
+                                  value: slice.value,
+                                });
+                              }
+                            }}
                           />
                           <text
                             x={cx}
