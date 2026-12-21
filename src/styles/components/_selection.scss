@@ -296,6 +296,10 @@
       @include mx.disabled;
     }
 
+    &--readonly {
+      cursor: default;
+    }
+
     button {
       @include mx.focus-ring;
     }
