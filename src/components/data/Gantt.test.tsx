@@ -49,17 +49,27 @@ describe("Gantt", () => {
     expect(screen.getAllByText("Design").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Build").length).toBeGreaterThan(0);
 
-    // Collapse parent
     fireEvent.click(screen.getByRole("button", { name: "Collapse Phase 1" }));
     expect(screen.queryByText("Design")).toBeNull();
 
-    // Re-expand parent
     fireEvent.click(screen.getByRole("button", { name: "Expand Phase 1" }));
     expect(screen.getAllByText("Design").length).toBeGreaterThan(0);
 
-    // Zoom button
     fireEvent.click(screen.getByRole("button", { name: "Month" }));
     expect(onZoom).toHaveBeenCalledWith("month");
+  });
+
+  it("renders unique SVG marker IDs across multiple Gantt instances", () => {
+    const { container } = render(
+      <>
+        <Gantt tasks={TASKS} dependencies={DEPS} />
+        <Gantt tasks={TASKS} dependencies={DEPS} />
+      </>,
+    );
+
+    const markers = Array.from(container.querySelectorAll("marker"));
+    expect(markers.length).toBe(2);
+    expect(markers[0].id).not.toBe(markers[1].id);
   });
 
   it("renders dependency SVG connectors and handles task clicks", () => {
@@ -115,13 +125,24 @@ describe("Gantt", () => {
     );
   });
 
-  it("cleans up pane resize window listeners on pointercancel and unmount", () => {
+  it("cleans up bar drag and pane resize listeners on pointercancel and unmount", () => {
     const removeSpy = vi.spyOn(window, "removeEventListener");
-    const { unmount } = render(<Gantt tasks={TASKS} />);
+    const onTaskMove = vi.fn();
+    const { container, unmount } = render(
+      <Gantt tasks={TASKS} allowMove onTaskMove={onTaskMove} />,
+    );
+
+    // Bar drag pointercancel cleanup
+    const bars = container.querySelectorAll(".ui-gantt__bar");
+    fireEvent.pointerDown(bars[1], { clientX: 100 });
+    fireEvent.pointerMove(window, { clientX: 200 });
+    fireEvent.pointerCancel(window);
+    expect(onTaskMove).not.toHaveBeenCalled();
+    expect(removeSpy).toHaveBeenCalledWith("pointercancel", expect.any(Function));
+
+    removeSpy.mockClear();
 
     const splitter = screen.getByRole("separator", { name: "Resize task table" });
-
-    // Trigger pointerdown then pointercancel
     fireEvent.pointerDown(splitter, { clientX: 260 });
     fireEvent.pointerCancel(window);
     expect(removeSpy).toHaveBeenCalledWith("pointermove", expect.any(Function));
@@ -130,7 +151,6 @@ describe("Gantt", () => {
 
     removeSpy.mockClear();
 
-    // Trigger pointerdown then unmount mid-resize
     fireEvent.pointerDown(splitter, { clientX: 260 });
     unmount();
     expect(removeSpy).toHaveBeenCalledWith("pointermove", expect.any(Function));

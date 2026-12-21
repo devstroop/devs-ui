@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -279,6 +280,7 @@ export function Gantt({
   ...rest
 }: GanttProps) {
   const [internalZoom, setInternalZoom] = useState<GanttZoomLevel>(defaultZoomLevel);
+  const arrowMarkerId = `ui-gantt-arrow-${useId().replace(/:/g, "")}`;
   const zoom = controlledZoom ?? internalZoom;
   const setZoom = useCallback(
     (next: GanttZoomLevel) => {
@@ -613,11 +615,17 @@ export function Gantt({
       }
     };
 
+    const handleCancel = () => {
+      setDragState(null);
+    };
+
     window.addEventListener("pointermove", handleMove);
     window.addEventListener("pointerup", handleUp);
+    window.addEventListener("pointercancel", handleCancel);
     return () => {
       window.removeEventListener("pointermove", handleMove);
       window.removeEventListener("pointerup", handleUp);
+      window.removeEventListener("pointercancel", handleCancel);
     };
   }, [dragState, pxPerDay, tasks, onTaskMove, onTaskResize]);
 
@@ -1038,7 +1046,7 @@ export function Gantt({
                 >
                   <defs>
                     <marker
-                      id="ui-gantt-arrow"
+                      id={arrowMarkerId}
                       viewBox="0 0 8 8"
                       refX="7"
                       refY="4"
@@ -1054,7 +1062,7 @@ export function Gantt({
                       key={p.key}
                       d={p.d}
                       className={`ui-gantt__dep-line ${p.critical ? "ui-gantt__dep-line--critical" : ""}`.trim()}
-                      markerEnd="url(#ui-gantt-arrow)"
+                      markerEnd={`url(#${arrowMarkerId})`}
                     />
                   ))}
                 </svg>

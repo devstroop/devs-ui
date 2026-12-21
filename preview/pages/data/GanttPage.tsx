@@ -121,6 +121,26 @@ const COLUMNS: GanttColumn[] = [
   },
 ];
 
+const DEP_DEMO_TASKS: GanttTask[] = [
+  { id: "a", title: "Finish-to-Start (A)", start: new Date(2026, 11, 1), end: new Date(2026, 11, 5), progress: 100 },
+  { id: "b", title: "Target (B)", start: new Date(2026, 11, 5), end: new Date(2026, 11, 9), progress: 80 },
+  { id: "c", title: "Start-to-Start (C)", start: new Date(2026, 11, 5), end: new Date(2026, 11, 11), progress: 60 },
+  { id: "d", title: "Finish-to-Finish (D)", start: new Date(2026, 11, 7), end: new Date(2026, 11, 11), progress: 40 },
+];
+
+const DEP_DEMO_LINKS: GanttDependency[] = [
+  { from: "a", to: "b", type: "FS" },
+  { from: "b", to: "c", type: "SS" },
+  { from: "c", to: "d", type: "FF" },
+];
+
+const ROADMAP_TASKS: GanttTask[] = [
+  { id: "q1", title: "Q1 Core Primitives", start: new Date(2026, 0, 5), end: new Date(2026, 2, 28), progress: 100 },
+  { id: "q2", title: "Q2 Data & Charts", start: new Date(2026, 3, 1), end: new Date(2026, 5, 30), progress: 75 },
+  { id: "q3", title: "Q3 Enterprise Controls", start: new Date(2026, 6, 1), end: new Date(2026, 8, 25), progress: 40 },
+  { id: "ga", title: "GA Release", start: new Date(2026, 9, 1), end: new Date(2026, 9, 1), milestone: true },
+];
+
 export function GanttPage({ onAction }: { onAction: (msg: string) => void }) {
   const [tasks, setTasks] = useState<GanttTask[]>(INITIAL_TASKS);
   const [showCriticalPath, setShowCriticalPath] = useState(true);
@@ -196,6 +216,28 @@ export function GanttPage({ onAction }: { onAction: (msg: string) => void }) {
             onTaskClick={(task) => onAction(`Clicked task: ${task.title} (${task.progress ?? 0}%)`)}
           />
         </Stack>
+      </DemoSection>
+
+      <DemoSection title="Dependency Types (FS, SS, FF)" bare>
+        <Gantt
+          tasks={DEP_DEMO_TASKS}
+          dependencies={DEP_DEMO_LINKS}
+          showTodayLine={false}
+          showBaselines={false}
+          leftPaneWidth={200}
+          defaultZoomLevel="week"
+        />
+      </DemoSection>
+
+      <DemoSection title="Annual Roadmap (Quarter Zoom & Milestone)" bare>
+        <Gantt
+          tasks={ROADMAP_TASKS}
+          markers={[{ date: new Date(2026, 5, 15), label: "Mid-Year Review" }]}
+          showTodayLine={false}
+          showBaselines={false}
+          leftPaneWidth={200}
+          defaultZoomLevel="quarter"
+        />
       </DemoSection>
     </Stack>
   );
