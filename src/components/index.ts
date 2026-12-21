@@ -67,8 +67,10 @@ export * from "./data/Table.js";
 export * from "./data/Timeline.js";
 export * from "./data/Tree.js";
 
+export * from "./fundamentals/AppearanceToggle.js";
 export * from "./fundamentals/Highlighter.js";
 export * from "./fundamentals/Icon.js";
+export * from "./fundamentals/MediaQuery.js";
 export * from "./fundamentals/Shortcut.js";
 export * from "./fundamentals/Skeleton.js";
 export * from "./fundamentals/Text.js";

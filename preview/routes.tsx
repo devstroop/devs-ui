@@ -70,11 +70,14 @@ const TimeSpanPickerPage = lazy(() => import("./pages/forms/TimeSpanPickerPage")
 const ToggleButtonPage = lazy(() => import("./pages/forms/ToggleButtonPage").then((m) => ({ default: m.ToggleButtonPage })));
 const ToolbarPage = lazy(() => import("./pages/forms/ToolbarPage").then((m) => ({ default: m.ToolbarPage })));
 const VirtualKeyboardPage = lazy(() => import("./pages/forms/VirtualKeyboardPage").then((m) => ({ default: m.VirtualKeyboardPage })));
+const AppearanceTogglePage = lazy(() => import("./pages/fundamentals/AppearanceTogglePage").then((m) => ({ default: m.AppearanceTogglePage })));
 const AvatarPage = lazy(() => import("./pages/fundamentals/AvatarPage").then((m) => ({ default: m.AvatarPage })));
+const ColorsPage = lazy(() => import("./pages/fundamentals/ColorsPage").then((m) => ({ default: m.ColorsPage })));
 const GravatarPage = lazy(() => import("./pages/fundamentals/GravatarPage").then((m) => ({ default: m.GravatarPage })));
 const HighlighterPage = lazy(() => import("./pages/fundamentals/HighlighterPage").then((m) => ({ default: m.HighlighterPage })));
 const IconsPage = lazy(() => import("./pages/fundamentals/IconsPage").then((m) => ({ default: m.IconsPage })));
 const ImagePage = lazy(() => import("./pages/fundamentals/ImagePage").then((m) => ({ default: m.ImagePage })));
+const MediaQueryPage = lazy(() => import("./pages/fundamentals/MediaQueryPage").then((m) => ({ default: m.MediaQueryPage })));
 const ShortcutPage = lazy(() => import("./pages/fundamentals/ShortcutPage").then((m) => ({ default: m.ShortcutPage })));
 const SkeletonPage = lazy(() => import("./pages/fundamentals/SkeletonPage").then((m) => ({ default: m.SkeletonPage })));
 const TypographyPage = lazy(() => import("./pages/fundamentals/TypographyPage").then((m) => ({ default: m.TypographyPage })));
@@ -145,6 +148,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     icon: "format_shapes",
     items: [
       { key: "fundamentals/typography", label: "Typography", icon: "title" },
+      { key: "fundamentals/colors", label: "Colors", icon: "palette" },
       { key: "fundamentals/skeleton", label: "Skeleton", icon: "view_agenda" },
       { key: "fundamentals/icons", label: "Icons", icon: "interests" },
       { key: "fundamentals/image", label: "Image", icon: "image" },
@@ -152,6 +156,8 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "fundamentals/gravatar", label: "Gravatar", icon: "face" },
       { key: "fundamentals/highlighter", label: "Highlighter", icon: "ink_highlighter" },
       { key: "fundamentals/shortcut", label: "Shortcut", icon: "keyboard" },
+      { key: "fundamentals/appearance-toggle", label: "AppearanceToggle", icon: "contrast" },
+      { key: "fundamentals/media-query", label: "MediaQuery", icon: "devices" },
     ],
   },
   {
@@ -333,6 +339,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Typography",
     render: () => <TypographyPage />,
   },
+  "fundamentals/colors": {
+    key: "fundamentals/colors",
+    title: "Colors",
+    render: ({ onAction }) => <ColorsPage onAction={onAction} />,
+  },
   "fundamentals/skeleton": {
     key: "fundamentals/skeleton",
     title: "Skeleton",
@@ -346,12 +357,12 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
   "fundamentals/image": {
     key: "fundamentals/image",
     title: "Image",
-    render: () => <ImagePage />,
+    render: ({ onAction }) => <ImagePage onAction={onAction} />,
   },
   "fundamentals/avatar": {
     key: "fundamentals/avatar",
     title: "Avatar",
-    render: () => <AvatarPage />,
+    render: ({ onAction }) => <AvatarPage onAction={onAction} />,
   },
   "fundamentals/gravatar": {
     key: "fundamentals/gravatar",
@@ -367,6 +378,16 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "fundamentals/shortcut",
     title: "Shortcut",
     render: ({ onAction }) => <ShortcutPage onAction={onAction} />,
+  },
+  "fundamentals/appearance-toggle": {
+    key: "fundamentals/appearance-toggle",
+    title: "AppearanceToggle",
+    render: ({ onAction }) => <AppearanceTogglePage onAction={onAction} />,
+  },
+  "fundamentals/media-query": {
+    key: "fundamentals/media-query",
+    title: "MediaQuery",
+    render: () => <MediaQueryPage />,
   },
   "layout/row": {
     key: "layout/row",
