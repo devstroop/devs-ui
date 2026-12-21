@@ -113,17 +113,18 @@ export const Numeric = forwardRef<HTMLInputElement, NumericProps>(function Numer
 
   const bump = (delta: number) => {
     if (disabled || readOnly) return;
-    const base = value ?? min ?? 0;
+    const draft = !immediate && focused ? parseRaw(text) : null;
+    const base = draft?.valid && draft.value !== null ? draft.value : (value ?? min ?? 0);
     const next = clamp(Number((base + delta).toFixed(6)));
     setText(String(next));
-    onChange?.(next);
+    if (immediate) onChange?.(next);
   };
 
   const setToBound = (bound: number | undefined) => {
     if (disabled || readOnly || bound === undefined) return;
     const next = clamp(bound);
     setText(String(next));
-    if (next !== value) onChange?.(next);
+    if (immediate && next !== value) onChange?.(next);
   };
 
   const commitText = () => {
