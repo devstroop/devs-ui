@@ -96,13 +96,24 @@ export function resolveColorMode(mode: ColorMode): ResolvedColorMode {
 }
 
 const colorModeListeners = new Set<(mode: ColorMode) => void>();
+const lastColorModeAttribute = new WeakMap<HTMLElement, string>();
 
-/** Sets `data-theme` (`light` | `dark` | `system`) and `data-resolved-theme` (`light` | `dark`) on the target element. */
-export function setColorMode(mode: ColorMode, target?: HTMLElement): void {
+/** Sets color mode attribute (default `data-theme`) and, for the default attribute, `data-resolved-theme` on the target element. */
+export function setColorMode(mode: ColorMode, target?: HTMLElement, attribute = "data-theme"): void {
   const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
   if (!el) return;
-  el.dataset.theme = mode;
-  el.dataset.resolvedTheme = resolveColorMode(mode);
+  const prevAttr = lastColorModeAttribute.get(el);
+  if (prevAttr && prevAttr !== attribute) {
+    el.removeAttribute(prevAttr);
+  }
+  el.setAttribute(attribute, mode);
+  lastColorModeAttribute.set(el, attribute);
+  if (attribute === "data-theme") {
+    el.dataset.resolvedTheme = resolveColorMode(mode);
+  } else {
+    delete el.dataset.theme;
+    delete el.dataset.resolvedTheme;
+  }
   if (!target || (typeof document !== "undefined" && target === document.documentElement)) {
     for (const listener of colorModeListeners) {
       listener(mode);
@@ -129,7 +140,9 @@ export function setContrast(contrast: ContrastMode, target?: HTMLElement): void 
 export interface UseColorModeOptions {
   defaultMode?: ColorMode;
   storageKey?: string;
-  /** When `false`, skips writing `data-theme` / `localStorage` on mount and updates. Defaults to `true`. */
+  /** DOM attribute name used to store the active color mode. Defaults to `"data-theme"`. */
+  attribute?: string;
+  /** When `false`, skips writing the mode attribute / `localStorage` on mount and updates. Defaults to `true`. */
   enabled?: boolean;
 }
 
@@ -151,18 +164,18 @@ function readStoredMode(storageKey: string | undefined): ColorMode | null {
   return null;
 }
 
-function readDocumentMode(): ColorMode | null {
+function readDocumentMode(attribute = "data-theme"): ColorMode | null {
   if (typeof document === "undefined") return null;
-  const raw = document.documentElement.dataset.theme;
+  const raw = document.documentElement.getAttribute(attribute);
   if (raw === "light" || raw === "dark" || raw === "system") return raw;
   return null;
 }
 
 export function useColorMode(options: UseColorModeOptions = {}): UseColorModeResult {
-  const { defaultMode = "system", storageKey, enabled = true } = options;
+  const { defaultMode = "system", storageKey, attribute = "data-theme", enabled = true } = options;
 
   const [mode, setModeState] = useState<ColorMode>(
-    () => readStoredMode(storageKey) ?? readDocumentMode() ?? defaultMode,
+    () => readStoredMode(storageKey) ?? readDocumentMode(attribute) ?? defaultMode,
   );
   const [systemMode, setSystemMode] = useState<ResolvedColorMode>(() => getSystemColorMode());
   const wasEnabledRef = useRef(enabled);
@@ -174,7 +187,7 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
     if (!enabled) return;
     if (!wasEnabled) {
       if (!explicitModeChangeRef.current) {
-        const current = readDocumentMode();
+        const current = readDocumentMode(attribute);
         if (current && current !== mode) {
           setModeState(current);
           return;
@@ -182,7 +195,7 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
       }
     }
     explicitModeChangeRef.current = false;
-    setColorMode(mode);
+    setColorMode(mode, undefined, attribute);
     if (storageKey && typeof window !== "undefined") {
       try {
         window.localStorage.setItem(storageKey, mode);
@@ -190,7 +203,7 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
         // Ignore storage write errors
       }
     }
-  }, [enabled, mode, systemMode, storageKey]);
+  }, [enabled, mode, systemMode, storageKey, attribute]);
 
   useEffect(() => {
     if (!enabled) return undefined;
