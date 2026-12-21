@@ -359,7 +359,13 @@ export function Splitter({
     if (e.key === "Enter" || e.key === " ") {
       const canCollapseLeft = Boolean(leftPane?.collapsible ?? collapsible);
       const canCollapseRight = Boolean(rightPane?.collapsible ?? collapsible);
-      if (canCollapseLeft) {
+      if (canCollapseLeft && collapsed[barIndex]) {
+        e.preventDefault();
+        toggleCollapse(barIndex, barIndex + 1);
+      } else if (canCollapseRight && collapsed[barIndex + 1]) {
+        e.preventDefault();
+        toggleCollapse(barIndex + 1, barIndex);
+      } else if (canCollapseLeft) {
         e.preventDefault();
         toggleCollapse(barIndex, barIndex + 1);
       } else if (canCollapseRight) {
