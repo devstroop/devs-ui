@@ -23,7 +23,10 @@ function matchesPattern(
   if (value == null || value === "") return true;
   try {
     const rawSource = typeof pattern === "string" ? pattern : pattern.source;
-    const flags = typeof pattern === "string" ? "" : pattern.flags.replace(/[gy]/g, "");
+    const flags =
+      typeof pattern === "string"
+        ? ""
+        : pattern.flags.replace(fullMatch ? /[gym]/g : /[gy]/g, "");
     const source = fullMatch ? `^(?:${rawSource})$` : rawSource;
     const re = new RegExp(source, flags);
     return re.test(value);
