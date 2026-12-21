@@ -25,6 +25,12 @@ describe("Pass 5 — Rich Editors", () => {
 
     expect(screen.getByRole("button", { name: "Custom Tool" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Align center" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Justify" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remove link" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Subscript" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Superscript" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Indent" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Outdent" })).toBeInTheDocument();
     ref.current?.focus();
 
     fireEvent.click(screen.getByRole("button", { name: "Insert link" }));
@@ -54,7 +60,7 @@ describe("Pass 5 — Rich Editors", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("MarkdownEditor supports controlled mode, expanded toolbar actions, keyboard shortcuts, ref, visible, and readOnly", () => {
+  it("MarkdownEditor supports controlled mode, expanded toolbar actions, keyboard shortcuts, undo/redo, ref, visible, and readOnly", () => {
     const onChange = vi.fn();
     const onModeChange = vi.fn();
     const onExecute = vi.fn();
@@ -74,6 +80,9 @@ describe("Pass 5 — Rich Editors", () => {
     );
 
     expect(screen.getByRole("button", { name: "Extra MD" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Task list" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Horizontal rule" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Insert table" })).toBeInTheDocument();
     const ta = screen.getByLabelText("Markdown source") as HTMLTextAreaElement;
     expect(ta).toHaveAttribute("rows", "5");
     ref.current?.focus();
@@ -83,6 +92,10 @@ describe("Pass 5 — Rich Editors", () => {
     fireEvent.keyDown(ta, { key: "b", ctrlKey: true });
     expect(onExecute).toHaveBeenCalledWith("bold");
     expect(onChange).toHaveBeenCalledWith("**hello**");
+
+    fireEvent.keyDown(ta, { key: "z", ctrlKey: true });
+    expect(onExecute).toHaveBeenCalledWith("undo");
+    expect(onChange).toHaveBeenLastCalledWith("hello");
 
     fireEvent.click(screen.getByRole("button", { name: "Heading 2" }));
     expect(onExecute).toHaveBeenCalledWith("h2");

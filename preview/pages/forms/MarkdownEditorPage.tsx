@@ -20,6 +20,8 @@ import {
 import { DemoSection } from "../../components/DemoSection";
 
 const KEYBOARD_SHORTCUTS = [
+  { key: "Ctrl / ⌘ + Z", action: "Undo the last change (including toolbar actions)." },
+  { key: "Ctrl / ⌘ + Shift + Z / Ctrl + Y", action: "Redo the last undone change." },
   { key: "Ctrl / ⌘ + B", action: "Wrap selection in **bold** syntax." },
   { key: "Ctrl / ⌘ + I", action: "Wrap selection in *italic* syntax." },
   { key: "Ctrl / ⌘ + K", action: "Wrap selection in a [link](https://) template." },

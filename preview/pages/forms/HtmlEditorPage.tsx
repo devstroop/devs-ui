@@ -80,6 +80,13 @@ export function HtmlEditorPage() {
                   mode={mode}
                   onModeChange={setMode}
                   onExecute={(cmd) => logEvent(`onExecute -> ${cmd}`)}
+                  onUploadImage={(file) =>
+                    new Promise((resolve) => {
+                      const reader = new FileReader();
+                      reader.onload = () => resolve(String(reader.result ?? ""));
+                      reader.readAsDataURL(file);
+                    })
+                  }
                   toolbarExtra={
                     <Button
                       size="sm"

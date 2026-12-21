@@ -33,6 +33,8 @@ export interface MarkdownEditorProps extends Omit<HTMLAttributes<HTMLDivElement>
   onExecute?: (command: string) => void;
 }
 
+const MAX_HISTORY = 50;
+
 export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
   function MarkdownEditor(
     {
@@ -57,6 +59,10 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
     ref,
   ) {
     const [innerMode, setInnerMode] = useState<MarkdownEditorMode>(defaultMode);
+    const [history, setHistory] = useState<{ past: string[]; future: string[] }>({
+      past: [],
+      future: [],
+    });
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
     const mode = controlledMode !== undefined ? controlledMode : innerMode;
@@ -77,19 +83,50 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
       onModeChange?.(next);
     };
 
+    const commit = (next: string) => {
+      if (next === value) return;
+      setHistory((h) => ({
+        past: [...h.past.slice(-(MAX_HISTORY - 1)), value],
+        future: [],
+      }));
+      onChange(next);
+    };
+
+    const undo = () => {
+      if (locked || history.past.length === 0) return;
+      onExecute?.("undo");
+      const prev = history.past[history.past.length - 1];
+      setHistory((h) => ({
+        past: h.past.slice(0, -1),
+        future: [value, ...h.future.slice(0, MAX_HISTORY - 1)],
+      }));
+      onChange(prev);
+    };
+
+    const redo = () => {
+      if (locked || history.future.length === 0) return;
+      onExecute?.("redo");
+      const next = history.future[0];
+      setHistory((h) => ({
+        past: [...h.past.slice(-(MAX_HISTORY - 1)), value],
+        future: h.future.slice(1),
+      }));
+      onChange(next);
+    };
+
     const wrap = (command: string, prefix: string, suffix = prefix, fallback = "text") => {
       if (locked) return;
       onExecute?.(command);
       const el = textareaRef.current;
       if (!el) {
-        onChange(`${value}${value && !value.endsWith(" ") ? " " : ""}${prefix}${fallback}${suffix}`);
+        commit(`${value}${value && !value.endsWith(" ") ? " " : ""}${prefix}${fallback}${suffix}`);
         return;
       }
       const start = el.selectionStart ?? value.length;
       const end = el.selectionEnd ?? value.length;
       const selected = value.slice(start, end) || fallback;
       const next = `${value.slice(0, start)}${prefix}${selected}${suffix}${value.slice(end)}`;
-      onChange(next);
+      commit(next);
       const nextStart = start + prefix.length;
       const nextEnd = nextStart + selected.length;
       requestAnimationFrame(() => {
@@ -98,12 +135,37 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
       });
     };
 
+    const insertBlock = (command: string, snippet: string) => {
+      if (locked) return;
+      onExecute?.(command);
+      const el = textareaRef.current;
+      if (!el) {
+        commit(`${value}${snippet}`);
+        return;
+      }
+      const start = el.selectionStart ?? value.length;
+      const end = el.selectionEnd ?? value.length;
+      const next = `${value.slice(0, start)}${snippet}${value.slice(end)}`;
+      commit(next);
+      const caret = start + snippet.length;
+      requestAnimationFrame(() => {
+        el.focus();
+        el.setSelectionRange(caret, caret);
+      });
+    };
+
     const handleKeyDown = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
       if (locked) return;
       const mod = e.metaKey || e.ctrlKey;
       if (!mod) return;
       const key = e.key.toLowerCase();
-      if (key === "b") {
+      if (key === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+      } else if ((key === "z" && e.shiftKey) || key === "y") {
+        e.preventDefault();
+        redo();
+      } else if (key === "b") {
         e.preventDefault();
         wrap("bold", "**");
       } else if (key === "i") {
@@ -120,6 +182,24 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
         {showToolbar ? (
           <div role="toolbar" aria-label="Markdown formatting" className="ui-md-editor__toolbar">
             <div className="ui-md-editor__group">
+              <Button
+                size="sm"
+                disabled={locked || history.past.length === 0}
+                aria-label="Undo"
+                title="Undo (Mod+Z)"
+                onClick={undo}
+              >
+                Undo
+              </Button>
+              <Button
+                size="sm"
+                disabled={locked || history.future.length === 0}
+                aria-label="Redo"
+                title="Redo (Mod+Shift+Z)"
+                onClick={redo}
+              >
+                Redo
+              </Button>
               <Button size="sm" disabled={locked} aria-label="Heading 1" title="Heading 1" onClick={() => wrap("h1", "\n# ", "", "Heading")}>
                 H1
               </Button>
@@ -152,6 +232,32 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
               </Button>
               <Button size="sm" disabled={locked} aria-label="Ordered list" title="Ordered list" onClick={() => wrap("orderedList", "\n1. ", "")}>
                 1. List
+              </Button>
+              <Button size="sm" disabled={locked} aria-label="Task list" title="Task list" onClick={() => wrap("taskList", "\n- [ ] ", "", "task")}>
+                Task
+              </Button>
+              <Button
+                size="sm"
+                disabled={locked}
+                aria-label="Horizontal rule"
+                title="Horizontal rule"
+                onClick={() => insertBlock("horizontalRule", "\n\n---\n\n")}
+              >
+                HR
+              </Button>
+              <Button
+                size="sm"
+                disabled={locked}
+                aria-label="Insert table"
+                title="Insert table"
+                onClick={() =>
+                  insertBlock(
+                    "table",
+                    "\n\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell 1 | Cell 2 | Cell 3 |\n\n",
+                  )
+                }
+              >
+                Table
               </Button>
               <Button size="sm" disabled={locked} aria-label="Insert link" title="Insert link (Mod+K)" onClick={() => wrap("link", "[", "](https://)", "link text")}>
                 Link
@@ -193,7 +299,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
               aria-label="Markdown source"
               onKeyDown={handleKeyDown}
               onChange={(e) => {
-                if (!readOnly) onChange(e.target.value);
+                if (!readOnly) commit(e.target.value);
               }}
               className="ui-md-editor__textarea"
             />
