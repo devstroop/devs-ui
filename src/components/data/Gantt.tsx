@@ -957,9 +957,29 @@ export function Gantt({
         <div
           className="ui-gantt__splitter"
           role="separator"
+          tabIndex={0}
           aria-orientation="vertical"
+          aria-valuemin={160}
+          aria-valuemax={520}
+          aria-valuenow={leftWidth}
           aria-label="Resize task table"
           onPointerDown={startPaneResize}
+          onKeyDown={(e) => {
+            const step = e.shiftKey ? 40 : 16;
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              setLeftWidth((w) => Math.max(160, w - step));
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              setLeftWidth((w) => Math.min(520, w + step));
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              setLeftWidth(160);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              setLeftWidth(520);
+            }
+          }}
         />
 
         {/* Right timeline pane */}
