@@ -75,7 +75,7 @@ export function DataList<T>({
 
   const handlePageSizeChange = (nextSize: number) => {
     setInternalPageSize(nextSize);
-    setInternalPage(1);
+    handlePageChange(1);
     onPageSizeChange?.(nextSize);
   };
 
