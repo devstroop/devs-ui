@@ -29,6 +29,19 @@
       color: var(--ui-brand-hover);
     }
 
+    &--active {
+      font-weight: var(--ui-weight-semibold);
+      text-decoration: underline;
+    }
+
+    &__image {
+      width: 16px;
+      height: 16px;
+      object-fit: cover;
+      border-radius: var(--ui-radius-sm);
+      flex-shrink: 0;
+    }
+
     &--disabled,
     &[aria-disabled="true"] {
       color: var(--ui-ink-muted);
