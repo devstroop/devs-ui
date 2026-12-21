@@ -321,12 +321,66 @@
       border-radius: var(--ui-radius-md);
       border: 1px solid var(--ui-border-hairline);
       background: var(--ui-surface-card);
+
+      &--fade {
+        animation: ui-steps-fade 200ms ease both;
+      }
+
+      &--slide-forward {
+        animation: ui-steps-slide-forward 200ms ease both;
+      }
+
+      &--slide-backward {
+        animation: ui-steps-slide-backward 200ms ease both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &--fade,
+        &--slide-forward,
+        &--slide-backward {
+          animation: none;
+        }
+      }
     }
 
     &__controls {
       display: flex;
       justify-content: space-between;
       gap: var(--ui-space-2);
+    }
+  }
+
+  @keyframes ui-steps-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ui-steps-slide-forward {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes ui-steps-slide-backward {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 
