@@ -1,24 +1,32 @@
-/* @devstroop/devs-ui — Cards & KPI Strip */
+/* @devstroop/devs-ui — Cards, CardGroup & KPI Strip */
 
 @layer ui.components {
   .ui-card {
+    box-sizing: border-box;
     background: var(--ui-surface-card);
-    border: 1px solid var(--ui-card-border);
     border-radius: var(--ui-card-radius);
     padding: var(--ui-space-4);
-    box-shadow: var(--ui-card-shadow);
-
-    &--outlined {
-      box-shadow: none;
-    }
 
     &--filled {
-      background: var(--ui-surface-band);
-      box-shadow: none;
+      border: 1px solid var(--ui-card-border);
+      box-shadow: var(--ui-card-shadow);
     }
 
     &--flat {
-      border-color: transparent;
+      background: var(--ui-card-flat-bg);
+      border: 0;
+      box-shadow: none;
+    }
+
+    &--outlined {
+      background: transparent;
+      border: 1px solid var(--ui-card-border);
+      box-shadow: none;
+    }
+
+    &--text {
+      background: transparent;
+      border: 0;
       box-shadow: none;
     }
 
@@ -48,6 +56,79 @@
     font-size: var(--ui-text-md);
     font-weight: 600;
     color: var(--ui-ink-primary);
+  }
+
+  /* Connected CardGroup (Radzen Blazor parity) */
+  .ui-card-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0;
+
+    > .ui-card {
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 0;
+
+      &:first-of-type {
+        border-start-start-radius: var(--ui-card-radius);
+        border-end-start-radius: var(--ui-card-radius);
+      }
+
+      &:last-of-type {
+        border-start-end-radius: var(--ui-card-radius);
+        border-end-end-radius: var(--ui-card-radius);
+      }
+    }
+
+    > .ui-card--filled + .ui-card--filled,
+    > .ui-card--outlined + .ui-card--outlined {
+      border-inline-start: 0;
+    }
+
+    > .ui-card--flat + .ui-card--flat {
+      margin-inline-start: 1px;
+    }
+
+    > .ui-card--text + .ui-card--text {
+      border-inline-start: 1px solid var(--ui-card-border);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .ui-card-group--responsive {
+      flex-direction: column;
+
+      > .ui-card {
+        border-radius: 0;
+
+        &:first-of-type {
+          border-start-start-radius: var(--ui-card-radius);
+          border-start-end-radius: var(--ui-card-radius);
+        }
+
+        &:last-of-type {
+          border-end-start-radius: var(--ui-card-radius);
+          border-end-end-radius: var(--ui-card-radius);
+        }
+      }
+
+      > .ui-card--filled + .ui-card--filled,
+      > .ui-card--outlined + .ui-card--outlined {
+        border-inline-start: 1px solid var(--ui-card-border);
+        border-top: 0;
+      }
+
+      > .ui-card--flat + .ui-card--flat {
+        margin-inline-start: 0;
+        margin-top: 1px;
+      }
+
+      > .ui-card--text + .ui-card--text {
+        border-inline-start: 0;
+        border-top: 1px solid var(--ui-card-border);
+      }
+    }
   }
 
   /* KPI Strip */
