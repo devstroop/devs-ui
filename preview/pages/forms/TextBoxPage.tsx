@@ -27,6 +27,8 @@ export function TextBoxPage() {
   const [deferredVal, setDeferredVal] = useState("Commits on blur or Enter");
   const [limited, setLimited] = useState("DEV-42");
   const [email, setEmail] = useState("");
+  const [acOff, setAcOff] = useState("");
+  const [acOrg, setAcOrg] = useState("");
   const [invalidVal, setInvalidVal] = useState("bad host name");
   const focusRef = useRef<HTMLInputElement>(null);
 
@@ -155,21 +157,36 @@ export function TextBoxPage() {
             </DemoSection>
 
             <DemoSection
-              id="maxlength-and-autocomplete"
-              title="MaxLength & Browser AutoComplete"
-              description="Enforce character limits with maxLength and pass standard HTML autoComplete tokens."
+              id="maxlength"
+              title="Maximum Length"
+              description="Enforce character limits with maxLength."
+            >
+              <FormField
+                label="Project Code (maxLength=10)"
+                helperText={`${limited.length} / 10 characters`}
+              >
+                <TextBox
+                  mono
+                  maxLength={10}
+                  value={limited}
+                  onChange={setLimited}
+                  placeholder="Up to 10 chars"
+                />
+              </FormField>
+            </DemoSection>
+
+            <DemoSection
+              id="autocomplete"
+              title="Browser AutoComplete"
+              description="Pass standard HTML autoComplete tokens such as off, email, or organization to control browser autofill."
             >
               <Stack gap={12}>
-                <FormField
-                  label="Project Code (maxLength=10)"
-                  helperText={`${limited.length} / 10 characters`}
-                >
+                <FormField label="Disabled AutoComplete (autoComplete='off')">
                   <TextBox
-                    mono
-                    maxLength={10}
-                    value={limited}
-                    onChange={setLimited}
-                    placeholder="Up to 10 chars"
+                    autoComplete="off"
+                    value={acOff}
+                    onChange={setAcOff}
+                    placeholder="No browser suggestions"
                   />
                 </FormField>
                 <FormField label="Work Email (autoComplete='email')">
@@ -180,6 +197,15 @@ export function TextBoxPage() {
                     value={email}
                     onChange={setEmail}
                     placeholder="you@company.com"
+                  />
+                </FormField>
+                <FormField label="Organization (autoComplete='organization')">
+                  <TextBox
+                    autoComplete="organization"
+                    leadingIcon="business"
+                    value={acOrg}
+                    onChange={setAcOrg}
+                    placeholder="Company name"
                   />
                 </FormField>
               </Stack>
@@ -236,7 +262,8 @@ export function TextBoxPage() {
             { id: "sizes", label: "Sizes" },
             { id: "adornments-and-mono", label: "Adornments & Mono" },
             { id: "immediate-and-trim", label: "Immediate & Trim" },
-            { id: "maxlength-and-autocomplete", label: "MaxLength & AutoComplete" },
+            { id: "maxlength", label: "Maximum Length" },
+            { id: "autocomplete", label: "Browser AutoComplete" },
             { id: "states-and-ref", label: "States & Focus Ref" },
           ]}
         />

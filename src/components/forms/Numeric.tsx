@@ -162,13 +162,10 @@ export const Numeric = forwardRef<HTMLInputElement, NumericProps>(function Numer
     <div className="ui-numeric">
       <input
         ref={ref}
-        type={isFormatted ? "text" : "number"}
+        type="text"
         role="spinbutton"
-        inputMode={isFormatted ? "decimal" : undefined}
+        inputMode="decimal"
         value={displayValue}
-        min={!isFormatted ? min : undefined}
-        max={!isFormatted ? max : undefined}
-        step={!isFormatted ? step : undefined}
         disabled={disabled}
         readOnly={readOnly}
         aria-invalid={isInvalid || undefined}

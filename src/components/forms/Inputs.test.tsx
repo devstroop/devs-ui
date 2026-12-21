@@ -195,6 +195,12 @@ describe("Pass 2 — Text, Numeric & Masked Inputs", () => {
     expect(weight).toHaveAttribute("aria-invalid", "true");
     expect(weight).toHaveValue("25 kg");
 
+    rerender(<Numeric value={10} maxLength={4} onChange={onChange} aria-label="Code" />);
+    const code = screen.getByRole("spinbutton", { name: "Code" });
+    expect(code).toHaveAttribute("type", "text");
+    expect(code).toHaveAttribute("inputmode", "decimal");
+    expect(code).toHaveAttribute("maxlength", "4");
+
     rerender(<Numeric value={10} visible={false} onChange={onChange} aria-label="Weight" />);
     expect(screen.queryByRole("spinbutton")).not.toBeInTheDocument();
   });
