@@ -126,7 +126,7 @@ function DropDownDataGridInner<T>(
     disabled = false,
     readOnly = false,
     visible = true,
-    size = "lg",
+    size = "md",
     allowSorting = false,
     showSearch = true,
     searchPlaceholder = "Search…",

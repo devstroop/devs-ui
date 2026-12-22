@@ -70,7 +70,7 @@ export const Mask = forwardRef<HTMLInputElement, MaskProps>(function Mask(
     value = "",
     invalid = false,
     visible = true,
-    size = "lg",
+    size = "md",
     pattern,
     characterPattern,
     immediate = true,
