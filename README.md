@@ -1,7 +1,7 @@
 # @devstroop/dx-ui
 
-[![CI](https://github.com/devstroop/ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devstroop/ui/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/devstroop/ui/graph/badge.svg?branch=main)](https://codecov.io/gh/devstroop/ui)
+[![CI](https://github.com/devstroop/dx-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devstroop/dx-ui/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/devstroop/dx-ui/graph/badge.svg?branch=main)](https://codecov.io/gh/devstroop/dx-ui)
 [![npm version](https://img.shields.io/npm/v/@devstroop/dx-ui)](https://www.npmjs.com/package/@devstroop/dx-ui)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![react ^19.0.0](https://img.shields.io/badge/react-%5E19.0.0-61dafb?logo=react&logoColor=white)](https://react.dev/)
