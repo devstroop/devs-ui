@@ -285,33 +285,27 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
                       }}
                     >
                       {group.names.map((name) => (
-                        <button
+                        <Button
                           key={name}
-                          type="button"
+                          variant="outlined"
+                          fullWidth
                           onClick={() => {
                             navigator.clipboard?.writeText(`<Icon name="${name}" />`).catch(() => {});
                             onAction(`Copied <Icon name="${name}" />`);
                           }}
                           title={`Click to copy <Icon name="${name}" />`}
                           style={{
-                            display: "flex",
                             flexDirection: "column",
-                            alignItems: "center",
                             gap: 6,
                             padding: "10px 6px",
-                            borderRadius: "var(--dx-radius-sm)",
-                            border: "1px solid var(--dx-border-hairline)",
-                            background: "var(--dx-surface-card)",
-                            color: "var(--dx-ink-primary)",
-                            cursor: "pointer",
                             fontSize: "var(--dx-text-xs)",
                           }}
                         >
                           <Icon name={name} size={size} filled={filled} weight={weight} />
-                          <span className="dx-mono" style={{ fontSize: "var(--dx-text-xs)" }}>
+                          <Text as="span" variant="caption" mono>
                             {name}
-                          </span>
-                        </button>
+                          </Text>
+                        </Button>
                       ))}
                     </div>
                   </Stack>
