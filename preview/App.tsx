@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { Overlay } from "../src";
+import { Overlay, Text } from "../src";
 import { EmptyLayout } from "./layouts/EmptyLayout";
 import { MainLayout } from "./layouts/MainLayout";
 import { stripBasePath, withBasePath } from "./basePath";
@@ -158,7 +158,7 @@ export function App() {
 
   if (loc.minimal) {
     return (
-      <EmptyLayout header={<strong>Dx UI — {activeRoute.title}</strong>}>
+      <EmptyLayout header={<Text as="span" variant="subtitle1">Dx UI — {activeRoute.title}</Text>}>
         {content}
       </EmptyLayout>
     );
