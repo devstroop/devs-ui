@@ -3,6 +3,7 @@ import {
   Alert,
   Breadcrumb,
   Chat,
+  DropDown,
   SpeechToTextButton,
   Stack,
   Switch,
@@ -74,18 +75,14 @@ export function SpeechToTextButtonPage({ onAction }: { onAction: (msg: string) =
                       onAction(`Speech error: ${err}`);
                     }}
                   />
-                  <select
-                    className="dx-datafilter__select dx-ai-prompt__model"
+                  <DropDown
+                    options={LANG_OPTIONS}
                     value={lang}
-                    onChange={(e) => setLang(e.target.value)}
+                    onChange={(next) => {
+                      if (next) setLang(next);
+                    }}
                     aria-label="Recognition language"
-                  >
-                    {LANG_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                  />
                   <Switch
                     checked={continuous}
                     onChange={setContinuous}
