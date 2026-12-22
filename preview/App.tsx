@@ -152,7 +152,14 @@ export function App() {
         </Overlay>
       }
     >
-      {activeRoute.render({ onAction: setLastAction, onNavigate: navigate })}
+      {activeRoute.render({
+        onAction: setLastAction,
+        onNavigate: navigate,
+        themeStyle: loc.style,
+        onChangeThemeStyle: changeThemeStyle,
+        dark: loc.dark,
+        onToggleTheme: toggleTheme,
+      })}
     </Suspense>
   );
 
