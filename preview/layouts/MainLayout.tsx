@@ -7,7 +7,6 @@ import {
   EmptyState,
   Footer,
   Header,
-  Image,
   Layout,
   NavLink as Link,
   PanelMenu,
@@ -147,7 +146,6 @@ export function MainLayout({
       <Header>
         <Stack orientation="horizontal" align="center" gap={12} className="dx-preview-header-left">
           <SidebarToggle
-            size="sm"
             expanded={sidebarExpanded}
             onClick={() => setSidebarExpanded((prev) => !prev)}
             title={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
@@ -164,13 +162,13 @@ export function MainLayout({
             }}
           >
             <Stack orientation="horizontal" align="center" gap={8}>
-              <Image
-                src={`${BASE_URL}logo.svg`}
-                alt=""
-                fit="contain"
+              <span
+                aria-hidden="true"
                 className="dx-brand-logo"
-                width={24}
-                height={24}
+                style={{
+                  WebkitMaskImage: `url(${BASE_URL}logo.svg)`,
+                  maskImage: `url(${BASE_URL}logo.svg)`,
+                }}
               />
               <Text as="span" className="dx-brand-name">Dx UI</Text>
               <Text as="span" className="dx-brand-subtitle">Component Library</Text>
@@ -190,9 +188,10 @@ export function MainLayout({
           <AppearanceToggle
             mode={dark ? "dark" : "light"}
             onModeChange={() => onToggleTheme()}
-            variant="outlined"
           />
           <Button
+            variant="text"
+            iconOnly
             href="https://github.com/devstroop/dx-ui"
             target="_blank"
             rel="noopener noreferrer"
