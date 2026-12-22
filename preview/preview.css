@@ -366,7 +366,7 @@
 .dx-preview-swatch-group {
   display: flex;
   flex-direction: column;
-  border-radius: var(--dx-radius-md);
+  border-radius: var(--dx-radius-sm);
   overflow: hidden;
   border: 1px solid var(--dx-border-hairline);
   box-shadow: var(--dx-shadow-sm);
