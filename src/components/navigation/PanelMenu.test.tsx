@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { PanelMenu } from "./PanelMenu.js";
-import type { PanelMenuItemData } from "./PanelMenuItem.js";
+import {
+  PanelMenuItem,
+  panelMenuItemDataFromNode,
+  type PanelMenuItemData,
+} from "./PanelMenuItem.js";
 
 describe("PanelMenu", () => {
   it("supports keyboard navigation (ArrowDown/Up/Right/Left/Home/End/Escape) with scrollIntoView", () => {
@@ -88,5 +92,56 @@ describe("PanelMenu", () => {
     const childrenWrap = container.querySelector(".dx-panel-menu__children");
     expect(childrenWrap).not.toBeNull();
     expect(childrenWrap).toHaveAttribute("hidden");
+  });
+
+  it("toggles aria-expanded and reveals children when PanelMenuItem is rendered standalone", () => {
+    render(
+      <PanelMenuItem itemKey="masters" label="Masters">
+        <PanelMenuItem itemKey="accounts" label="Accounts" />
+      </PanelMenuItem>,
+    );
+
+    const parentBtn = screen.getByRole("button", { name: "Masters" });
+    expect(parentBtn).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("button", { name: "Accounts" })).toBeNull();
+
+    fireEvent.click(parentBtn);
+    expect(parentBtn).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Accounts" })).toBeInTheDocument();
+
+    fireEvent.click(parentBtn);
+    expect(parentBtn).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("resolves prop overrides, itemKey precedence, and children precedence identically in direct render and extraction", () => {
+    const base: PanelMenuItemData = {
+      key: "base-key",
+      label: "Base Label",
+      items: [{ key: "base-child", label: "Base Child" }],
+    };
+
+    const element = (
+      <PanelMenuItem
+        key="react-key"
+        item={base}
+        itemKey="explicit-key"
+        label="Override Label"
+        items={[{ key: "prop-child", label: "Prop Child" }]}
+      >
+        <PanelMenuItem itemKey="jsx-child" label="JSX Child" />
+      </PanelMenuItem>
+    );
+
+    const extracted = panelMenuItemDataFromNode(element);
+    expect(extracted?.key).toBe("explicit-key");
+    expect(extracted?.label).toBe("Override Label");
+    expect(extracted?.items?.map((c) => c.label)).toEqual(["JSX Child"]);
+
+    render(element);
+    const btn = screen.getByRole("button", { name: "Override Label" });
+    fireEvent.click(btn);
+    expect(screen.getByRole("button", { name: "JSX Child" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Prop Child" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Base Child" })).toBeNull();
   });
 });
