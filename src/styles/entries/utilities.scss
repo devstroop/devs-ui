@@ -91,19 +91,25 @@
     .dx-mr-#{$name} { margin-right: $val; }
     .dx-mb-#{$name} { margin-bottom: $val; }
     .dx-ml-#{$name} { margin-left: $val; }
-    .dx-mx-#{$name} { margin-left: $val; margin-right: $val; }
-    .dx-my-#{$name} { margin-top: $val; margin-bottom: $val; }
+    .dx-ms-#{$name} { margin-inline-start: $val; }
+    .dx-me-#{$name} { margin-inline-end: $val; }
+    .dx-mx-#{$name} { margin-inline: $val; }
+    .dx-my-#{$name} { margin-block: $val; }
 
     .dx-p-#{$name} { padding: $val; }
     .dx-pt-#{$name} { padding-top: $val; }
     .dx-pr-#{$name} { padding-right: $val; }
     .dx-pb-#{$name} { padding-bottom: $val; }
     .dx-pl-#{$name} { padding-left: $val; }
-    .dx-px-#{$name} { padding-left: $val; padding-right: $val; }
-    .dx-py-#{$name} { padding-top: $val; padding-bottom: $val; }
+    .dx-ps-#{$name} { padding-inline-start: $val; }
+    .dx-pe-#{$name} { padding-inline-end: $val; }
+    .dx-px-#{$name} { padding-inline: $val; }
+    .dx-py-#{$name} { padding-block: $val; }
   }
 
   .dx-m-auto { margin: auto; }
-  .dx-mx-auto { margin-left: auto; margin-right: auto; }
-  .dx-my-auto { margin-top: auto; margin-bottom: auto; }
+  .dx-ms-auto { margin-inline-start: auto; }
+  .dx-me-auto { margin-inline-end: auto; }
+  .dx-mx-auto { margin-inline: auto; }
+  .dx-my-auto { margin-block: auto; }
 }
