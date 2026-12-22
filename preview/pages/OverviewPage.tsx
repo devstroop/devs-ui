@@ -1,4 +1,4 @@
-import { Badge, Card, Icon, Row, Stack, Text, Toc, type PanelMenuItemData } from "../../src";
+import { Badge, Button, Card, Icon, Row, Stack, Text, Toc, type PanelMenuItemData } from "../../src";
 
 export interface OverviewPageProps {
   menuItems: PanelMenuItemData[];
@@ -72,7 +72,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                 <Text variant="overline" muted>
                   Design Tokens
                 </Text>
-                <Text variant="h2">179</Text>
+                <Text variant="h2">245</Text>
                 <Text variant="caption" muted>
                   Light &amp; dark semantic variables
                 </Text>
@@ -97,22 +97,25 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
             </Text>
             <Row minColumnWidth={200} gap={12}>
               {featured.map((item) => (
-                <button
+                <Button
                   key={item.key}
-                  type="button"
+                  variant="outlined"
+                  fullWidth
                   className="dx-preview-overview-card"
                   onClick={() => onNavigate(item.key)}
                 >
                   <span className="dx-preview-overview-card__icon">
                     <Icon name={typeof item.icon === "string" ? item.icon : "widgets"} size={20} />
                   </span>
-                  <span className="dx-preview-overview-card__label">{item.label}</span>
+                  <Text as="span" className="dx-preview-overview-card__label">
+                    {item.label}
+                  </Text>
                   <Icon
                     name="arrow_forward"
                     size={16}
                     className="dx-preview-overview-card__arrow"
                   />
-                </button>
+                </Button>
               ))}
             </Row>
           </Stack>
@@ -133,21 +136,20 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                         </Text>
                         <Badge severity="info" shade="lighter" pill>{items.length}</Badge>
                       </Stack>
-                      <div className="dx-preview-overview-chips">
+                      <Stack orientation="horizontal" wrap gap={6} className="dx-preview-overview-chips">
                         {items.map((item) => (
-                          <button
+                          <Button
                             key={item.key}
-                            type="button"
+                            variant="outlined"
+                            size="sm"
+                            icon={typeof item.icon === "string" ? item.icon : undefined}
                             className="dx-preview-overview-chip"
                             onClick={() => onNavigate(item.key)}
                           >
-                            {typeof item.icon === "string" ? (
-                              <Icon name={item.icon} size={14} />
-                            ) : null}
-                            <span>{item.label}</span>
-                          </button>
+                            {item.label}
+                          </Button>
                         ))}
-                      </div>
+                      </Stack>
                     </Stack>
                   </Card>
                 );
