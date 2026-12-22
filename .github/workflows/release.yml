@@ -112,6 +112,9 @@ jobs:
             "package/dist/index.d.ts" \
             "package/dist/api.js" \
             "package/dist/base.css" \
+            "package/dist/structure.css" \
+            "package/dist/reset.css" \
+            "package/dist/fonts.css" \
             "package/dist/themes/devstroop.css" \
             "package/dist/themes/wcag.css"
           do
