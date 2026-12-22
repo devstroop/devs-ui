@@ -1,4 +1,4 @@
-/* @devstroop/devs-ui — Fluent 2 Theme (Light & Dark)
+/* @devstroop/dx-ui — Fluent 2 Theme (Light & Dark)
  * Inspired by Microsoft Fluent 2: crisp 4px controls, layered neutral elevation,
  * Communication Blue brand ramp, and subtle bottom-accent text fields.
  */
@@ -6,214 +6,218 @@
 @use "../layers";
 @use "../mixins/theme" as theme;
 
-@layer ui.theme {
+@layer dx.theme {
   @include theme.light("fluent") {
 
     /* Neutral surfaces (Fluent 2 Light) */
-    --ui-surface-page: #ffffff;
-    --ui-surface-subtle: #fafafa;
-    --ui-surface-band: #f5f5f5;
-    --ui-surface-card: #ffffff;
-    --ui-surface-hover: #f0f0f0;
-    --ui-surface-active: #e0e0e0;
+    --dx-surface-page: #ffffff;
+    --dx-surface-subtle: #fafafa;
+    --dx-surface-band: #f5f5f5;
+    --dx-surface-card: #ffffff;
+    --dx-surface-hover: #f0f0f0;
+    --dx-surface-active: #e0e0e0;
 
     /* Typography inks */
-    --ui-ink-primary: #242424;
-    --ui-ink-heading: #141414;
-    --ui-ink-secondary: #424242;
-    --ui-ink-muted: #616161;
+    --dx-ink-primary: #242424;
+    --dx-ink-heading: #141414;
+    --dx-ink-secondary: #424242;
+    --dx-ink-muted: #616161;
 
     /* Strokes */
-    --ui-border-hairline: #e0e0e0;
-    --ui-border-strong: #d1d1d1;
+    --dx-border-hairline: #e0e0e0;
+    --dx-border-strong: #d1d1d1;
 
     /* Brand (Fluent Communication Blue) */
-    --ui-brand: #0f6cbd;
-    --ui-brand-hover: #115ea3;
-    --ui-brand-soft: #ebf3fc;
-    --ui-brand-text: #0f548c;
-    --ui-on-brand: #ffffff;
+    --dx-brand: #0f6cbd;
+    --dx-brand-hover: #115ea3;
+    --dx-brand-soft: #ebf3fc;
+    --dx-brand-text: #0f548c;
+    --dx-on-brand: #ffffff;
 
     /* Status tokens */
-    --ui-info-bg: #ebf3fc;
-    --ui-info-text: #0f548c;
-    --ui-info-dot: #0f6cbd;
+    --dx-info-bg: #ebf3fc;
+    --dx-info-text: #0f548c;
+    --dx-info-dot: #0f6cbd;
 
-    --ui-ok-bg: #f1faf1;
-    --ui-ok-text: #0e700e;
-    --ui-ok-dot: #107c10;
+    --dx-ok-bg: #f1faf1;
+    --dx-ok-text: #0e700e;
+    --dx-ok-dot: #107c10;
 
-    --ui-warn-bg: #fff9f5;
-    --ui-warn-text: #bc4b09;
-    --ui-warn-dot: #f7630c;
+    --dx-warn-bg: #fff9f5;
+    --dx-warn-text: #bc4b09;
+    --dx-warn-dot: #f7630c;
 
-    --ui-err-bg: #fdf3f4;
-    --ui-err-text: #b10e1c;
-    --ui-err-dot: #c50f1f;
+    --dx-err-bg: #fdf3f4;
+    --dx-err-text: #b10e1c;
+    --dx-err-dot: #c50f1f;
 
     /* Focus & selection */
-    --ui-focus-ring: 2px solid var(--ui-ink-primary);
-    --ui-focus-offset: 1px;
-    --ui-selection-bg: var(--ui-brand-soft);
-    --ui-selection-text: var(--ui-ink-primary);
+    --dx-focus-ring: 2px solid var(--dx-ink-primary);
+    --dx-focus-offset: 1px;
+    --dx-input-focus-outline: 2px solid transparent;
+    --dx-input-focus-offset: 0px;
+    --dx-input-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-ink-primary) 22%, transparent);
+    --dx-input-focus-shadow-error: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 22%, transparent);
+    --dx-selection-bg: var(--dx-brand-soft);
+    --dx-selection-text: var(--dx-ink-primary);
 
     /* Typography */
-    --ui-font: "Segoe UI Variable", "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --dx-font: "Segoe UI Variable", "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
     /* Radius scale */
-    --ui-radius-sm: 4px;
-    --ui-radius-md: 6px;
-    --ui-radius-lg: 8px;
-    --ui-radius-pill: 9999px;
+    --dx-radius-sm: 4px;
+    --dx-radius-md: 6px;
+    --dx-radius-lg: 8px;
+    --dx-radius-pill: 9999px;
 
     /* Fluent Depth Shadows */
-    --ui-shadow-card: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
-    --ui-shadow-elevated: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+    --dx-shadow-card: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+    --dx-shadow-elevated: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
 
     /* Motion (Fluent Accelerate/Decelerate) */
-    --ui-duration-fast: 100ms;
-    --ui-duration-base: 150ms;
-    --ui-duration-slow: 250ms;
-    --ui-ease: cubic-bezier(0.33, 0, 0.67, 1);
+    --dx-duration-fast: 100ms;
+    --dx-duration-base: 150ms;
+    --dx-duration-slow: 250ms;
+    --dx-ease: cubic-bezier(0.33, 0, 0.67, 1);
     @media (prefers-reduced-motion: reduce) {
       & {
-        --ui-duration-fast: 0ms;
-        --ui-duration-base: 0ms;
-        --ui-duration-slow: 0ms;
+        --dx-duration-fast: 0ms;
+        --dx-duration-base: 0ms;
+        --dx-duration-slow: 0ms;
       }
     }
 
     /* Data visualization series (12-color Fluent 2) */
-    --ui-series-1: #0f6cbd;
-    --ui-series-2: #107c10;
-    --ui-series-3: #f7630c;
-    --ui-series-4: #c50f1f;
-    --ui-series-5: #616161;
-    --ui-series-6: #5c2e91;
-    --ui-series-7: #008272;
-    --ui-series-8: #c239b3;
-    --ui-series-9: #498205;
-    --ui-series-10: #ca5010;
-    --ui-series-11: #8764b8;
-    --ui-series-12: #0078d4;
+    --dx-series-1: #0f6cbd;
+    --dx-series-2: #107c10;
+    --dx-series-3: #f7630c;
+    --dx-series-4: #c50f1f;
+    --dx-series-5: #616161;
+    --dx-series-6: #5c2e91;
+    --dx-series-7: #008272;
+    --dx-series-8: #c239b3;
+    --dx-series-9: #498205;
+    --dx-series-10: #ca5010;
+    --dx-series-11: #8764b8;
+    --dx-series-12: #0078d4;
 
     /* Tier 2 — Fluent 2 Component Tokens */
-    --ui-btn-radius: 4px;
-    --ui-btn-padding-x: 12px;
-    --ui-btn-padding-y: 5px;
-    --ui-btn-font-weight: var(--ui-weight-semibold);
-    --ui-btn-shadow: none;
-    --ui-btn-filled-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
-    --ui-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.18);
-    --ui-btn-filled-active-shadow: none;
+    --dx-btn-radius: 4px;
+    --dx-btn-padding-x: 12px;
+    --dx-btn-padding-y: 5px;
+    --dx-btn-font-weight: var(--dx-weight-semibold);
+    --dx-btn-shadow: none;
+    --dx-btn-filled-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+    --dx-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.18);
+    --dx-btn-filled-active-shadow: none;
 
-    --ui-input-radius: 4px;
-    --ui-input-bg: var(--ui-surface-page);
-    --ui-input-border: var(--ui-border-strong);
+    --dx-input-radius: 4px;
+    --dx-input-bg: var(--dx-surface-page);
+    --dx-input-border: var(--dx-border-strong);
 
-    --ui-card-radius: 8px;
-    --ui-card-border: var(--ui-border-hairline);
-    --ui-card-shadow: var(--ui-shadow-card);
-    --ui-alert-filled-shadow: var(--ui-shadow-card);
-    --ui-toolbar-filled-shadow: var(--ui-shadow-card);
+    --dx-card-radius: 8px;
+    --dx-card-border: var(--dx-border-hairline);
+    --dx-card-shadow: var(--dx-shadow-card);
+    --dx-alert-filled-shadow: var(--dx-shadow-card);
+    --dx-toolbar-filled-shadow: var(--dx-shadow-card);
 
-    --ui-dialog-radius: 8px;
-    --ui-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.2), 0 14px 28px rgba(0, 0, 0, 0.24);
-    --ui-dialog-foot-bg: var(--ui-surface-page);
+    --dx-dialog-radius: 8px;
+    --dx-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.2), 0 14px 28px rgba(0, 0, 0, 0.24);
+    --dx-dialog-foot-bg: var(--dx-surface-page);
 
-    --ui-tabs-radius: 4px;
-    --ui-tab-radius: 4px;
-    --ui-tab-active-bg: var(--ui-surface-page);
-    --ui-tab-active-color: var(--ui-ink-primary);
+    --dx-tabs-radius: 4px;
+    --dx-tab-radius: 4px;
+    --dx-tab-active-bg: var(--dx-surface-page);
+    --dx-tab-active-color: var(--dx-ink-primary);
 
-    --ui-badge-radius: 4px;
-    --ui-chip-radius: var(--ui-radius-pill);
-    --ui-nav-item-radius: 4px;
+    --dx-badge-radius: 4px;
+    --dx-chip-radius: var(--dx-radius-pill);
+    --dx-nav-item-radius: 4px;
 
-    --ui-table-head-bg: var(--ui-surface-subtle);
-    --ui-table-head-transform: none;
+    --dx-table-head-bg: var(--dx-surface-subtle);
+    --dx-table-head-transform: none;
 
-    --ui-menu-radius: 4px;
-    --ui-option-radius: 4px;
+    --dx-menu-radius: 4px;
+    --dx-option-radius: 4px;
   }
 
   @include theme.dark("fluent") {
 
     /* Neutral surfaces (Fluent 2 Dark) */
-    --ui-surface-page: #1f1f1f;
-    --ui-surface-subtle: #141414;
-    --ui-surface-band: #292929;
-    --ui-surface-card: #242424;
-    --ui-surface-hover: #2e2e2e;
-    --ui-surface-active: #383838;
+    --dx-surface-page: #1f1f1f;
+    --dx-surface-subtle: #141414;
+    --dx-surface-band: #292929;
+    --dx-surface-card: #242424;
+    --dx-surface-hover: #2e2e2e;
+    --dx-surface-active: #383838;
 
     /* Typography inks */
-    --ui-ink-primary: #ffffff;
-    --ui-ink-heading: #ffffff;
-    --ui-ink-secondary: #d6d6d6;
-    --ui-ink-muted: #adadad;
+    --dx-ink-primary: #ffffff;
+    --dx-ink-heading: #ffffff;
+    --dx-ink-secondary: #d6d6d6;
+    --dx-ink-muted: #adadad;
 
     /* Strokes */
-    --ui-border-hairline: #383838;
-    --ui-border-strong: #525252;
+    --dx-border-hairline: #383838;
+    --dx-border-strong: #525252;
 
     /* Brand (Fluent Dark Blue) */
-    --ui-brand: #479ef5;
-    --ui-brand-hover: #62abf5;
-    --ui-brand-soft: rgba(71, 158, 245, 0.18);
-    --ui-brand-text: #77b7f7;
-    --ui-on-brand: #141414;
+    --dx-brand: #479ef5;
+    --dx-brand-hover: #62abf5;
+    --dx-brand-soft: rgba(71, 158, 245, 0.18);
+    --dx-brand-text: #77b7f7;
+    --dx-on-brand: #141414;
 
     /* Status tokens */
-    --ui-info-bg: rgba(71, 158, 245, 0.18);
-    --ui-info-text: #77b7f7;
-    --ui-info-dot: #479ef5;
+    --dx-info-bg: rgba(71, 158, 245, 0.18);
+    --dx-info-text: #77b7f7;
+    --dx-info-dot: #479ef5;
 
-    --ui-ok-bg: rgba(84, 176, 84, 0.16);
-    --ui-ok-text: #9fd89f;
-    --ui-ok-dot: #54b054;
+    --dx-ok-bg: rgba(84, 176, 84, 0.16);
+    --dx-ok-text: #9fd89f;
+    --dx-ok-dot: #54b054;
 
-    --ui-warn-bg: rgba(250, 160, 107, 0.16);
-    --ui-warn-text: #fdcfb4;
-    --ui-warn-dot: #faa06b;
+    --dx-warn-bg: rgba(250, 160, 107, 0.16);
+    --dx-warn-text: #fdcfb4;
+    --dx-warn-dot: #faa06b;
 
-    --ui-err-bg: rgba(220, 98, 109, 0.18);
-    --ui-err-text: #eeacb2;
-    --ui-err-dot: #dc626d;
+    --dx-err-bg: rgba(220, 98, 109, 0.18);
+    --dx-err-text: #eeacb2;
+    --dx-err-dot: #dc626d;
 
-    --ui-backdrop: rgba(0, 0, 0, 0.64);
-    --ui-shadow-card: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
-    --ui-shadow-elevated: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.36);
-    --ui-btn-filled-shadow: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
-    --ui-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.36);
-    --ui-btn-filled-active-shadow: none;
-    --ui-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.32), 0 14px 28px rgba(0, 0, 0, 0.44);
+    --dx-backdrop: rgba(0, 0, 0, 0.64);
+    --dx-shadow-card: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+    --dx-shadow-elevated: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.36);
+    --dx-btn-filled-shadow: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+    --dx-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.36);
+    --dx-btn-filled-active-shadow: none;
+    --dx-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.32), 0 14px 28px rgba(0, 0, 0, 0.44);
 
-    --ui-series-1: #479ef5;
-    --ui-series-2: #54b054;
-    --ui-series-3: #faa06b;
-    --ui-series-4: #dc626d;
-    --ui-series-5: #adadad;
-    --ui-series-6: #a78bfa;
-    --ui-series-7: #4fd1c5;
-    --ui-series-8: #e879f9;
-    --ui-series-9: #84cc16;
-    --ui-series-10: #fb923c;
-    --ui-series-11: #c4b5fd;
-    --ui-series-12: #38bdf8;
+    --dx-series-1: #479ef5;
+    --dx-series-2: #54b054;
+    --dx-series-3: #faa06b;
+    --dx-series-4: #dc626d;
+    --dx-series-5: #adadad;
+    --dx-series-6: #a78bfa;
+    --dx-series-7: #4fd1c5;
+    --dx-series-8: #e879f9;
+    --dx-series-9: #84cc16;
+    --dx-series-10: #fb923c;
+    --dx-series-11: #c4b5fd;
+    --dx-series-12: #38bdf8;
 
-    --ui-scrollbar-thumb: rgba(173, 173, 173, 0.28);
-    --ui-scrollbar-thumb-hover: rgba(173, 173, 173, 0.48);
+    --dx-scrollbar-thumb: rgba(173, 173, 173, 0.28);
+    --dx-scrollbar-thumb-hover: rgba(173, 173, 173, 0.48);
   }
 
   /* Fluent 2 signature bottom-border emphasis on inputs */
-  .ui-input,
-  .ui-input-box {
-    border-bottom-color: var(--ui-ink-muted);
+  .dx-input,
+  .dx-input-box {
+    border-bottom-color: var(--dx-ink-muted);
 
     &:focus,
     &:focus-within {
-      border-bottom-color: var(--ui-brand);
+      border-bottom-color: var(--dx-brand);
     }
   }
 }

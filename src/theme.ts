@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type ColorMode = "light" | "dark" | "system";
 export type ResolvedColorMode = "light" | "dark";
@@ -20,7 +20,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "devstroop",
     label: "Devstroop",
-    stylesheet: "@devstroop/devs-ui/themes/devstroop.css",
+    stylesheet: "@devstroop/dx-ui/themes/devstroop.css",
     brand: "#0051c3",
     brandDark: "#3b82f6",
     surface: "#ffffff",
@@ -30,7 +30,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "material3",
     label: "Material 3",
-    stylesheet: "@devstroop/devs-ui/themes/material3.css",
+    stylesheet: "@devstroop/dx-ui/themes/material3.css",
     brand: "#6750a4",
     brandDark: "#d0bcff",
     surface: "#fef7ff",
@@ -40,7 +40,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "fluent",
     label: "Fluent 2",
-    stylesheet: "@devstroop/devs-ui/themes/fluent.css",
+    stylesheet: "@devstroop/dx-ui/themes/fluent.css",
     brand: "#0f6cbd",
     brandDark: "#479ef5",
     surface: "#ffffff",
@@ -50,7 +50,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "zen",
     label: "Zen",
-    stylesheet: "@devstroop/devs-ui/themes/zen.css",
+    stylesheet: "@devstroop/dx-ui/themes/zen.css",
     brand: "#2f6f5e",
     brandDark: "#68b59e",
     surface: "#fbfaf8",
@@ -60,7 +60,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "github",
     label: "GitHub",
-    stylesheet: "@devstroop/devs-ui/themes/github.css",
+    stylesheet: "@devstroop/dx-ui/themes/github.css",
     brand: "#0969da",
     brandDark: "#4493f8",
     surface: "#ffffff",
@@ -70,7 +70,7 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: "high-contrast",
     label: "High Contrast",
-    stylesheet: "@devstroop/devs-ui/themes/high-contrast.css",
+    stylesheet: "@devstroop/dx-ui/themes/high-contrast.css",
     brand: "#0038a8",
     brandDark: "#70b8ff",
     surface: "#ffffff",
@@ -95,12 +95,47 @@ export function resolveColorMode(mode: ColorMode): ResolvedColorMode {
   return mode === "system" ? getSystemColorMode() : mode;
 }
 
-/** Sets `data-theme` (`light` | `dark` | `system`) and `data-resolved-theme` (`light` | `dark`) on the target element. */
-export function setColorMode(mode: ColorMode, target?: HTMLElement): void {
+const colorModeListeners = new Set<(mode: ColorMode) => void>();
+const customColorModeAttributes = new WeakMap<HTMLElement, Set<string>>();
+
+/**
+ * Sets color mode attributes on the target element. Always keeps `data-theme`
+ * (raw mode) and `data-resolved-theme` (resolved light/dark) in sync so built-in
+ * theme stylesheets work, and writes the resolved mode to any custom attribute.
+ */
+export function setColorMode(mode: ColorMode, target?: HTMLElement, attribute = "data-theme"): void {
   const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
   if (!el) return;
+  const attr = attribute.toLowerCase();
+  const isCustom = attr !== "data-theme" && attr !== "data-resolved-theme";
+  const resolved = resolveColorMode(mode);
+
+  const prevCustom = customColorModeAttributes.get(el);
+  if (prevCustom) {
+    for (const prev of [...prevCustom]) {
+      if (prev !== attr) {
+        el.removeAttribute(prev);
+        prevCustom.delete(prev);
+      }
+    }
+  }
+
   el.dataset.theme = mode;
-  el.dataset.resolvedTheme = resolveColorMode(mode);
+  el.dataset.resolvedTheme = resolved;
+  if (isCustom) {
+    el.setAttribute(attr, resolved);
+    let set = prevCustom;
+    if (!set) {
+      set = new Set<string>();
+      customColorModeAttributes.set(el, set);
+    }
+    set.add(attr);
+  }
+  if (!target || (typeof document !== "undefined" && target === document.documentElement)) {
+    for (const listener of colorModeListeners) {
+      listener(mode);
+    }
+  }
 }
 
 export function setDirection(dir: TextDirection, target?: HTMLElement): void {
@@ -122,6 +157,10 @@ export function setContrast(contrast: ContrastMode, target?: HTMLElement): void 
 export interface UseColorModeOptions {
   defaultMode?: ColorMode;
   storageKey?: string;
+  /** DOM attribute name used to store the active color mode. Defaults to `"data-theme"`. */
+  attribute?: string;
+  /** When `false`, skips writing the mode attribute / `localStorage` on mount and updates. Defaults to `true`. */
+  enabled?: boolean;
 }
 
 export interface UseColorModeResult {
@@ -142,14 +181,41 @@ function readStoredMode(storageKey: string | undefined): ColorMode | null {
   return null;
 }
 
-export function useColorMode(options: UseColorModeOptions = {}): UseColorModeResult {
-  const { defaultMode = "system", storageKey } = options;
+/** Reads the canonical raw mode from `data-theme`, falling back to `attribute` when `data-theme` is absent (e.g. SSR/host markup). */
+function readDocumentMode(attribute = "data-theme"): ColorMode | null {
+  if (typeof document === "undefined") return null;
+  const raw =
+    document.documentElement.dataset.theme ??
+    document.documentElement.getAttribute(attribute.toLowerCase());
+  if (raw === "light" || raw === "dark" || raw === "system") return raw;
+  return null;
+}
 
-  const [mode, setModeState] = useState<ColorMode>(() => readStoredMode(storageKey) ?? defaultMode);
+export function useColorMode(options: UseColorModeOptions = {}): UseColorModeResult {
+  const { defaultMode = "system", storageKey, attribute = "data-theme", enabled = true } = options;
+
+  const [mode, setModeState] = useState<ColorMode>(
+    () => readStoredMode(storageKey) ?? readDocumentMode(attribute) ?? defaultMode,
+  );
   const [systemMode, setSystemMode] = useState<ResolvedColorMode>(() => getSystemColorMode());
+  const wasEnabledRef = useRef(enabled);
+  const explicitModeChangeRef = useRef(false);
 
   useEffect(() => {
-    setColorMode(mode);
+    const wasEnabled = wasEnabledRef.current;
+    wasEnabledRef.current = enabled;
+    if (!enabled) return;
+    if (!wasEnabled) {
+      if (!explicitModeChangeRef.current) {
+        const current = readDocumentMode(attribute);
+        if (current && current !== mode) {
+          setModeState(current);
+          return;
+        }
+      }
+    }
+    explicitModeChangeRef.current = false;
+    setColorMode(mode, undefined, attribute);
     if (storageKey && typeof window !== "undefined") {
       try {
         window.localStorage.setItem(storageKey, mode);
@@ -157,7 +223,18 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
         // Ignore storage write errors
       }
     }
-  }, [mode, systemMode, storageKey]);
+  }, [enabled, mode, systemMode, storageKey, attribute]);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const sync = (next: ColorMode) => {
+      setModeState((prev) => (prev === next ? prev : next));
+    };
+    colorModeListeners.add(sync);
+    return () => {
+      colorModeListeners.delete(sync);
+    };
+  }, [enabled]);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -174,10 +251,12 @@ export function useColorMode(options: UseColorModeOptions = {}): UseColorModeRes
   const resolvedMode: ResolvedColorMode = mode === "system" ? systemMode : mode;
 
   const setMode = useCallback((next: ColorMode) => {
+    explicitModeChangeRef.current = true;
     setModeState(next);
   }, []);
 
   const toggle = useCallback(() => {
+    explicitModeChangeRef.current = true;
     setModeState((prev) => {
       const current = prev === "system" ? getSystemColorMode() : prev;
       return current === "dark" ? "light" : "dark";

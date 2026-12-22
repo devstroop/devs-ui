@@ -1,6 +1,6 @@
 # Exports and Stylesheets
 
-`@devstroop/devs-ui` ships compiled ESM JavaScript and TypeScript declarations (`"type": "module"`) targeting React 19 (`react: "^19.0.0"`, `react-dom: "^19.0.0"`) alongside pre-compiled, compressed, Sass-free CSS stylesheets in `dist/`.
+`@devstroop/dx-ui` ships compiled ESM JavaScript and TypeScript declarations (`"type": "module"`) targeting React 19 (`react: "^19.0.0"`, `react-dom: "^19.0.0"`) alongside pre-compiled, compressed, Sass-free CSS stylesheets in `dist/`.
 
 ## Package entrypoints
 
@@ -8,19 +8,19 @@ Declared in `package.json`:
 
 | Subpath | Target | Purpose |
 | :--- | :--- | :--- |
-| `@devstroop/devs-ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
-| `@devstroop/devs-ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
-| `@devstroop/devs-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer ui.tokens, ui.base, ui.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
-| `@devstroop/devs-ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
-| `@devstroop/devs-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer ui.theme` |
+| `@devstroop/dx-ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
+| `@devstroop/dx-ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
+| `@devstroop/dx-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer dx.tokens, dx.base, dx.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/dx-ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
+| `@devstroop/dx-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer dx.theme` |
 
 ## Loading styles in an application
 
-Because `@devstroop/devs-ui` does not auto-import CSS from its JS entrypoint, import `base.css` and your chosen theme stylesheet once in your app entry point:
+Because `@devstroop/dx-ui` does not auto-import CSS from its JS entrypoint, import `base.css` and your chosen theme stylesheet once in your app entry point:
 
 ```ts
-import "@devstroop/devs-ui/base.css";
-import "@devstroop/devs-ui/themes/devstroop.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
+import "@devstroop/dx-ui/base.css";
+import "@devstroop/dx-ui/themes/devstroop.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
 ```
 
 ### Cascade layer order
@@ -28,14 +28,14 @@ import "@devstroop/devs-ui/themes/devstroop.css"; // or material3.css, fluent.cs
 Every compiled stylesheet declares:
 
 ```css
-@layer ui.tokens, ui.base, ui.components, ui.theme;
+@layer dx.tokens, dx.base, dx.components, dx.theme;
 ```
 
 Unlayered styles in consuming applications always take precedence over all four library layers.
 
 ## Aliased component exports
 
-Three components are re-exported from `@devstroop/devs-ui` under disambiguated names to avoid collisions with HTML elements or browser APIs:
+Three components are re-exported from `@devstroop/dx-ui` under disambiguated names to avoid collisions with HTML elements or browser APIs:
 
 | Exported name | Source file | Type export |
 | :--- | :--- | :--- |
@@ -45,7 +45,7 @@ Three components are re-exported from `@devstroop/devs-ui` under disambiguated n
 
 ## API helpers (`src/api.ts`)
 
-Re-exported from `@devstroop/devs-ui`:
+Re-exported from `@devstroop/dx-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |
@@ -55,7 +55,7 @@ Re-exported from `@devstroop/devs-ui`:
 
 ## Theme helpers (`src/theme.ts`)
 
-Re-exported from `@devstroop/devs-ui`:
+Re-exported from `@devstroop/dx-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |
@@ -69,7 +69,7 @@ Re-exported from `@devstroop/devs-ui`:
 
 ## Routing helpers (`src/routing.ts`)
 
-Re-exported from `@devstroop/devs-ui`:
+Re-exported from `@devstroop/dx-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |

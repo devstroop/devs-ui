@@ -1,4 +1,4 @@
-import { Badge, Card, Icon, Row, Stack, Text, Toc, type PanelMenuItemData } from "../../src";
+import { Badge, Button, Card, Icon, Row, Stack, Text, Toc, type PanelMenuItemData } from "../../src";
 
 export interface OverviewPageProps {
   menuItems: PanelMenuItemData[];
@@ -31,8 +31,8 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
   );
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={24}>
           <Stack gap={6}>
             <Text as="h1" variant="h2">
@@ -72,7 +72,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                 <Text variant="overline" muted>
                   Design Tokens
                 </Text>
-                <Text variant="h2">179</Text>
+                <Text variant="h2">245</Text>
                 <Text variant="caption" muted>
                   Light &amp; dark semantic variables
                 </Text>
@@ -97,22 +97,25 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
             </Text>
             <Row minColumnWidth={200} gap={12}>
               {featured.map((item) => (
-                <button
+                <Button
                   key={item.key}
-                  type="button"
-                  className="ui-preview-overview-card"
+                  variant="outlined"
+                  fullWidth
+                  className="dx-preview-overview-card"
                   onClick={() => onNavigate(item.key)}
                 >
-                  <span className="ui-preview-overview-card__icon">
+                  <span className="dx-preview-overview-card__icon">
                     <Icon name={typeof item.icon === "string" ? item.icon : "widgets"} size={20} />
                   </span>
-                  <span className="ui-preview-overview-card__label">{item.label}</span>
+                  <Text as="span" className="dx-preview-overview-card__label">
+                    {item.label}
+                  </Text>
                   <Icon
                     name="arrow_forward"
                     size={16}
-                    className="ui-preview-overview-card__arrow"
+                    className="dx-preview-overview-card__arrow"
                   />
-                </button>
+                </Button>
               ))}
             </Row>
           </Stack>
@@ -133,21 +136,20 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                         </Text>
                         <Badge severity="info" shade="lighter" pill>{items.length}</Badge>
                       </Stack>
-                      <div className="ui-preview-overview-chips">
+                      <Stack orientation="horizontal" wrap gap={6} className="dx-preview-overview-chips">
                         {items.map((item) => (
-                          <button
+                          <Button
                             key={item.key}
-                            type="button"
-                            className="ui-preview-overview-chip"
+                            variant="outlined"
+                            size="sm"
+                            icon={typeof item.icon === "string" ? item.icon : undefined}
+                            className="dx-preview-overview-chip"
                             onClick={() => onNavigate(item.key)}
                           >
-                            {typeof item.icon === "string" ? (
-                              <Icon name={item.icon} size={14} />
-                            ) : null}
-                            <span>{item.label}</span>
-                          </button>
+                            {item.label}
+                          </Button>
                         ))}
-                      </div>
+                      </Stack>
                     </Stack>
                   </Card>
                 );
@@ -166,7 +168,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                   <Text variant="subtitle1">Token-First Theming</Text>
                   <Text variant="body2" muted>
                     Every surface, ink, border, spacing, and focus ring flows from audited{" "}
-                    <code className="ui-mono">--ui-*</code> CSS variables with first-class light and
+                    <code className="dx-mono">--dx-*</code> CSS variables with first-class light and
                     dark modes.
                   </Text>
                 </Stack>
@@ -187,7 +189,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                   <Text variant="subtitle1">Accessible Primitives</Text>
                   <Text variant="body2" muted>
                     Consistent ARIA roles, keyboard navigation, scroll-spy ToC, and{" "}
-                    <code className="ui-mono">:focus-within</code> rings across forms, menus, dialogs,
+                    <code className="dx-mono">:focus-within</code> rings across forms, menus, dialogs,
                     and grids.
                   </Text>
                 </Stack>
@@ -196,12 +198,12 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "popular", label: "Popular Components" },
             { id: "categories", label: "Browse by Category" },

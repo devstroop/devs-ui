@@ -41,7 +41,7 @@ const ALIGN_OPTIONS = [
 const FONT_OPTIONS = [
   { label: "Inter", value: "Inter, sans-serif" },
   { label: "Georgia", value: "Georgia, serif" },
-  { label: "JetBrains Mono", value: "var(--ui-mono)" },
+  { label: "JetBrains Mono", value: "var(--dx-mono)" },
 ];
 
 const KEYBOARD_SHORTCUTS = [
@@ -91,8 +91,8 @@ export function ToolbarPage({ onAction }: { onAction: (msg: string) => void }) {
   const [search, setSearch] = useState("");
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -379,12 +379,12 @@ export function ToolbarPage({ onAction }: { onAction: (msg: string) => void }) {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "formatting-toolbar", label: "Buttons, Toggles & Inputs" },
             { id: "toolbar-variants", label: "Toolbar Variants" },

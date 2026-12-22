@@ -120,13 +120,13 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
     draggable: args.item.id !== 2,
     className:
       args.item.id === 2
-        ? "ui-preview-dz-card ui-preview-dz-card--locked"
-        : "ui-preview-dz-card",
+        ? "dx-preview-dz-card dx-preview-dz-card--locked"
+        : "dx-preview-dz-card",
     visible: args.item.status !== TaskStatus.Deleted,
   });
 
   const configureAllDraggable = (args: DropZoneItemRenderEventArgs<DemoTask, TaskStatus>) => ({
-    className: "ui-preview-dz-card",
+    className: "dx-preview-dz-card",
     visible: args.item.status !== TaskStatus.Deleted,
   });
 
@@ -155,12 +155,12 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
   };
 
   const styledDragHint = activeStyledDrag
-    ? `Dragging ${activeStyledDrag.name} (${STATUS_LABELS[activeStyledDrag.status]}) — adjacent columns and Delete accept drops; non-adjacent columns show .ui-no-drop.`
-    : "Drag any task over another column to preview .ui-can-drop vs. .ui-no-drop feedback.";
+    ? `Dragging ${activeStyledDrag.name} (${STATUS_LABELS[activeStyledDrag.status]}) — adjacent columns and Delete accept drops; non-adjacent columns show .dx-no-drop.`
+    : "Drag any task over another column to preview .dx-can-drop vs. .dx-no-drop feedback.";
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -199,11 +199,11 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                 onDrop={(args) => handleDrop(setKanbanTasks, args)}
                 renderItem={(item) => renderTaskCard(item, true)}
               >
-                <div className="ui-preview-dz-board">
+                <div className="dx-preview-dz-board">
                   <DropZone
                     value={TaskStatus.NotStarted}
                     tone="warn"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="No pending tasks"
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
@@ -217,7 +217,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Started}
                     tone="info"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="No active tasks"
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
@@ -231,7 +231,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Completed}
                     tone="ok"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="No completed tasks"
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
@@ -245,7 +245,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Deleted}
                     tone="err"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="Drop here to delete"
                   >
                     <Stack orientation="horizontal" align="center" justify="space-between">
@@ -286,11 +286,11 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                 }}
                 renderItem={(item) => renderTaskCard(item, false)}
               >
-                <div className="ui-preview-dz-board">
+                <div className="dx-preview-dz-board">
                   <DropZone
                     value={TaskStatus.NotStarted}
                     tone="neutral"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="Empty"
                   >
                     <Text variant="subtitle2">Not started</Text>
@@ -299,7 +299,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Started}
                     tone="neutral"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="Empty"
                   >
                     <Text variant="subtitle2">Started</Text>
@@ -308,7 +308,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Completed}
                     tone="neutral"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="Empty"
                   >
                     <Text variant="subtitle2">Completed</Text>
@@ -317,7 +317,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Deleted}
                     tone="err"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="Drop here to delete"
                   >
                     <Text variant="subtitle2">Delete</Text>
@@ -351,14 +351,14 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                 onDrop={(args) => handleDrop(setFooterTasks, args)}
                 renderItem={(item) => renderTaskCard(item, true)}
               >
-                <div className="ui-preview-dz-board">
+                <div className="dx-preview-dz-board">
                   <DropZone
                     value={TaskStatus.NotStarted}
                     tone="warn"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="No pending tasks"
                     footer={
-                      <div className="ui-preview-dz-footer">
+                      <div className="dx-preview-dz-footer">
                         <Button size="sm" variant="filled" severity="primary" onClick={addFooterTask}>
                           <Icon name="add" size={14} />
                           Add Task
@@ -372,7 +372,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Started}
                     tone="info"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="No active tasks"
                   >
                     <Text variant="subtitle2">Started</Text>
@@ -381,7 +381,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Completed}
                     tone="ok"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="No completed tasks"
                   >
                     <Text variant="subtitle2">Completed</Text>
@@ -390,7 +390,7 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
                   <DropZone
                     value={TaskStatus.Deleted}
                     tone="err"
-                    className="ui-preview-dz-zone"
+                    className="dx-preview-dz-zone"
                     emptyContent="Drop here to delete"
                   >
                     <Text variant="subtitle2">Delete</Text>
@@ -454,12 +454,12 @@ export function DropZonePage({ onAction }: { onAction: (msg: string) => void }) 
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "dropzone-kanban", label: "Kanban & Reordering" },
             { id: "dropzone-styles", label: "Can-Drop & No-Drop Styles" },

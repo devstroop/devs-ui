@@ -70,11 +70,14 @@ const TimeSpanPickerPage = lazy(() => import("./pages/forms/TimeSpanPickerPage")
 const ToggleButtonPage = lazy(() => import("./pages/forms/ToggleButtonPage").then((m) => ({ default: m.ToggleButtonPage })));
 const ToolbarPage = lazy(() => import("./pages/forms/ToolbarPage").then((m) => ({ default: m.ToolbarPage })));
 const VirtualKeyboardPage = lazy(() => import("./pages/forms/VirtualKeyboardPage").then((m) => ({ default: m.VirtualKeyboardPage })));
+const AppearanceTogglePage = lazy(() => import("./pages/fundamentals/AppearanceTogglePage").then((m) => ({ default: m.AppearanceTogglePage })));
 const AvatarPage = lazy(() => import("./pages/fundamentals/AvatarPage").then((m) => ({ default: m.AvatarPage })));
+const ColorsPage = lazy(() => import("./pages/fundamentals/ColorsPage").then((m) => ({ default: m.ColorsPage })));
 const GravatarPage = lazy(() => import("./pages/fundamentals/GravatarPage").then((m) => ({ default: m.GravatarPage })));
 const HighlighterPage = lazy(() => import("./pages/fundamentals/HighlighterPage").then((m) => ({ default: m.HighlighterPage })));
 const IconsPage = lazy(() => import("./pages/fundamentals/IconsPage").then((m) => ({ default: m.IconsPage })));
 const ImagePage = lazy(() => import("./pages/fundamentals/ImagePage").then((m) => ({ default: m.ImagePage })));
+const MediaQueryPage = lazy(() => import("./pages/fundamentals/MediaQueryPage").then((m) => ({ default: m.MediaQueryPage })));
 const ShortcutPage = lazy(() => import("./pages/fundamentals/ShortcutPage").then((m) => ({ default: m.ShortcutPage })));
 const SkeletonPage = lazy(() => import("./pages/fundamentals/SkeletonPage").then((m) => ({ default: m.SkeletonPage })));
 const TypographyPage = lazy(() => import("./pages/fundamentals/TypographyPage").then((m) => ({ default: m.TypographyPage })));
@@ -83,9 +86,11 @@ const CardPage = lazy(() => import("./pages/layout/CardPage").then((m) => ({ def
 const CarouselPage = lazy(() => import("./pages/layout/CarouselPage").then((m) => ({ default: m.CarouselPage })));
 const ColumnPage = lazy(() => import("./pages/layout/ColumnPage").then((m) => ({ default: m.ColumnPage })));
 const DialogPage = lazy(() => import("./pages/layout/DialogPage").then((m) => ({ default: m.DialogPage })));
+const DividerPage = lazy(() => import("./pages/layout/DividerPage").then((m) => ({ default: m.DividerPage })));
 const DrawerPage = lazy(() => import("./pages/layout/DrawerPage").then((m) => ({ default: m.DrawerPage })));
 const DropZonePage = lazy(() => import("./pages/layout/DropZonePage").then((m) => ({ default: m.DropZonePage })));
 const ExpanderPage = lazy(() => import("./pages/layout/ExpanderPage").then((m) => ({ default: m.ExpanderPage })));
+const LayoutPage = lazy(() => import("./pages/layout/LayoutPage").then((m) => ({ default: m.LayoutPage })));
 const PanelPage = lazy(() => import("./pages/layout/PanelPage").then((m) => ({ default: m.PanelPage })));
 const RowPage = lazy(() => import("./pages/layout/RowPage").then((m) => ({ default: m.RowPage })));
 const SplitterPage = lazy(() => import("./pages/layout/SplitterPage").then((m) => ({ default: m.SplitterPage })));
@@ -110,12 +115,34 @@ const NumericRangeValidatorPage = lazy(() => import("./pages/validators/NumericR
 const RegexValidatorPage = lazy(() => import("./pages/validators/RegexValidatorPage").then((m) => ({ default: m.RegexValidatorPage })));
 const RequiredValidatorPage = lazy(() => import("./pages/validators/RequiredValidatorPage").then((m) => ({ default: m.RequiredValidatorPage })));
 const ArcGaugePage = lazy(() => import("./pages/visualization/ArcGaugePage").then((m) => ({ default: m.ArcGaugePage })));
+const BarcodePage = lazy(() => import("./pages/visualization/BarcodePage").then((m) => ({ default: m.BarcodePage })));
 const ChartPage = lazy(() => import("./pages/visualization/ChartPage").then((m) => ({ default: m.ChartPage })));
+const ChartAiInsightsPage = lazy(() => import("./pages/visualization/ChartAiInsightsPage").then((m) => ({ default: m.ChartAiInsightsPage })));
+const ChartAnalyticsPage = lazy(() => import("./pages/visualization/ChartAnalyticsPage").then((m) => ({ default: m.ChartAnalyticsPage })));
+const ChartContourPage = lazy(() => import("./pages/visualization/ChartContourPage").then((m) => ({ default: m.ChartContourPage })));
+const ChartHeatmapSeriesPage = lazy(() => import("./pages/visualization/ChartHeatmapSeriesPage").then((m) => ({ default: m.ChartHeatmapSeriesPage })));
+const ChartAxesPage = lazy(() => import("./pages/visualization/ChartAxesPage").then((m) => ({ default: m.ChartAxesPage })));
+const ChartCompositionPage = lazy(() => import("./pages/visualization/ChartCompositionPage").then((m) => ({ default: m.ChartCompositionPage })));
+const ChartFinancialPage = lazy(() => import("./pages/visualization/ChartFinancialPage").then((m) => ({ default: m.ChartFinancialPage })));
+const ChartGalleryPage = lazy(() => import("./pages/visualization/ChartGalleryPage").then((m) => ({ default: m.ChartGalleryPage })));
+const ChartLargeDataPage = lazy(() => import("./pages/visualization/ChartLargeDataPage").then((m) => ({ default: m.ChartLargeDataPage })));
+const ChartLivePage = lazy(() => import("./pages/visualization/ChartLivePage").then((m) => ({ default: m.ChartLivePage })));
+const ChartLoadOnDemandPage = lazy(() => import("./pages/visualization/ChartLoadOnDemandPage").then((m) => ({ default: m.ChartLoadOnDemandPage })));
+const ChartStockPage = lazy(() => import("./pages/visualization/ChartStockPage").then((m) => ({ default: m.ChartStockPage })));
+const ChartStylingPage = lazy(() => import("./pages/visualization/ChartStylingPage").then((m) => ({ default: m.ChartStylingPage })));
+const ChartSynchronizedPage = lazy(() => import("./pages/visualization/ChartSynchronizedPage").then((m) => ({ default: m.ChartSynchronizedPage })));
+const ChartZoomPanPage = lazy(() => import("./pages/visualization/ChartZoomPanPage").then((m) => ({ default: m.ChartZoomPanPage })));
+const GaugeStylingPage = lazy(() => import("./pages/visualization/GaugeStylingPage").then((m) => ({ default: m.GaugeStylingPage })));
+const HeatmapPage = lazy(() => import("./pages/visualization/HeatmapPage").then((m) => ({ default: m.HeatmapPage })));
+const LinearGaugePage = lazy(() => import("./pages/visualization/LinearGaugePage").then((m) => ({ default: m.LinearGaugePage })));
+const MapPage = lazy(() => import("./pages/visualization/MapPage").then((m) => ({ default: m.MapPage })));
+const QRCodePage = lazy(() => import("./pages/visualization/QRCodePage").then((m) => ({ default: m.QRCodePage })));
 const RadialGaugePage = lazy(() => import("./pages/visualization/RadialGaugePage").then((m) => ({ default: m.RadialGaugePage })));
 const RangeNavigatorPage = lazy(() => import("./pages/visualization/RangeNavigatorPage").then((m) => ({ default: m.RangeNavigatorPage })));
 const SankeyPage = lazy(() => import("./pages/visualization/SankeyPage").then((m) => ({ default: m.SankeyPage })));
 const SparklinePage = lazy(() => import("./pages/visualization/SparklinePage").then((m) => ({ default: m.SparklinePage })));
 const SpiderPage = lazy(() => import("./pages/visualization/SpiderPage").then((m) => ({ default: m.SpiderPage })));
+const TreemapPage = lazy(() => import("./pages/visualization/TreemapPage").then((m) => ({ default: m.TreemapPage })));
 
 export interface PreviewRouteContext {
   onAction: (msg: string) => void;
@@ -145,6 +172,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     icon: "format_shapes",
     items: [
       { key: "fundamentals/typography", label: "Typography", icon: "title" },
+      { key: "fundamentals/colors", label: "Colors", icon: "palette" },
       { key: "fundamentals/skeleton", label: "Skeleton", icon: "view_agenda" },
       { key: "fundamentals/icons", label: "Icons", icon: "interests" },
       { key: "fundamentals/image", label: "Image", icon: "image" },
@@ -152,6 +180,8 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "fundamentals/gravatar", label: "Gravatar", icon: "face" },
       { key: "fundamentals/highlighter", label: "Highlighter", icon: "ink_highlighter" },
       { key: "fundamentals/shortcut", label: "Shortcut", icon: "keyboard" },
+      { key: "fundamentals/appearance-toggle", label: "AppearanceToggle", icon: "contrast" },
+      { key: "fundamentals/media-query", label: "MediaQuery", icon: "devices" },
     ],
   },
   {
@@ -159,6 +189,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     label: "Layout",
     icon: "grid_view",
     items: [
+      { key: "layout/layout", label: "Layout & Sidebar", icon: "view_sidebar" },
       { key: "layout/row", label: "Row", icon: "table_rows" },
       { key: "layout/column", label: "Column", icon: "view_column" },
       { key: "layout/stack", label: "Stack", icon: "view_stream" },
@@ -170,6 +201,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
       { key: "layout/splitter", label: "Splitter", icon: "vertical_split" },
       { key: "layout/carousel", label: "Carousel", icon: "view_carousel" },
       { key: "layout/dropzone", label: "DropZone", icon: "upload_file" },
+      { key: "layout/divider", label: "Divider", icon: "horizontal_rule" },
       { key: "layout/dialog", label: "Dialog", icon: "open_in_new" },
       { key: "layout/drawer", label: "Drawer", icon: "dock_to_right" },
     ],
@@ -295,12 +327,34 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     icon: "monitoring",
     items: [
       { key: "visualization/chart", label: "Chart", icon: "bar_chart" },
+      { key: "visualization/chart-gallery", label: "Chart: Gallery", icon: "grid_view" },
+      { key: "visualization/chart-financial", label: "Chart: Financial", icon: "candlestick_chart" },
+      { key: "visualization/chart-stock", label: "Chart: Stock", icon: "candlestick_chart" },
+      { key: "visualization/chart-axes", label: "Chart: Axes", icon: "straighten" },
+      { key: "visualization/chart-styling", label: "Chart: Styling", icon: "palette" },
+      { key: "visualization/chart-analytics", label: "Chart: Analytics", icon: "trending_up" },
+      { key: "visualization/chart-ai-insights", label: "Chart: AI Insights", icon: "auto_awesome" },
+      { key: "visualization/chart-contour", label: "Chart: Contour", icon: "terrain" },
+      { key: "visualization/chart-heatmap-series", label: "Chart: Heatmap Series", icon: "grid_on" },
+      { key: "visualization/chart-composition", label: "Chart: Composition", icon: "pie_chart" },
+      { key: "visualization/chart-synchronized", label: "Chart: Synchronized", icon: "sync" },
+      { key: "visualization/chart-live", label: "Chart: Live", icon: "sensors" },
+      { key: "visualization/chart-zoom-pan", label: "Chart: Zoom & Pan", icon: "zoom_in" },
+      { key: "visualization/chart-large-data", label: "Chart: Large Data", icon: "speed" },
+      { key: "visualization/chart-load-on-demand", label: "Chart: Load on Demand", icon: "cloud_download" },
       { key: "visualization/sparkline", label: "Sparkline", icon: "show_chart" },
       { key: "visualization/arc-gauge", label: "ArcGauge", icon: "speed" },
       { key: "visualization/radial-gauge", label: "RadialGauge", icon: "donut_large" },
+      { key: "visualization/linear-gauge", label: "LinearGauge", icon: "linear_scale" },
+      { key: "visualization/gauge-styling", label: "Styling Gauge", icon: "tune" },
+      { key: "visualization/heatmap", label: "Heatmap", icon: "grid_on" },
+      { key: "visualization/treemap", label: "Treemap", icon: "dashboard" },
+      { key: "visualization/map", label: "Map", icon: "map" },
       { key: "visualization/range-navigator", label: "RangeNavigator", icon: "linear_scale" },
       { key: "visualization/sankey", label: "Sankey", icon: "schema" },
       { key: "visualization/spider", label: "Spider", icon: "radar" },
+      { key: "visualization/barcode", label: "Barcode", icon: "barcode" },
+      { key: "visualization/qrcode", label: "QRCode", icon: "qr_code_2" },
       { key: "visualization/timeline", label: "Timeline", icon: "timeline" },
     ],
   },
@@ -333,6 +387,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Typography",
     render: () => <TypographyPage />,
   },
+  "fundamentals/colors": {
+    key: "fundamentals/colors",
+    title: "Colors",
+    render: ({ onAction }) => <ColorsPage onAction={onAction} />,
+  },
   "fundamentals/skeleton": {
     key: "fundamentals/skeleton",
     title: "Skeleton",
@@ -346,12 +405,12 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
   "fundamentals/image": {
     key: "fundamentals/image",
     title: "Image",
-    render: () => <ImagePage />,
+    render: ({ onAction }) => <ImagePage onAction={onAction} />,
   },
   "fundamentals/avatar": {
     key: "fundamentals/avatar",
     title: "Avatar",
-    render: () => <AvatarPage />,
+    render: ({ onAction }) => <AvatarPage onAction={onAction} />,
   },
   "fundamentals/gravatar": {
     key: "fundamentals/gravatar",
@@ -367,6 +426,21 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "fundamentals/shortcut",
     title: "Shortcut",
     render: ({ onAction }) => <ShortcutPage onAction={onAction} />,
+  },
+  "fundamentals/appearance-toggle": {
+    key: "fundamentals/appearance-toggle",
+    title: "AppearanceToggle",
+    render: ({ onAction }) => <AppearanceTogglePage onAction={onAction} />,
+  },
+  "fundamentals/media-query": {
+    key: "fundamentals/media-query",
+    title: "MediaQuery",
+    render: () => <MediaQueryPage />,
+  },
+  "layout/layout": {
+    key: "layout/layout",
+    title: "Layout & Sidebar",
+    render: () => <LayoutPage />,
   },
   "layout/row": {
     key: "layout/row",
@@ -422,6 +496,11 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "layout/dropzone",
     title: "DropZone",
     render: ({ onAction }) => <DropZonePage onAction={onAction} />,
+  },
+  "layout/divider": {
+    key: "layout/divider",
+    title: "Divider",
+    render: () => <DividerPage />,
   },
   "layout/dialog": {
     key: "layout/dialog",
@@ -840,6 +919,86 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "Chart",
     render: () => <ChartPage />,
   },
+  "visualization/chart-financial": {
+    key: "visualization/chart-financial",
+    title: "Chart — Financial & Range",
+    render: () => <ChartFinancialPage />,
+  },
+  "visualization/chart-axes": {
+    key: "visualization/chart-axes",
+    title: "Chart — Axes & Scale",
+    render: () => <ChartAxesPage />,
+  },
+  "visualization/chart-analytics": {
+    key: "visualization/chart-analytics",
+    title: "Chart — Analytics Overlays",
+    render: () => <ChartAnalyticsPage />,
+  },
+  "visualization/chart-ai-insights": {
+    key: "visualization/chart-ai-insights",
+    title: "Chart — AI Insights Pattern",
+    render: () => <ChartAiInsightsPage />,
+  },
+  "visualization/chart-contour": {
+    key: "visualization/chart-contour",
+    title: "Chart — Contour / Elevation Bands",
+    render: () => <ChartContourPage />,
+  },
+  "visualization/chart-heatmap-series": {
+    key: "visualization/chart-heatmap-series",
+    title: "Chart — Heatmap Series Drilldown",
+    render: () => <ChartHeatmapSeriesPage />,
+  },
+  "visualization/chart-composition": {
+    key: "visualization/chart-composition",
+    title: "Chart — Composition & Funnel",
+    render: () => <ChartCompositionPage />,
+  },
+  "visualization/chart-zoom-pan": {
+    key: "visualization/chart-zoom-pan",
+    title: "Chart — Zoom and Pan",
+    render: () => <ChartZoomPanPage />,
+  },
+  "visualization/chart-large-data": {
+    key: "visualization/chart-large-data",
+    title: "Chart — Large Data",
+    render: () => <ChartLargeDataPage />,
+  },
+  "visualization/chart-gallery": {
+    key: "visualization/chart-gallery",
+    title: "Chart — Gallery",
+    render: () => <ChartGalleryPage />,
+  },
+  "visualization/chart-stock": {
+    key: "visualization/chart-stock",
+    title: "Chart — Stock Chart",
+    render: () => <ChartStockPage />,
+  },
+  "visualization/chart-styling": {
+    key: "visualization/chart-styling",
+    title: "Chart — Styling, Dual Axes & Annotations",
+    render: () => <ChartStylingPage />,
+  },
+  "visualization/chart-synchronized": {
+    key: "visualization/chart-synchronized",
+    title: "Chart — Synchronized Charts",
+    render: () => <ChartSynchronizedPage />,
+  },
+  "visualization/chart-live": {
+    key: "visualization/chart-live",
+    title: "Chart — Live Streaming",
+    render: () => <ChartLivePage />,
+  },
+  "visualization/chart-load-on-demand": {
+    key: "visualization/chart-load-on-demand",
+    title: "Chart — Load on Demand",
+    render: () => <ChartLoadOnDemandPage />,
+  },
+  "visualization/gauge-styling": {
+    key: "visualization/gauge-styling",
+    title: "Gauges — Styling Showcase",
+    render: () => <GaugeStylingPage />,
+  },
   "visualization/sparkline": {
     key: "visualization/sparkline",
     title: "Sparkline",
@@ -855,6 +1014,26 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     title: "RadialGauge",
     render: () => <RadialGaugePage />,
   },
+  "visualization/linear-gauge": {
+    key: "visualization/linear-gauge",
+    title: "LinearGauge",
+    render: () => <LinearGaugePage />,
+  },
+  "visualization/heatmap": {
+    key: "visualization/heatmap",
+    title: "Heatmap",
+    render: () => <HeatmapPage />,
+  },
+  "visualization/treemap": {
+    key: "visualization/treemap",
+    title: "Treemap",
+    render: () => <TreemapPage />,
+  },
+  "visualization/map": {
+    key: "visualization/map",
+    title: "Map",
+    render: () => <MapPage />,
+  },
   "visualization/range-navigator": {
     key: "visualization/range-navigator",
     title: "RangeNavigator",
@@ -869,6 +1048,16 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "visualization/spider",
     title: "Spider",
     render: () => <SpiderPage />,
+  },
+  "visualization/barcode": {
+    key: "visualization/barcode",
+    title: "Barcode",
+    render: () => <BarcodePage />,
+  },
+  "visualization/qrcode": {
+    key: "visualization/qrcode",
+    title: "QRCode",
+    render: () => <QRCodePage />,
   },
   "visualization/timeline": {
     key: "visualization/timeline",

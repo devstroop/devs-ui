@@ -29,9 +29,9 @@ const DIRECTION_OPTIONS: Array<{ label: string; value: FabMenuDirection }> = [
 const STAGE_STYLE: CSSProperties = {
   position: "relative",
   height: 260,
-  borderRadius: "var(--ui-radius-md)",
-  border: "1px solid var(--ui-border-hairline)",
-  background: "var(--ui-surface-subtle)",
+  borderRadius: "var(--dx-radius-md)",
+  border: "1px solid var(--dx-border-hairline)",
+  background: "var(--dx-surface-subtle)",
   padding: 16,
   display: "flex",
   alignItems: "center",
@@ -51,8 +51,8 @@ export function FabMenuPage({ onAction }: { onAction: (msg: string) => void }) {
   const [controlledOpen, setControlledOpen] = useState(false);
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -203,12 +203,12 @@ export function FabMenuPage({ onAction }: { onAction: (msg: string) => void }) {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "basic-usage", label: "Basic Usage" },
             { id: "icon-only", label: "Icon-Only FAB Menu" },

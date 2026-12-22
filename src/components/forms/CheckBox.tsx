@@ -70,7 +70,7 @@ export function CheckBox({
 
   return (
     <label
-      className={`ui-checkbox ${disabled ? "ui-checkbox--disabled" : ""} ${readOnly ? "ui-checkbox--readonly" : ""} ${className}`.trim()}
+      className={`dx-checkbox ${disabled ? "dx-checkbox--disabled" : ""} ${readOnly ? "dx-checkbox--readonly" : ""} ${className}`.trim()}
       style={style}
     >
       <input
@@ -81,10 +81,10 @@ export function CheckBox({
         aria-readonly={readOnly || undefined}
         ref={setInputRef}
         onChange={handleChange}
-        className="ui-checkbox__input"
+        className="dx-checkbox__input"
         {...rest}
       />
-      {label ? <span className="ui-checkbox__label">{label}</span> : null}
+      {label ? <span className="dx-checkbox__label">{label}</span> : null}
     </label>
   );
 }

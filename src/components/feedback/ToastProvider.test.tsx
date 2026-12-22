@@ -84,4 +84,128 @@ describe("ToastProvider & useToast", () => {
       vi.useRealTimers();
     }
   });
+
+  it("renders countdown progress bar on timed toasts and omits it on persistent toasts", () => {
+    function Demo() {
+      const toast = useToast();
+      return (
+        <div>
+          <button
+            type="button"
+            onClick={() => toast.success("Timed", "Done", 3000, { showProgress: true })}
+          >
+            Timed
+          </button>
+          <button
+            type="button"
+            onClick={() => toast.info("Sticky", { duration: 0, showProgress: true })}
+          >
+            Persistent
+          </button>
+        </div>
+      );
+    }
+
+    const { container } = render(
+      <ToastProvider duration={0}>
+        <Demo />
+      </ToastProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Timed" }));
+    expect(container.querySelectorAll(".dx-notification__progress")).toHaveLength(1);
+    expect(
+      container.querySelector(".dx-notification__progress")?.className,
+    ).toContain("dx-tone--success");
+
+    fireEvent.click(screen.getByRole("button", { name: "Persistent" }));
+    expect(container.querySelectorAll(".dx-notification__progress")).toHaveLength(1);
+  });
+
+  it("supports interactive toasts (onClick, closeOnClick, payload, keyboard, onClose) and rich overrides", () => {
+    vi.useFakeTimers();
+    try {
+      const onClick = vi.fn();
+      const onCloseManual = vi.fn();
+      const onCloseTimed = vi.fn();
+
+      function Demo() {
+        const toast = useToast();
+        return (
+          <div>
+            <button
+              type="button"
+              onClick={() =>
+                toast.warning(<span data-testid="rich-detail">Click to inspect</span>, {
+                  summary: <strong data-testid="rich-summary">Deploy</strong>,
+                  payload: { deployId: 42 },
+                  onClick,
+                  closeOnClick: true,
+                  onClose: onCloseManual,
+                  variant: "outlined",
+                  shade: "dark",
+                  className: "custom-toast",
+                  closeAriaLabel: "Dismiss deploy",
+                })
+              }
+            >
+              Interactive
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                toast.info("Auto closing", "Timer", 1000, {
+                  payload: "timed",
+                  onClose: onCloseTimed,
+                })
+              }
+            >
+              TimedClose
+            </button>
+          </div>
+        );
+      }
+
+      const { container } = render(
+        <ToastProvider duration={0}>
+          <Demo />
+        </ToastProvider>,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Interactive" }));
+      expect(screen.getByTestId("rich-summary")).toBeInTheDocument();
+      expect(screen.getByTestId("rich-detail")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Dismiss deploy" })).toBeInTheDocument();
+
+      const toastWrapper = container.querySelector(".dx-notification.custom-toast") as HTMLElement;
+      expect(toastWrapper).not.toBeNull();
+      const interactiveBody = toastWrapper.querySelector(".dx-notification__body") as HTMLElement;
+      expect(interactiveBody).not.toBeNull();
+      expect(interactiveBody.getAttribute("role")).toBe("button");
+      expect(interactiveBody.getAttribute("tabindex")).toBe("0");
+
+      // Close button is a sibling to the interactive body (no nested button inside role="button")
+      const closeBtn = screen.getByRole("button", { name: "Dismiss deploy" });
+      expect(interactiveBody.contains(closeBtn)).toBe(false);
+
+      const alertEl = toastWrapper.querySelector(".dx-alert");
+      expect(alertEl?.className).toContain("dx-variant--outlined");
+      expect(alertEl?.className).toContain("dx-shade--dark");
+
+      fireEvent.keyDown(interactiveBody, { key: "Enter" });
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onClick.mock.calls[0][0].payload).toEqual({ deployId: 42 });
+      expect(onCloseManual).toHaveBeenCalledTimes(1);
+      expect(screen.queryByTestId("rich-detail")).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "TimedClose" }));
+      act(() => {
+        vi.advanceTimersByTime(1100);
+      });
+      expect(onCloseTimed).toHaveBeenCalledTimes(1);
+      expect(onCloseTimed.mock.calls[0][0].payload).toBe("timed");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

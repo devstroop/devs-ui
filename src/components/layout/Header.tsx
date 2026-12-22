@@ -6,7 +6,7 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
 
 export function Header({ className = "", style, children, ...rest }: HeaderProps) {
   return (
-    <header className={`ui-layout-header ${className}`.trim()} style={style} {...rest}>
+    <header className={`dx-layout-header ${className}`.trim()} style={style} {...rest}>
       {children}
     </header>
   );

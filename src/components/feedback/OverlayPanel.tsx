@@ -147,7 +147,7 @@ export function OverlayPanel({
       id={panelId}
       role="dialog"
       tabIndex={-1}
-      className={`ui-overlay-panel ${className}`.trim()}
+      className={`dx-overlay-panel ${className}`.trim()}
       style={{
         ...(pos
           ? { top: pos.top, left: pos.left }
@@ -157,12 +157,12 @@ export function OverlayPanel({
       {...rest}
     >
       {header || showCloseButton ? (
-        <div className="ui-overlay-panel__header">
-          <div className="ui-overlay-panel__title">{header}</div>
+        <div className="dx-overlay-panel__header">
+          <div className="dx-overlay-panel__title">{header}</div>
           {showCloseButton ? (
             <button
               type="button"
-              className="ui-overlay-panel__close"
+              className="dx-overlay-panel__close"
               aria-label="Close panel"
               onClick={() => setOpen(false)}
             >
@@ -171,8 +171,8 @@ export function OverlayPanel({
           ) : null}
         </div>
       ) : null}
-      <div className="ui-overlay-panel__body">{children}</div>
-      {footer ? <div className="ui-overlay-panel__footer">{footer}</div> : null}
+      <div className="dx-overlay-panel__body">{children}</div>
+      {footer ? <div className="dx-overlay-panel__footer">{footer}</div> : null}
     </div>
   );
 
@@ -195,9 +195,9 @@ export function OverlayPanel({
     : null;
 
   return (
-    <span className="ui-overlay-panel-anchor">
+    <span className="dx-overlay-panel-anchor">
       {triggerEl ? (
-        <span ref={triggerRef} className="ui-overlay-panel-anchor__trigger">
+        <span ref={triggerRef} className="dx-overlay-panel-anchor__trigger">
           {triggerEl}
         </span>
       ) : (
@@ -205,7 +205,7 @@ export function OverlayPanel({
           ref={triggerRef}
           role="button"
           tabIndex={0}
-          className="ui-overlay-panel-anchor__trigger"
+          className="dx-overlay-panel-anchor__trigger"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           aria-controls={isOpen ? panelId : undefined}

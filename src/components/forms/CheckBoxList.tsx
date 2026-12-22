@@ -136,7 +136,7 @@ export function CheckBoxList<T = string>({
       aria-readonly={readOnly || undefined}
       aria-disabled={disabled || undefined}
       onKeyDown={handleKeyDown}
-      className={`ui-checkbox-list ui-checkbox-list--${orientation} ${className}`.trim()}
+      className={`dx-checkbox-list dx-checkbox-list--${orientation} ${className}`.trim()}
       style={layoutStyle}
       {...rest}
     >
@@ -145,7 +145,7 @@ export function CheckBoxList<T = string>({
           ref={(el) => {
             inputRefs.current[0] = el;
           }}
-          className="ui-checkbox-list__select-all"
+          className="dx-checkbox-list__select-all"
           label={selectAllText}
           checked={allSelected}
           indeterminate={!allSelected && someSelected}

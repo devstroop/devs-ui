@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { Overlay } from "../src";
+import { Overlay, Text } from "../src";
 import { EmptyLayout } from "./layouts/EmptyLayout";
 import { MainLayout } from "./layouts/MainLayout";
 import { stripBasePath, withBasePath } from "./basePath";
@@ -7,7 +7,7 @@ import { DEFAULT_EXPANDED_KEYS, PREVIEW_MENU, PREVIEW_ROUTES } from "./routes";
 import { DEFAULT_THEME_ID, getPreviewTheme } from "./themes";
 
 const DEFAULT_ROUTE = "overview";
-const ACTIVE_THEME_STYLE_ID = "ui-active-theme";
+const ACTIVE_THEME_STYLE_ID = "dx-active-theme";
 
 interface LocationState {
   page: string;
@@ -98,7 +98,7 @@ export function App() {
   }, [loc.style]);
 
   useEffect(() => {
-    document.title = `${activeRoute.title} — Devs UI`;
+    document.title = `${activeRoute.title} — Dx UI`;
   }, [activeRoute.title]);
 
   useEffect(() => {
@@ -147,8 +147,8 @@ export function App() {
   const content = (
     <Suspense
       fallback={
-        <Overlay isBusy blur text="Loading…" className="ui-preview-loading">
-          <div className="ui-preview-loading__stage" />
+        <Overlay isBusy blur text="Loading…" className="dx-preview-loading">
+          <div className="dx-preview-loading__stage" />
         </Overlay>
       }
     >
@@ -158,7 +158,7 @@ export function App() {
 
   if (loc.minimal) {
     return (
-      <EmptyLayout header={<strong>Devs UI — {activeRoute.title}</strong>}>
+      <EmptyLayout header={<Text as="span" variant="subtitle1">Dx UI — {activeRoute.title}</Text>}>
         {content}
       </EmptyLayout>
     );

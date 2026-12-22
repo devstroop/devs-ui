@@ -1,14 +1,24 @@
-import { Fragment, useMemo, type HTMLAttributes, type ReactNode } from "react";
+import { Fragment, useMemo, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
+
+export type HighlighterFilterOperator = "contains" | "startsWith" | "endsWith";
 
 export interface HighlighterProps extends HTMLAttributes<HTMLSpanElement> {
   text: string;
   search?: string | string[];
   highlights?: string[];
+  /** Split string search terms using one or more delimiter strings (e.g. `" "` or `[",", " "]`). */
+  delimiters?: string | string[];
+  /** Match semantics aligned with filter controls. Defaults to `"contains"`. */
+  filterOperator?: HighlighterFilterOperator;
+  /** Extend each match forward through remaining word characters to the next word boundary. */
+  untilNextBoundary?: boolean;
   caseSensitive?: boolean;
   wholeWord?: boolean;
   ignoreDiacritics?: boolean;
   maxMatches?: number;
   highlightClassName?: string;
+  /** Custom inline style applied to each highlighted `<mark>` element. */
+  matchStyle?: CSSProperties;
   matchRender?: (match: string, index: number) => ReactNode;
 }
 
@@ -42,28 +52,45 @@ function buildNormalizedMap(text: string): {
   return { normalized, starts, ends };
 }
 
+function splitByDelimiterList(terms: string[], delimList: string[]): string[] {
+  const active = delimList.filter((d) => d.length > 0);
+  if (active.length === 0) return terms;
+  const splitRegex = new RegExp(active.map(escapeRegExp).join("|"), "g");
+  return terms.flatMap((term) => term.split(splitRegex));
+}
+
 export function Highlighter({
   text,
   search,
   highlights,
+  delimiters,
+  filterOperator = "contains",
+  untilNextBoundary = false,
   caseSensitive = false,
   wholeWord = false,
   ignoreDiacritics = false,
   maxMatches,
   highlightClassName = "",
+  matchStyle,
   matchRender,
   className = "",
   style,
   ...rest
 }: HighlighterProps) {
   const searchList = Array.isArray(search) ? search : search ? [search] : [];
+  const delimKey = Array.isArray(delimiters) ? delimiters.join("\0") : (delimiters ?? "");
   const allTermsKey = [...searchList, ...(highlights ?? [])].join("\0");
 
   const parts = useMemo(() => {
-    const rawTerms = allTermsKey
+    const initialTerms = allTermsKey
       .split("\0")
+      .filter((t) => t.length > 0);
+    const delimList = delimKey ? delimKey.split("\0") : [];
+    const splitTerms = splitByDelimiterList(initialTerms, delimList);
+    const rawTerms = splitTerms
       .map((t) => t.trim())
       .filter((t) => t.length > 0);
+
     if (rawTerms.length === 0 || (maxMatches !== undefined && maxMatches <= 0)) {
       return [{ text, match: false, matchIndex: -1 }];
     }
@@ -75,8 +102,20 @@ export function Highlighter({
 
     const sorted = [...terms].sort((a, b) => b.length - a.length);
     const pattern = sorted.map(escapeRegExp).join("|");
-    const wrapped = wholeWord ? `\\b(?:${pattern})\\b` : `(?:${pattern})`;
-    const regex = new RegExp(`(${wrapped})`, caseSensitive ? "g" : "gi");
+    const boundaryExt = untilNextBoundary ? "[\\p{L}\\p{N}_]*" : "";
+    const usesUnicode = wholeWord || untilNextBoundary;
+    let wrapped = wholeWord
+      ? `(?<![\\p{L}\\p{N}_])(?:${pattern})${boundaryExt}(?![\\p{L}\\p{N}_])`
+      : `(?:${pattern})${boundaryExt}`;
+
+    if (filterOperator === "startsWith") {
+      wrapped = `^(?:${wrapped})`;
+    } else if (filterOperator === "endsWith") {
+      wrapped = `(?:${wrapped})$`;
+    }
+
+    const flags = `${caseSensitive ? "g" : "gi"}${usesUnicode ? "u" : ""}`;
+    const regex = new RegExp(`(${wrapped})`, flags);
 
     const { normalized, starts, ends } = ignoreDiacritics
       ? buildNormalizedMap(text)
@@ -107,10 +146,20 @@ export function Highlighter({
       chunks.push({ text: text.slice(lastOrigIndex), match: false, matchIndex: -1 });
     }
     return chunks;
-  }, [text, allTermsKey, caseSensitive, wholeWord, ignoreDiacritics, maxMatches]);
+  }, [
+    text,
+    allTermsKey,
+    delimKey,
+    filterOperator,
+    untilNextBoundary,
+    caseSensitive,
+    wholeWord,
+    ignoreDiacritics,
+    maxMatches,
+  ]);
 
   return (
-    <span className={`ui-highlighter ${className}`.trim()} style={style} {...rest}>
+    <span className={`dx-highlighter ${className}`.trim()} style={style} {...rest}>
       {parts.map((part, idx) =>
         part.match ? (
           matchRender ? (
@@ -118,7 +167,8 @@ export function Highlighter({
           ) : (
             <mark
               key={idx}
-              className={`ui-highlighter__mark ${highlightClassName}`.trim()}
+              className={`dx-highlighter__mark ${highlightClassName}`.trim()}
+              style={matchStyle}
             >
               {part.text}
             </mark>

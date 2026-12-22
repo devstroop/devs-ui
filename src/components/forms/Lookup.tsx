@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useMemo,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { Icon } from "../fundamentals/Icon.js";
 import { Dialog } from "../layout/Dialog.js";
 import { Button } from "./Button.js";
@@ -17,28 +25,33 @@ export interface LookupProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, "on
   clearable?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
+  visible?: boolean;
   onChange: (item: T | null) => void;
 }
 
-export function Lookup<T>({
-  items,
-  value,
-  getItemKey,
-  getItemLabel,
-  renderItem,
-  searchFilter,
-  title = "Select record",
-  placeholder = "Choose…",
-  searchPlaceholder = "Search…",
-  emptyLabel = "No matching records",
-  clearable = true,
-  disabled = false,
-  readOnly = false,
-  onChange,
-  className = "",
-  style,
-  ...rest
-}: LookupProps<T>) {
+function LookupInner<T>(
+  {
+    items,
+    value,
+    getItemKey,
+    getItemLabel,
+    renderItem,
+    searchFilter,
+    title = "Select record",
+    placeholder = "Choose…",
+    searchPlaceholder = "Search…",
+    emptyLabel = "No matching records",
+    clearable = true,
+    disabled = false,
+    readOnly = false,
+    visible = true,
+    onChange,
+    className = "",
+    style,
+    ...rest
+  }: LookupProps<T>,
+  ref: Ref<HTMLDivElement>,
+) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [pending, setPending] = useState<T | null>(value);
@@ -60,6 +73,8 @@ export function Lookup<T>({
     );
   }, [items, query, searchFilter, getItemLabel]);
 
+  if (!visible) return null;
+
   const openModal = () => {
     if (disabled || readOnly) return;
     setPending(value);
@@ -67,8 +82,14 @@ export function Lookup<T>({
     setOpen(true);
   };
 
+  const confirmPending = () => {
+    if (!pending && selectedKey === null) return;
+    onChange(pending);
+    setOpen(false);
+  };
+
   return (
-    <div className={`ui-lookup ${className}`.trim()} style={style} {...rest}>
+    <div ref={ref} className={`dx-lookup ${className}`.trim()} style={style} {...rest}>
       <input
         type="text"
         readOnly
@@ -76,12 +97,12 @@ export function Lookup<T>({
         value={value ? getItemLabel(value) : ""}
         placeholder={placeholder}
         onClick={openModal}
-        className="ui-input ui-lookup__input"
+        className="dx-input dx-lookup__input"
       />
       {clearable && value && !disabled && !readOnly ? (
         <button
           type="button"
-          className="ui-lookup__clear"
+          className="dx-lookup__clear"
           aria-label="Clear selection"
           onClick={() => onChange(null)}
         >
@@ -93,7 +114,7 @@ export function Lookup<T>({
         disabled={disabled || readOnly}
         onClick={openModal}
         aria-label={title}
-        className="ui-lookup__trigger"
+        className="dx-lookup__trigger"
       >
         <Icon name="search" size={14} />
       </Button>
@@ -109,33 +130,37 @@ export function Lookup<T>({
             </Button>
             <Button
               size="sm"
-              variant="filled" severity="primary"
+              variant="filled"
+              severity="primary"
               disabled={!pending && selectedKey === null}
-              onClick={() => {
-                onChange(pending);
-                setOpen(false);
-              }}
+              onClick={confirmPending}
             >
               Select
             </Button>
           </>
         }
       >
-        <div className="ui-lookup__dialog-body">
-          <div className="ui-search-field">
+        <div className="dx-lookup__dialog-body">
+          <div className="dx-search-field">
             <Icon name="search" size={15} />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && pending) {
+                  e.preventDefault();
+                  confirmPending();
+                }
+              }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="ui-search-field__input"
+              className="dx-search-field__input"
             />
           </div>
-          <div className="ui-lookup__list" role="listbox" aria-label={title}>
+          <div className="dx-lookup__list" role="listbox" aria-label={title}>
             {filtered.length === 0 ? (
-              <div className="ui-lookup__empty">{emptyLabel}</div>
+              <div className="dx-lookup__empty">{emptyLabel}</div>
             ) : (
               filtered.map((item) => {
                 const key = getItemKey(item);
@@ -151,7 +176,14 @@ export function Lookup<T>({
                       onChange(item);
                       setOpen(false);
                     }}
-                    className={`ui-option ${isSelected ? "ui-lookup__option--selected" : ""}`.trim()}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        onChange(item);
+                        setOpen(false);
+                      }
+                    }}
+                    className={`dx-option ${isSelected ? "dx-lookup__option--selected" : ""}`.trim()}
                   >
                     {renderItem ? renderItem(item, isSelected) : getItemLabel(item)}
                   </button>
@@ -164,3 +196,9 @@ export function Lookup<T>({
     </div>
   );
 }
+
+export const Lookup = forwardRef(LookupInner) as <T>(
+  props: LookupProps<T> & { ref?: Ref<HTMLDivElement> },
+) => ReactNode;
+
+(Lookup as { displayName?: string }).displayName = "Lookup";

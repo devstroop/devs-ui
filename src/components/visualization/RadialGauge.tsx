@@ -6,6 +6,14 @@ export interface RadialGaugeRange {
   color: string;
 }
 
+export interface RadialGaugePointer {
+  value: number;
+  color?: string;
+  length?: number;
+  width?: number;
+  shape?: "line" | "needle";
+}
+
 export interface RadialGaugeProps extends HTMLAttributes<HTMLDivElement> {
   value: number;
   min?: number;
@@ -14,6 +22,17 @@ export interface RadialGaugeProps extends HTMLAttributes<HTMLDivElement> {
   ranges?: RadialGaugeRange[];
   label?: ReactNode;
   unit?: string;
+  startAngle?: number;
+  endAngle?: number;
+  showTicks?: boolean;
+  tickStep?: number;
+  tickPosition?: "inner" | "outer";
+  formatValue?: (value: number) => string;
+  pointers?: RadialGaugePointer[];
+  pointerColor?: string;
+  pointerLength?: number;
+  pointerWidth?: number;
+  centerContent?: ReactNode;
 }
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
@@ -39,46 +58,68 @@ export function RadialGauge({
   ranges,
   label,
   unit = "",
+  startAngle = -120,
+  endAngle = 120,
+  showTicks = false,
+  tickStep,
+  tickPosition = "inner",
+  formatValue,
+  pointers,
+  pointerColor = "var(--dx-ink-primary)",
+  pointerLength,
+  pointerWidth = 2.5,
+  centerContent,
   className = "",
   style,
   ...rest
 }: RadialGaugeProps) {
   const clamped = Math.min(Math.max(value, min), max);
   const span = max > min ? max - min : 1;
-  const ratio = max > min ? (clamped - min) / span : 0;
-
-  const startAngle = -120;
-  const endAngle = 120;
-  const sweep = endAngle - startAngle;
-  const needleAngle = startAngle + ratio * sweep;
+  const sweep = Math.max(10, endAngle - startAngle);
 
   const cx = size / 2;
   const cy = size / 2;
-  const r = size * 0.4;
+  const r = size * (showTicks && tickPosition === "outer" ? 0.34 : 0.4);
   const strokeWidth = 10;
 
   const angleFor = (v: number) =>
     startAngle + ((Math.min(Math.max(v, min), max) - min) / span) * sweep;
 
-  const tip = polarToCartesian(cx, cy, r - 12, needleAngle);
+  const needleAngle = angleFor(clamped);
+  const allPointers: RadialGaugePointer[] =
+    pointers && pointers.length > 0
+      ? pointers
+      : [{ value: clamped, color: pointerColor, length: pointerLength, width: pointerWidth, shape: "line" }];
+
+  const formatted = formatValue
+    ? formatValue(clamped)
+    : `${Math.round(clamped * 10) / 10}${unit}`;
+
+  const ticks: number[] = [];
+  if (showTicks) {
+    const step = tickStep && tickStep > 0 ? tickStep : span / 5;
+    for (let v = min; v <= max + step * 0.001 && ticks.length <= 24; v += step) {
+      ticks.push(Number(v.toFixed(4)));
+    }
+  }
 
   return (
     <div
-      className={`ui-radial-gauge ${className}`.trim()}
-      style={{ width: size, ...style }}
+      className={`dx-radial-gauge ${className}`.trim()}
+      style={{ width: size, position: "relative", ...style }}
       {...rest}
     >
       <svg
         width={size}
-        height={size * 0.82}
-        viewBox={`0 0 ${size} ${size * 0.82}`}
+        height={size * 0.86}
+        viewBox={`0 0 ${size} ${size * 0.86}`}
         role="img"
-        aria-label={`Radial gauge ${clamped}${unit}`}
+        aria-label={`Radial gauge ${formatted}`}
       >
         <path
           d={describeArc(cx, cy, r, startAngle, endAngle)}
           fill="none"
-          stroke="var(--ui-border-hairline)"
+          stroke="var(--dx-border-hairline)"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
         />
@@ -97,37 +138,107 @@ export function RadialGauge({
           <path
             d={describeArc(cx, cy, r, startAngle, needleAngle)}
             fill="none"
-            stroke="var(--ui-brand)"
+            stroke="var(--dx-brand)"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
           />
         )}
 
-        <line
-          x1={cx}
-          y1={cy}
-          x2={tip.x}
-          y2={tip.y}
-          stroke="var(--ui-ink-primary)"
-          strokeWidth={2.5}
-          strokeLinecap="round"
-        />
-        <circle cx={cx} cy={cy} r={5} fill="var(--ui-ink-primary)" />
+        {ticks.map((tv) => {
+          const ang = angleFor(tv);
+          const isOuter = tickPosition === "outer";
+          const rStart = isOuter ? r + strokeWidth / 2 + 2 : r - strokeWidth / 2 - 2;
+          const rEnd = isOuter ? rStart + 5 : rStart - 5;
+          const rLbl = isOuter ? rEnd + 10 : rEnd - 9;
+          const p0 = polarToCartesian(cx, cy, rStart, ang);
+          const p1 = polarToCartesian(cx, cy, rEnd, ang);
+          const pl = polarToCartesian(cx, cy, rLbl, ang);
+          return (
+            <g key={tv}>
+              <line
+                x1={p0.x}
+                y1={p0.y}
+                x2={p1.x}
+                y2={p1.y}
+                stroke="var(--dx-ink-muted)"
+                strokeWidth={1}
+              />
+              <text
+                x={pl.x}
+                y={pl.y + 3}
+                textAnchor="middle"
+                fill="var(--dx-ink-muted)"
+                fontSize={8.5}
+                fontFamily="var(--dx-mono)"
+              >
+                {formatValue ? formatValue(tv) : tv}
+              </text>
+            </g>
+          );
+        })}
 
-        <text
-          x={cx}
-          y={cy + r * 0.62}
-          textAnchor="middle"
-          fill="var(--ui-ink-primary)"
-          fontSize={18}
-          fontWeight={600}
-          fontFamily="var(--ui-font)"
-        >
-          {Math.round(clamped * 10) / 10}
-          {unit}
-        </text>
+        {allPointers.map((ptr, idx) => {
+          const ang = angleFor(ptr.value);
+          const len = ptr.length ?? r - 12;
+          const pColor = ptr.color ?? pointerColor;
+          const pWidth = ptr.width ?? pointerWidth;
+          const tip = polarToCartesian(cx, cy, len, ang);
+          if (ptr.shape === "needle") {
+            const left = polarToCartesian(cx, cy, Math.max(4, pWidth * 1.8), ang - 90);
+            const right = polarToCartesian(cx, cy, Math.max(4, pWidth * 1.8), ang + 90);
+            return (
+              <polygon
+                key={idx}
+                points={`${left.x.toFixed(1)},${left.y.toFixed(1)} ${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${right.x.toFixed(1)},${right.y.toFixed(1)}`}
+                fill={pColor}
+              />
+            );
+          }
+          return (
+            <line
+              key={idx}
+              x1={cx}
+              y1={cy}
+              x2={tip.x}
+              y2={tip.y}
+              stroke={pColor}
+              strokeWidth={pWidth}
+              strokeLinecap="round"
+            />
+          );
+        })}
+        <circle cx={cx} cy={cy} r={5} fill="var(--dx-ink-primary)" />
+
+        {centerContent === undefined ? (
+          <text
+            x={cx}
+            y={cy + r * 0.62}
+            textAnchor="middle"
+            fill="var(--dx-ink-primary)"
+            fontSize={18}
+            fontWeight={600}
+            fontFamily="var(--dx-font)"
+          >
+            {formatted}
+          </text>
+        ) : null}
       </svg>
-      {label ? <div className="ui-radial-gauge__label">{label}</div> : null}
+      {centerContent !== undefined ? (
+        <div
+          className="dx-radial-gauge__center"
+          style={{
+            position: "absolute",
+            insetInlineStart: 0,
+            insetInlineEnd: 0,
+            top: size * 0.62,
+            textAlign: "center",
+            pointerEvents: "none",
+          }}
+        >
+          {centerContent}
+        </div>
+      ) : null}
+      {label ? <div className="dx-radial-gauge__label">{label}</div> : null}
     </div>
   );
 }

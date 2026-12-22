@@ -245,25 +245,25 @@ export function SplitButton({
   };
 
   const sharedBtnCls = [
-    "ui-btn",
-    `ui-variant--${axes.variant}`,
-    `ui-tone--${axes.severity}`,
-    !unshaded && axes.shade !== "default" ? `ui-shade--${axes.shade}` : "",
-    effectiveSize !== "md" ? `ui-btn--${effectiveSize}` : "",
+    "dx-btn",
+    `dx-variant--${axes.variant}`,
+    `dx-tone--${axes.severity}`,
+    !unshaded && axes.shade !== "default" ? `dx-shade--${axes.shade}` : "",
+    effectiveSize !== "md" ? `dx-btn--${effectiveSize}` : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   const mainBtnCls = [
     sharedBtnCls,
-    "ui-split__main",
-    isIconOnlyMain ? "ui-btn--icon" : "",
+    "dx-split__main",
+    isIconOnlyMain ? "dx-btn--icon" : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div ref={setRootNode} className={`ui-split ${className}`.trim()} style={style} {...rest}>
+    <div ref={setRootNode} className={`dx-split ${className}`.trim()} style={style} {...rest}>
       <button
         type="button"
         className={mainBtnCls}
@@ -284,7 +284,7 @@ export function SplitButton({
         }}
       >
         {isBusy ? (
-          <span className="ui-btn__spinner ui-spinner" aria-hidden="true" />
+          <span className="dx-btn__spinner dx-spinner" aria-hidden="true" />
         ) : (
           renderIcon(icon, {
             size: iconSize,
@@ -297,7 +297,7 @@ export function SplitButton({
         <button
           ref={toggleRef}
           type="button"
-          className={`${sharedBtnCls} ui-split__toggle`.trim()}
+          className={`${sharedBtnCls} dx-split__toggle`.trim()}
           disabled={isDisabled}
           aria-label={menuLabel}
           aria-haspopup="menu"
@@ -317,7 +317,7 @@ export function SplitButton({
             <div
               ref={menuRef}
               role="menu"
-              className="ui-split__menu"
+              className="dx-split__menu"
               style={{ top: pos.top, right: pos.right }}
             >
               {items.map((item, idx) => (
@@ -331,8 +331,8 @@ export function SplitButton({
                   disabled={item.disabled}
                   onKeyDown={(e) => handleItemKeyDown(e, idx)}
                   className={[
-                    "ui-split__item",
-                    item.severity ? `ui-split__item--${item.severity}` : "",
+                    "dx-split__item",
+                    item.severity ? `dx-split__item--${item.severity}` : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}

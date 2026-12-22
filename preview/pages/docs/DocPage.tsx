@@ -59,8 +59,8 @@ export function DocPage({ entry, onNavigate }: DocPageProps) {
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content" onClick={handleLinkClick}>
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content" onClick={handleLinkClick}>
         <Stack gap={16}>
           <Breadcrumb
             items={[
@@ -73,11 +73,11 @@ export function DocPage({ entry, onNavigate }: DocPageProps) {
         </Stack>
       </div>
       {tocItems.length >= 2 ? (
-        <aside className="ui-preview-toc" aria-label="On this page">
-          <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+        <aside className="dx-preview-toc" aria-label="On this page">
+          <Text variant="overline" muted as="p" className="dx-preview-toc__title">
             On this page
           </Text>
-          <Toc scrollContainer=".ui-body" items={tocItems} />
+          <Toc scrollContainer=".dx-body" items={tocItems} />
         </aside>
       ) : null}
     </div>

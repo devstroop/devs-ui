@@ -14,7 +14,7 @@ export function LogViewer({
 }: LogViewerProps) {
   return (
     <div
-      className={`ui-logs ${className}`.trim()}
+      className={`dx-logs ${className}`.trim()}
       tabIndex={0}
       role="log"
       aria-label="Live log output"

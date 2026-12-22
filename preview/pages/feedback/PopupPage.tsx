@@ -3,6 +3,7 @@ import {
   Badge,
   Breadcrumb,
   Button,
+  DataGrid,
   Divider,
   Popup,
   Stack,
@@ -22,31 +23,36 @@ const NODES = [
 export function PopupPage() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [gridQuery, setGridQuery] = useState("");
+  const [gridPopupOpen, setGridPopupOpen] = useState(false);
 
   const filtered = NODES.filter(
     (n) =>
       n.name.toLowerCase().includes(query.trim().toLowerCase()) ||
       n.region.toLowerCase().includes(query.trim().toLowerCase()),
   );
+  const gridFiltered = NODES.filter(
+    (n) =>
+      n.name.toLowerCase().includes(gridQuery.trim().toLowerCase()) ||
+      n.region.toLowerCase().includes(gridQuery.trim().toLowerCase()),
+  );
   const selected = NODES.find((n) => n.id === selectedId);
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
-      <Stack gap={4}>
-        <Breadcrumb
-          items={
-            [
-              { label: "Feedback", icon: "notifications" },
-              { label: "Popup", icon: "web_asset" },
-            ]
-          }
-        />
-        <Text as="h1" variant="h2">
-          Popup
-        </Text>
-      </Stack>
+          <Stack gap={4}>
+            <Breadcrumb
+              items={[
+                { label: "Feedback", icon: "notifications" },
+                { label: "Popup", icon: "web_asset" },
+              ]}
+            />
+            <Text as="h1" variant="h2">
+              Popup
+            </Text>
+          </Stack>
           <Stack gap={24}>
             <DemoSection id="interactive-selection-popup" title="Interactive Selection Popup">
               <Stack orientation="horizontal" gap={12} align="center" wrap>
@@ -76,7 +82,9 @@ export function PopupPage() {
                               </Text>
                             </Stack>
                             <Stack orientation="horizontal" align="center" gap={6}>
-                              <Badge severity={node.status} shade="lighter" pill>{node.status.toUpperCase()}</Badge>
+                              <Badge severity={node.status} shade="lighter" pill>
+                                {node.status.toUpperCase()}
+                              </Badge>
                               <Button
                                 size="sm"
                                 variant={selectedId === node.id ? "filled" : "outlined"}
@@ -111,6 +119,45 @@ export function PopupPage() {
                   </Button>
                 ) : null}
               </Stack>
+            </DemoSection>
+
+            <DemoSection id="textbox-datagrid-popup" title="TextBox with DataGrid Popup">
+              <Popup
+                open={gridPopupOpen}
+                onOpenChange={setGridPopupOpen}
+                autoFocus={false}
+                syncWidth
+                trigger={
+                  <div style={{ width: "100%", maxWidth: 380 }}>
+                    <TextBox
+                      value={gridQuery}
+                      onChange={(val) => {
+                        setGridQuery(val);
+                        setGridPopupOpen(true);
+                      }}
+                      placeholder="Type to filter edge nodes in DataGrid…"
+                      aria-label="Filter edge nodes"
+                    />
+                  </div>
+                }
+                content={({ close }) => (
+                  <DataGrid
+                    rows={gridFiltered}
+                    getRowKey={(r) => r.id}
+                    paginated={false}
+                    density="compact"
+                    onRowClick={(row) => {
+                      setGridQuery(row.name);
+                      close();
+                    }}
+                    columns={[
+                      { key: "name", header: "Node", render: (r) => r.name },
+                      { key: "region", header: "Region", render: (r) => r.region },
+                      { key: "latency", header: "Latency", render: (r) => r.latency },
+                    ]}
+                  />
+                )}
+              />
             </DemoSection>
 
             <DemoSection id="placement-alignment" title="Placement & Alignment">
@@ -154,21 +201,55 @@ export function PopupPage() {
                 />
               </Stack>
             </DemoSection>
+
+            <DemoSection
+              id="sync-width-keep-mounted-options"
+              title="Sync Width, Keep-Mounted (lazy=false) & Options"
+            >
+              <Stack orientation="horizontal" gap={12} wrap align="center">
+                <Popup
+                  syncWidth
+                  trigger={<Button style={{ width: 260 }}>Sync Width Trigger (260px)</Button>}
+                  content={
+                    <Text variant="caption">
+                      Panel width matches the trigger element via ResizeObserver.
+                    </Text>
+                  }
+                />
+                <Popup
+                  lazy={false}
+                  closeOnEscape={false}
+                  disableSmartPosition
+                  preventDefault
+                  trigger={<Button>Keep-Mounted (lazy=false)</Button>}
+                  content={({ close }) => (
+                    <Stack gap={8}>
+                      <Text variant="caption">
+                        Stays mounted while closed (closeOnEscape=false, disableSmartPosition).
+                      </Text>
+                      <Button size="sm" onClick={close}>
+                        Close
+                      </Button>
+                    </Stack>
+                  )}
+                />
+              </Stack>
+            </DemoSection>
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
-          items={
-            [
+          scrollContainer=".dx-body"
+          items={[
             { id: "interactive-selection-popup", label: "Interactive Selection Popup" },
+            { id: "textbox-datagrid-popup", label: "TextBox with DataGrid Popup" },
             { id: "placement-alignment", label: "Placement & Alignment" },
-            ]
-          }
+            { id: "sync-width-keep-mounted-options", label: "Sync Width & Options" },
+          ]}
         />
       </aside>
     </div>

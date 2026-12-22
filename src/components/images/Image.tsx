@@ -1,4 +1,4 @@
-import type { ImgHTMLAttributes } from "react";
+import type { ImgHTMLAttributes, KeyboardEvent, MouseEvent } from "react";
 
 export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   fit?: "contain" | "cover" | "fill" | "none" | "scale-down";
@@ -11,12 +11,31 @@ export function Image({
   className = "",
   style,
   alt = "",
+  onClick,
+  onKeyDown,
+  role,
+  tabIndex,
   ...rest
 }: ImageProps) {
+  const isClickable = Boolean(onClick);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLImageElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || !onClick) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick(e as unknown as MouseEvent<HTMLImageElement>);
+    }
+  };
+
   return (
     <img
       alt={alt}
-      className={`ui-image ui-image--fit-${fit} ${rounded ? "ui-image--rounded" : ""} ${className}`.trim()}
+      role={isClickable ? (role ?? "button") : role}
+      tabIndex={isClickable ? (tabIndex ?? 0) : tabIndex}
+      onClick={onClick}
+      onKeyDown={isClickable ? handleKeyDown : onKeyDown}
+      className={`dx-image dx-image--fit-${fit} ${rounded ? "dx-image--rounded" : ""} ${isClickable ? "dx-image--clickable" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     />

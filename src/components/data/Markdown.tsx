@@ -1,13 +1,44 @@
 import { Fragment, type HTMLAttributes, type ReactNode } from "react";
 
 export interface MarkdownProps extends HTMLAttributes<HTMLDivElement> {
-  content: string;
+  content?: string;
+  text?: string;
+  autoLinkHeadings?: boolean;
+  autoLinkHeadingDepth?: number;
+}
+
+function isSafeUrl(rawHref: string, allowDataImage = false): string | null {
+  const href = rawHref.trim();
+  if (/^(?:https?:\/\/|\/(?!\/)|#|mailto:)/i.test(href)) return href;
+  if (allowDataImage && /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,/i.test(href)) {
+    return href;
+  }
+  return null;
 }
 
 function renderInline(text: string): ReactNode[] {
-  const tokenRe = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+  const tokenRe =
+    /(!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\)|~~[^~]+~~|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   const parts = text.split(tokenRe);
   return parts.map((part, i) => {
+    const imgMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(part);
+    if (imgMatch) {
+      const [, alt, rawSrc] = imgMatch;
+      const safeSrc = isSafeUrl(rawSrc, true);
+      if (!safeSrc) return <Fragment key={i}>{alt}</Fragment>;
+      return (
+        <img
+          key={i}
+          src={safeSrc}
+          alt={alt}
+          className="dx-markdown__image"
+          loading="lazy"
+        />
+      );
+    }
+    if (part.startsWith("~~") && part.endsWith("~~")) {
+      return <del key={i}>{part.slice(2, -2)}</del>;
+    }
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={i}>{part.slice(2, -2)}</strong>;
     }
@@ -16,7 +47,7 @@ function renderInline(text: string): ReactNode[] {
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={i} className="ui-markdown__inline-code">
+        <code key={i} className="dx-markdown__inline-code">
           {part.slice(1, -1)}
         </code>
       );
@@ -24,8 +55,7 @@ function renderInline(text: string): ReactNode[] {
     const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (linkMatch) {
       const [, label, rawHref] = linkMatch;
-      const href = rawHref.trim();
-      const safeHref = /^(?:https?:\/\/|\/(?!\/)|#|mailto:)/i.test(href) ? href : "#";
+      const safeHref = isSafeUrl(rawHref) ?? "#";
       const isExternal = /^https?:\/\//i.test(safeHref);
       return (
         <a
@@ -74,8 +104,17 @@ export function createHeadingSlugger(): (raw: string) => string {
   };
 }
 
-export function Markdown({ content, className = "", style, ...rest }: MarkdownProps) {
-  const lines = content.replace(/\r\n/g, "\n").split("\n");
+export function Markdown({
+  content,
+  text,
+  autoLinkHeadings = false,
+  autoLinkHeadingDepth = 6,
+  className = "",
+  style,
+  ...rest
+}: MarkdownProps) {
+  const source = content ?? text ?? "";
+  const lines = source.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
   const makeHeadingId = createHeadingSlugger();
   let i = 0;
@@ -84,6 +123,12 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
     const line = lines[i];
 
     if (line.trim() === "") {
+      i += 1;
+      continue;
+    }
+
+    if (/^\s*(?:---+|___+|\*\*\*+)\s*$/.test(line)) {
+      blocks.push(<hr key={`hr-${i}`} className="dx-markdown__hr" />);
       i += 1;
       continue;
     }
@@ -97,7 +142,7 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
       }
       i += 1;
       blocks.push(
-        <pre key={`code-${i}`} className="ui-logs ui-markdown__code-block">
+        <pre key={`code-${i}`} className="dx-logs dx-markdown__code-block">
           <code>{codeLines.join("\n")}</code>
         </pre>,
       );
@@ -109,9 +154,15 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
       const level = heading[1].length as 1 | 2 | 3 | 4 | 5 | 6;
       const HeadingTag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
       const id = makeHeadingId(heading[2]);
+      const showAnchor = autoLinkHeadings && level <= autoLinkHeadingDepth;
       blocks.push(
-        <HeadingTag key={`h-${i}`} id={id} className={`ui-markdown__h${level}`}>
+        <HeadingTag key={`h-${i}`} id={id} className={`dx-markdown__h${level}`}>
           {renderInline(heading[2])}
+          {showAnchor ? (
+            <a href={`#${id}`} className="dx-markdown__heading-anchor" aria-label={`Link to ${heading[2]}`}>
+              #
+            </a>
+          ) : null}
         </HeadingTag>,
       );
       i += 1;
@@ -125,7 +176,7 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
         i += 1;
       }
       blocks.push(
-        <blockquote key={`q-${i}`} className="ui-markdown__quote">
+        <blockquote key={`q-${i}`} className="dx-markdown__quote">
           {renderInline(quoteLines.join(" "))}
         </blockquote>,
       );
@@ -146,8 +197,8 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
         i += 1;
       }
       blocks.push(
-        <div key={`tbl-${i}`} className="ui-table-wrap ui-markdown__table-wrap">
-          <table className="ui-table ui-markdown__table">
+        <div key={`tbl-${i}`} className="dx-table-wrap dx-markdown__table-wrap">
+          <table className="dx-table dx-markdown__table">
             <thead>
               <tr>
                 {headers.map((h, idx) => (
@@ -174,32 +225,86 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
       continue;
     }
 
-    if (/^[-*]\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^[-*]\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^[-*]\s+/, ""));
+    // Task lists (- [x] or - [ ])
+    if (/^\s*[-*]\s+\[[ xX]\]\s+/.test(line)) {
+      const taskItems: Array<{ checked: boolean; text: string; indent: number }> = [];
+      while (i < lines.length && /^\s*[-*]\s+\[[ xX]\]\s+/.test(lines[i])) {
+        const m = /^(\s*)[-*]\s+\[([ xX])\]\s+(.*)$/.exec(lines[i]);
+        if (m) {
+          taskItems.push({
+            indent: Math.floor(m[1].length / 2),
+            checked: m[2].toLowerCase() === "x",
+            text: m[3],
+          });
+        }
         i += 1;
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="ui-markdown__list">
-          {items.map((item, idx) => (
-            <li key={idx}>{renderInline(item)}</li>
+        <ul key={`task-${i}`} className="dx-markdown__task-list">
+          {taskItems.map((item, idx) => (
+            <li
+              key={idx}
+              className="dx-markdown__task-item"
+              style={item.indent > 0 ? { paddingInlineStart: `${item.indent * 18}px` } : undefined}
+            >
+              <input
+                type="checkbox"
+                checked={item.checked}
+                readOnly
+                tabIndex={-1}
+                className="dx-markdown__task-checkbox"
+              />
+              <span>{renderInline(item.text)}</span>
+            </li>
           ))}
         </ul>,
       );
       continue;
     }
 
-    if (/^\d+\.\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\d+\.\s+/, ""));
+    // Unordered lists (with indentation support)
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items: Array<{ text: string; indent: number }> = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i]) && !/^\s*[-*]\s+\[[ xX]\]\s+/.test(lines[i])) {
+        const m = /^(\s*)[-*]\s+(.*)$/.exec(lines[i]);
+        if (m) {
+          items.push({ indent: Math.floor(m[1].length / 2), text: m[2] });
+        }
         i += 1;
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="ui-markdown__list ui-markdown__list--ordered">
+        <ul key={`ul-${i}`} className="dx-markdown__list">
           {items.map((item, idx) => (
-            <li key={idx}>{renderInline(item)}</li>
+            <li
+              key={idx}
+              style={item.indent > 0 ? { marginInlineStart: `${item.indent * 18}px` } : undefined}
+            >
+              {renderInline(item.text)}
+            </li>
+          ))}
+        </ul>,
+      );
+      continue;
+    }
+
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items: Array<{ text: string; indent: number }> = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        const m = /^(\s*)\d+\.\s+(.*)$/.exec(lines[i]);
+        if (m) {
+          items.push({ indent: Math.floor(m[1].length / 2), text: m[2] });
+        }
+        i += 1;
+      }
+      blocks.push(
+        <ol key={`ol-${i}`} className="dx-markdown__list dx-markdown__list--ordered">
+          {items.map((item, idx) => (
+            <li
+              key={idx}
+              style={item.indent > 0 ? { marginInlineStart: `${item.indent * 18}px` } : undefined}
+            >
+              {renderInline(item.text)}
+            </li>
           ))}
         </ol>,
       );
@@ -207,7 +312,7 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
     }
 
     blocks.push(
-      <p key={`p-${i}`} className="ui-markdown__p">
+      <p key={`p-${i}`} className="dx-markdown__p">
         {renderInline(line)}
       </p>,
     );
@@ -215,7 +320,7 @@ export function Markdown({ content, className = "", style, ...rest }: MarkdownPr
   }
 
   return (
-    <div className={`ui-markdown ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-markdown ${className}`.trim()} style={style} {...rest}>
       {blocks}
     </div>
   );

@@ -40,6 +40,12 @@ describe("TemplateForm & Validators", () => {
     // Submit empty -> RequiredValidator fires
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
     expect(onInvalidSubmit).toHaveBeenCalledTimes(1);
+    expect(onInvalidSubmit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        invalidCount: 1,
+        errors: ["Email is required"],
+      }),
+    );
     expect(onValidSubmit).not.toHaveBeenCalled();
     expect(screen.getByText("Email is required")).toBeInTheDocument();
 
@@ -49,6 +55,12 @@ describe("TemplateForm & Validators", () => {
     fireEvent.change(screen.getByLabelText("Confirm"), { target: { value: "xyz" } });
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
     expect(onInvalidSubmit).toHaveBeenCalledTimes(2);
+    expect(onInvalidSubmit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        invalidCount: 3,
+        errors: ["Invalid email format", "Min 6 characters", "Passwords must match"],
+      }),
+    );
     expect(screen.getByText("Invalid email format")).toBeInTheDocument();
     expect(screen.getByText("Min 6 characters")).toBeInTheDocument();
     expect(screen.getByText("Passwords must match")).toBeInTheDocument();
@@ -58,6 +70,41 @@ describe("TemplateForm & Validators", () => {
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "secret1" } });
     fireEvent.change(screen.getByLabelText("Confirm"), { target: { value: "secret1" } });
     fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    expect(onValidSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it("allows native submit when action is set and validation passes, blocks when invalid", () => {
+    const onValidSubmit = vi.fn();
+    const onInvalidSubmit = vi.fn();
+
+    function ActionForm() {
+      const [query, setQuery] = useState("");
+      return (
+        <TemplateForm
+          action="/search"
+          method="get"
+          onValidSubmit={onValidSubmit}
+          onInvalidSubmit={onInvalidSubmit}
+        >
+          <TextBox aria-label="Query" name="q" value={query} onChange={setQuery} />
+          <RequiredValidator value={query} text="Query is required" />
+          <button type="submit">Search</button>
+        </TemplateForm>
+      );
+    }
+
+    const { container } = render(<ActionForm />);
+    const form = container.querySelector("form")!;
+
+    const invalidEvt = new Event("submit", { bubbles: true, cancelable: true });
+    form.dispatchEvent(invalidEvt);
+    expect(invalidEvt.defaultPrevented).toBe(true);
+    expect(onInvalidSubmit).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(screen.getByLabelText("Query"), { target: { value: "dx-ui" } });
+    const validEvt = new Event("submit", { bubbles: true, cancelable: true });
+    form.dispatchEvent(validEvt);
+    expect(validEvt.defaultPrevented).toBe(false);
     expect(onValidSubmit).toHaveBeenCalledTimes(1);
   });
 });

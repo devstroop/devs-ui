@@ -1,28 +1,38 @@
-import { Breadcrumb, Sankey, Stack, Text, type SankeyLink, type SankeyNode } from "../../../src";
-import { DemoSection } from "../../components/DemoSection";
+import { useState } from "react";
+import {
+  Breadcrumb,
+  CheckBox,
+  Sankey,
+  SelectBar,
+  Stack,
+  Text,
+  type SankeyColorScheme,
+} from "../../../src";
 
-const NODES: SankeyNode[] = [
-  { id: "organic", label: "Organic Search" },
-  { id: "direct", label: "Direct" },
-  { id: "referral", label: "Referral" },
-  { id: "docs", label: "Docs" },
-  { id: "catalog", label: "Catalog" },
-  { id: "install", label: "npm Install" },
-  { id: "bounce", label: "Exit" },
+const NODES = [
+  { id: "web", label: "Web Traffic" },
+  { id: "api", label: "API Traffic" },
+  { id: "edge", label: "Edge Cache" },
+  { id: "origin", label: "Origin" },
+  { id: "ok", label: "2xx OK" },
+  { id: "err", label: "4xx / 5xx" },
 ];
 
-const LINKS: SankeyLink[] = [
-  { source: "organic", target: "docs", value: 45 },
-  { source: "organic", target: "catalog", value: 25 },
-  { source: "direct", target: "catalog", value: 35 },
-  { source: "referral", target: "docs", value: 20 },
-  { source: "docs", target: "install", value: 50 },
-  { source: "docs", target: "bounce", value: 15 },
-  { source: "catalog", target: "install", value: 42 },
-  { source: "catalog", target: "bounce", value: 18 },
+const LINKS = [
+  { source: "web", target: "edge", value: 620 },
+  { source: "api", target: "edge", value: 380 },
+  { source: "edge", target: "ok", value: 720 },
+  { source: "edge", target: "origin", value: 280 },
+  { source: "origin", target: "ok", value: 230 },
+  { source: "origin", target: "err", value: 50 },
 ];
 
 export function SankeyPage() {
+  const [scheme, setScheme] = useState<SankeyColorScheme>("default");
+  const [showNodeValues, setShowNodeValues] = useState(true);
+  const [animated, setAnimated] = useState(false);
+  const [lastClick, setLastClick] = useState<string>("Click a node or link to inspect");
+
   return (
     <Stack gap={16}>
       <Stack gap={4}>
@@ -37,9 +47,38 @@ export function SankeyPage() {
         </Text>
       </Stack>
 
-      <DemoSection title="Multi-Stage Flow Diagram">
-        <Sankey nodes={NODES} links={LINKS} />
-      </DemoSection>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+        <SelectBar
+          value={scheme}
+          onChange={(v) => setScheme(v as SankeyColorScheme)}
+          options={[
+            { value: "default", label: "Default" },
+            { value: "cool", label: "Cool" },
+            { value: "monochrome", label: "Monochrome" },
+          ]}
+        />
+        <CheckBox checked={showNodeValues} onChange={setShowNodeValues} label="Node values" />
+        <CheckBox checked={animated} onChange={setAnimated} label="Animated flow" />
+      </div>
+
+      <div className="dx-preview-stage">
+        <Stack gap={8}>
+          <Sankey
+            nodes={NODES}
+            links={LINKS}
+            colorScheme={scheme}
+            showNodeValues={showNodeValues}
+            animated={animated}
+            onNodeClick={(node, val) => setLastClick(`Node: ${node.label} (${val})`)}
+            onLinkClick={(link) =>
+              setLastClick(`Link: ${link.source} → ${link.target} (${link.value})`)
+            }
+          />
+          <Text variant="caption" muted>
+            {lastClick}
+          </Text>
+        </Stack>
+      </div>
     </Stack>
   );
 }

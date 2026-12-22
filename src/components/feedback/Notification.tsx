@@ -1,5 +1,14 @@
-import { useEffect, useRef, type HTMLAttributes } from "react";
-import { Alert, type AlertSeverity } from "./Alert.js";
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { Icon } from "../fundamentals/Icon.js";
+import { Alert, type AlertSeverity, type AlertShade, type AlertVariant } from "./Alert.js";
+import { ProgressBar } from "./ProgressBar.js";
 
 export type NotificationPosition =
   | "top-right"
@@ -12,9 +21,29 @@ export type NotificationPosition =
 export interface NotificationItem {
   id: string;
   severity?: AlertSeverity;
-  summary?: string;
-  detail: string;
+  /** Surface variant override (defaults to `"filled"`). */
+  variant?: AlertVariant;
+  /** Intensity shade override (defaults to `"lighter"`). */
+  shade?: AlertShade;
+  summary?: ReactNode;
+  detail: ReactNode;
   duration?: number;
+  /** Render a thin semantic countdown progress bar for timed toasts. */
+  showProgress?: boolean;
+  /** Called when the toast body is clicked or activated via Enter/Space. */
+  onClick?: (item: NotificationItem) => void;
+  /** Automatically dismiss the toast when clicked. */
+  closeOnClick?: boolean;
+  /** Arbitrary user data carried on the notification item. */
+  payload?: unknown;
+  /** Called on both manual and timed dismissal. */
+  onClose?: (item: NotificationItem) => void;
+  /** Per-toast inline style override. */
+  style?: CSSProperties;
+  /** Per-toast CSS class override. */
+  className?: string;
+  /** Per-toast close button accessible label. */
+  closeAriaLabel?: string;
   /** Stable identity for timer reuse; changes when the toast is re-shown. */
   nonce?: number;
 }
@@ -24,6 +53,10 @@ export interface NotificationProps extends HTMLAttributes<HTMLDivElement> {
   position?: NotificationPosition;
   /** Default auto-dismiss delay in ms (requires `onDismiss`). */
   duration?: number;
+  /** Default countdown progress bar visibility for timed toasts. */
+  showProgress?: boolean;
+  /** Default click-to-close behavior for toasts. */
+  closeOnClick?: boolean;
   /** Called when a notification is dismissed manually or after its `duration` elapses. */
   onDismiss?: (id: string) => void;
 }
@@ -32,15 +65,17 @@ export function Notification({
   items,
   position = "top-right",
   duration,
+  showProgress = false,
+  closeOnClick = false,
   onDismiss,
   className = "",
   style,
   ...rest
 }: NotificationProps) {
   const onDismissRef = useRef(onDismiss);
-  const timersRef = useRef<Map<string, { timer: ReturnType<typeof setTimeout>; ms: number; item: NotificationItem }>>(
-    new Map(),
-  );
+  const timersRef = useRef<
+    Map<string, { timer: ReturnType<typeof setTimeout>; ms: number; item: NotificationItem }>
+  >(new Map());
 
   useEffect(() => {
     onDismissRef.current = onDismiss;
@@ -81,13 +116,19 @@ export function Notification({
           existing.item === item ||
           (item.nonce !== undefined && existing.item.nonce === item.nonce) ||
           (item.nonce === undefined && existing.item.nonce === undefined);
-        if (ms !== undefined && ms > 0 && existing.ms === ms && sameInstance) continue;
+        if (ms !== undefined && ms > 0 && existing.ms === ms && sameInstance) {
+          existing.item = item;
+          continue;
+        }
         clearTimeout(existing.timer);
         timers.delete(item.id);
       }
       if (ms !== undefined && ms > 0) {
         const timer = setTimeout(() => {
+          const entry = timers.get(item.id);
           timers.delete(item.id);
+          const currentItem = entry?.item ?? item;
+          currentItem.onClose?.(currentItem);
           onDismissRef.current?.(item.id);
         }, ms);
         timers.set(item.id, { timer, ms, item });
@@ -95,27 +136,115 @@ export function Notification({
     }
   }, [items, duration, hasOnDismiss]);
 
+  const dismissItem = (item: NotificationItem) => {
+    const existing = timersRef.current.get(item.id);
+    if (existing) {
+      clearTimeout(existing.timer);
+      timersRef.current.delete(item.id);
+    }
+    item.onClose?.(item);
+    onDismiss?.(item.id);
+  };
+
   if (items.length === 0) return null;
   return (
     <div
-      className={`ui-notifications ui-notifications--${position} ${className}`.trim()}
+      className={`dx-notifications dx-notifications--${position} ${className}`.trim()}
       aria-live="polite"
       style={style}
       {...rest}
     >
-      {items.map((item) => (
-        <Alert
-          key={item.id}
-          severity={item.severity ?? "info"}
-          variant="filled"
-          shade="lighter"
-          title={item.summary}
-          allowClose={Boolean(onDismiss)}
-          onClose={() => onDismiss?.(item.id)}
-        >
-          {item.detail}
-        </Alert>
-      ))}
+      {items.map((item) => {
+        const effectiveMs = item.duration ?? duration;
+        const isTimed = effectiveMs !== undefined && effectiveMs > 0;
+        const shouldShowProgress = Boolean(item.showProgress ?? showProgress) && isTimed;
+        const shouldCloseOnClick = Boolean(item.closeOnClick ?? closeOnClick);
+        const isInteractive = Boolean(item.onClick || shouldCloseOnClick);
+
+        const activateItem = () => {
+          item.onClick?.(item);
+          if (shouldCloseOnClick) {
+            dismissItem(item);
+          }
+        };
+
+        const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+          if (!isInteractive || e.target !== e.currentTarget) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activateItem();
+          }
+        };
+
+        const itemClasses = [
+          "dx-notification",
+          isInteractive ? "dx-notification--clickable" : "",
+          isInteractive && Boolean(onDismiss) ? "dx-notification--dismissible" : "",
+          item.className ?? "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return (
+          <div key={item.id} className={itemClasses} style={item.style}>
+            {isInteractive ? (
+              <>
+                <div
+                  className="dx-notification__body"
+                  role="button"
+                  tabIndex={0}
+                  onClick={activateItem}
+                  onKeyDown={handleKeyDown}
+                >
+                  <Alert
+                    role="presentation"
+                    severity={item.severity ?? "info"}
+                    variant={item.variant ?? "filled"}
+                    shade={item.shade ?? "lighter"}
+                    title={item.summary}
+                    allowClose={false}
+                  >
+                    {item.detail}
+                  </Alert>
+                </div>
+                {onDismiss ? (
+                  <button
+                    type="button"
+                    onClick={() => dismissItem(item)}
+                    aria-label={item.closeAriaLabel ?? "Close alert"}
+                    className="dx-alert__close dx-notification__close"
+                  >
+                    <Icon name="close" size={14} />
+                  </button>
+                ) : null}
+              </>
+            ) : (
+              <Alert
+                severity={item.severity ?? "info"}
+                variant={item.variant ?? "filled"}
+                shade={item.shade ?? "lighter"}
+                title={item.summary}
+                allowClose={Boolean(onDismiss)}
+                closeAriaLabel={item.closeAriaLabel}
+                onClose={() => dismissItem(item)}
+              >
+                {item.detail}
+              </Alert>
+            )}
+            {shouldShowProgress ? (
+              <ProgressBar
+                key={`${item.id}-${item.nonce ?? 0}-${effectiveMs}`}
+                value={100}
+                severity={item.severity ?? "info"}
+                height={3}
+                className="dx-notification__progress"
+                aria-hidden="true"
+                style={{ "--_toast-duration": `${effectiveMs}ms` } as CSSProperties}
+              />
+            ) : null}
+          </div>
+        );
+      })}
     </div>
   );
 }

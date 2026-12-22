@@ -1,5 +1,5 @@
 /**
- * @devstroop/devs-ui — Shared Primitive Design Axes (Radzen Blazor parity)
+ * @devstroop/dx-ui — Shared Primitive Design Axes (Radzen Blazor parity)
  *
  * Four orthogonal axes compose cleanly across Button, ButtonGroup,
  * ToggleButton, SplitButton, Badge, Alert, Chip, and ProgressBar:

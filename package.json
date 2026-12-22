@@ -1,6 +1,6 @@
 {
-  "name": "@devstroop/devs-ui",
-  "version": "0.1.2",
+  "name": "@devstroop/dx-ui",
+  "version": "0.1.0",
   "description": "Token-driven, theme-agnostic React 19 UI component library with decoupled CSS themes, composable WCAG AAA contrast, and native RTL support.",
   "license": "MIT",
   "keywords": [
@@ -39,6 +39,9 @@
       "import": "./dist/api.js"
     },
     "./base.css": "./dist/base.css",
+    "./structure.css": "./dist/structure.css",
+    "./reset.css": "./dist/reset.css",
+    "./fonts.css": "./dist/fonts.css",
     "./fonts/*": "./dist/fonts/*",
     "./themes/*": "./dist/themes/*",
     "./tokens.css": "./dist/base.css"
@@ -46,14 +49,16 @@
   "scripts": {
     "dev": "pnpm build:css && vite --config preview/vite.config.ts",
     "preview": "pnpm build:css && vite --config preview/vite.config.ts",
-    "build:css": "sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/*.woff2 src/assets/fonts/LICENSE-*.txt dist/fonts/",
-    "watch:css": "sass --watch --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes",
+    "build:css": "sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/entries/structure.scss:dist/structure.css src/styles/entries/reset.scss:dist/reset.css src/styles/entries/fonts.scss:dist/fonts.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/*.woff2 src/assets/fonts/LICENSE-*.txt dist/fonts/",
+    "watch:css": "sass --watch --no-source-map src/styles/base.scss:dist/base.css src/styles/entries/structure.scss:dist/structure.css src/styles/entries/reset.scss:dist/reset.css src/styles/entries/fonts.scss:dist/fonts.css src/styles/themes:dist/themes",
     "build:js": "tsc -p tsconfig.build.json",
     "build:preview": "pnpm build:css && vite build --config preview/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "build": "pnpm build:css && pnpm build:js && tsc --noEmit",
     "lint:tokens": "node scripts/audit-tokens.mjs"
   },
@@ -62,6 +67,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.4",

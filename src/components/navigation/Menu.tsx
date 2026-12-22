@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { Icon } from "../fundamentals/Icon.js";
+import { Icon, renderIcon } from "../fundamentals/Icon.js";
 import { MenuItem, type MenuItemData } from "./MenuItem.js";
 
 export type MenuTriggerMode = "click" | "hover";
@@ -16,9 +16,16 @@ export interface MenuProps extends HTMLAttributes<HTMLElement> {
   activeKey?: string;
   orientation?: "horizontal" | "vertical";
   trigger?: MenuTriggerMode;
+  flyout?: boolean;
+  isContextMenu?: boolean;
+  closeOnNavigate?: boolean;
   responsive?: boolean;
   menuLabel?: string;
   onSelectItem?: (item: MenuItemData) => void;
+}
+
+function isActionable(item?: MenuItemData): boolean {
+  return Boolean(item && !item.disabled && !item.divider);
 }
 
 function findNextEnabledIndex(
@@ -30,7 +37,7 @@ function findNextEnabledIndex(
   if (len === 0) return -1;
   for (let offset = 1; offset <= len; offset += 1) {
     const idx = (start + step * offset + len) % len;
-    if (!list[idx]?.disabled) return idx;
+    if (isActionable(list[idx])) return idx;
   }
   return -1;
 }
@@ -41,11 +48,42 @@ function findEdgeEnabledIndex(
 ): number {
   if (fromEnd) {
     for (let i = list.length - 1; i >= 0; i -= 1) {
-      if (!list[i]?.disabled) return i;
+      if (isActionable(list[i])) return i;
     }
     return -1;
   }
-  return list.findIndex((item) => !item.disabled);
+  return list.findIndex((item) => isActionable(item));
+}
+
+function findTypeAheadIndex(
+  list: readonly MenuItemData[],
+  currentIndex: number,
+  query: string,
+): number {
+  const q = query.toLowerCase();
+  const len = list.length;
+  for (let offset = 1; offset <= len; offset += 1) {
+    const idx = (currentIndex + offset) % len;
+    const item = list[idx];
+    if (isActionable(item) && item.label?.toLowerCase().startsWith(q)) {
+      return idx;
+    }
+  }
+  return -1;
+}
+
+function findItemByPath(
+  list: readonly MenuItemData[],
+  path: readonly string[],
+): MenuItemData | undefined {
+  let currentList: readonly MenuItemData[] | undefined = list;
+  let found: MenuItemData | undefined;
+  for (const key of path) {
+    found = currentList?.find((i) => i.key === key);
+    if (!found) return undefined;
+    currentList = found.items;
+  }
+  return found;
 }
 
 export function Menu({
@@ -53,6 +91,9 @@ export function Menu({
   activeKey,
   orientation = "horizontal",
   trigger = "click",
+  flyout = false,
+  isContextMenu = false,
+  closeOnNavigate = true,
   responsive = false,
   menuLabel = "Menu",
   onSelectItem,
@@ -60,75 +101,99 @@ export function Menu({
   style,
   ...rest
 }: MenuProps) {
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [openPath, setOpenPath] = useState<string[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState<number>(() =>
     findEdgeEnabledIndex(items, false),
   );
-  const navRef = useRef<HTMLElement>(null);
-  const topRefs = useRef<Array<HTMLElement | null>>([]);
-  const subRefs = useRef<Array<HTMLElement | null>>([]);
-  const pendingSubFocusRef = useRef<"first" | "last" | null>(null);
 
-  const isHorizontal = orientation === "horizontal";
+  const openPathRef = useRef<string[]>([]);
+  const navRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const pendingFocusRef = useRef<{ parentPath: string[]; edge: "first" | "last" } | null>(null);
+  const typeAheadRef = useRef<{ buffer: string; timer: ReturnType<typeof setTimeout> | null }>({
+    buffer: "",
+    timer: null,
+  });
+
+  openPathRef.current = openPath;
+
+  const isHorizontal = orientation === "horizontal" && !flyout && !isContextMenu;
+  const openKey = openPath[0] ?? null;
 
   const effectiveFocusedIndex =
-    focusedIndex >= 0 && focusedIndex < items.length && !items[focusedIndex]?.disabled
+    focusedIndex >= 0 && focusedIndex < items.length && isActionable(items[focusedIndex])
       ? focusedIndex
       : findEdgeEnabledIndex(items, false);
 
   useEffect(() => {
-    topRefs.current.length = items.length;
     setFocusedIndex((prev) => {
-      if (prev >= 0 && prev < items.length && !items[prev]?.disabled) {
+      if (prev >= 0 && prev < items.length && isActionable(items[prev])) {
         return prev;
       }
       return findEdgeEnabledIndex(items, false);
     });
   }, [items]);
 
-  const focusTopIndex = useCallback((idx: number) => {
-    if (idx < 0) return;
-    setFocusedIndex(idx);
-    topRefs.current[idx]?.focus();
+  useEffect(() => {
+    return () => {
+      if (typeAheadRef.current.timer) clearTimeout(typeAheadRef.current.timer);
+    };
   }, []);
 
+  const focusItemKey = useCallback((key: string) => {
+    itemRefs.current[key]?.focus();
+  }, []);
+
+  const focusTopIndex = useCallback(
+    (idx: number) => {
+      if (idx < 0 || idx >= items.length) return;
+      setFocusedIndex(idx);
+      const item = items[idx];
+      if (item) focusItemKey(item.key);
+    },
+    [items, focusItemKey],
+  );
+
   const openSubmenuAndFocus = useCallback(
-    (key: string, edge: "first" | "last") => {
-      pendingSubFocusRef.current = edge;
-      setOpenKey(key);
+    (nextPath: string[], edge: "first" | "last") => {
+      pendingFocusRef.current = { parentPath: nextPath, edge };
+      setOpenPath(nextPath);
     },
     [],
   );
 
   useEffect(() => {
-    if (!openKey) {
-      subRefs.current.length = 0;
-      return;
-    }
-    const parent = items.find((i) => i.key === openKey);
+    const pending = pendingFocusRef.current;
+    if (!pending) return;
+    const parent = findItemByPath(items, pending.parentPath);
     const children = parent?.items ?? [];
-    subRefs.current.length = children.length;
-    if (!pendingSubFocusRef.current) return;
-    const edge = pendingSubFocusRef.current;
-    pendingSubFocusRef.current = null;
-    const targetIdx = findEdgeEnabledIndex(children, edge === "last");
-    if (targetIdx >= 0) {
-      subRefs.current[targetIdx]?.focus();
+    pendingFocusRef.current = null;
+    const targetIdx = findEdgeEnabledIndex(children, pending.edge === "last");
+    if (targetIdx >= 0 && children[targetIdx]) {
+      focusItemKey(children[targetIdx].key);
     }
-  }, [openKey, items]);
+  }, [openPath, items, focusItemKey]);
 
   useEffect(() => {
-    if (!openKey) return;
+    if (openPath.length === 0 && !mobileOpen) return;
     const onDown = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setOpenKey(null);
+        setOpenPath([]);
+        setMobileOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpenKey(null);
-        topRefs.current[effectiveFocusedIndex]?.focus();
+      if (e.key !== "Escape") return;
+      const currentPath = openPathRef.current;
+      if (currentPath.length > 0) {
+        e.preventDefault();
+        const parentKey = currentPath[currentPath.length - 1];
+        setOpenPath(currentPath.slice(0, -1));
+        if (parentKey) focusItemKey(parentKey);
+      } else if (mobileOpen) {
+        e.preventDefault();
+        setMobileOpen(false);
       }
     };
     window.addEventListener("mousedown", onDown);
@@ -137,7 +202,43 @@ export function Menu({
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("keydown", onKey);
     };
-  }, [openKey, effectiveFocusedIndex]);
+  }, [openPath.length, mobileOpen, focusItemKey]);
+
+  const handleTypeAhead = (
+    e: ReactKeyboardEvent<HTMLElement>,
+    list: readonly MenuItemData[],
+    currentIdx: number,
+    onMatch: (matchedIdx: number) => void,
+  ): boolean => {
+    if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || e.key === " ") {
+      return false;
+    }
+    const ta = typeAheadRef.current;
+    if (ta.timer) clearTimeout(ta.timer);
+    ta.buffer += e.key;
+    ta.timer = setTimeout(() => {
+      ta.buffer = "";
+      ta.timer = null;
+    }, 500);
+    const matchIdx = findTypeAheadIndex(list, currentIdx, ta.buffer);
+    if (matchIdx >= 0) {
+      e.preventDefault();
+      onMatch(matchIdx);
+      return true;
+    }
+    return false;
+  };
+
+  const handleSelectLeaf = (selected: MenuItemData, topIdx: number) => {
+    if (closeOnNavigate) {
+      setOpenPath([]);
+      setMobileOpen(false);
+    }
+    onSelectItem?.(selected);
+    if (closeOnNavigate && openPath.length > 0) {
+      focusTopIndex(topIdx);
+    }
+  };
 
   const handleTopKeyDown = (
     e: ReactKeyboardEvent<HTMLElement>,
@@ -155,9 +256,9 @@ export function Menu({
       if (next >= 0) {
         const nextItem = items[next];
         if (openKey && nextItem.items && nextItem.items.length > 0) {
-          setOpenKey(nextItem.key);
+          setOpenPath([nextItem.key]);
         } else if (openKey) {
-          setOpenKey(null);
+          setOpenPath([]);
         }
         focusTopIndex(next);
       }
@@ -167,9 +268,9 @@ export function Menu({
       if (prev >= 0) {
         const prevItem = items[prev];
         if (openKey && prevItem.items && prevItem.items.length > 0) {
-          setOpenKey(prevItem.key);
+          setOpenPath([prevItem.key]);
         } else if (openKey) {
-          setOpenKey(null);
+          setOpenPath([]);
         }
         focusTopIndex(prev);
       }
@@ -179,68 +280,207 @@ export function Menu({
     } else if (e.key === "End") {
       e.preventDefault();
       focusTopIndex(findEdgeEnabledIndex(items, true));
-    } else if (hasChildren && (e.key === openNextKey || e.key === "Enter" || e.key === " ")) {
+    } else if (
+      hasChildren &&
+      (e.key === openNextKey || e.key === "Enter" || e.key === " ")
+    ) {
       e.preventDefault();
-      openSubmenuAndFocus(item.key, "first");
+      openSubmenuAndFocus([item.key], "first");
     } else if (hasChildren && isHorizontal && e.key === "ArrowUp") {
       e.preventDefault();
-      openSubmenuAndFocus(item.key, "last");
-    } else if (e.key === "Escape" && openKey) {
-      e.preventDefault();
-      setOpenKey(null);
-      focusTopIndex(idx);
+      openSubmenuAndFocus([item.key], "last");
+    } else {
+      handleTypeAhead(e, items, idx, (matchIdx) => focusTopIndex(matchIdx));
     }
   };
 
   const handleSubKeyDown = (
     e: ReactKeyboardEvent<HTMLElement>,
-    parentIdx: number,
-    children: readonly MenuItemData[],
+    topIdx: number,
+    parentPath: string[],
+    siblings: readonly MenuItemData[],
     childIdx: number,
+    child: MenuItemData,
   ) => {
+    const depth = parentPath.length;
+    const hasChildren = Boolean(child.items && child.items.length > 0);
+
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      const next = findNextEnabledIndex(children, childIdx, 1);
-      if (next >= 0) subRefs.current[next]?.focus();
+      const next = findNextEnabledIndex(siblings, childIdx, 1);
+      if (next >= 0 && siblings[next]) focusItemKey(siblings[next].key);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      const prev = findNextEnabledIndex(children, childIdx, -1);
-      if (prev >= 0) subRefs.current[prev]?.focus();
+      const prev = findNextEnabledIndex(siblings, childIdx, -1);
+      if (prev >= 0 && siblings[prev]) focusItemKey(siblings[prev].key);
     } else if (e.key === "Home") {
       e.preventDefault();
-      const first = findEdgeEnabledIndex(children, false);
-      if (first >= 0) subRefs.current[first]?.focus();
+      const first = findEdgeEnabledIndex(siblings, false);
+      if (first >= 0 && siblings[first]) focusItemKey(siblings[first].key);
     } else if (e.key === "End") {
       e.preventDefault();
-      const last = findEdgeEnabledIndex(children, true);
-      if (last >= 0) subRefs.current[last]?.focus();
-    } else if (e.key === "Escape" || (!isHorizontal && e.key === "ArrowLeft")) {
+      const last = findEdgeEnabledIndex(siblings, true);
+      if (last >= 0 && siblings[last]) focusItemKey(siblings[last].key);
+    } else if (
+      hasChildren &&
+      (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ")
+    ) {
       e.preventDefault();
-      setOpenKey(null);
-      focusTopIndex(parentIdx);
-    } else if (isHorizontal && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      openSubmenuAndFocus([...parentPath, child.key], "first");
+    } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      const step = e.key === "ArrowRight" ? 1 : -1;
-      const next = findNextEnabledIndex(items, parentIdx, step);
+      if (depth > 1 || !isHorizontal) {
+        const parentKey = parentPath[depth - 1];
+        setOpenPath(parentPath.slice(0, depth - 1));
+        if (parentKey) focusItemKey(parentKey);
+      } else {
+        const prev = findNextEnabledIndex(items, topIdx, -1);
+        if (prev >= 0) {
+          const prevItem = items[prev];
+          if (prevItem.items && prevItem.items.length > 0) {
+            setFocusedIndex(prev);
+            openSubmenuAndFocus([prevItem.key], "first");
+          } else {
+            setOpenPath([]);
+            focusTopIndex(prev);
+          }
+        }
+      }
+    } else if (e.key === "ArrowRight" && !hasChildren && isHorizontal) {
+      e.preventDefault();
+      const next = findNextEnabledIndex(items, topIdx, 1);
       if (next >= 0) {
         const nextItem = items[next];
         if (nextItem.items && nextItem.items.length > 0) {
           setFocusedIndex(next);
-          openSubmenuAndFocus(nextItem.key, "first");
+          openSubmenuAndFocus([nextItem.key], "first");
         } else {
-          setOpenKey(null);
+          setOpenPath([]);
           focusTopIndex(next);
         }
       }
+    } else {
+      handleTypeAhead(e, siblings, childIdx, (matchIdx) => {
+        if (siblings[matchIdx]) focusItemKey(siblings[matchIdx].key);
+      });
     }
   };
 
+  const renderSubmenuList = (
+    list: readonly MenuItemData[],
+    parentPath: string[],
+    topIdx: number,
+  ) => {
+    const depth = parentPath.length;
+    const firstEnabledIdx = findEdgeEnabledIndex(list, false);
+
+    return (
+      <div
+        role="menu"
+        className={`dx-menu__submenu ${
+          depth > 1 ? "dx-menu__submenu--nested" : ""
+        }`.trim()}
+      >
+        {list.map((child, childIdx) => {
+          if (child.divider) {
+            return (
+              <div
+                key={child.key}
+                role="separator"
+                className="dx-menu__divider"
+              />
+            );
+          }
+
+          const childHasChildren = Boolean(child.items && child.items.length > 0);
+          const childPath = [...parentPath, child.key];
+          const isChildOpen = openPath[depth] === child.key;
+          const isChildActive = activeKey === child.key;
+          const childTabIndex =
+            !child.disabled && childIdx === firstEnabledIdx ? 0 : -1;
+
+          if (!childHasChildren) {
+            return (
+              <MenuItem
+                key={child.key}
+                item={child}
+                active={isChildActive}
+                tabIndex={childTabIndex}
+                itemRef={(el) => {
+                  itemRefs.current[child.key] = el;
+                }}
+                onMouseEnter={() => {
+                  if (trigger === "hover" && openPath.length > depth) {
+                    setOpenPath(parentPath);
+                  }
+                }}
+                onKeyDown={(e) =>
+                  handleSubKeyDown(e, topIdx, parentPath, list, childIdx, child)
+                }
+                interceptNavigation={Boolean(onSelectItem)}
+                onSelect={(selected) => handleSelectLeaf(selected, topIdx)}
+              />
+            );
+          }
+
+          return (
+            <div
+              key={child.key}
+              className="dx-menu__entry dx-menu__entry--nested"
+              onMouseEnter={() => {
+                if (trigger === "hover" && !child.disabled) {
+                  setOpenPath(childPath);
+                }
+              }}
+            >
+              <button
+                ref={(el) => {
+                  itemRefs.current[child.key] = el;
+                }}
+                type="button"
+                role="menuitem"
+                aria-haspopup="menu"
+                aria-expanded={isChildOpen}
+                disabled={child.disabled}
+                tabIndex={childTabIndex}
+                onKeyDown={(e) =>
+                  handleSubKeyDown(e, topIdx, parentPath, list, childIdx, child)
+                }
+                onClick={() => {
+                  if (child.disabled) return;
+                  setOpenPath(isChildOpen ? parentPath : childPath);
+                }}
+                className={`dx-menu__item dx-menu__subtrigger ${
+                  isChildOpen || isChildActive ? "dx-menu__item--active" : ""
+                }`.trim()}
+              >
+                {child.template !== undefined ? (
+                  child.template
+                ) : (
+                  <span className="dx-menu__item-label">
+                    {renderIcon(child.icon, { size: 16, color: child.iconColor })}
+                    {child.label ? <span>{child.label}</span> : null}
+                  </span>
+                )}
+                <Icon name="chevron_right" size={14} />
+              </button>
+              {isChildOpen
+                ? renderSubmenuList(child.items!, childPath, topIdx)
+                : null}
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
   const rootClasses = [
-    "ui-menu",
-    `ui-menu--${orientation}`,
-    responsive ? "ui-menu--responsive" : "",
-    responsive && mobileOpen ? "ui-menu--mobile-open" : "",
-    trigger === "hover" ? "ui-menu--hover" : "",
+    "dx-menu",
+    `dx-menu--${orientation}`,
+    flyout ? "dx-menu--flyout" : "",
+    responsive ? "dx-menu--responsive" : "",
+    responsive && mobileOpen ? "dx-menu--mobile-open" : "",
+    trigger === "hover" ? "dx-menu--hover" : "",
     className,
   ]
     .filter(Boolean)
@@ -249,8 +489,8 @@ export function Menu({
   return (
     <nav
       ref={navRef}
-      role="menubar"
-      aria-orientation={orientation}
+      role={isContextMenu ? "menu" : "menubar"}
+      aria-orientation={isHorizontal ? "horizontal" : "vertical"}
       className={rootClasses}
       style={style}
       {...rest}
@@ -258,7 +498,7 @@ export function Menu({
       {responsive ? (
         <button
           type="button"
-          className="ui-btn ui-btn--sm ui-menu__toggle"
+          className="dx-btn dx-btn--sm dx-menu__toggle"
           aria-expanded={mobileOpen}
           aria-label={menuLabel}
           onClick={() => setMobileOpen((v) => !v)}
@@ -268,29 +508,45 @@ export function Menu({
         </button>
       ) : null}
 
-      <div className="ui-menu__list">
+      <div className="dx-menu__list">
         {items.map((item, idx) => {
+          if (item.divider) {
+            return (
+              <div
+                key={item.key}
+                role="separator"
+                className="dx-menu__divider"
+              />
+            );
+          }
+
           const hasChildren = Boolean(item.items && item.items.length > 0);
           const isOpen = openKey === item.key;
           const isActive = activeKey === item.key;
-          const rovingTabIndex = item.disabled ? -1 : idx === effectiveFocusedIndex ? 0 : -1;
+          const rovingTabIndex = item.disabled
+            ? -1
+            : idx === effectiveFocusedIndex
+              ? 0
+              : -1;
 
           if (!hasChildren) {
             return (
-              <div key={item.key} className="ui-menu__entry">
+              <div key={item.key} className="dx-menu__entry">
                 <MenuItem
                   item={item}
                   active={isActive}
                   tabIndex={rovingTabIndex}
                   itemRef={(el) => {
-                    topRefs.current[idx] = el;
+                    itemRefs.current[item.key] = el;
                   }}
                   onFocus={() => setFocusedIndex(idx)}
                   onKeyDown={(e) => handleTopKeyDown(e, idx, item)}
                   interceptNavigation={Boolean(onSelectItem)}
                   onSelect={(selected) => {
-                    setOpenKey(null);
-                    setMobileOpen(false);
+                    if (closeOnNavigate) {
+                      setOpenPath([]);
+                      setMobileOpen(false);
+                    }
                     onSelectItem?.(selected);
                   }}
                 />
@@ -298,25 +554,23 @@ export function Menu({
             );
           }
 
-          const children = item.items!;
-          const firstEnabledChildIdx = findEdgeEnabledIndex(children, false);
           return (
             <div
               key={item.key}
-              className="ui-menu__entry"
+              className="dx-menu__entry"
               onMouseEnter={() => {
-                if (trigger === "hover" && !item.disabled) setOpenKey(item.key);
+                if (trigger === "hover" && !item.disabled) setOpenPath([item.key]);
               }}
               onMouseLeave={(e) => {
                 if (trigger !== "hover" || openKey !== item.key) return;
                 const target = e.currentTarget as HTMLElement;
                 if (target.contains(document.activeElement)) return;
-                setOpenKey(null);
+                setOpenPath([]);
               }}
             >
               <button
                 ref={(el) => {
-                  topRefs.current[idx] = el;
+                  itemRefs.current[item.key] = el;
                 }}
                 type="button"
                 role="menuitem"
@@ -328,41 +582,26 @@ export function Menu({
                 onKeyDown={(e) => handleTopKeyDown(e, idx, item)}
                 onClick={() => {
                   if (trigger === "hover") return;
-                  setOpenKey(isOpen ? null : item.key);
+                  setOpenPath(isOpen ? [] : [item.key]);
                 }}
-                className={`ui-menu__trigger ${
-                  isOpen || isActive ? "ui-menu__trigger--active" : ""
+                className={`dx-menu__trigger ${
+                  isOpen || isActive ? "dx-menu__trigger--active" : ""
                 }`.trim()}
               >
-                <span className="ui-menu__trigger-label">
-                  {item.icon}
-                  <span>{item.label}</span>
-                </span>
-                <Icon name="keyboard_arrow_down" size={12} />
+                {item.template !== undefined ? (
+                  item.template
+                ) : (
+                  <span className="dx-menu__trigger-label">
+                    {renderIcon(item.icon, { size: 16, color: item.iconColor })}
+                    {item.label ? <span>{item.label}</span> : null}
+                  </span>
+                )}
+                <Icon
+                  name={flyout || !isHorizontal ? "chevron_right" : "keyboard_arrow_down"}
+                  size={12}
+                />
               </button>
-              {isOpen ? (
-                <div role="menu" className="ui-menu__submenu">
-                  {children.map((child, childIdx) => (
-                    <MenuItem
-                      key={child.key}
-                      item={child}
-                      active={activeKey === child.key}
-                      tabIndex={!child.disabled && childIdx === firstEnabledChildIdx ? 0 : -1}
-                      itemRef={(el) => {
-                        subRefs.current[childIdx] = el;
-                      }}
-                      onKeyDown={(e) => handleSubKeyDown(e, idx, children, childIdx)}
-                      interceptNavigation={Boolean(onSelectItem)}
-                      onSelect={(selected) => {
-                        setOpenKey(null);
-                        setMobileOpen(false);
-                        onSelectItem?.(selected);
-                        focusTopIndex(idx);
-                      }}
-                    />
-                  ))}
-                </div>
-              ) : null}
+              {isOpen ? renderSubmenuList(item.items!, [item.key], idx) : null}
             </div>
           );
         })}

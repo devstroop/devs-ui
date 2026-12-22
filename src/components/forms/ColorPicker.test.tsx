@@ -66,11 +66,11 @@ describe("ColorPicker", () => {
 
   it("respects visible={false}, size classes, and disabled state", () => {
     const { rerender, container } = render(<ColorPicker value={hex("0051c3")} visible={false} />);
-    expect(container.querySelector(".ui-colorpicker")).toBeNull();
+    expect(container.querySelector(".dx-colorpicker")).toBeNull();
 
     rerender(<ColorPicker value={hex("0051c3")} size="sm" disabled />);
     const trigger = screen.getByRole("button", { name: "Toggle color picker" });
-    expect(trigger).toHaveClass("ui-colorpicker--sm", "ui-colorpicker--disabled");
+    expect(trigger).toHaveClass("dx-colorpicker--sm", "dx-colorpicker--disabled");
     fireEvent.click(trigger);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });

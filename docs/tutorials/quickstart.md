@@ -1,6 +1,6 @@
 # Quickstart
 
-In this tutorial you will install `@devstroop/devs-ui`, render a full-viewport application shell with a collapsible sidebar, and toggle between light and dark themes.
+In this tutorial you will install `@devstroop/dx-ui`, render a full-viewport application shell with a collapsible sidebar, and toggle between light and dark themes.
 
 ## Prerequisites
 
@@ -9,11 +9,11 @@ In this tutorial you will install `@devstroop/devs-ui`, render a full-viewport a
 
 ## 1. Import styles and components
 
-Import `@devstroop/devs-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own custom plain-CSS theme). Component imports from `@devstroop/devs-ui` do not auto-import CSS, keeping styling cleanly decoupled from JS.
+Import `@devstroop/dx-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own custom plain-CSS theme). Component imports from `@devstroop/dx-ui` do not auto-import CSS, keeping styling cleanly decoupled from JS.
 
 ```tsx
-import "@devstroop/devs-ui/base.css";
-import "@devstroop/devs-ui/themes/devstroop.css";
+import "@devstroop/dx-ui/base.css";
+import "@devstroop/dx-ui/themes/devstroop.css";
 ```
 
 ## 2. Build a layout shell
@@ -36,7 +36,7 @@ import {
   Text,
   ToggleButton,
   type PanelMenuItemData,
-} from "@devstroop/devs-ui";
+} from "@devstroop/dx-ui";
 
 const NAV_ITEMS: PanelMenuItemData[] = [
   { key: "overview", label: "Overview", icon: "dashboard" },
@@ -92,7 +92,7 @@ export function App() {
         footer={
           <Footer>
             <span>Acme Console</span>
-            <span>Built with @devstroop/devs-ui</span>
+            <span>Built with @devstroop/dx-ui</span>
           </Footer>
         }
       >

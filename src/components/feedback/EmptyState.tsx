@@ -15,10 +15,10 @@ export function EmptyState({
   ...rest
 }: EmptyStateProps) {
   return (
-    <div className={`ui-empty ${className}`.trim()} style={style} {...rest}>
-      <div className="ui-empty__title">{title}</div>
-      {description ? <div className="ui-empty__description">{description}</div> : null}
-      {action ? <div className="ui-empty__action">{action}</div> : null}
+    <div className={`dx-empty ${className}`.trim()} style={style} {...rest}>
+      <div className="dx-empty__title">{title}</div>
+      {description ? <div className="dx-empty__description">{description}</div> : null}
+      {action ? <div className="dx-empty__action">{action}</div> : null}
     </div>
   );
 }

@@ -223,8 +223,8 @@ export function Toolbar({
             mode: el.dataset.uiToolbarOverflow ?? "auto",
             order: Number(el.dataset.uiToolbarOrder ?? "0") || 0,
             isNonItem:
-              el.classList.contains("ui-toolbar__sep") ||
-              el.classList.contains("ui-toolbar__spacer"),
+              el.classList.contains("dx-toolbar__sep") ||
+              el.classList.contains("dx-toolbar__spacer"),
           }))
           .filter((c) => !c.isNonItem && c.mode !== "never")
           .sort((a, b) => (a.order !== b.order ? a.order - b.order : b.domIndex - a.domIndex));
@@ -245,20 +245,20 @@ export function Toolbar({
     const visibleRow = directChildren.filter((c) => !overflowSet.has(c));
     let prevWasSepOrStart = true;
     for (const el of visibleRow) {
-      if (el.classList.contains("ui-toolbar__sep")) {
+      if (el.classList.contains("dx-toolbar__sep")) {
         if (prevWasSepOrStart) {
           el.dataset.uiSepHidden = "true";
         }
         prevWasSepOrStart = true;
-      } else if (!el.classList.contains("ui-toolbar__spacer")) {
+      } else if (!el.classList.contains("dx-toolbar__spacer")) {
         prevWasSepOrStart = false;
       }
     }
     for (let i = visibleRow.length - 1; i >= 0; i--) {
       const el = visibleRow[i];
-      if (el.classList.contains("ui-toolbar__sep")) {
+      if (el.classList.contains("dx-toolbar__sep")) {
         el.dataset.uiSepHidden = "true";
-      } else if (!el.classList.contains("ui-toolbar__spacer")) {
+      } else if (!el.classList.contains("dx-toolbar__spacer")) {
         break;
       }
     }
@@ -408,10 +408,10 @@ export function Toolbar({
   };
 
   const classes = [
-    "ui-toolbar",
-    `ui-toolbar--${variant}`,
-    `ui-toolbar--${overflowMode}`,
-    orientation === "vertical" ? "ui-toolbar--vertical" : "",
+    "dx-toolbar",
+    `dx-toolbar--${variant}`,
+    `dx-toolbar--${overflowMode}`,
+    orientation === "vertical" ? "dx-toolbar--vertical" : "",
     className,
   ]
     .filter(Boolean)
@@ -433,7 +433,7 @@ export function Toolbar({
           <>
             <div
               ref={itemsRef}
-              className="ui-toolbar__items"
+              className="dx-toolbar__items"
               data-ui-overflow={hasOverflow ? "true" : undefined}
               data-ui-expanded={overflowOpen ? "true" : undefined}
             >
@@ -442,7 +442,7 @@ export function Toolbar({
             {hasOverflow && (
               <Button
                 ref={moreRef}
-                className="ui-toolbar__more"
+                className="dx-toolbar__more"
                 icon="more_horiz"
                 iconOnly
                 variant="text"
@@ -476,7 +476,7 @@ export function ToolbarItem({
   return (
     <div
       ref={ref}
-      className={`ui-toolbar__item ${className}`.trim()}
+      className={`dx-toolbar__item ${className}`.trim()}
       data-ui-toolbar-overflow={overflow}
       data-ui-toolbar-order={String(overflowOrder)}
       {...rest}
@@ -497,7 +497,7 @@ export function ToolbarSeparator({
       ref={ref}
       role="separator"
       aria-orientation={orientation === "vertical" ? "horizontal" : "vertical"}
-      className={`ui-toolbar__sep ${className}`.trim()}
+      className={`dx-toolbar__sep ${className}`.trim()}
       {...rest}
     />
   );
@@ -511,7 +511,7 @@ export function ToolbarSpacer({
   return (
     <span
       ref={ref}
-      className={`ui-toolbar__spacer ${className}`.trim()}
+      className={`dx-toolbar__spacer ${className}`.trim()}
       {...rest}
     />
   );

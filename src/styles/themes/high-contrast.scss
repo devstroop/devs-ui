@@ -1,4 +1,4 @@
-/* @devstroop/devs-ui — High Contrast Theme (WCAG AAA Light & Dark)
+/* @devstroop/dx-ui — High Contrast Theme (WCAG AAA Light & Dark)
  * Maximizes foreground/background contrast (>= 7:1 for body text),
  * strengthens control borders, and widens focus rings for low-vision users.
  */
@@ -6,154 +6,158 @@
 @use "../layers";
 @use "../mixins/theme" as theme;
 
-@layer ui.theme {
+@layer dx.theme {
   @include theme.light("high-contrast") {
 
     /* High-contrast Light surfaces */
-    --ui-surface-page: #ffffff;
-    --ui-surface-subtle: #f5f5f5;
-    --ui-surface-band: #ebebeb;
-    --ui-surface-card: #ffffff;
-    --ui-surface-hover: #e0e0e0;
-    --ui-surface-active: #d0d0d0;
+    --dx-surface-page: #ffffff;
+    --dx-surface-subtle: #f5f5f5;
+    --dx-surface-band: #ebebeb;
+    --dx-surface-card: #ffffff;
+    --dx-surface-hover: #e0e0e0;
+    --dx-surface-active: #d0d0d0;
 
     /* Typography inks (WCAG AAA >= 7:1) */
-    --ui-ink-primary: #000000;
-    --ui-ink-heading: #000000;
-    --ui-ink-secondary: #1a1a1a;
-    --ui-ink-muted: #333333;
+    --dx-ink-primary: #000000;
+    --dx-ink-heading: #000000;
+    --dx-ink-secondary: #1a1a1a;
+    --dx-ink-muted: #333333;
 
     /* Strong high-visibility borders */
-    --ui-border-hairline: #595959;
-    --ui-border-strong: #000000;
+    --dx-border-hairline: #595959;
+    --dx-border-strong: #000000;
 
     /* High-contrast Brand */
-    --ui-brand: #0038a8;
-    --ui-brand-hover: #002673;
-    --ui-brand-soft: #dce8ff;
-    --ui-brand-text: #00308f;
-    --ui-on-brand: #ffffff;
+    --dx-brand: #0038a8;
+    --dx-brand-hover: #002673;
+    --dx-brand-soft: #dce8ff;
+    --dx-brand-text: #00308f;
+    --dx-on-brand: #ffffff;
 
     /* Status tokens (WCAG AAA >= 7:1) */
-    --ui-info-bg: #dce8ff;
-    --ui-info-text: #00308f;
-    --ui-info-dot: #0038a8;
+    --dx-info-bg: #dce8ff;
+    --dx-info-text: #00308f;
+    --dx-info-dot: #0038a8;
 
-    --ui-ok-bg: #d9f7e6;
-    --ui-ok-text: #004d25;
-    --ui-ok-dot: #006633;
+    --dx-ok-bg: #d9f7e6;
+    --dx-ok-text: #004d25;
+    --dx-ok-dot: #006633;
 
-    --ui-warn-bg: #fff2cc;
-    --ui-warn-text: #663c00;
-    --ui-warn-dot: #8a5200;
+    --dx-warn-bg: #fff2cc;
+    --dx-warn-text: #663c00;
+    --dx-warn-dot: #8a5200;
 
-    --ui-err-bg: #ffe0e0;
-    --ui-err-text: #8c0000;
-    --ui-err-dot: #b30000;
+    --dx-err-bg: #ffe0e0;
+    --dx-err-text: #8c0000;
+    --dx-err-dot: #b30000;
 
     /* Prominent focus & selection */
-    --ui-focus-ring: 3px solid var(--ui-brand);
-    --ui-focus-offset: 2px;
-    --ui-selection-bg: var(--ui-brand-soft);
-    --ui-selection-text: var(--ui-ink-primary);
+    --dx-focus-ring: 3px solid var(--dx-brand);
+    --dx-focus-offset: 2px;
+    --dx-input-focus-outline: var(--dx-focus-ring);
+    --dx-input-focus-offset: var(--dx-focus-offset);
+    --dx-input-focus-shadow: none;
+    --dx-input-focus-shadow-error: none;
+    --dx-selection-bg: var(--dx-brand-soft);
+    --dx-selection-text: var(--dx-ink-primary);
 
     /* Flat elevation with crisp borders */
-    --ui-shadow-card: none;
-    --ui-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.28);
-    --ui-dialog-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --dx-shadow-card: none;
+    --dx-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.28);
+    --dx-dialog-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
 
     /* High-contrast data visualization series (12-color WCAG AAA) */
-    --ui-series-1: #0038a8;
-    --ui-series-2: #006633;
-    --ui-series-3: #8a5200;
-    --ui-series-4: #b30000;
-    --ui-series-5: #333333;
-    --ui-series-6: #5c0099;
-    --ui-series-7: #005c66;
-    --ui-series-8: #99004d;
-    --ui-series-9: #3d5c00;
-    --ui-series-10: #993300;
-    --ui-series-11: #3b00b3;
-    --ui-series-12: #004c8c;
+    --dx-series-1: #0038a8;
+    --dx-series-2: #006633;
+    --dx-series-3: #8a5200;
+    --dx-series-4: #b30000;
+    --dx-series-5: #333333;
+    --dx-series-6: #5c0099;
+    --dx-series-7: #005c66;
+    --dx-series-8: #99004d;
+    --dx-series-9: #3d5c00;
+    --dx-series-10: #993300;
+    --dx-series-11: #3b00b3;
+    --dx-series-12: #004c8c;
 
     /* Tier 2 — Component Tokens */
-    --ui-btn-font-weight: var(--ui-weight-semibold);
-    --ui-btn-shadow: none;
-    --ui-btn-filled-shadow: none;
-    --ui-btn-filled-hover-shadow: none;
-    --ui-btn-filled-active-shadow: none;
-    --ui-card-border: var(--ui-border-strong);
-    --ui-card-shadow: none;
-    --ui-input-border: var(--ui-border-strong);
-    --ui-table-head-bg: var(--ui-surface-band);
-    --ui-datagrid-border: var(--ui-border-strong);
-    --ui-scheduler-border: var(--ui-border-strong);
-    --ui-alert-border: var(--ui-border-strong);
+    --dx-btn-font-weight: var(--dx-weight-semibold);
+    --dx-btn-shadow: none;
+    --dx-btn-filled-shadow: none;
+    --dx-btn-filled-hover-shadow: none;
+    --dx-btn-filled-active-shadow: none;
+    --dx-card-border: var(--dx-border-strong);
+    --dx-card-shadow: none;
+    --dx-input-border: var(--dx-border-strong);
+    --dx-table-head-bg: var(--dx-surface-band);
+    --dx-datagrid-border: var(--dx-border-strong);
+    --dx-scheduler-border: var(--dx-border-strong);
+    --dx-alert-border: var(--dx-border-strong);
   }
 
   @include theme.dark("high-contrast") {
 
     /* High-contrast Dark surfaces */
-    --ui-surface-page: #000000;
-    --ui-surface-subtle: #0a0a0a;
-    --ui-surface-band: #141414;
-    --ui-surface-card: #0a0a0a;
-    --ui-surface-hover: #1f1f1f;
-    --ui-surface-active: #2e2e2e;
+    --dx-surface-page: #000000;
+    --dx-surface-subtle: #0a0a0a;
+    --dx-surface-band: #141414;
+    --dx-surface-card: #0a0a0a;
+    --dx-surface-hover: #1f1f1f;
+    --dx-surface-active: #2e2e2e;
 
     /* Typography inks (WCAG AAA >= 7:1) */
-    --ui-ink-primary: #ffffff;
-    --ui-ink-heading: #ffffff;
-    --ui-ink-secondary: #ebebeb;
-    --ui-ink-muted: #c7c7c7;
+    --dx-ink-primary: #ffffff;
+    --dx-ink-heading: #ffffff;
+    --dx-ink-secondary: #ebebeb;
+    --dx-ink-muted: #c7c7c7;
 
     /* Strong high-visibility borders */
-    --ui-border-hairline: #8c8c8c;
-    --ui-border-strong: #ffffff;
+    --dx-border-hairline: #8c8c8c;
+    --dx-border-strong: #ffffff;
 
     /* High-contrast Dark Brand */
-    --ui-brand: #70b8ff;
-    --ui-brand-hover: #99ccff;
-    --ui-brand-soft: #002b5c;
-    --ui-brand-text: #99ccff;
-    --ui-on-brand: #000000;
+    --dx-brand: #70b8ff;
+    --dx-brand-hover: #99ccff;
+    --dx-brand-soft: #002b5c;
+    --dx-brand-text: #99ccff;
+    --dx-on-brand: #000000;
 
     /* Status tokens (WCAG AAA >= 7:1) */
-    --ui-info-bg: #002b5c;
-    --ui-info-text: #99ccff;
-    --ui-info-dot: #70b8ff;
+    --dx-info-bg: #002b5c;
+    --dx-info-text: #99ccff;
+    --dx-info-dot: #70b8ff;
 
-    --ui-ok-bg: #003319;
-    --ui-ok-text: #80ffb8;
-    --ui-ok-dot: #4dff9e;
+    --dx-ok-bg: #003319;
+    --dx-ok-text: #80ffb8;
+    --dx-ok-dot: #4dff9e;
 
-    --ui-warn-bg: #3d2600;
-    --ui-warn-text: #ffe080;
-    --ui-warn-dot: #ffcc33;
+    --dx-warn-bg: #3d2600;
+    --dx-warn-text: #ffe080;
+    --dx-warn-dot: #ffcc33;
 
-    --ui-err-bg: #4d0000;
-    --ui-err-text: #ffb3b3;
-    --ui-err-dot: #ff6666;
+    --dx-err-bg: #4d0000;
+    --dx-err-text: #ffb3b3;
+    --dx-err-dot: #ff6666;
 
-    --ui-backdrop: rgba(0, 0, 0, 0.84);
-    --ui-shadow-card: none;
-    --ui-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.72);
-    --ui-dialog-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+    --dx-backdrop: rgba(0, 0, 0, 0.84);
+    --dx-shadow-card: none;
+    --dx-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.72);
+    --dx-dialog-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
 
-    --ui-series-1: #70b8ff;
-    --ui-series-2: #4dff9e;
-    --ui-series-3: #ffcc33;
-    --ui-series-4: #ff6666;
-    --ui-series-5: #c7c7c7;
-    --ui-series-6: #d699ff;
-    --ui-series-7: #5ce6ff;
-    --ui-series-8: #ff85c0;
-    --ui-series-9: #b8ff4d;
-    --ui-series-10: #ff994d;
-    --ui-series-11: #b399ff;
-    --ui-series-12: #80ccff;
+    --dx-series-1: #70b8ff;
+    --dx-series-2: #4dff9e;
+    --dx-series-3: #ffcc33;
+    --dx-series-4: #ff6666;
+    --dx-series-5: #c7c7c7;
+    --dx-series-6: #d699ff;
+    --dx-series-7: #5ce6ff;
+    --dx-series-8: #ff85c0;
+    --dx-series-9: #b8ff4d;
+    --dx-series-10: #ff994d;
+    --dx-series-11: #b399ff;
+    --dx-series-12: #80ccff;
 
-    --ui-scrollbar-thumb: rgba(255, 255, 255, 0.55);
-    --ui-scrollbar-thumb-hover: rgba(255, 255, 255, 0.85);
+    --dx-scrollbar-thumb: rgba(255, 255, 255, 0.55);
+    --dx-scrollbar-thumb-hover: rgba(255, 255, 255, 0.85);
   }
 }

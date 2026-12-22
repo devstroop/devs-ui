@@ -11,8 +11,8 @@ export function EmptyLayout({ header, children }: EmptyLayoutProps) {
     <Layout>
       {header ? <Header>{header}</Header> : null}
       <Body>
-        <Stack align="center" justify="center" style={{ minHeight: "100%" }}>
-          <div style={{ width: "100%", maxWidth: 960 }}>{children}</div>
+        <Stack align="center" justify="center" className="dx-preview-empty-layout">
+          <div className="dx-preview-empty-layout__inner">{children}</div>
         </Stack>
       </Body>
     </Layout>

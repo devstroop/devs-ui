@@ -1,95 +1,107 @@
-import { Breadcrumb, Sparkline, Stack, Text, Toc } from "../../../src";
-import { DemoSection } from "../../components/DemoSection";
+import { useState } from "react";
+import {
+  Breadcrumb,
+  Card,
+  CheckBox,
+  SelectBar,
+  Sparkline,
+  Stack,
+  Text,
+  type SparklineCurve,
+  type SparklineType,
+} from "../../../src";
 
-const LINE_DATA = [12, 18, 15, 24, 21, 30, 28];
-const AREA_DATA = [40, 35, 52, 48, 61, 55, 70];
-const BAR_DATA = [8, 14, 11, 19, 25, 17, 22];
+const POSITIVE = [12, 18, 15, 22, 28, 25, 34, 30, 38, 42];
+const MIXED = [14, -8, 6, 18, -12, 9, 22, -5, 16, 24];
 
 export function SparklinePage() {
+  const [type, setType] = useState<SparklineType>("line");
+  const [curve, setCurve] = useState<SparklineCurve>("smooth");
+  const [showMinMax, setShowMinMax] = useState(true);
+  const [showLast, setShowLast] = useState(true);
+  const [showRef, setShowRef] = useState(true);
+  const [showBand, setShowBand] = useState(false);
+
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
-        <Stack gap={16}>
-          <Stack gap={4}>
-            <Breadcrumb
-              items={[
-                { label: "Visualization", icon: "monitoring" },
-                { label: "Sparkline", icon: "show_chart" },
-              ]}
-            />
-            <Text as="h1" variant="h2">
-              Sparkline
-            </Text>
-          </Stack>
-
-          <Stack gap={24}>
-            <DemoSection
-              id="line-sparkline"
-              title="Line Sparkline"
-              description="Compact trend line for inline metrics and KPI summaries."
-            >
-              <Stack orientation="horizontal" gap={24} wrap align="center">
-                <Sparkline type="line" data={LINE_DATA} />
-                <Sparkline
-                  type="line"
-                  data={LINE_DATA}
-                  width={200}
-                  height={44}
-                  strokeWidth={2.5}
-                />
-              </Stack>
-            </DemoSection>
-
-            <DemoSection
-              id="area-sparkline"
-              title="Area Sparkline"
-              description="Filled area trend line highlighting magnitude over time."
-            >
-              <Stack orientation="horizontal" gap={24} wrap align="center">
-                <Sparkline type="area" data={AREA_DATA} color="var(--ui-ok-dot)" />
-                <Sparkline
-                  type="area"
-                  data={AREA_DATA}
-                  width={200}
-                  height={44}
-                  color="var(--ui-brand)"
-                />
-              </Stack>
-            </DemoSection>
-
-            <DemoSection
-              id="bar-sparkline"
-              title="Bar Sparkline"
-              description="Discrete column bars for per-interval volume or counts."
-            >
-              <Stack orientation="horizontal" gap={24} wrap align="center">
-                <Sparkline type="bar" data={BAR_DATA} color="var(--ui-warn-dot)" />
-                <Sparkline
-                  type="bar"
-                  data={BAR_DATA}
-                  width={200}
-                  height={44}
-                  color="var(--ui-err-dot)"
-                />
-              </Stack>
-            </DemoSection>
-          </Stack>
-        </Stack>
-      </div>
-
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
-          On this page
-        </Text>
-        <Toc
-          scrollContainer=".ui-body"
+    <Stack gap={16}>
+      <Stack gap={4}>
+        <Breadcrumb
           items={[
-            { id: "line-sparkline", label: "Line Sparkline" },
-            { id: "area-sparkline", label: "Area Sparkline" },
-            { id: "bar-sparkline", label: "Bar Sparkline" },
+            { label: "Visualization", icon: "monitoring" },
+            { label: "Sparkline", icon: "show_chart" },
           ]}
         />
-      </aside>
-    </div>
+        <Text as="h1" variant="h2">
+          Sparkline
+        </Text>
+      </Stack>
+
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+        <SelectBar
+          value={type}
+          onChange={(v) => setType(v as SparklineType)}
+          options={[
+            { value: "line", label: "Line" },
+            { value: "area", label: "Area" },
+            { value: "bar", label: "Bar" },
+          ]}
+        />
+        <SelectBar
+          value={curve}
+          onChange={(v) => setCurve(v as SparklineCurve)}
+          options={[
+            { value: "linear", label: "Linear" },
+            { value: "smooth", label: "Smooth" },
+            { value: "step", label: "Step" },
+          ]}
+        />
+        <CheckBox checked={showMinMax} onChange={setShowMinMax} label="Min / Max" />
+        <CheckBox checked={showLast} onChange={setShowLast} label="Last point" />
+        <CheckBox checked={showRef} onChange={setShowRef} label="Target line" />
+        <CheckBox checked={showBand} onChange={setShowBand} label="Normal band" />
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+        <Card>
+          <Stack gap={8}>
+            <Text variant="caption" muted>
+              Active Users (+18%)
+            </Text>
+            <Sparkline
+              data={POSITIVE}
+              type={type}
+              curve={curve}
+              width={200}
+              height={48}
+              highlightMinMax={showMinMax}
+              showLastMarker={showLast}
+              referenceLine={showRef ? 26 : undefined}
+              bandRange={showBand ? [18, 32] : undefined}
+              showTooltip
+            />
+          </Stack>
+        </Card>
+
+        <Card>
+          <Stack gap={8}>
+            <Text variant="caption" muted>
+              Net Variance (positive / negative)
+            </Text>
+            <Sparkline
+              data={MIXED}
+              type={type === "line" ? "bar" : type}
+              curve={curve}
+              width={200}
+              height={48}
+              highlightMinMax={showMinMax}
+              showLastMarker={showLast}
+              referenceLine={showRef ? 10 : undefined}
+              bandRange={showBand ? [-5, 10] : undefined}
+              showTooltip
+            />
+          </Stack>
+        </Card>
+      </div>
+    </Stack>
   );
 }

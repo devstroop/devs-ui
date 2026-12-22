@@ -1,7 +1,7 @@
-/* @devstroop/devs-ui — Primitive Components (Highlighter, Shortcut, Skeleton, Avatar, Image) */
+/* @devstroop/dx-ui — Primitive Components (Highlighter, Shortcut, Skeleton, Avatar, Image) */
 
-@layer ui.components {
-  @keyframes ui-skeleton-pulse {
+@layer dx.components {
+  @keyframes dx-skeleton-pulse {
     0%,
     100% {
       opacity: 1;
@@ -11,7 +11,7 @@
     }
   }
 
-  @keyframes ui-skeleton-wave {
+  @keyframes dx-skeleton-wave {
     0% {
       background-position: 200% 0;
     }
@@ -21,22 +21,22 @@
   }
 
   /* Highlighter */
-  .ui-highlighter {
+  .dx-highlighter {
     &__mark {
-      background: var(--ui-warn-bg);
-      color: var(--ui-warn-text);
+      background: var(--dx-warn-bg);
+      color: var(--dx-warn-text);
       padding: 0 2px;
-      border-radius: var(--ui-radius-sm);
-      font-weight: var(--ui-weight-medium);
+      border-radius: var(--dx-radius-sm);
+      font-weight: var(--dx-weight-medium);
     }
   }
 
   /* Shortcut */
-  .ui-shortcut {
+  .dx-shortcut {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    font-family: var(--ui-mono);
+    font-family: var(--dx-mono);
 
     &__key {
       display: inline-flex;
@@ -44,63 +44,92 @@
       justify-content: center;
       min-width: 20px;
       padding: 1px 6px;
-      border: 1px solid var(--ui-border-strong);
+      border: 1px solid var(--dx-border-strong);
       border-bottom-width: 2px;
-      border-radius: var(--ui-radius-sm);
-      background: var(--ui-surface-band);
-      color: var(--ui-ink-primary);
+      border-radius: var(--dx-radius-sm);
+      background: var(--dx-surface-band);
+      color: var(--dx-ink-primary);
       font-family: inherit;
-      font-size: var(--ui-text-xs);
+      font-size: var(--dx-text-xs);
       line-height: 1.4;
-      font-weight: var(--ui-weight-medium);
+      font-weight: var(--dx-weight-medium);
     }
 
-    &--sm .ui-shortcut__key {
+    &--sm .dx-shortcut__key {
       min-width: 16px;
       padding: 0 4px;
     }
 
-    &__plus {
-      font-size: var(--ui-text-xs);
-      color: var(--ui-ink-muted);
+    &--lg .dx-shortcut__key {
+      min-width: 26px;
+      padding: 3px 8px;
+      font-size: var(--dx-text-sm);
+    }
+
+    &__plus,
+    &__then,
+    &__separator {
+      font-size: var(--dx-text-xs);
+      color: var(--dx-ink-muted);
+    }
+
+    &__then,
+    &__separator {
+      font-family: var(--dx-font);
+      padding-inline: 2px;
     }
   }
 
+  .dx-shortcut-scope {
+    display: contents;
+  }
+
   /* Skeleton */
-  .ui-skeleton {
-    background: var(--ui-surface-band);
+  .dx-skeleton {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    vertical-align: middle;
+    background: var(--dx-skeleton-bg);
+    border-radius: var(--dx-skeleton-radius);
 
     &--text {
       width: 100%;
-      height: 14px;
-      border-radius: 4px;
+      height: 0.75em;
+      border-radius: var(--dx-skeleton-radius);
     }
 
     &--circular {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--ui-radius-pill);
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--dx-radius-pill);
     }
 
     &--rectangular {
       width: 100%;
       height: 64px;
-      border-radius: var(--ui-radius-sm);
+      border-radius: 0;
+    }
+
+    &--rounded {
+      width: 100%;
+      height: 64px;
+      border-radius: var(--dx-radius-md);
     }
 
     &--pulse {
-      animation: ui-skeleton-pulse 1.5s var(--ui-ease) infinite;
+      animation: dx-skeleton-pulse var(--dx-skeleton-duration) var(--dx-ease) infinite;
     }
 
     &--wave {
       background: linear-gradient(
         90deg,
-        var(--ui-surface-band) 25%,
-        var(--ui-surface-hover) 50%,
-        var(--ui-surface-band) 75%
+        var(--dx-skeleton-bg) 25%,
+        var(--dx-skeleton-highlight) 50%,
+        var(--dx-skeleton-bg) 75%
       );
       background-size: 200% 100%;
-      animation: ui-skeleton-wave 1.5s linear infinite;
+      animation: dx-skeleton-wave var(--dx-skeleton-duration) linear infinite;
     }
 
     &--none {
@@ -109,28 +138,53 @@
   }
 
   /* Avatar */
-  .ui-avatar-wrap {
+  .dx-avatar-wrap {
     position: relative;
     display: inline-flex;
     flex-shrink: 0;
+
+    &--clickable {
+      cursor: pointer;
+      border-radius: var(--dx-radius-pill);
+
+      &:focus-visible {
+        outline: var(--dx-focus-ring);
+        outline-offset: var(--dx-focus-offset);
+      }
+    }
   }
 
-  .ui-avatar {
-    border-radius: var(--ui-radius-pill);
-    background: var(--ui-surface-band);
-    color: var(--ui-ink-primary);
+  .dx-avatar {
+    border-radius: var(--dx-radius-pill);
+    background: var(--dx-surface-band);
+    color: var(--dx-ink-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    font-weight: var(--ui-weight-semibold);
-    border: 1px solid var(--ui-border-hairline);
+    font-weight: var(--dx-weight-semibold);
+    border: 1px solid var(--dx-border-hairline);
     flex-shrink: 0;
 
     &--xs {
       width: 20px;
       height: 20px;
       font-size: 9px;
+
+      &.dx-avatar--clickable {
+        position: relative;
+        overflow: visible;
+
+        > .dx-avatar__img {
+          border-radius: inherit;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: -2px;
+        }
+      }
     }
 
     &--sm {
@@ -158,42 +212,84 @@
     }
 
     &--square {
-      border-radius: var(--ui-radius-sm);
+      border-radius: var(--dx-radius-sm);
+    }
+
+    &--rounded {
+      border-radius: var(--dx-radius-md);
+    }
+
+    &--clickable {
+      cursor: pointer;
+      transition: var(--dx-transition-transform);
+
+      &:focus-visible {
+        outline: var(--dx-focus-ring);
+        outline-offset: var(--dx-focus-offset);
+      }
+    }
+
+    &.dx-variant--filled {
+      background: var(--_tone-bg);
+      color: var(--_tone-fg);
+      border-color: transparent;
+    }
+
+    &.dx-variant--flat {
+      background: var(--_tone-soft);
+      color: var(--_tone-text);
+      border-color: transparent;
+    }
+
+    &.dx-variant--outlined {
+      background: transparent;
+      color: var(--_tone-text);
+      border-color: var(--_tone-border);
+    }
+
+    &.dx-variant--text {
+      background: transparent;
+      color: var(--_tone-text);
+      border-color: transparent;
+    }
+
+    &__fallback-icon {
+      font-size: 1.15em;
     }
 
     &--series-1 {
-      background: var(--ui-series-1);
-      color: var(--ui-on-brand);
+      background: var(--dx-series-1);
+      color: var(--dx-on-brand);
       border-color: transparent;
     }
 
     &--series-2 {
-      background: var(--ui-series-2);
-      color: var(--ui-on-brand);
+      background: var(--dx-series-2);
+      color: var(--dx-on-brand);
       border-color: transparent;
     }
 
     &--series-3 {
-      background: var(--ui-series-3);
-      color: var(--ui-on-brand);
+      background: var(--dx-series-3);
+      color: var(--dx-on-brand);
       border-color: transparent;
     }
 
     &--series-4 {
-      background: var(--ui-series-4);
-      color: var(--ui-on-brand);
+      background: var(--dx-series-4);
+      color: var(--dx-on-brand);
       border-color: transparent;
     }
 
     &--series-5 {
-      background: var(--ui-series-5);
-      color: var(--ui-on-brand);
+      background: var(--dx-series-5);
+      color: var(--dx-on-brand);
       border-color: transparent;
     }
 
     &--series-6 {
-      background: var(--ui-series-6);
-      color: var(--ui-on-brand);
+      background: var(--dx-series-6);
+      color: var(--dx-on-brand);
       border-color: transparent;
     }
 
@@ -209,23 +305,23 @@
       inset-inline-end: 0;
       width: 9px;
       height: 9px;
-      border-radius: var(--ui-radius-pill);
-      border: 2px solid var(--ui-surface-card);
+      border-radius: var(--dx-radius-pill);
+      border: 2px solid var(--dx-surface-card);
 
       &--online {
-        background: var(--ui-ok-dot);
+        background: var(--dx-ok-dot);
       }
 
       &--away {
-        background: var(--ui-warn-dot);
+        background: var(--dx-warn-dot);
       }
 
       &--busy {
-        background: var(--ui-err-dot);
+        background: var(--dx-err-dot);
       }
 
       &--offline {
-        background: var(--ui-ink-muted);
+        background: var(--dx-ink-muted);
       }
     }
 
@@ -239,12 +335,13 @@
     }
   }
 
-  .ui-avatar-group {
+  .dx-avatar-group {
     display: inline-flex;
     align-items: center;
 
-    > .ui-avatar,
-    > .ui-avatar-wrap {
+    > .dx-avatar,
+    > .dx-avatar-wrap,
+    > .dx-avatar-group__overflow-wrap {
       margin-inline-start: -8px;
 
       &:first-child {
@@ -252,20 +349,43 @@
       }
     }
 
-    > .ui-avatar,
-    > .ui-avatar-wrap > .ui-avatar {
-      box-shadow: 0 0 0 2px var(--ui-surface-card);
+    > .dx-avatar,
+    > .dx-avatar-wrap > .dx-avatar,
+    > .dx-avatar-group__overflow-wrap > .dx-avatar {
+      box-shadow: 0 0 0 2px var(--dx-surface-card);
+    }
+
+    &__overflow-wrap {
+      position: relative;
+      display: inline-flex;
     }
 
     &__overflow {
-      background: var(--ui-surface-active);
-      color: var(--ui-ink-secondary);
-      font-weight: var(--ui-weight-semibold);
+      background: var(--dx-surface-active);
+      color: var(--dx-ink-secondary);
+      font-weight: var(--dx-weight-semibold);
+      padding: 0;
+      font-family: inherit;
+    }
+
+    &__popup {
+      position: fixed;
+      z-index: var(--dx-z-popover);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--dx-space-2);
+      padding: var(--dx-space-2);
+      min-width: max-content;
+      max-width: 240px;
+      background: var(--dx-surface-card);
+      border: 1px solid var(--dx-border-hairline);
+      border-radius: var(--dx-radius-md);
+      box-shadow: var(--dx-shadow-elevated);
     }
   }
 
   /* Image */
-  .ui-image {
+  .dx-image {
     max-width: 100%;
 
     &--fit-contain {
@@ -289,14 +409,23 @@
     }
 
     &--rounded {
-      border-radius: var(--ui-radius-sm);
+      border-radius: var(--dx-radius-sm);
+    }
+
+    &--clickable {
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: var(--dx-focus-ring);
+        outline-offset: var(--dx-focus-offset);
+      }
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-skeleton,
-    .ui-skeleton--pulse,
-    .ui-skeleton--wave {
+    .dx-skeleton,
+    .dx-skeleton--pulse,
+    .dx-skeleton--wave {
       animation: none;
     }
   }

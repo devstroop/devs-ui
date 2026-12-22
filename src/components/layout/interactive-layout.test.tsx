@@ -88,6 +88,66 @@ describe("Carousel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go to slide 3" }));
     expect(screen.getByText("Slide Three")).toBeInTheDocument();
   });
+
+  it("supports allowScroll swipe/wheel, animationDuration, and custom nav button props", () => {
+    const onChange = vi.fn();
+    const onWheel = vi.fn();
+    const { container } = render(
+      <Carousel
+        items={[<span key="1">One</span>, <span key="2">Two</span>, <span key="3">Three</span>]}
+        allowScroll
+        animationDuration={250}
+        prevText="Back"
+        nextText="Forward"
+        prevIcon="arrow_back"
+        nextIcon="arrow_forward"
+        buttonVariant="filled"
+        onSelectedIndexChange={onChange}
+        onWheel={onWheel}
+      />,
+    );
+
+    const track = container.querySelector<HTMLElement>(".dx-carousel__track");
+    expect(track?.style.transitionDuration).toBe("250ms");
+    expect(screen.getByRole("button", { name: "Previous slide" })).toHaveTextContent("Back");
+    expect(screen.getByRole("button", { name: "Next slide" })).toHaveTextContent("Forward");
+
+    const region = screen.getByRole("region", { name: "Carousel" });
+    fireEvent.touchStart(region, { touches: [{ clientX: 200, clientY: 10 }] });
+    fireEvent.touchEnd(region, { changedTouches: [{ clientX: 120, clientY: 10 }] });
+    expect(onChange).toHaveBeenLastCalledWith(1);
+    expect(track?.style.transform).toContain("-100%");
+
+    const wheelEv = new WheelEvent("wheel", { deltaX: 60, deltaY: 0, bubbles: true, cancelable: true });
+    region.dispatchEvent(wheelEv);
+    expect(wheelEv.defaultPrevented).toBe(true);
+    expect(onChange).toHaveBeenLastCalledWith(2);
+    expect(onWheel).toHaveBeenCalledTimes(1);
+  });
+
+  it("navigates with ArrowLeft/ArrowRight keys and applies buttonSeverity/buttonShade", () => {
+    const onChange = vi.fn();
+    render(
+      <Carousel
+        items={[<span key="1">A</span>, <span key="2">B</span>, <span key="3">C</span>]}
+        buttonVariant="flat"
+        buttonSeverity="secondary"
+        buttonShade="lighter"
+        onSelectedIndexChange={onChange}
+      />,
+    );
+
+    const prevBtn = screen.getByRole("button", { name: "Previous slide" });
+    expect(prevBtn.className).toContain("dx-tone--secondary");
+    expect(prevBtn.className).toContain("dx-shade--lighter");
+
+    const region = screen.getByRole("region", { name: "Carousel" });
+    fireEvent.keyDown(region, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenLastCalledWith(1);
+
+    fireEvent.keyDown(region, { key: "ArrowLeft" });
+    expect(onChange).toHaveBeenLastCalledWith(0);
+  });
 });
 
 describe("Panel & Expander", () => {
@@ -103,6 +163,27 @@ describe("Panel & Expander", () => {
     expect(onCollapsedChange).toHaveBeenCalledWith(true);
     expect(screen.getByText("Collapsed summary")).toBeInTheDocument();
     expect(screen.queryByText("Panel Body")).not.toBeInTheDocument();
+  });
+
+  it("supports Panel iconColor and collapseTitle/expandTitle tooltips", () => {
+    const { container } = render(
+      <Panel
+        header="Alerts"
+        icon="notifications"
+        iconColor="var(--dx-brand)"
+        collapsible
+        collapseTitle="Hide alerts"
+        expandTitle="Show alerts"
+      >
+        Content
+      </Panel>,
+    );
+    const iconWrap = container.querySelector<HTMLElement>(".dx-panel__icon");
+    expect(iconWrap?.style.color).toBe("var(--dx-brand)");
+    const btn = screen.getByRole("button", { name: "Collapse panel" });
+    expect(btn).toHaveAttribute("title", "Hide alerts");
+    fireEvent.click(btn);
+    expect(screen.getByRole("button", { name: "Expand panel" })).toHaveAttribute("title", "Show alerts");
   });
 
   it("toggles Expander open and closed", () => {
@@ -132,6 +213,26 @@ describe("Splitter", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Collapse previous pane" }));
     expect(onPaneCollapse).toHaveBeenCalledWith(0, true);
+  });
+
+  it("accepts px string min/max bounds per pane", () => {
+    const onPaneResize = vi.fn();
+    const { container } = render(
+      <Splitter
+        panes={[
+          { content: <div>Left</div>, size: "50%", min: "200px", max: "300px" },
+          { content: <div>Right</div>, size: "50%" },
+        ]}
+        onPaneResize={onPaneResize}
+      />,
+    );
+    const root = container.querySelector<HTMLElement>(".dx-splitter")!;
+    Object.defineProperty(root, "clientWidth", { configurable: true, value: 1000 });
+    const sep = screen.getByRole("separator");
+    fireEvent.keyDown(sep, { key: "Home" });
+    expect(onPaneResize).toHaveBeenLastCalledWith([20, 80]);
+    fireEvent.keyDown(sep, { key: "End" });
+    expect(onPaneResize).toHaveBeenLastCalledWith([30, 70]);
   });
 });
 

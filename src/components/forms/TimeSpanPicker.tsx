@@ -411,8 +411,8 @@ export function TimeSpanPicker({
     maxVal: number,
     step: number,
   ) => (
-    <label className="ui-timespan-picker__field">
-      <span className="ui-timespan-picker__unit-label">{label}</span>
+    <label className="dx-timespan-picker__field">
+      <span className="dx-timespan-picker__unit-label">{label}</span>
       <input
         type="number"
         min={0}
@@ -426,14 +426,14 @@ export function TimeSpanPicker({
           const n = Math.max(0, Math.min(maxVal, Number(e.target.value) || 0));
           applyUnitChange({ [key]: n });
         }}
-        className="ui-input ui-input--mono ui-timespan-picker__input"
+        className="dx-input dx-input--mono dx-timespan-picker__input"
       />
     </label>
   );
 
   const panelContent = (
-    <div className="ui-timespan-picker__panel">
-      <div className="ui-timespan-picker__fields">
+    <div className="dx-timespan-picker__panel">
+      <div className="dx-timespan-picker__fields">
         {canBeNegative && !readOnly ? (
           <SelectBar
             aria-label="Duration sign"
@@ -448,7 +448,7 @@ export function TimeSpanPicker({
             ]}
           />
         ) : activeValue.negative ? (
-          <span className="ui-timespan-picker__sign" aria-label="Negative">
+          <span className="dx-timespan-picker__sign" aria-label="Negative">
             -
           </span>
         ) : null}
@@ -474,7 +474,7 @@ export function TimeSpanPicker({
     return (
       <div
         ref={panelRef}
-        className={`ui-timespan-picker ui-timespan-picker--inline ${disabled ? "ui-datepicker--disabled" : ""} ${className}`.trim()}
+        className={`dx-timespan-picker dx-timespan-picker--inline ${disabled ? "dx-datepicker--disabled" : ""} ${className}`.trim()}
         style={style}
         {...rest}
       >
@@ -485,8 +485,8 @@ export function TimeSpanPicker({
 
   const isNonZero = timeSpanToMs(value) !== 0;
   const showClearBtn = allowClear && isNonZero && !disabled && !readOnly;
-  const sizeClass = size !== "md" ? `ui-datepicker--${size}` : "";
-  const inputSizeClass = size !== "md" ? `ui-input--${size}` : "";
+  const sizeClass = size !== "md" ? `dx-datepicker--${size}` : "";
+  const inputSizeClass = size !== "md" ? `dx-input--${size}` : "";
 
   const handleInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
@@ -514,11 +514,11 @@ export function TimeSpanPicker({
     <div
       ref={rootRef}
       className={[
-        "ui-datepicker",
-        "ui-timespan-picker",
+        "dx-datepicker",
+        "dx-timespan-picker",
         sizeClass,
-        showClearBtn ? "ui-datepicker--has-clear" : "",
-        !showPopupButton ? "ui-datepicker--no-button" : "",
+        showClearBtn ? "dx-datepicker--has-clear" : "",
+        !showPopupButton ? "dx-datepicker--no-button" : "",
         className,
       ]
         .filter(Boolean)
@@ -537,7 +537,7 @@ export function TimeSpanPicker({
         aria-invalid={invalid || undefined}
         aria-expanded={open}
         aria-controls={open ? popupId : undefined}
-        className={`ui-input ui-input--mono ui-datepicker__input ${inputSizeClass}`.trim()}
+        className={`dx-input dx-input--mono dx-datepicker__input ${inputSizeClass}`.trim()}
         onFocus={(e) => {
           setTextDraft(formattedValue);
           onFocus?.(e);
@@ -563,7 +563,7 @@ export function TimeSpanPicker({
         <button
           type="button"
           aria-label="Clear time span"
-          className="ui-datepicker__clear"
+          className="dx-datepicker__clear"
           onClick={handleClear}
         >
           <Icon name="close" size={14} />
@@ -578,7 +578,7 @@ export function TimeSpanPicker({
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? popupId : undefined}
-          className="ui-datepicker__toggle"
+          className="dx-datepicker__toggle"
           onClick={() => {
             if (disabled || readOnly) return;
             if (open) closePopup(false);
@@ -596,7 +596,7 @@ export function TimeSpanPicker({
               id={popupId}
               role="dialog"
               aria-label="Choose time span"
-              className="ui-datepicker__popup ui-timespan-picker__popup"
+              className="dx-datepicker__popup dx-timespan-picker__popup"
               style={
                 pos
                   ? { top: pos.top, left: pos.left }

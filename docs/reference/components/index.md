@@ -1,11 +1,11 @@
 # Components Reference
 
-`@devstroop/devs-ui` exports **128** components across 10 categories from `@devstroop/devs-ui` (`src/components/index.ts`). Every component accepts `className` and `style` (plus native `HTMLAttributes` where applicable) and styles itself exclusively with `--ui-*` tokens and `.ui-*` CSS classes.
+`@devstroop/dx-ui` exports **128** components across 10 categories from `@devstroop/dx-ui` (`src/components/index.ts`). Every component accepts `className` and `style` (plus native `HTMLAttributes` where applicable) and styles itself exclusively with `--dx-*` tokens and `.dx-*` CSS classes.
 
 | Category | Page | Highlights |
 | :--- | :--- | :--- |
-| **Fundamentals** | [Fundamentals](fundamentals.md) | `Text`, `Icon`, `Skeleton`, `Highlighter`, `Shortcut` |
-| **Images** | [Images](images.md) | `Avatar`, `Gravatar`, `Image` |
+| **Fundamentals** | [Fundamentals](fundamentals.md) | `Text`, `Icon`, `Skeleton`, `Highlighter`, `Shortcut`, `AppearanceToggle`, `MediaQuery` |
+| **Images** | [Images](images.md) | `Avatar`, `AvatarGroup`, `Gravatar`, `Image` |
 | **Layout** | [Layout](layout.md) | `Layout`, `AppShell`, `SidebarShell`, `Card`, `Panel`, `Expander`, `TileLayout`, `Stack`, `Row`, `Dialog`, `Drawer`, `DropZone` |
 | **Forms** | [Forms](forms.md) | `Button`, `TextBox`, `DropDown`, `DatePicker`, `Switch`, `Slider`, `Login`, `Lookup`, `TemplateForm`, `FormField`, `FileUpload` |
 | **Validators** | [Validators](validators.md) | `RequiredValidator`, `EmailValidator`, `LengthValidator`, `RegexValidator`, `CompareValidator`, `CustomValidator` |

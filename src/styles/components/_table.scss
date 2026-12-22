@@ -1,31 +1,44 @@
-/* @devstroop/devs-ui — Data Table, Logs & Empty State */
+/* @devstroop/dx-ui — Data Table, Logs & Empty State */
 
-@layer ui.components {
-  .ui-table-wrap {
+@layer dx.components {
+  .dx-table-wrap {
     width: 100%;
     overflow-x: auto;
+
+    &--sticky {
+      overflow: auto;
+    }
   }
 
-  .ui-table {
+  .dx-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--ui-text-base);
+    font-size: var(--dx-text-base);
 
     th,
     td {
       text-align: start;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--ui-border-hairline);
+      border-bottom: 1px solid var(--dx-border-hairline);
       vertical-align: middle;
     }
 
     th {
-      font-size: var(--ui-text-sm);
+      font-size: var(--dx-text-sm);
       font-weight: 600;
-      text-transform: var(--ui-table-head-transform);
+      text-transform: var(--dx-table-head-transform);
       letter-spacing: 0.03em;
-      color: var(--ui-ink-muted);
-      background: var(--ui-table-head-bg);
+      color: var(--dx-ink-muted);
+      background: var(--dx-table-head-bg);
+    }
+
+    tfoot td,
+    tfoot th {
+      background: var(--dx-datagrid-footer-bg);
+      border-top: 1px solid var(--dx-border-strong);
+      border-bottom: 0;
+      font-weight: 600;
+      color: var(--dx-ink-primary);
     }
 
     tbody tr:last-child td {
@@ -33,49 +46,84 @@
     }
 
     &--striped tbody tr:nth-child(even) {
-      background: var(--ui-datagrid-row-stripe-bg);
+      background: var(--dx-datagrid-row-stripe-bg);
+    }
+
+    &--compact {
+      th,
+      td {
+        padding: 6px 10px;
+      }
+    }
+
+    &--lines-both,
+    &--lines-vertical {
+      th,
+      td {
+        border-inline-end: 1px solid var(--dx-border-hairline);
+
+        &:last-child {
+          border-inline-end: 0;
+        }
+      }
+    }
+
+    &--lines-vertical tbody td,
+    &--lines-none tbody td {
+      border-bottom: 0;
+    }
+
+    &--sticky-header {
+      border-collapse: separate;
+      border-spacing: 0;
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: var(--dx-z-sticky);
+      }
     }
   }
 
-  .ui-mono {
-    font-family: var(--ui-mono);
-    font-size: var(--ui-text-sm);
+  .dx-mono {
+    font-family: var(--dx-mono);
+    font-size: var(--dx-text-sm);
   }
 
-  .ui-logs {
+  .dx-logs {
     color-scheme: dark;
-    --ui-scrollbar-thumb: var(--ui-logs-scrollbar-thumb);
-    --ui-scrollbar-thumb-hover: var(--ui-logs-scrollbar-thumb-hover);
-    font-family: var(--ui-mono);
-    font-size: var(--ui-text-sm);
-    line-height: var(--ui-leading-relaxed);
-    background: var(--ui-logs-bg);
-    color: var(--ui-logs-color);
-    border: 1px solid var(--ui-border-hairline);
-    border-radius: var(--ui-radius-md);
-    padding: var(--ui-space-3) var(--ui-space-4);
+    --dx-scrollbar-thumb: var(--dx-logs-scrollbar-thumb);
+    --dx-scrollbar-thumb-hover: var(--dx-logs-scrollbar-thumb-hover);
+    font-family: var(--dx-mono);
+    font-size: var(--dx-text-sm);
+    line-height: var(--dx-leading-relaxed);
+    background: var(--dx-logs-bg);
+    color: var(--dx-logs-color);
+    border: 1px solid var(--dx-border-hairline);
+    border-radius: var(--dx-radius-md);
+    padding: var(--dx-space-3) var(--dx-space-4);
     max-height: 400px;
     overflow-y: auto;
     white-space: pre-wrap;
     word-break: break-word;
   }
 
-  .ui-empty {
-    padding: var(--ui-space-6);
+  .dx-empty {
+    padding: var(--dx-space-6);
     text-align: center;
-    color: var(--ui-ink-muted);
+    color: var(--dx-ink-muted);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--ui-space-2);
+    gap: var(--dx-space-2);
 
     &__title {
       font-weight: 600;
-      color: var(--ui-ink-secondary);
+      color: var(--dx-ink-secondary);
     }
 
     &__description {
-      font-size: var(--ui-text-base);
+      font-size: var(--dx-text-base);
     }
 
     &__action {

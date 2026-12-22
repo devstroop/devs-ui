@@ -1,14 +1,51 @@
-import { Children, useState, type HTMLAttributes, type ReactNode } from "react";
+import {
+  Children,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import type { UiSeverity, UiShade, UiVariant } from "../../types.js";
+import { Icon } from "../fundamentals/Icon.js";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type AvatarShape = "circle" | "rounded" | "square";
 export type AvatarStatus = "online" | "away" | "busy" | "offline";
+
+interface AvatarGroupContextValue {
+  size?: AvatarSize;
+  shape?: AvatarShape;
+}
+
+const AvatarGroupContext = createContext<AvatarGroupContextValue | null>(null);
 
 export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   src?: string;
   alt?: string;
+  /** Full name used to auto-derive first+last initials, accessible label, and optional series color. */
+  name?: string;
   initials?: string;
   icon?: ReactNode;
-  colorFromName?: string;
+  /**
+   * Deterministic series palette color.
+   * Pass a string seed, or `true` to derive from `name` / `initials` / `alt`.
+   */
+  colorFromName?: string | boolean;
+  /** Semantic color role (uses the orthogonal `.dx-tone--*` engine). */
+  severity?: UiSeverity;
+  /** Surface variant when `severity` is provided (`filled` | `flat` | `outlined` | `text`). Defaults to `"filled"`. */
+  variant?: UiVariant;
+  /** Intensity shade when `severity` is provided. */
+  shade?: UiShade;
   status?: AvatarStatus;
   onlineText?: string;
   awayText?: string;
@@ -16,7 +53,7 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   offlineText?: string;
   badge?: ReactNode;
   size?: AvatarSize;
-  shape?: "circle" | "square";
+  shape?: AvatarShape;
   onImageError?: () => void;
   children?: ReactNode;
 }
@@ -29,38 +66,48 @@ function seriesIndexFromName(name: string): number {
   return (Math.abs(hash) % 6) + 1;
 }
 
+function deriveInitialsFromName(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+}
+
 export function Avatar({
   src,
-  alt = "",
+  alt,
+  name,
   initials,
   icon,
   colorFromName,
+  severity,
+  variant = "filled",
+  shade = "default",
   status,
   onlineText = "Online",
   awayText = "Away",
   busyText = "Busy",
   offlineText = "Offline",
   badge,
-  size = "md",
-  shape = "circle",
+  size,
+  shape,
   onImageError,
+  onClick,
+  onKeyDown,
+  role,
+  tabIndex,
+  "aria-label": ariaLabel,
   className = "",
   style,
   children,
   ...rest
 }: AvatarProps) {
+  const group = useContext(AvatarGroupContext);
+  const resolvedSize: AvatarSize = size ?? group?.size ?? "md";
+  const resolvedShape: AvatarShape = shape ?? group?.shape ?? "circle";
+
   const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
   const imgError = failedSrc === src;
-
-  const seriesCls = colorFromName ? `ui-avatar--series-${seriesIndexFromName(colorFromName)}` : "";
-  const baseClasses = [
-    "ui-avatar",
-    `ui-avatar--${size}`,
-    shape === "square" ? "ui-avatar--square" : "",
-    seriesCls,
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   const statusLabels: Record<AvatarStatus, string> = {
     online: onlineText,
@@ -69,41 +116,139 @@ export function Avatar({
     offline: offlineText,
   };
 
+  const resolvedInitials =
+    initials !== undefined
+      ? initials.slice(0, 2).toUpperCase()
+      : name
+        ? deriveInitialsFromName(name)
+        : undefined;
+
+  const colorSeed =
+    typeof colorFromName === "string"
+      ? colorFromName
+      : colorFromName === true
+        ? (name ?? initials ?? alt ?? "")
+        : undefined;
+
+  const unshaded = severity === "light" || severity === "dark";
+  const toneClasses = severity
+    ? [
+        `dx-variant--${variant}`,
+        `dx-tone--${severity}`,
+        !unshaded && shade !== "default" ? `dx-shade--${shade}` : "",
+      ]
+    : [];
+
+  const seriesCls = !severity && colorSeed ? `dx-avatar--series-${seriesIndexFromName(colorSeed)}` : "";
+
+  const isClickable = Boolean(onClick);
+  const baseClasses = [
+    "dx-avatar",
+    `dx-avatar--${resolvedSize}`,
+    resolvedShape === "square" ? "dx-avatar--square" : "",
+    resolvedShape === "rounded" ? "dx-avatar--rounded" : "",
+    isClickable ? "dx-avatar--clickable" : "",
+    ...toneClasses,
+    seriesCls,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const wrapperAnnouncesStatus = Boolean(!ariaLabel && name && status);
+  const resolvedAriaLabel =
+    ariaLabel ??
+    (name
+      ? status
+        ? `${name}, ${statusLabels[status] ?? status}`
+        : name
+      : undefined);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || !onClick) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick(e as unknown as MouseEvent<HTMLDivElement>);
+    }
+  };
+
+  const hasStaticLabel = !isClickable && Boolean(resolvedAriaLabel);
+  const wrapHasSeparateChildren =
+    hasStaticLabel && (Boolean(badge) || (Boolean(status) && !wrapperAnnouncesStatus));
+
+  const interactiveProps = isClickable
+    ? {
+        role: role ?? "button",
+        tabIndex: tabIndex ?? 0,
+        onClick,
+        onKeyDown: handleKeyDown,
+      }
+    : {
+        role: role ?? (hasStaticLabel && !wrapHasSeparateChildren ? "img" : undefined),
+        tabIndex,
+        onKeyDown,
+      };
+
+  const fallbackContent =
+    children ?? icon ?? resolvedInitials ?? <Icon name="person" className="dx-avatar__fallback-icon" />;
+
   const content =
     src && !imgError ? (
       <img
         key={src}
         src={src}
-        alt={alt}
-        className="ui-avatar__img"
+        alt={hasStaticLabel ? "" : (alt ?? name ?? "")}
+        className="dx-avatar__img"
         onError={() => {
           setFailedSrc(src);
           onImageError?.();
         }}
       />
+    ) : hasStaticLabel ? (
+      <span aria-hidden="true">{fallbackContent}</span>
     ) : (
-      children ?? icon ?? initials?.slice(0, 2).toUpperCase()
+      fallbackContent
     );
 
   if (!status && !badge) {
     return (
-      <div className={`${baseClasses} ${className}`.trim()} style={style} {...rest}>
+      <div
+        className={`${baseClasses} ${className}`.trim()}
+        style={style}
+        aria-label={resolvedAriaLabel}
+        {...interactiveProps}
+        {...rest}
+      >
         {content}
       </div>
     );
   }
 
   return (
-    <div className={`ui-avatar-wrap ${className}`.trim()} style={style} {...rest}>
-      <div className={baseClasses}>{content}</div>
+    <div
+      className={`dx-avatar-wrap ${isClickable ? "dx-avatar-wrap--clickable" : ""} ${className}`.trim()}
+      style={style}
+      aria-label={wrapHasSeparateChildren ? undefined : resolvedAriaLabel}
+      {...interactiveProps}
+      {...rest}
+    >
+      <div
+        className={baseClasses}
+        role={wrapHasSeparateChildren ? "img" : undefined}
+        aria-label={wrapHasSeparateChildren ? resolvedAriaLabel : undefined}
+      >
+        {content}
+      </div>
       {status ? (
         <span
-          className={`ui-avatar__status ui-avatar__status--${status}`}
-          aria-label={statusLabels[status] ?? status}
+          className={`dx-avatar__status dx-avatar__status--${status}`}
+          role={wrapperAnnouncesStatus ? undefined : "img"}
+          aria-hidden={wrapperAnnouncesStatus ? true : undefined}
+          aria-label={wrapperAnnouncesStatus ? undefined : (statusLabels[status] ?? status)}
           title={statusLabels[status] ?? status}
         />
       ) : null}
-      {badge ? <span className="ui-avatar__badge">{badge}</span> : null}
+      {badge ? <span className="dx-avatar__badge">{badge}</span> : null}
     </div>
   );
 }
@@ -111,40 +256,188 @@ export function Avatar({
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   max?: number;
   size?: AvatarSize;
-  surplusRender?: (surplus: number) => ReactNode;
+  shape?: AvatarShape;
+  /** Open a popup listing hidden avatars when the `+N` surplus indicator is clicked. Defaults to `true`. */
+  surplusPopup?: boolean;
+  surplusRender?: (surplus: number, hiddenItems: ReactNode[]) => ReactNode;
   children: ReactNode;
 }
 
 export function AvatarGroup({
   max,
   size = "md",
+  shape = "circle",
+  surplusPopup = true,
   surplusRender,
   className = "",
   style,
   children,
   ...rest
 }: AvatarGroupProps) {
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [popupStyle, setPopupStyle] = useState<CSSProperties | undefined>(undefined);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const wasPopupOpenRef = useRef(false);
+  const restoreFocusOnCloseRef = useRef(false);
+
   const items = Children.toArray(children);
   const visible = max !== undefined && max > 0 ? items.slice(0, max) : items;
-  const overflow = items.length - visible.length;
+  const hidden = max !== undefined && max > 0 ? items.slice(max) : [];
+  const overflow = hidden.length;
+
+  const updatePopupPosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger || typeof window === "undefined") return;
+    const rect = trigger.getBoundingClientRect();
+    const popupWidth = popupRef.current?.offsetWidth ?? 200;
+    const popupHeight = popupRef.current?.offsetHeight ?? 56;
+    const margin = 8;
+    const fitsBelow = rect.bottom + margin + popupHeight <= window.innerHeight - margin;
+    const fitsAbove = rect.top - margin - popupHeight >= margin;
+    const top =
+      !fitsBelow && fitsAbove
+        ? Math.max(margin, rect.top - popupHeight - margin)
+        : Math.min(rect.bottom + margin, Math.max(margin, window.innerHeight - popupHeight - margin));
+    const preferredLeft = rect.right - popupWidth;
+    const clampedLeft = Math.max(
+      margin,
+      Math.min(preferredLeft, window.innerWidth - popupWidth - margin),
+    );
+    setPopupStyle({
+      position: "fixed",
+      top,
+      left: clampedLeft,
+      visibility: "visible",
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!popupOpen) {
+      setPopupStyle(undefined);
+      return;
+    }
+    updatePopupPosition();
+  }, [popupOpen, updatePopupPosition]);
+
+  useEffect(() => {
+    const wasOpen = wasPopupOpenRef.current;
+    wasPopupOpenRef.current = popupOpen;
+    if (popupOpen && !wasOpen) {
+      popupRef.current?.focus();
+    } else if (!popupOpen && wasOpen) {
+      if (restoreFocusOnCloseRef.current) {
+        triggerRef.current?.focus();
+      }
+      restoreFocusOnCloseRef.current = false;
+    }
+  }, [popupOpen]);
+
+  useEffect(() => {
+    if (!popupOpen) return;
+    const handlePointerDown = (e: PointerEvent) => {
+      const targetNode = e.target as Node;
+      const inGroup = groupRef.current?.contains(targetNode);
+      const inPopup = popupRef.current?.contains(targetNode);
+      if (!inGroup && !inPopup) {
+        restoreFocusOnCloseRef.current = false;
+        setPopupOpen(false);
+      }
+    };
+    const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        restoreFocusOnCloseRef.current = true;
+        setPopupOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", updatePopupPosition);
+    window.addEventListener("scroll", updatePopupPosition, true);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", updatePopupPosition);
+      window.removeEventListener("scroll", updatePopupPosition, true);
+    };
+  }, [popupOpen, updatePopupPosition]);
+
+  const shapeCls =
+    shape === "square"
+      ? "dx-avatar--square"
+      : shape === "rounded"
+        ? "dx-avatar--rounded"
+        : "";
+
+  const popupEl =
+    popupOpen && typeof document !== "undefined"
+      ? createPortal(
+          <AvatarGroupContext.Provider value={{ size, shape }}>
+            <div
+              ref={popupRef}
+              role="dialog"
+              tabIndex={-1}
+              aria-label="More avatars"
+              className="dx-avatar-group__popup"
+              style={
+                popupStyle ?? {
+                  position: "fixed",
+                  top: 0,
+                  left: 0,
+                  visibility: "hidden",
+                }
+              }
+            >
+              {hidden}
+            </div>
+          </AvatarGroupContext.Provider>,
+          document.body,
+        )
+      : null;
 
   return (
-    <div
-      role="group"
-      className={`ui-avatar-group ${className}`.trim()}
-      style={style}
-      {...rest}
-    >
-      {visible}
-      {overflow > 0
-        ? surplusRender
-          ? surplusRender(overflow)
-          : (
-            <div className={`ui-avatar ui-avatar--${size} ui-avatar-group__overflow`}>
+    <AvatarGroupContext.Provider value={{ size, shape }}>
+      <div
+        ref={groupRef}
+        role="group"
+        className={`dx-avatar-group ${className}`.trim()}
+        style={style}
+        {...rest}
+      >
+        {visible}
+        {overflow > 0 ? (
+          surplusRender ? (
+            surplusRender(overflow, hidden)
+          ) : surplusPopup ? (
+            <div className="dx-avatar-group__overflow-wrap">
+              <button
+                ref={triggerRef}
+                type="button"
+                className={`dx-avatar dx-avatar--${size} ${shapeCls} dx-avatar-group__overflow dx-avatar--clickable`.trim()}
+                aria-expanded={popupOpen}
+                aria-haspopup="dialog"
+                aria-label={`${overflow} more avatars`}
+                onClick={() => {
+                  if (popupOpen) {
+                    restoreFocusOnCloseRef.current = true;
+                  }
+                  setPopupOpen((prev) => !prev);
+                }}
+              >
+                +{overflow}
+              </button>
+              {popupEl}
+            </div>
+          ) : (
+            <div
+              className={`dx-avatar dx-avatar--${size} ${shapeCls} dx-avatar-group__overflow`.trim()}
+            >
               +{overflow}
             </div>
           )
-        : null}
-    </div>
+        ) : null}
+      </div>
+    </AvatarGroupContext.Provider>
   );
 }

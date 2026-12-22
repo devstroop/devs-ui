@@ -13,9 +13,9 @@ import { DemoSection } from "../../components/DemoSection";
 
 const DEMO_CELL_STYLE = {
   padding: "12px 16px",
-  borderRadius: "var(--ui-radius-md)",
-  background: "var(--ui-surface-subtle)",
-  border: "1px solid var(--ui-border-hairline)",
+  borderRadius: "var(--dx-radius-md)",
+  background: "var(--dx-surface-subtle)",
+  border: "1px solid var(--dx-border-hairline)",
   textAlign: "center" as const,
 };
 
@@ -34,15 +34,24 @@ const COLUMNS_OPTIONS = [
   { label: "6 cols", value: 6 },
 ];
 
+const ALIGN_OPTIONS = [
+  { label: "stretch", value: "stretch" },
+  { label: "start", value: "start" },
+  { label: "center", value: "center" },
+  { label: "end", value: "end" },
+];
+
 export function RowPage() {
   const [gap, setGap] = useState<number>(12);
   const [rowGap, setRowGap] = useState<number>(16);
   const [columnGap, setColumnGap] = useState<number>(8);
   const [cols, setCols] = useState<number>(3);
+  const [align, setAlign] = useState<string>("stretch");
+  const [justify, setJustify] = useState<string>("stretch");
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -237,22 +246,55 @@ export function RowPage() {
                 </Column>
               </Row>
             </DemoSection>
+
+            <DemoSection
+              id="alignment"
+              title="Alignment (align & justify)"
+              description="Control alignItems and justifyItems across grid tracks using align and justify."
+            >
+              <Stack gap={16}>
+                <Stack orientation="horizontal" gap={16} wrap align="center">
+                  <Stack gap={4}>
+                    <Text variant="caption" muted>align</Text>
+                    <SelectBar
+                      options={ALIGN_OPTIONS}
+                      value={align}
+                      onChange={(v) => setAlign(String(v))}
+                    />
+                  </Stack>
+                  <Stack gap={4}>
+                    <Text variant="caption" muted>justify</Text>
+                    <SelectBar
+                      options={ALIGN_OPTIONS}
+                      value={justify}
+                      onChange={(v) => setJustify(String(v))}
+                    />
+                  </Stack>
+                </Stack>
+                <Row columns={3} gap={12} align={align} justify={justify} style={{ minHeight: 110 }}>
+                  <Column span={1}><div style={DEMO_CELL_STYLE}><Text variant="body2">Short</Text></div></Column>
+                  <Column span={1}><div style={{ ...DEMO_CELL_STYLE, padding: "24px 16px" }}><Text variant="body2">Taller Cell</Text></div></Column>
+                  <Column span={1}><div style={DEMO_CELL_STYLE}><Text variant="body2">Compact</Text></div></Column>
+                </Row>
+              </Stack>
+            </DemoSection>
           </Stack>
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "basic-row", label: "12-Column Row" },
             { id: "gap-and-gutters", label: "Gap, RowGap & ColumnGap" },
             { id: "columns-per-row", label: "Columns Per Row" },
             { id: "auto-fit-row", label: "Responsive Auto-Fit Row" },
             { id: "nested-rows", label: "Nested Rows" },
+            { id: "alignment", label: "Alignment" },
           ]}
         />
       </aside>

@@ -1,21 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
+  AppearanceToggle,
   Body,
   Button,
   DropDown,
+  EmptyState,
   Footer,
   Header,
-  Icon,
+  Image,
   Layout,
+  NavLink as Link,
   PanelMenu,
   Sidebar,
+  SidebarToggle,
   Stack,
   Text,
   TextBox,
-  ToggleButton,
   type PanelMenuItemData,
 } from "../../src";
-import { NavLink as Link } from "../../src";
 import { BASE_URL } from "../basePath";
 import { PREVIEW_THEMES } from "../themes";
 import { APP_VERSION } from "../versions";
@@ -143,44 +145,41 @@ export function MainLayout({
   return (
     <Layout>
       <Header>
-        <Stack orientation="horizontal" align="center" gap={12} className="ui-preview-header-left">
-          <Button
-            type="button"
+        <Stack orientation="horizontal" align="center" gap={12} className="dx-preview-header-left">
+          <SidebarToggle
             size="sm"
+            expanded={sidebarExpanded}
             onClick={() => setSidebarExpanded((prev) => !prev)}
-            aria-expanded={sidebarExpanded}
-            aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
             title={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          >
-            <Icon name="menu" size={16} />
-          </Button>
-          <a
+          />
+          <Link
             href={BASE_URL}
-            aria-label="Devs UI"
-            className="ui-brand ui-preview-brand"
+            underline="none"
+            aria-label="Dx UI"
+            className="dx-brand dx-preview-brand"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
               onSelect("overview");
             }}
           >
-            <img
-              src={`${BASE_URL}logo.svg`}
-              alt=""
-              className="ui-brand-logo"
-              width={24}
-              height={24}
-            />
-            <span className="ui-brand-name">Devs UI</span>
-            <span className="ui-brand-subtitle">Component Library</span>
-          </a>
+            <Stack orientation="horizontal" align="center" gap={8}>
+              <Image
+                src={`${BASE_URL}logo.svg`}
+                alt=""
+                fit="contain"
+                className="dx-brand-logo"
+                width={24}
+                height={24}
+              />
+              <Text as="span" className="dx-brand-name">Dx UI</Text>
+              <Text as="span" className="dx-brand-subtitle">Component Library</Text>
+            </Stack>
+          </Link>
         </Stack>
-        <Stack orientation="horizontal" align="center" gap={8} className="ui-preview-header-controls">
-          {/* <span className="ui-preview-header-action">
-            <Badge severity="info" shade="lighter" pill>Action: {lastAction}</Badge>
-          </span> */}
+        <Stack orientation="horizontal" align="center" gap={8} className="dx-preview-header-controls">
           <DropDown
-            className="ui-preview-theme-picker"
+            className="dx-preview-theme-picker"
             options={themeOptions}
             value={themeStyle}
             onChange={(next) => {
@@ -188,16 +187,13 @@ export function MainLayout({
             }}
             title="Theme stylesheet"
           />
-          <ToggleButton
-            pressed={dark}
-            onPressedChange={onToggleTheme}
-            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-            title={dark ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            <Icon name={dark ? "light_mode" : "dark_mode"} size={16} />
-          </ToggleButton>
+          <AppearanceToggle
+            mode={dark ? "dark" : "light"}
+            onModeChange={() => onToggleTheme()}
+            variant="outlined"
+          />
           <Button
-            href="https://github.com/devstroop/devs-ui"
+            href="https://github.com/devstroop/dx-ui"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View repository on GitHub"
@@ -242,9 +238,15 @@ export function MainLayout({
             }}
           />
         ) : (
-          <Text variant="body2" muted as="p" className="ui-preview-sidebar-empty">
-            No matching components
-          </Text>
+          <EmptyState
+            title="No matching components"
+            className="dx-preview-sidebar-empty"
+            action={
+              <Button size="sm" variant="text" onClick={() => setSearchQuery("")}>
+                Clear search
+              </Button>
+            }
+          />
         )}
       </Sidebar>
 
@@ -252,17 +254,17 @@ export function MainLayout({
         ref={bodyRef}
         footer={
           <Footer>
-            <span>@devstroop/devs-ui · v{APP_VERSION}</span>
-            <span>
+            <Text as="span" variant="body2">@devstroop/dx-ui · v{APP_VERSION}</Text>
+            <Text as="span" variant="body2">
               Powered by{" "}
-              <Link href="https://devstroop.com" target="_blank" rel="noopener noreferrer">
+              <Link href="https://devstroop.com" external>
                 Devstroop
               </Link>
-            </span>
+            </Text>
           </Footer>
         }
       >
-        <div className="ui-preview-page-wrap">{children}</div>
+        <div className="dx-preview-page-wrap">{children}</div>
       </Body>
     </Layout>
   );
