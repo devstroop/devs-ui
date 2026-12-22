@@ -18,6 +18,7 @@ jobs:
   ci:
     name: Build, Lint & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -63,6 +64,9 @@ jobs:
             "package/dist/index.d.ts" \
             "package/dist/api.js" \
             "package/dist/base.css" \
+            "package/dist/structure.css" \
+            "package/dist/reset.css" \
+            "package/dist/fonts.css" \
             "package/dist/themes/devstroop.css" \
             "package/dist/themes/wcag.css"
           do
@@ -71,6 +75,10 @@ jobs:
               exit 1
             fi
           done
+          if ! grep -q '^package/dist/fonts/.*\.woff2$' <<< "$CONTENTS"; then
+            echo "::error::Missing bundled font assets in tarball"
+            exit 1
+          fi
 
       - name: Run tests with coverage
         run: pnpm test:coverage
@@ -85,6 +93,7 @@ jobs:
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
