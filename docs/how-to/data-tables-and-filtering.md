@@ -1,10 +1,10 @@
 # Data Tables and Filtering
 
-`@devstroop/dx-ui` provides `DataGrid` for sortable, searchable, paginated, and selectable tables, and `DataFilter` (plus `applyDataFilters`) for multi-rule `AND`/`OR` query builders.
+`@devstroop/dx-ui` provides `DataGrid` for sortable, filterable, paginated, and selectable tables, and `DataFilter` (plus `applyDataFilters`) for multi-rule `AND`/`OR` query builders.
 
 ## Configure sorting, pagination, and selection in `DataGrid`
 
-Pass typed `rows`, `columns`, and `getRowKey`. Enable built-in features with boolean props (`searchable`, `paginated`, `striped`) and control selection with `selectionMode`, `selectedKeys`, and `onSelectionChange`.
+Pass typed `rows`, `columns`, and `getRowKey`. Enable built-in features with boolean props (`paginated`, `striped`) and per-column `filterable`, and control selection with `selectionMode`, `selectedKeys`, and `onSelectionChange`.
 
 ```tsx
 import { useState } from "react";
@@ -49,7 +49,6 @@ export function InvoiceTable({ rows }: { rows: Invoice[] }) {
       rows={rows}
       columns={COLUMNS}
       getRowKey={(row) => row.id}
-      searchable
       paginated
       pageSize={10}
       pageSizeOptions={[10, 25, 50]}
