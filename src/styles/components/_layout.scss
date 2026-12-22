@@ -468,9 +468,9 @@
     width: var(--dx-control-md);
     height: var(--dx-control-md);
     padding: 0;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-sm);
-    background: var(--dx-surface-card);
+    border: 1px solid transparent;
+    border-radius: var(--dx-btn-radius);
+    background: transparent;
     color: var(--dx-ink-primary);
     cursor: pointer;
     flex-shrink: 0;
@@ -478,7 +478,6 @@
 
     &:hover:not(:disabled) {
       background: var(--dx-surface-hover);
-      border-color: var(--dx-border-strong);
       color: var(--dx-brand);
     }
 

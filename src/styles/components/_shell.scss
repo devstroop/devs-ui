@@ -120,14 +120,20 @@
     cursor: pointer;
     transition: var(--dx-transition-colors);
 
-    &:hover {
-      background: var(--dx-surface-band);
+    &:hover:not(:disabled):not(.dx-panel-menu__item--disabled) {
+      background: var(--dx-surface-hover);
       color: var(--dx-ink-primary);
+    }
+
+    &:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
+      background: var(--dx-surface-active);
     }
 
     @include mx.focus-ring;
 
-    &--active {
+    &--active,
+    &--active:hover:not(:disabled):not(.dx-panel-menu__item--disabled),
+    &--active:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
       background: var(--dx-brand-soft);
       color: var(--dx-brand);
       font-weight: 600;
