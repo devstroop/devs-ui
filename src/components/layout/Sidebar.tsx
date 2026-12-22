@@ -38,6 +38,8 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
   closeOnBackdropClick?: boolean;
   /** Collapse the overlay sidebar on Escape key press. Defaults to `true`. */
   closeOnEsc?: boolean;
+  /** Render a top border on the footer slot. Defaults to `true`. */
+  footerBorder?: boolean;
   header?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
@@ -56,6 +58,7 @@ export function Sidebar({
   showBackdrop = true,
   closeOnBackdropClick = true,
   closeOnEsc = true,
+  footerBorder = true,
   header,
   footer,
   className = "",
@@ -166,7 +169,15 @@ export function Sidebar({
     >
       {header ? <div className="dx-layout-sidebar__header">{header}</div> : null}
       <div className="dx-layout-sidebar__body">{children}</div>
-      {footer ? <div className="dx-layout-sidebar__footer">{footer}</div> : null}
+      {footer ? (
+        <div
+          className={`dx-layout-sidebar__footer ${
+            footerBorder ? "" : "dx-layout-sidebar__footer--borderless"
+          }`.trim()}
+        >
+          {footer}
+        </div>
+      ) : null}
     </aside>
   );
 
