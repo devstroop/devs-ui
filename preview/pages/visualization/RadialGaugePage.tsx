@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Breadcrumb, CheckBox, RadialGauge, SelectBar, Slider, Stack, Text } from "../../../src";
 
 const RANGES = [
-  { from: 0, to: 50, color: "var(--ui-ok-dot)" },
-  { from: 50, to: 80, color: "var(--ui-warn-dot)" },
-  { from: 80, to: 100, color: "var(--ui-err-dot)" },
+  { from: 0, to: 50, color: "var(--dx-ok-dot)" },
+  { from: 50, to: 80, color: "var(--dx-warn-dot)" },
+  { from: 80, to: 100, color: "var(--dx-err-dot)" },
 ];
 
 export function RadialGaugePage() {
@@ -27,7 +27,7 @@ export function RadialGaugePage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={pointerShape}
           onChange={(v) => setPointerShape(v as "line" | "needle")}
@@ -50,7 +50,7 @@ export function RadialGaugePage() {
         </div>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "flex-start" }}>
           <RadialGauge
             value={value}
@@ -60,7 +60,7 @@ export function RadialGaugePage() {
             showTicks={showTicks}
             tickStep={25}
             tickPosition={tickPosition}
-            pointers={[{ value, shape: pointerShape, color: "var(--ui-ink-primary)" }]}
+            pointers={[{ value, shape: pointerShape, color: "var(--dx-ink-primary)" }]}
           />
           <RadialGauge
             value={value}
@@ -72,8 +72,8 @@ export function RadialGaugePage() {
             tickPosition={tickPosition}
             formatValue={(v) => `${v}%`}
             pointers={[
-              { value, shape: pointerShape, color: "var(--ui-brand)" },
-              { value: 85, shape: "line", color: "var(--ui-err-dot)", width: 2 },
+              { value, shape: pointerShape, color: "var(--dx-brand)" },
+              { value: 85, shape: "line", color: "var(--dx-err-dot)", width: 2 },
             ]}
           />
         </div>

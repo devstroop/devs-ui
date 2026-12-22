@@ -36,10 +36,10 @@ describe("Table", () => {
     );
 
     const table = container.querySelector("table")!;
-    expect(table.className).toContain("ui-table--striped");
-    expect(table.className).toContain("ui-table--compact");
-    expect(table.className).toContain("ui-table--lines-both");
-    expect(table.className).toContain("ui-table--sticky-header");
+    expect(table.className).toContain("dx-table--striped");
+    expect(table.className).toContain("dx-table--compact");
+    expect(table.className).toContain("dx-table--lines-both");
+    expect(table.className).toContain("dx-table--sticky-header");
     expect(screen.getByText("Total")).toBeInTheDocument();
   });
 });

@@ -384,7 +384,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
     };
 
     if (!visible) {
-      return hasChildren ? <div className="ui-virtual-keyboard-host">{children}</div> : null;
+      return hasChildren ? <div className="dx-virtual-keyboard-host">{children}</div> : null;
     }
 
     const numericLayout = makeNumericLayout(resolvedDecimal);
@@ -416,7 +416,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={backspaceAriaLabel}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__key--action"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__key--action"
               onClick={handleBackspace}
             >
               ⌫
@@ -429,7 +429,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={enterAriaLabel}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__key--action"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__key--action"
               onClick={handleEnter}
             >
               ↵
@@ -443,7 +443,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               tabIndex={-1}
               aria-pressed={shifted}
               aria-label={shiftAriaLabel}
-              className={`ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__key--action ${shifted ? "ui-variant--filled ui-tone--primary" : ""}`.trim()}
+              className={`dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__key--action ${shifted ? "dx-variant--filled dx-tone--primary" : ""}`.trim()}
               onClick={() => setShifted((s) => !s)}
             >
               ⇧
@@ -456,7 +456,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={spaceAriaLabel}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__space"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__space"
               onClick={() => handleKey(" ")}
             >
               ␣
@@ -469,7 +469,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={tabAriaLabel}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__key--action"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__key--action"
               onClick={handleTab}
             >
               ⇥
@@ -482,7 +482,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={clearAriaLabel}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__key--action"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__key--action"
               onClick={handleClear}
             >
               C
@@ -495,7 +495,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={closeAriaLabel}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key ui-virtual-keyboard__key--action"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key dx-virtual-keyboard__key--action"
               onClick={handleClose}
             >
               ✕
@@ -508,7 +508,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               type="button"
               tabIndex={-1}
               aria-label={resolvedDecimal}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key"
               onClick={() => handleKey(resolvedDecimal)}
             >
               {resolvedDecimal}
@@ -532,12 +532,12 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               tabIndex={-1}
               aria-label={shiftToken ? outKey : undefined}
               onClick={() => handleKey(outKey)}
-              className="ui-btn ui-btn--sm ui-virtual-keyboard__key"
+              className="dx-btn dx-btn--sm dx-virtual-keyboard__key"
             >
               {shiftToken ? (
                 <>
-                  <span className="ui-virtual-keyboard__cap">{token}</span>
-                  <span className="ui-virtual-keyboard__cap-shift" aria-hidden="true">
+                  <span className="dx-virtual-keyboard__cap">{token}</span>
+                  <span className="dx-virtual-keyboard__cap-shift" aria-hidden="true">
                     {shiftToken}
                   </span>
                 </>
@@ -567,10 +567,10 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
           role="group"
           aria-label={rest["aria-label"] ?? ariaLabel}
           className={[
-            "ui-virtual-keyboard",
-            isPopup ? "ui-virtual-keyboard--popup" : "",
-            isPopup ? `ui-virtual-keyboard--${placement}` : "",
-            shifted ? "ui-virtual-keyboard--shifted" : "",
+            "dx-virtual-keyboard",
+            isPopup ? "dx-virtual-keyboard--popup" : "",
+            isPopup ? `dx-virtual-keyboard--${placement}` : "",
+            shifted ? "dx-virtual-keyboard--shifted" : "",
             className,
           ]
             .filter(Boolean)
@@ -578,11 +578,11 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
           style={panelStyle}
           {...rest}
         >
-          <div className="ui-virtual-keyboard__sections">
+          <div className="dx-virtual-keyboard__sections">
             {sections.map((section, sIdx) => (
-              <div key={sIdx} className="ui-virtual-keyboard__section">
+              <div key={sIdx} className="dx-virtual-keyboard__section">
                 {section.rows.map((row, rIdx) => (
-                  <div key={rIdx} className="ui-virtual-keyboard__row">
+                  <div key={rIdx} className="dx-virtual-keyboard__row">
                     {row.map((token, kIdx) => renderKey(section, rIdx, token, kIdx))}
                   </div>
                 ))}
@@ -591,13 +591,13 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
           </div>
 
           {!hasInlineSpecial ? (
-            <div className="ui-virtual-keyboard__actions">
+            <div className="dx-virtual-keyboard__actions">
               {onTab ? (
                 <button
                   type="button"
                   tabIndex={-1}
                   aria-label={tabAriaLabel}
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   onClick={handleTab}
                 >
                   Tab
@@ -608,7 +608,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
                   type="button"
                   tabIndex={-1}
                   aria-label={clearAriaLabel}
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   onClick={handleClear}
                 >
                   Clear
@@ -619,7 +619,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
                   type="button"
                   tabIndex={-1}
                   aria-label={backspaceAriaLabel}
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   onClick={handleBackspace}
                 >
                   ⌫
@@ -630,7 +630,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
                   type="button"
                   tabIndex={-1}
                   aria-label={enterAriaLabel}
-                  className="ui-btn ui-btn--sm ui-variant--filled ui-tone--primary"
+                  className="dx-btn dx-btn--sm dx-variant--filled dx-tone--primary"
                   onClick={handleEnter}
                 >
                   Enter
@@ -641,7 +641,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
                   type="button"
                   tabIndex={-1}
                   aria-label={closeAriaLabel}
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   onClick={handleClose}
                 >
                   Close
@@ -649,13 +649,13 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
               ) : null}
             </div>
           ) : showExtraTab || showExtraClose ? (
-            <div className="ui-virtual-keyboard__actions">
+            <div className="dx-virtual-keyboard__actions">
               {showExtraTab ? (
                 <button
                   type="button"
                   tabIndex={-1}
                   aria-label={tabAriaLabel}
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   onClick={handleTab}
                 >
                   Tab
@@ -666,7 +666,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
                   type="button"
                   tabIndex={-1}
                   aria-label={closeAriaLabel}
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   onClick={handleClose}
                 >
                   Close
@@ -684,7 +684,7 @@ export const VirtualKeyboard = forwardRef<HTMLDivElement, VirtualKeyboardProps>(
     return (
       <div
         ref={hostRef}
-        className="ui-virtual-keyboard-host"
+        className="dx-virtual-keyboard-host"
         onFocusCapture={handleFocusCapture}
       >
         {children}

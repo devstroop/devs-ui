@@ -31,7 +31,7 @@ const MARKERS: MapMarker[] = [
     lng: 85.1376,
     label: "Patna",
     description: "Capital of Bihar",
-    color: "var(--ui-series-1)",
+    color: "var(--dx-series-1)",
   },
   {
     id: "delhi",
@@ -39,7 +39,7 @@ const MARKERS: MapMarker[] = [
     lng: 77.209,
     label: "New Delhi",
     description: "Capital of India",
-    color: "var(--ui-series-2)",
+    color: "var(--dx-series-2)",
   },
   {
     id: "mumbai",
@@ -47,7 +47,7 @@ const MARKERS: MapMarker[] = [
     lng: 72.8777,
     label: "Mumbai",
     description: "Financial hub",
-    color: "var(--ui-series-3)",
+    color: "var(--dx-series-3)",
   },
   {
     id: "bengaluru",
@@ -55,7 +55,7 @@ const MARKERS: MapMarker[] = [
     lng: 77.5946,
     label: "Bengaluru",
     description: "Tech hub",
-    color: "var(--ui-series-4)",
+    color: "var(--dx-series-4)",
   },
 ];
 
@@ -68,7 +68,7 @@ const POLYLINES: MapPolyline[] = [
       [19.076, 72.8777],
       [12.9716, 77.5946],
     ],
-    color: "var(--ui-brand)",
+    color: "var(--dx-brand)",
     strokeWidth: 3,
     dashArray: "6 4",
     label: "City route",
@@ -81,7 +81,7 @@ const ZONE_POLYGONS: MapPolygon[] = [
     geometry: "POLYGON((77.50 12.90, 77.65 12.90, 77.65 13.05, 77.50 13.05, 77.50 12.90))",
     label: "Bengaluru Central Zone",
     description: "WKT coverage polygon",
-    color: "var(--ui-series-2)",
+    color: "var(--dx-series-2)",
     fillOpacity: 0.18,
   },
 ];
@@ -94,7 +94,7 @@ const NEARBY_CIRCLES: MapCircle[] = [
     radiusM: 5000,
     label: "5 km nearby search",
     description: "Default 1km-server radius_m",
-    color: "var(--ui-series-4)",
+    color: "var(--dx-series-4)",
     fillOpacity: 0.14,
   },
 ];
@@ -136,7 +136,7 @@ export function MapPage() {
       </Stack>
 
       <div
-        className="ui-preview-toolbar"
+        className="dx-preview-toolbar"
         style={{ flexDirection: "column", alignItems: "flex-start", gap: 12 }}
       >
         <Row gap={8} style={{ flexWrap: "wrap" }}>
@@ -179,7 +179,7 @@ export function MapPage() {
         </Row>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Stack gap={8}>
           <OsmMap
             center={center}

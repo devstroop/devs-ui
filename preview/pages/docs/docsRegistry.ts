@@ -25,7 +25,7 @@ export const DOC_ENTRIES: DocEntry[] = [
   { key: "docs/how-to/navigation-and-toc", docPath: "how-to/navigation-and-toc.md", title: "Navigation & ToC", section: "How-to guides" },
   { key: "docs/how-to/preview-catalog", docPath: "how-to/preview-catalog.md", title: "Preview catalog", section: "How-to guides" },
   { key: "docs/reference/exports-and-stylesheets", docPath: "reference/exports-and-stylesheets.md", title: "Exports & stylesheets", section: "Reference" },
-  { key: "docs/reference/tokens", docPath: "reference/tokens.md", title: "Design tokens (--ui-*)", section: "Reference" },
+  { key: "docs/reference/tokens", docPath: "reference/tokens.md", title: "Design tokens (--dx-*)", section: "Reference" },
   { key: "docs/reference/scripts-and-audit", docPath: "reference/scripts-and-audit.md", title: "Scripts & token audit", section: "Reference" },
   { key: "docs/reference/components/index", docPath: "reference/components/index.md", title: "Components index", section: "Components" },
   { key: "docs/reference/components/fundamentals", docPath: "reference/components/fundamentals.md", title: "Fundamentals API", section: "Components" },

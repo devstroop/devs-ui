@@ -65,7 +65,7 @@ export function RadialGauge({
   tickPosition = "inner",
   formatValue,
   pointers,
-  pointerColor = "var(--ui-ink-primary)",
+  pointerColor = "var(--dx-ink-primary)",
   pointerLength,
   pointerWidth = 2.5,
   centerContent,
@@ -105,7 +105,7 @@ export function RadialGauge({
 
   return (
     <div
-      className={`ui-radial-gauge ${className}`.trim()}
+      className={`dx-radial-gauge ${className}`.trim()}
       style={{ width: size, position: "relative", ...style }}
       {...rest}
     >
@@ -119,7 +119,7 @@ export function RadialGauge({
         <path
           d={describeArc(cx, cy, r, startAngle, endAngle)}
           fill="none"
-          stroke="var(--ui-border-hairline)"
+          stroke="var(--dx-border-hairline)"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
         />
@@ -138,7 +138,7 @@ export function RadialGauge({
           <path
             d={describeArc(cx, cy, r, startAngle, needleAngle)}
             fill="none"
-            stroke="var(--ui-brand)"
+            stroke="var(--dx-brand)"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
           />
@@ -160,16 +160,16 @@ export function RadialGauge({
                 y1={p0.y}
                 x2={p1.x}
                 y2={p1.y}
-                stroke="var(--ui-ink-muted)"
+                stroke="var(--dx-ink-muted)"
                 strokeWidth={1}
               />
               <text
                 x={pl.x}
                 y={pl.y + 3}
                 textAnchor="middle"
-                fill="var(--ui-ink-muted)"
+                fill="var(--dx-ink-muted)"
                 fontSize={8.5}
-                fontFamily="var(--ui-mono)"
+                fontFamily="var(--dx-mono)"
               >
                 {formatValue ? formatValue(tv) : tv}
               </text>
@@ -207,17 +207,17 @@ export function RadialGauge({
             />
           );
         })}
-        <circle cx={cx} cy={cy} r={5} fill="var(--ui-ink-primary)" />
+        <circle cx={cx} cy={cy} r={5} fill="var(--dx-ink-primary)" />
 
         {centerContent === undefined ? (
           <text
             x={cx}
             y={cy + r * 0.62}
             textAnchor="middle"
-            fill="var(--ui-ink-primary)"
+            fill="var(--dx-ink-primary)"
             fontSize={18}
             fontWeight={600}
-            fontFamily="var(--ui-font)"
+            fontFamily="var(--dx-font)"
           >
             {formatted}
           </text>
@@ -225,7 +225,7 @@ export function RadialGauge({
       </svg>
       {centerContent !== undefined ? (
         <div
-          className="ui-radial-gauge__center"
+          className="dx-radial-gauge__center"
           style={{
             position: "absolute",
             insetInlineStart: 0,
@@ -238,7 +238,7 @@ export function RadialGauge({
           {centerContent}
         </div>
       ) : null}
-      {label ? <div className="ui-radial-gauge__label">{label}</div> : null}
+      {label ? <div className="dx-radial-gauge__label">{label}</div> : null}
     </div>
   );
 }

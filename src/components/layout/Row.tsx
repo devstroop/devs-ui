@@ -68,7 +68,7 @@ export function Row({
   };
 
   return (
-    <div className={`ui-row ${className}`.trim()} style={rowStyle} {...rest}>
+    <div className={`dx-row ${className}`.trim()} style={rowStyle} {...rest}>
       {children}
     </div>
   );

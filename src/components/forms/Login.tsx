@@ -166,11 +166,11 @@ export const Login = forwardRef<HTMLFormElement, LoginProps>(function Login(
       ref={ref}
       noValidate={Boolean(userRequired || passwordRequired)}
       onSubmit={handleSubmit}
-      className={`ui-login ${className}`.trim()}
+      className={`dx-login ${className}`.trim()}
       style={style}
       {...rest}
     >
-      {header ? <div className="ui-login__header">{header}</div> : null}
+      {header ? <div className="dx-login__header">{header}</div> : null}
 
       {error ? (
         <Alert severity="danger" variant="flat" shade="lighter" title="Authentication error">
@@ -189,13 +189,13 @@ export const Login = forwardRef<HTMLFormElement, LoginProps>(function Login(
           {userInput}
         </FormField>
       ) : (
-        <div className="ui-login__field">
-          <label htmlFor={userId} className="ui-login__label">
+        <div className="dx-login__field">
+          <label htmlFor={userId} className="dx-login__label">
             {usernameLabel}
           </label>
           {userInput}
           {userError ? (
-            <span role="alert" className="ui-form-field__error">
+            <span role="alert" className="dx-form-field__error">
               {userError}
             </span>
           ) : null}
@@ -213,13 +213,13 @@ export const Login = forwardRef<HTMLFormElement, LoginProps>(function Login(
           {passInput}
         </FormField>
       ) : (
-        <div className="ui-login__field">
-          <label htmlFor={passId} className="ui-login__label">
+        <div className="dx-login__field">
+          <label htmlFor={passId} className="dx-login__label">
             {passwordLabel}
           </label>
           {passInput}
           {passError ? (
-            <span role="alert" className="ui-form-field__error">
+            <span role="alert" className="dx-form-field__error">
               {passError}
             </span>
           ) : null}
@@ -227,7 +227,7 @@ export const Login = forwardRef<HTMLFormElement, LoginProps>(function Login(
       )}
 
       {allowRememberMe || allowResetPassword ? (
-        <div className="ui-login__row">
+        <div className="dx-login__row">
           {allowRememberMe ? (
             <CheckBox
               checked={rememberMe}
@@ -243,7 +243,7 @@ export const Login = forwardRef<HTMLFormElement, LoginProps>(function Login(
               type="button"
               disabled={loading}
               onClick={() => onResetPassword(username.trim())}
-              className="ui-login__link"
+              className="dx-login__link"
             >
               {resetPasswordText}
             </button>
@@ -258,22 +258,22 @@ export const Login = forwardRef<HTMLFormElement, LoginProps>(function Login(
       ) : null}
 
       {allowRegister && onRegister ? (
-        <div className="ui-login__register">
+        <div className="dx-login__register">
           {registerMessageText ? (
-            <span className="ui-login__register-msg">{registerMessageText} </span>
+            <span className="dx-login__register-msg">{registerMessageText} </span>
           ) : null}
           <button
             type="button"
             disabled={loading}
             onClick={onRegister}
-            className="ui-login__link"
+            className="dx-login__link"
           >
             {registerText}
           </button>
         </div>
       ) : null}
 
-      {footer ? <div className="ui-login__footer">{footer}</div> : null}
+      {footer ? <div className="dx-login__footer">{footer}</div> : null}
     </form>
   );
 });

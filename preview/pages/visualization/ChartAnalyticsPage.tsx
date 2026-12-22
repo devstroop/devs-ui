@@ -35,7 +35,7 @@ export function ChartAnalyticsPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <CheckBox checked={showTrendLine} onChange={setShowTrendLine} label="Trend line" />
         <CheckBox checked={showMovingAvg} onChange={setShowMovingAvg} label="Moving avg" />
         <CheckBox checked={showMeanLine} onChange={setShowMeanLine} label="Mean" />
@@ -52,7 +52,7 @@ export function ChartAnalyticsPage() {
         </div>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type="line"
           curve="smooth"

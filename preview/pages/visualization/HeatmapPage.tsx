@@ -29,11 +29,11 @@ export function HeatmapPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar">
+      <div className="dx-preview-toolbar">
         <CheckBox checked={showValues} onChange={setShowValues} label="Show values" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Stack gap={8}>
           <Heatmap
             xLabels={X_LABELS}

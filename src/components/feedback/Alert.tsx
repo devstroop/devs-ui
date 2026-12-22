@@ -109,11 +109,11 @@ export function Alert({
   const bodyContent = children !== undefined && children !== null ? children : text;
 
   const classes = [
-    "ui-alert",
-    `ui-variant--${variant}`,
-    `ui-tone--${severity}`,
-    !unshaded && shade !== "default" ? `ui-shade--${shade}` : "",
-    size !== "md" ? `ui-alert--${size}` : "",
+    "dx-alert",
+    `dx-variant--${variant}`,
+    `dx-tone--${severity}`,
+    !unshaded && shade !== "default" ? `dx-shade--${shade}` : "",
+    size !== "md" ? `dx-alert--${size}` : "",
     className,
   ]
     .filter(Boolean)
@@ -128,21 +128,21 @@ export function Alert({
       style={style}
       {...rest}
     >
-      <div className="ui-alert__lead">
+      <div className="dx-alert__lead">
         {showIcon ? (
-          <span className="ui-alert__icon" aria-hidden="true">
+          <span className="dx-alert__icon" aria-hidden="true">
             {renderIcon(resolvedIcon, {
               size: iconSize,
               color: iconColor,
             })}
           </span>
         ) : null}
-        <div className="ui-alert__body">
+        <div className="dx-alert__body">
           {title !== undefined && title !== null && title !== "" ? (
-            <strong className="ui-alert__title">{title}</strong>
+            <strong className="dx-alert__title">{title}</strong>
           ) : null}
           {bodyContent !== undefined && bodyContent !== null ? (
-            <div className="ui-alert__content">{bodyContent}</div>
+            <div className="dx-alert__content">{bodyContent}</div>
           ) : null}
         </div>
       </div>
@@ -151,7 +151,7 @@ export function Alert({
           type="button"
           onClick={handleClose}
           aria-label={closeAriaLabel}
-          className="ui-alert__close"
+          className="dx-alert__close"
         >
           <Icon name="close" size={size === "xs" ? 12 : 14} />
         </button>

@@ -15,25 +15,25 @@ import {
 const PRESETS = {
   telemetry: {
     label: "Telemetry",
-    color: "var(--ui-series-1)",
+    color: "var(--dx-series-1)",
     ranges: [
-      { from: 0, to: 50, color: "var(--ui-ok-dot)" },
-      { from: 50, to: 80, color: "var(--ui-warn-dot)" },
-      { from: 80, to: 100, color: "var(--ui-err-dot)" },
+      { from: 0, to: 50, color: "var(--dx-ok-dot)" },
+      { from: 50, to: 80, color: "var(--dx-warn-dot)" },
+      { from: 80, to: 100, color: "var(--dx-err-dot)" },
     ],
   },
   ocean: {
     label: "Cool Scale",
-    color: "var(--ui-series-4)",
+    color: "var(--dx-series-4)",
     ranges: [
-      { from: 0, to: 40, color: "var(--ui-series-4)" },
-      { from: 40, to: 75, color: "var(--ui-series-2)" },
-      { from: 75, to: 100, color: "var(--ui-series-6)" },
+      { from: 0, to: 40, color: "var(--dx-series-4)" },
+      { from: 40, to: 75, color: "var(--dx-series-2)" },
+      { from: 75, to: 100, color: "var(--dx-series-6)" },
     ],
   },
   minimal: {
     label: "Minimal",
-    color: "var(--ui-ink-primary)",
+    color: "var(--dx-ink-primary)",
     ranges: undefined,
   },
 } as const;
@@ -59,12 +59,12 @@ export function GaugeStylingPage() {
         <Text as="h1" variant="h2">
           Gauges — Styling Showcase
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Token-based styling presets across `ArcGauge`, `RadialGauge`, and `LinearGauge`.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={preset}
           onChange={(v) => setPreset(v as PresetKey)}

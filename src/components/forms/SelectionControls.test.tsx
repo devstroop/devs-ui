@@ -26,14 +26,14 @@ describe("Chip & ChipList", () => {
       />,
     );
 
-    const chip = container.querySelector(".ui-chip") as HTMLElement;
+    const chip = container.querySelector(".dx-chip") as HTMLElement;
     expect(chip).toHaveClass(
-      "ui-chip",
-      "ui-tone--primary",
-      "ui-variant--outlined",
-      "ui-shade--light",
-      "ui-chip--sm",
-      "ui-chip--clickable",
+      "dx-chip",
+      "dx-tone--primary",
+      "dx-variant--outlined",
+      "dx-shade--light",
+      "dx-chip--sm",
+      "dx-chip--clickable",
     );
     expect(chip).toHaveAttribute("aria-pressed", "false");
     expect(chip.querySelector("button")).toBeNull();
@@ -49,10 +49,10 @@ describe("Chip & ChipList", () => {
       <Chip label="Removable Only" onRemove={onRemove} />,
     );
 
-    const chip = container.querySelector(".ui-chip") as HTMLElement;
+    const chip = container.querySelector(".dx-chip") as HTMLElement;
     expect(chip).toHaveAttribute("tabindex", "0");
     expect(chip).toHaveAttribute("aria-description", "Remove with Delete or Backspace");
-    expect(chip.querySelector(".ui-chip__remove")).not.toBeNull();
+    expect(chip.querySelector(".dx-chip__remove")).not.toBeNull();
 
     chip.focus();
     fireEvent.keyDown(chip, { key: "Backspace" });
@@ -61,9 +61,9 @@ describe("Chip & ChipList", () => {
 
   it("omits remove affordance and tabIndex when removable is set without onRemove", () => {
     const { container } = render(<Chip label="Static Tag" removable />);
-    const chip = container.querySelector(".ui-chip") as HTMLElement;
+    const chip = container.querySelector(".dx-chip") as HTMLElement;
     expect(chip).not.toHaveAttribute("tabindex");
-    expect(chip.querySelector(".ui-chip__remove")).toBeNull();
+    expect(chip.querySelector(".dx-chip__remove")).toBeNull();
   });
 
   it("uses list/listitem roles without aria-selected when ChipList is non-selectable", () => {
@@ -137,7 +137,7 @@ describe("SelectBar", () => {
     );
 
     const group = screen.getByRole("radiogroup");
-    expect(group).toHaveClass("ui-selectbar", "ui-selectbar--vertical", "ui-selectbar--sm");
+    expect(group).toHaveClass("dx-selectbar", "dx-selectbar--vertical", "dx-selectbar--sm");
     expect(screen.queryByText("Hidden")).not.toBeInTheDocument();
 
     const dayBtn = screen.getByRole("radio", { name: "Day" });

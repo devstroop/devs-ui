@@ -49,8 +49,8 @@ export function SidebarToggle({
       : "Toggle sidebar");
 
   const classes = [
-    "ui-sidebar-toggle",
-    size !== "md" ? `ui-sidebar-toggle--${size}` : "",
+    "dx-sidebar-toggle",
+    size !== "md" ? `dx-sidebar-toggle--${size}` : "",
     className,
   ]
     .filter(Boolean)
@@ -66,7 +66,7 @@ export function SidebarToggle({
       aria-expanded={expanded ?? rest["aria-expanded"]}
       aria-controls={controls ?? rest["aria-controls"]}
     >
-      <span className="ui-sidebar-toggle__icon" aria-hidden="true">
+      <span className="dx-sidebar-toggle__icon" aria-hidden="true">
         {renderIcon(icon, { size: ICON_SIZE_MAP[size] })}
       </span>
     </button>

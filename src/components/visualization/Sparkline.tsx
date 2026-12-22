@@ -60,8 +60,8 @@ export function Sparkline({
   curve = "linear",
   width = 140,
   height = 36,
-  color = "var(--ui-brand)",
-  negativeColor = "var(--ui-err-dot)",
+  color = "var(--dx-brand)",
+  negativeColor = "var(--dx-err-dot)",
   strokeWidth = 2,
   highlightMinMax = false,
   showLastMarker = false,
@@ -79,7 +79,7 @@ export function Sparkline({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className={`ui-sparkline ${className}`.trim()}
+        className={`dx-sparkline ${className}`.trim()}
         role="img"
         aria-label="Sparkline (0 points)"
         {...rest}
@@ -131,7 +131,7 @@ export function Sparkline({
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
-      className={`ui-sparkline ${className}`.trim()}
+      className={`dx-sparkline ${className}`.trim()}
       role="img"
       aria-label={`Sparkline (${data.length} points)`}
       onMouseLeave={() => showTooltip && setHoverIdx(null)}
@@ -153,7 +153,7 @@ export function Sparkline({
           y={yFor(Math.max(bandRange[0], bandRange[1]))}
           width={innerW}
           height={Math.max(1, Math.abs(yFor(bandRange[0]) - yFor(bandRange[1])))}
-          fill="var(--ui-brand-soft)"
+          fill="var(--dx-brand-soft)"
           opacity={0.45}
         />
       ) : null}
@@ -164,7 +164,7 @@ export function Sparkline({
           y1={zeroY}
           x2={width - pad}
           y2={zeroY}
-          stroke="var(--ui-border-strong)"
+          stroke="var(--dx-border-strong)"
           strokeWidth={1}
         />
       ) : null}
@@ -175,7 +175,7 @@ export function Sparkline({
           y1={yFor(referenceLine)}
           x2={width - pad}
           y2={yFor(referenceLine)}
-          stroke="var(--ui-warn-dot)"
+          stroke="var(--dx-warn-dot)"
           strokeWidth={1}
           strokeDasharray="3 2"
         />
@@ -219,7 +219,7 @@ export function Sparkline({
       {highlightMinMax && data.length > 1 ? (
         <>
           <circle cx={points[minIdx].x} cy={points[minIdx].y} r={2.5} fill={negativeColor} />
-          <circle cx={points[maxIdx].x} cy={points[maxIdx].y} r={2.5} fill="var(--ui-ok-dot)" />
+          <circle cx={points[maxIdx].x} cy={points[maxIdx].y} r={2.5} fill="var(--dx-ok-dot)" />
         </>
       ) : null}
 
@@ -239,7 +239,7 @@ export function Sparkline({
             y1={pad}
             x2={hovered.x}
             y2={height - pad}
-            stroke="var(--ui-border-strong)"
+            stroke="var(--dx-border-strong)"
             strokeWidth={1}
             strokeDasharray="2 2"
           />

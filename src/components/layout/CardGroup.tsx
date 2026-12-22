@@ -19,8 +19,8 @@ export function CardGroup({
   if (!visible) return null;
 
   const classes = [
-    "ui-card-group",
-    responsive ? "ui-card-group--responsive" : "",
+    "dx-card-group",
+    responsive ? "dx-card-group--responsive" : "",
     className,
   ]
     .filter(Boolean)

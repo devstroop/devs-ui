@@ -14,14 +14,14 @@ describe("LinearGauge", () => {
         showTicks
         tickStep={25}
         ranges={[
-          { from: 0, to: 50, color: "var(--ui-ok-dot)" },
-          { from: 50, to: 100, color: "var(--ui-warn-dot)" },
+          { from: 0, to: 50, color: "var(--dx-ok-dot)" },
+          { from: 50, to: 100, color: "var(--dx-warn-dot)" },
         ]}
       />,
     );
     expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "60");
-    expect(container.querySelectorAll(".ui-linear-gauge__range").length).toBe(2);
-    expect(container.querySelectorAll(".ui-linear-gauge__tick").length).toBe(5);
+    expect(container.querySelectorAll(".dx-linear-gauge__range").length).toBe(2);
+    expect(container.querySelectorAll(".dx-linear-gauge__tick").length).toBe(5);
   });
 
   it("supports draggable vertical slider keyboard updates", () => {
@@ -57,7 +57,7 @@ describe("LinearGauge", () => {
         onValueChange={onValueChange}
       />,
     );
-    expect(container.querySelectorAll(".ui-linear-gauge__tick").length).toBe(26);
+    expect(container.querySelectorAll(".dx-linear-gauge__tick").length).toBe(26);
     const slider = screen.getByRole("slider");
     fireEvent.keyDown(slider, { key: "ArrowRight" });
     expect(onValueChange).toHaveBeenLastCalledWith(48);

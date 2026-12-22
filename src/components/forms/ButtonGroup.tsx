@@ -41,9 +41,9 @@ export function ButtonGroup({
   );
 
   const classes = [
-    "ui-button-group",
-    `ui-button-group--${orientation}`,
-    stretch ? "ui-button-group--stretch" : "",
+    "dx-button-group",
+    `dx-button-group--${orientation}`,
+    stretch ? "dx-button-group--stretch" : "",
     className,
   ]
     .filter(Boolean)

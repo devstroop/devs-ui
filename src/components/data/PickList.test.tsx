@@ -24,7 +24,7 @@ describe("PickList", () => {
       />,
     );
 
-    expect(container.querySelector(".ui-picklist--vertical")).toBeInTheDocument();
+    expect(container.querySelector(".dx-picklist--vertical")).toBeInTheDocument();
 
     const searchInputs = screen.getAllByLabelText("Filter…");
     fireEvent.change(searchInputs[0], { target: { value: "Alpha" } });

@@ -193,10 +193,10 @@ export function FabMenu({
   };
 
   const classes = [
-    "ui-fab-menu",
-    `ui-fab-menu--${direction}`,
-    floating ? "ui-fab-menu--floating" : "",
-    isOpen ? "ui-fab-menu--open" : "",
+    "dx-fab-menu",
+    `dx-fab-menu--${direction}`,
+    floating ? "dx-fab-menu--floating" : "",
+    isOpen ? "dx-fab-menu--open" : "",
     className,
   ]
     .filter(Boolean)
@@ -234,7 +234,7 @@ export function FabMenu({
         <div
           ref={menuRef}
           role="menu"
-          className="ui-fab-menu__items"
+          className="dx-fab-menu__items"
           style={gap !== undefined ? { gap } : undefined}
           onKeyDown={handleMenuKeyDown}
         >
@@ -251,7 +251,7 @@ export function FabMenu({
               size="md"
               disabled={item.disabled}
               aria-label={item.ariaLabel ?? item.label}
-              className="ui-fab-menu__item"
+              className="dx-fab-menu__item"
               onClick={() => {
                 setOpen(false);
                 item.onClick?.();

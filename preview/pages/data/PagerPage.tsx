@@ -32,7 +32,7 @@ export function PagerPage({ onAction }: { onAction?: (msg: string) => void }) {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar">
+      <div className="dx-preview-toolbar">
         <Stack orientation="horizontal" gap={12} align="center" wrap>
           <Switch checked={allowReload} onChange={setAllowReload} label="Reload button" />
           <Switch checked={customFormat} onChange={setCustomFormat} label="Custom summary format" />

@@ -251,7 +251,7 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
 
   return (
     <div
-      className={`ui-upload ${dragOver ? "ui-upload--drag-over" : ""} ${className}`.trim()}
+      className={`dx-upload ${dragOver ? "dx-upload--drag-over" : ""} ${className}`.trim()}
       style={style}
       onDragOver={handleDragOver}
       onDragLeave={() => setDragOver(false)}
@@ -259,7 +259,7 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
       {...rest}
     >
       <div
-        className={`ui-upload__toolbar ${showFileList && files.length > 0 ? "ui-upload__toolbar--has-files" : ""}`.trim()}
+        className={`dx-upload__toolbar ${showFileList && files.length > 0 ? "dx-upload__toolbar--has-files" : ""}`.trim()}
       >
         <input
           ref={inputRef}
@@ -267,7 +267,7 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
           multiple={multiple}
           accept={accept}
           disabled={disabled}
-          className="ui-upload__input"
+          className="dx-upload__input"
           onChange={(e) => {
             handleFiles(e.target.files);
             e.target.value = "";
@@ -298,34 +298,34 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
             Clear
           </Button>
         ) : null}
-        <span className="ui-upload__hint">or drag and drop files here</span>
+        <span className="dx-upload__hint">or drag and drop files here</span>
       </div>
 
       {errorMsg ? (
-        <div role="alert" className="ui-upload__error">
+        <div role="alert" className="dx-upload__error">
           {errorMsg}
         </div>
       ) : null}
 
       {progress !== undefined ? (
-        <div className="ui-upload__progress">
+        <div className="dx-upload__progress">
           <ProgressBar value={progress} showValue />
         </div>
       ) : null}
 
       {showFileList && files.length > 0 ? (
-        <ul className="ui-upload__list">
+        <ul className="dx-upload__list">
           {files.map((file, idx) => {
             const previewUrl = previews.get(file);
             return (
-              <li key={`${file.name}-${idx}`} className="ui-upload__item">
-                <span className="ui-upload__file">
+              <li key={`${file.name}-${idx}`} className="dx-upload__item">
+                <span className="dx-upload__file">
                   {previewUrl ? (
-                    <img src={previewUrl} alt={file.name} className="ui-upload__thumb" />
+                    <img src={previewUrl} alt={file.name} className="dx-upload__thumb" />
                   ) : null}
-                  <span className="ui-mono">{file.name}</span>
+                  <span className="dx-mono">{file.name}</span>
                 </span>
-                <span className="ui-upload__meta">
+                <span className="dx-upload__meta">
                   <span>{(file.size / 1024).toFixed(1)} KB</span>
                   <button
                     type="button"
@@ -333,7 +333,7 @@ export const Upload = forwardRef<UploadHandle, UploadProps>(function Upload(
                     aria-label={deleteText ? `${deleteText} ${file.name}` : `Remove ${file.name}`}
                     title={deleteText ?? `Remove ${file.name}`}
                     onClick={() => removeAt(idx)}
-                    className="ui-upload__remove"
+                    className="dx-upload__remove"
                   >
                     <Icon name="close" size={12} />
                   </button>

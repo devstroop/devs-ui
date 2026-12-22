@@ -73,8 +73,8 @@ function ImperativeDemos({ onAction }: { onAction: (msg: string) => void }) {
         style={{
           height: 180,
           overflow: "auto",
-          border: "1px solid var(--ui-border-hairline)",
-          borderRadius: "var(--ui-radius-md)",
+          border: "1px solid var(--dx-border-hairline)",
+          borderRadius: "var(--dx-radius-md)",
         }}
       >
         {files.map((file) => (
@@ -96,7 +96,7 @@ function ImperativeDemos({ onAction }: { onAction: (msg: string) => void }) {
             }
             style={{
               padding: "8px 12px",
-              borderBottom: "1px solid var(--ui-border-hairline)",
+              borderBottom: "1px solid var(--dx-border-hairline)",
               cursor: "context-menu",
             }}
           >
@@ -145,8 +145,8 @@ export function ContextMenuPage({ onAction }: { onAction: (msg: string) => void 
             <div
               style={{
                 padding: 32,
-                border: "1px dashed var(--ui-border-strong)",
-                borderRadius: "var(--ui-radius-md)",
+                border: "1px dashed var(--dx-border-strong)",
+                borderRadius: "var(--dx-radius-md)",
                 textAlign: "center",
               }}
             >

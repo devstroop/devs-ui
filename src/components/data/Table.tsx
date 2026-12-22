@@ -27,8 +27,8 @@ export function Table({
   ...rest
 }: TableProps) {
   const wrapClasses = [
-    "ui-table-wrap",
-    stickyHeader ? "ui-table-wrap--sticky" : "",
+    "dx-table-wrap",
+    stickyHeader ? "dx-table-wrap--sticky" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -41,13 +41,13 @@ export function Table({
         : undefined;
 
   const tableClasses = [
-    "ui-table",
-    striped ? "ui-table--striped" : "",
-    density === "compact" ? "ui-table--compact" : "",
-    gridLines === "both" ? "ui-table--lines-both" : "",
-    gridLines === "vertical" ? "ui-table--lines-vertical" : "",
-    gridLines === "none" ? "ui-table--lines-none" : "",
-    stickyHeader ? "ui-table--sticky-header" : "",
+    "dx-table",
+    striped ? "dx-table--striped" : "",
+    density === "compact" ? "dx-table--compact" : "",
+    gridLines === "both" ? "dx-table--lines-both" : "",
+    gridLines === "vertical" ? "dx-table--lines-vertical" : "",
+    gridLines === "none" ? "dx-table--lines-none" : "",
+    stickyHeader ? "dx-table--sticky-header" : "",
     className,
   ]
     .filter(Boolean)

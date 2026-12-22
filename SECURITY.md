@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-`@devstroop/devs-ui` is currently in pre-1.0 development (`0.1.x`). Security fixes are applied to the latest `0.1.x` release and the default development branch.
+`@devstroop/dx-ui` is currently in pre-1.0 development (`0.1.x`). Security fixes are applied to the latest `0.1.x` release and the default development branch.
 
 | Version | Supported |
 | :--- | :--- |

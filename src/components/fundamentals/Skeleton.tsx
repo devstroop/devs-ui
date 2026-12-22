@@ -31,7 +31,7 @@ export function Skeleton({
   return (
     <div
       aria-hidden="true"
-      className={`ui-skeleton ui-skeleton--${variant} ui-skeleton--${animation} ${className}`.trim()}
+      className={`dx-skeleton dx-skeleton--${variant} dx-skeleton--${animation} ${className}`.trim()}
       style={mergedStyle}
       {...rest}
     />

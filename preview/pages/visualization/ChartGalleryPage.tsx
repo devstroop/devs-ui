@@ -104,12 +104,12 @@ export function ChartGalleryPage() {
         <Text as="h1" variant="h2">
           Chart — Gallery (33 Modes)
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
-          Every built-in `ChartType` mode rendered side by side using `--ui-series-*` tokens.
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
+          Every built-in `ChartType` mode rendered side by side using `--dx-series-*` tokens.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={group}
           onChange={(v) => setGroup(v as GroupKey)}
@@ -134,8 +134,8 @@ export function ChartGalleryPage() {
         {visible.map((item) => (
           <Card key={item.type}>
             <Stack gap={6}>
-              <Text variant="subtitle2" style={{ color: "var(--ui-ink-secondary)" }}>
-                {item.label} <span style={{ color: "var(--ui-ink-muted)" }}>({item.type})</span>
+              <Text variant="subtitle2" style={{ color: "var(--dx-ink-secondary)" }}>
+                {item.label} <span style={{ color: "var(--dx-ink-muted)" }}>({item.type})</span>
               </Text>
               <Chart
                 type={item.type}

@@ -37,7 +37,7 @@ export function SpiderPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={mode}
           onChange={(v) => setMode(v as SpiderMode)}
@@ -67,7 +67,7 @@ export function SpiderPage() {
         <CheckBox checked={showMarkers} onChange={setShowMarkers} label="Markers" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Spider
           axes={AXES}
           series={SERIES}

@@ -255,20 +255,20 @@ export function Steps({
   const resolvedNextAria = currentStep?.nextAriaLabel ?? nextAriaLabel;
 
   const panelClasses = [
-    "ui-steps__panel",
-    transition === "fade" ? "ui-steps__panel--fade" : "",
+    "dx-steps__panel",
+    transition === "fade" ? "dx-steps__panel--fade" : "",
     transition === "slide"
       ? direction === "forward"
-        ? "ui-steps__panel--slide-forward"
-        : "ui-steps__panel--slide-backward"
+        ? "dx-steps__panel--slide-forward"
+        : "dx-steps__panel--slide-backward"
       : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={`ui-steps ${className}`.trim()} style={style} {...rest}>
-      <ol className="ui-steps__list">
+    <div className={`dx-steps ${className}`.trim()} style={style} {...rest}>
+      <ol className="dx-steps__list">
         {visibleEntries.map(({ step, index }, visiblePos) => {
           const isCompleted = index < current;
           const isActive = index === current;
@@ -276,7 +276,7 @@ export function Steps({
             Boolean(step.disabled) || (!allowStepSelect && !isActive);
 
           return (
-            <li key={step.id} className="ui-steps__item">
+            <li key={step.id} className="dx-steps__item">
               <button
                 ref={(el) => {
                   stepBtnRefs.current[index] = el;
@@ -290,13 +290,13 @@ export function Steps({
                 onClick={() => {
                   if (allowStepSelect) void goTo(index);
                 }}
-                className={`ui-steps__btn ${
-                  !allowStepSelect ? "ui-steps__btn--static" : ""
+                className={`dx-steps__btn ${
+                  !allowStepSelect ? "dx-steps__btn--static" : ""
                 }`.trim()}
               >
                 <span
-                  className={`ui-steps__circle ${
-                    isActive || isCompleted ? "ui-steps__circle--active" : ""
+                  className={`dx-steps__circle ${
+                    isActive || isCompleted ? "dx-steps__circle--active" : ""
                   }`.trim()}
                 >
                   {isCompleted ? (
@@ -309,24 +309,24 @@ export function Steps({
                     visiblePos + 1
                   )}
                 </span>
-                <span className="ui-steps__text">
+                <span className="dx-steps__text">
                   <span
-                    className={`ui-steps__label ${
-                      isActive ? "ui-steps__label--active" : ""
+                    className={`dx-steps__label ${
+                      isActive ? "dx-steps__label--active" : ""
                     }`.trim()}
                   >
                     {step.label}
                   </span>
                   {step.description ? (
-                    <span className="ui-steps__desc">{step.description}</span>
+                    <span className="dx-steps__desc">{step.description}</span>
                   ) : null}
                 </span>
               </button>
               {visiblePos < visibleEntries.length - 1 ? (
                 <span
                   aria-hidden="true"
-                  className={`ui-steps__connector ${
-                    isCompleted ? "ui-steps__connector--completed" : ""
+                  className={`dx-steps__connector ${
+                    isCompleted ? "dx-steps__connector--completed" : ""
                   }`.trim()}
                 />
               ) : null}
@@ -350,7 +350,7 @@ export function Steps({
       ) : null}
 
       {showControls ? (
-        <div className="ui-steps__controls">
+        <div className="dx-steps__controls">
           <Button
             disabled={prevEnabledIndex < 0}
             aria-label={resolvedPrevAria}

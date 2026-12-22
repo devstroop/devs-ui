@@ -285,11 +285,11 @@ export function Overlay({
   const { onClick: restOnClick, ...otherRest } = rest;
 
   const overlayClasses = [
-    "ui-overlay",
-    blur ? "ui-overlay--blur" : "",
-    isTransparent ? "ui-overlay--transparent" : "",
-    canClose ? "ui-overlay--closable" : "",
-    fullScreen ? "ui-overlay--fullscreen" : "",
+    "dx-overlay",
+    blur ? "dx-overlay--blur" : "",
+    isTransparent ? "dx-overlay--transparent" : "",
+    canClose ? "dx-overlay--closable" : "",
+    fullScreen ? "dx-overlay--fullscreen" : "",
     !isScopedContainer ? className : "",
   ]
     .filter(Boolean)
@@ -329,7 +329,7 @@ export function Overlay({
       style={overlayStyle}
     >
       <div
-        className="ui-overlay__body"
+        className="dx-overlay__body"
         role={fullScreen && !template ? "status" : undefined}
         aria-live={fullScreen && !template ? "polite" : undefined}
         onClick={template ? (e) => e.stopPropagation() : undefined}
@@ -348,7 +348,7 @@ export function Overlay({
                 aria-label={text ? undefined : "Busy"}
               />
             ) : null}
-            {text ? <span className="ui-overlay__text">{text}</span> : null}
+            {text ? <span className="dx-overlay__text">{text}</span> : null}
           </>
         )}
       </div>
@@ -372,11 +372,11 @@ export function Overlay({
     return (
       <div
         {...rest}
-        className={`ui-overlay-container ${isBlocked ? "ui-overlay-container--active" : ""} ${className}`.trim()}
+        className={`dx-overlay-container ${isBlocked ? "dx-overlay-container--active" : ""} ${className}`.trim()}
         aria-busy={isBlocked || undefined}
         style={style}
       >
-        <div ref={contentRef} className="ui-overlay-content" inert={isBlocked || undefined}>
+        <div ref={contentRef} className="dx-overlay-content" inert={isBlocked || undefined}>
           {children}
         </div>
         {overlayElement}

@@ -61,11 +61,11 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
   const displayed = immediate ? value : draft;
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
   const hasChrome = Boolean(leadingIcon || trailing || clearable);
 
@@ -129,7 +129,7 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
         onChange={(e) => handleChange(e.target.value)}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
-        className={`ui-input ${sizeClass} ${mono ? "ui-input--mono" : ""} ${className}`.trim()}
+        className={`dx-input ${sizeClass} ${mono ? "dx-input--mono" : ""} ${className}`.trim()}
         style={style}
         {...rest}
       />
@@ -138,21 +138,21 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
 
   const boxSizeClass =
     size === "xs"
-      ? "ui-input-box--xs"
+      ? "dx-input-box--xs"
       : size === "sm"
-        ? "ui-input-box--sm"
+        ? "dx-input-box--sm"
         : size === "md"
-          ? "ui-input-box--md"
+          ? "dx-input-box--md"
           : "";
 
   return (
     <div
       className={[
-        "ui-input-box",
+        "dx-input-box",
         boxSizeClass,
-        mono ? "ui-input-box--mono" : "",
-        invalid ? "ui-input-box--invalid" : "",
-        disabled ? "ui-input-box--disabled" : "",
+        mono ? "dx-input-box--mono" : "",
+        invalid ? "dx-input-box--invalid" : "",
+        disabled ? "dx-input-box--disabled" : "",
         className,
       ]
         .filter(Boolean)
@@ -160,7 +160,7 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
       style={style}
     >
       {leadingIcon ? (
-        <span className="ui-input-box__leading" aria-hidden="true">
+        <span className="dx-input-box__leading" aria-hidden="true">
           {renderIcon(leadingIcon, { size: size === "xs" ? 13 : size === "sm" ? 15 : 16 })}
         </span>
       ) : null}
@@ -174,13 +174,13 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
         onChange={(e) => handleChange(e.target.value)}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
-        className="ui-input-box__input"
+        className="dx-input-box__input"
         {...rest}
       />
       {clearable && displayed && !disabled && !readOnly ? (
         <button
           type="button"
-          className="ui-input-box__clear"
+          className="dx-input-box__clear"
           onClick={handleClear}
           aria-label={clearLabel}
           title={clearLabel}
@@ -188,7 +188,7 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
           <Icon name="close" size={size === "xs" ? 12 : 14} />
         </button>
       ) : null}
-      {trailing ? <span className="ui-input-box__trailing">{trailing}</span> : null}
+      {trailing ? <span className="dx-input-box__trailing">{trailing}</span> : null}
     </div>
   );
 });

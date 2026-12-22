@@ -48,12 +48,12 @@ export function Badge({
   const content = children !== undefined && children !== null ? children : text;
 
   const classes = [
-    "ui-badge",
-    `ui-variant--${variant}`,
-    `ui-tone--${severity}`,
-    !unshaded && shade !== "default" ? `ui-shade--${shade}` : "",
-    size !== "md" ? `ui-badge--${size}` : "",
-    pill ? "ui-badge--pill" : "",
+    "dx-badge",
+    `dx-variant--${variant}`,
+    `dx-tone--${severity}`,
+    !unshaded && shade !== "default" ? `dx-shade--${shade}` : "",
+    size !== "md" ? `dx-badge--${size}` : "",
+    pill ? "dx-badge--pill" : "",
     className,
   ]
     .filter(Boolean)
@@ -92,11 +92,11 @@ export function StatusPill({
       shade={shade}
       size={size}
       pill={pill}
-      className={`ui-status-pill ${className}`.trim()}
+      className={`dx-status-pill ${className}`.trim()}
       style={style}
       {...rest}
     >
-      <span className="ui-status-dot" aria-hidden="true" />
+      <span className="dx-status-dot" aria-hidden="true" />
       {content}
     </Badge>
   );

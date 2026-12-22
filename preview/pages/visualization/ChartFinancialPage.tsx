@@ -47,7 +47,7 @@ export function ChartFinancialPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={chartType}
           onChange={(v) => setChartType(v as ChartType)}
@@ -63,7 +63,7 @@ export function ChartFinancialPage() {
         <CheckBox checked={showDataTable} onChange={setShowDataTable} label="Data table" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type={chartType}
           categories={isWaterfall ? WATERFALL_CATS : CATEGORIES}
@@ -75,7 +75,7 @@ export function ChartFinancialPage() {
             formatValue: (v) => `$${Math.round(v)}`,
           }}
           referenceLines={
-            isWaterfall ? undefined : [{ value: 125, label: "Resistance", color: "var(--ui-warn-dot)" }]
+            isWaterfall ? undefined : [{ value: 125, label: "Resistance", color: "var(--dx-warn-dot)" }]
           }
         />
       </div>

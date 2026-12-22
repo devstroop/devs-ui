@@ -28,8 +28,8 @@ const TEXT_VARIANTS: TextStyle[] = [
 
 export function TypographyPage() {
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -57,7 +57,7 @@ export function TypographyPage() {
               <Stack gap={8}>
                 {TEXT_VARIANTS.map((v) => (
                   <Text key={v} variant={v}>
-                    {v} — Devs UI Design System
+                    {v} — Dx UI Design System
                   </Text>
                 ))}
               </Stack>
@@ -102,20 +102,20 @@ export function TypographyPage() {
 
             <DemoSection id="functional-colors" title="Functional Ink Colors">
               <Stack gap={8}>
-                <Text style={{ color: "var(--ui-ink-primary)" }}>
-                  --ui-ink-primary — Primary body copy
+                <Text style={{ color: "var(--dx-ink-primary)" }}>
+                  --dx-ink-primary — Primary body copy
                 </Text>
-                <Text style={{ color: "var(--ui-ink-heading)" }}>
-                  --ui-ink-heading — Heading ink
+                <Text style={{ color: "var(--dx-ink-heading)" }}>
+                  --dx-ink-heading — Heading ink
                 </Text>
-                <Text style={{ color: "var(--ui-ink-secondary)" }}>
-                  --ui-ink-secondary — Secondary supporting text
+                <Text style={{ color: "var(--dx-ink-secondary)" }}>
+                  --dx-ink-secondary — Secondary supporting text
                 </Text>
-                <Text style={{ color: "var(--ui-ink-muted)" }}>
-                  --ui-ink-muted — Muted metadata &amp; captions
+                <Text style={{ color: "var(--dx-ink-muted)" }}>
+                  --dx-ink-muted — Muted metadata &amp; captions
                 </Text>
-                <Text style={{ color: "var(--ui-brand-text)" }}>
-                  --ui-brand-text — Brand emphasis
+                <Text style={{ color: "var(--dx-brand-text)" }}>
+                  --dx-brand-text — Brand emphasis
                 </Text>
               </Stack>
             </DemoSection>
@@ -141,12 +141,12 @@ export function TypographyPage() {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "display-scale", label: "Display Scale (display1–display6)" },
             { id: "typography-scale", label: "Typography Scale" },

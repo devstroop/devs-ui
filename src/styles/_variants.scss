@@ -1,100 +1,100 @@
-/* @devstroop/devs-ui — Orthogonal Variant x Severity x Shade Engine (Radzen Blazor parity)
+/* @devstroop/dx-ui — Orthogonal Variant x Severity x Shade Engine (Radzen Blazor parity)
  *
  * Every theme-aware primitive (Button, ToggleButton, SplitButton, Badge, Alert, etc.)
  * composes three independent modifier classes:
- *   .ui-tone--<severity>   (primary | secondary | base | info | success | warning | danger | light | dark)
- *   .ui-shade--<shade>     (lighter | light | dark | darker; default omits class)
- *   .ui-variant--<variant> (filled | flat | outlined | text)
+ *   .dx-tone--<severity>   (primary | secondary | base | info | success | warning | danger | light | dark)
+ *   .dx-shade--<shade>     (lighter | light | dark | darker; default omits class)
+ *   .dx-variant--<variant> (filled | flat | outlined | text)
  *
- * Source vars (--_t-*) are set by .ui-tone--*; resolved vars (--_tone-*) are derived
- * without self-referencing cycles using CSS color-mix() against semantic --ui-* tokens.
+ * Source vars (--_t-*) are set by .dx-tone--*; resolved vars (--_tone-*) are derived
+ * without self-referencing cycles using CSS color-mix() against semantic --dx-* tokens.
  */
 
-@layer ui.components {
+@layer dx.components {
   /* 1. Severity source tokens */
-  .ui-tone--primary {
-    --_t-bg: var(--ui-brand);
-    --_t-fg: var(--ui-on-brand);
-    --_t-text: var(--ui-brand-text);
-    --_t-soft: var(--ui-brand-soft);
-    --_t-border: var(--ui-brand);
+  .dx-tone--primary {
+    --_t-bg: var(--dx-brand);
+    --_t-fg: var(--dx-on-brand);
+    --_t-text: var(--dx-brand-text);
+    --_t-soft: var(--dx-brand-soft);
+    --_t-border: var(--dx-brand);
   }
 
-  .ui-tone--secondary {
-    --_t-bg: var(--ui-secondary);
-    --_t-fg: var(--ui-on-secondary);
-    --_t-text: var(--ui-ink-secondary);
-    --_t-soft: var(--ui-surface-hover);
-    --_t-border: var(--ui-secondary);
+  .dx-tone--secondary {
+    --_t-bg: var(--dx-secondary);
+    --_t-fg: var(--dx-on-secondary);
+    --_t-text: var(--dx-ink-secondary);
+    --_t-soft: var(--dx-surface-hover);
+    --_t-border: var(--dx-secondary);
   }
 
-  .ui-tone--base {
-    --_t-bg: var(--ui-surface-band);
-    --_t-fg: var(--ui-ink-primary);
-    --_t-text: var(--ui-ink-primary);
-    --_t-soft: var(--ui-surface-hover);
-    --_t-border: var(--ui-border-strong);
+  .dx-tone--base {
+    --_t-bg: var(--dx-surface-band);
+    --_t-fg: var(--dx-ink-primary);
+    --_t-text: var(--dx-ink-primary);
+    --_t-soft: var(--dx-surface-hover);
+    --_t-border: var(--dx-border-strong);
   }
 
-  .ui-tone--info {
-    --_t-bg: var(--ui-info-dot);
-    --_t-fg: var(--ui-on-info);
-    --_t-text: var(--ui-info-text);
-    --_t-soft: var(--ui-info-bg);
-    --_t-border: var(--ui-info-dot);
+  .dx-tone--info {
+    --_t-bg: var(--dx-info-dot);
+    --_t-fg: var(--dx-on-info);
+    --_t-text: var(--dx-info-text);
+    --_t-soft: var(--dx-info-bg);
+    --_t-border: var(--dx-info-dot);
   }
 
-  .ui-tone--success {
-    --_t-bg: var(--ui-ok-dot);
-    --_t-fg: var(--ui-on-ok);
-    --_t-text: var(--ui-ok-text);
-    --_t-soft: var(--ui-ok-bg);
-    --_t-border: var(--ui-ok-dot);
+  .dx-tone--success {
+    --_t-bg: var(--dx-ok-dot);
+    --_t-fg: var(--dx-on-ok);
+    --_t-text: var(--dx-ok-text);
+    --_t-soft: var(--dx-ok-bg);
+    --_t-border: var(--dx-ok-dot);
   }
 
-  .ui-tone--warning {
-    --_t-bg: var(--ui-warn-dot);
-    --_t-fg: var(--ui-on-warn);
-    --_t-text: var(--ui-warn-text);
-    --_t-soft: var(--ui-warn-bg);
-    --_t-border: var(--ui-warn-dot);
+  .dx-tone--warning {
+    --_t-bg: var(--dx-warn-dot);
+    --_t-fg: var(--dx-on-warn);
+    --_t-text: var(--dx-warn-text);
+    --_t-soft: var(--dx-warn-bg);
+    --_t-border: var(--dx-warn-dot);
   }
 
-  .ui-tone--danger {
-    --_t-bg: var(--ui-err-dot);
-    --_t-fg: var(--ui-on-err);
-    --_t-text: var(--ui-err-text);
-    --_t-soft: var(--ui-err-bg);
-    --_t-border: var(--ui-err-dot);
+  .dx-tone--danger {
+    --_t-bg: var(--dx-err-dot);
+    --_t-fg: var(--dx-on-err);
+    --_t-text: var(--dx-err-text);
+    --_t-soft: var(--dx-err-bg);
+    --_t-border: var(--dx-err-dot);
   }
 
-  .ui-tone--light {
-    --_t-bg: var(--ui-light);
-    --_t-fg: var(--ui-on-light);
-    --_t-text: var(--ui-light-text);
-    --_t-soft: color-mix(in srgb, var(--ui-light-text) 14%, transparent);
-    --_t-border: var(--ui-border-hairline);
+  .dx-tone--light {
+    --_t-bg: var(--dx-light);
+    --_t-fg: var(--dx-on-light);
+    --_t-text: var(--dx-light-text);
+    --_t-soft: color-mix(in srgb, var(--dx-light-text) 14%, transparent);
+    --_t-border: var(--dx-border-hairline);
   }
 
-  .ui-tone--dark {
-    --_t-bg: var(--ui-dark);
-    --_t-fg: var(--ui-on-dark);
-    --_t-text: var(--ui-ink-primary);
-    --_t-soft: var(--ui-surface-active);
-    --_t-border: var(--ui-dark);
+  .dx-tone--dark {
+    --_t-bg: var(--dx-dark);
+    --_t-fg: var(--dx-on-dark);
+    --_t-text: var(--dx-ink-primary);
+    --_t-soft: var(--dx-surface-active);
+    --_t-border: var(--dx-dark);
   }
 
   /* Default (unshaded) resolution */
   :is(
-    .ui-tone--primary,
-    .ui-tone--secondary,
-    .ui-tone--base,
-    .ui-tone--info,
-    .ui-tone--success,
-    .ui-tone--warning,
-    .ui-tone--danger,
-    .ui-tone--light,
-    .ui-tone--dark
+    .dx-tone--primary,
+    .dx-tone--secondary,
+    .dx-tone--base,
+    .dx-tone--info,
+    .dx-tone--success,
+    .dx-tone--warning,
+    .dx-tone--danger,
+    .dx-tone--light,
+    .dx-tone--dark
   ) {
     --_tone-bg: var(--_t-bg);
     --_tone-fg: var(--_t-fg);
@@ -104,41 +104,41 @@
   }
 
   /* Outlined Light uses light border (Radzen parity: designed for dark/colored surfaces) */
-  .ui-tone--light.ui-variant--outlined {
-    --_tone-border: var(--ui-light-text);
+  .dx-tone--light.dx-variant--outlined {
+    --_tone-border: var(--dx-light-text);
   }
 
   /* 2. Shade modifiers (Radzen parity: ignored on light & dark severities) */
   :is(
-    .ui-tone--primary,
-    .ui-tone--secondary,
-    .ui-tone--base,
-    .ui-tone--info,
-    .ui-tone--success,
-    .ui-tone--warning,
-    .ui-tone--danger
+    .dx-tone--primary,
+    .dx-tone--secondary,
+    .dx-tone--base,
+    .dx-tone--info,
+    .dx-tone--success,
+    .dx-tone--warning,
+    .dx-tone--danger
   ) {
-    &.ui-shade--lighter {
+    &.dx-shade--lighter {
       --_tone-bg: var(--_t-soft);
       --_tone-fg: var(--_t-text);
       --_tone-border: color-mix(in srgb, var(--_t-text) 35%, transparent);
     }
 
-    &.ui-shade--light {
-      --_tone-bg: color-mix(in srgb, var(--_t-bg) 78%, var(--ui-surface-page));
-      --_tone-border: color-mix(in srgb, var(--_t-border) 78%, var(--ui-surface-page));
+    &.dx-shade--light {
+      --_tone-bg: color-mix(in srgb, var(--_t-bg) 78%, var(--dx-surface-page));
+      --_tone-border: color-mix(in srgb, var(--_t-border) 78%, var(--dx-surface-page));
     }
 
-    &.ui-shade--dark {
-      --_tone-bg: color-mix(in srgb, var(--_t-bg) 82%, var(--ui-ink-primary));
-      --_tone-border: color-mix(in srgb, var(--_t-border) 82%, var(--ui-ink-primary));
-      --_tone-text: color-mix(in srgb, var(--_t-text) 82%, var(--ui-ink-primary));
+    &.dx-shade--dark {
+      --_tone-bg: color-mix(in srgb, var(--_t-bg) 82%, var(--dx-ink-primary));
+      --_tone-border: color-mix(in srgb, var(--_t-border) 82%, var(--dx-ink-primary));
+      --_tone-text: color-mix(in srgb, var(--_t-text) 82%, var(--dx-ink-primary));
     }
 
-    &.ui-shade--darker {
-      --_tone-bg: color-mix(in srgb, var(--_t-bg) 65%, var(--ui-ink-primary));
-      --_tone-border: color-mix(in srgb, var(--_t-border) 65%, var(--ui-ink-primary));
-      --_tone-text: color-mix(in srgb, var(--_t-text) 65%, var(--ui-ink-primary));
+    &.dx-shade--darker {
+      --_tone-bg: color-mix(in srgb, var(--_t-bg) 65%, var(--dx-ink-primary));
+      --_tone-border: color-mix(in srgb, var(--_t-border) 65%, var(--dx-ink-primary));
+      --_tone-text: color-mix(in srgb, var(--_t-text) 65%, var(--dx-ink-primary));
     }
   }
 }

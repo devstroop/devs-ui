@@ -84,11 +84,11 @@ export function DataList<T>({
 
   if (items.length === 0 && !effectiveLoading) {
     if (!showEmptyMessage) {
-      return <div className={`ui-datalist ${className}`.trim()} style={style} {...rest} />;
+      return <div className={`dx-datalist ${className}`.trim()} style={style} {...rest} />;
     }
     if (emptyTemplate) {
       return (
-        <div className={`ui-datalist ${className}`.trim()} style={style} {...rest}>
+        <div className={`dx-datalist ${className}`.trim()} style={style} {...rest}>
           {emptyTemplate}
         </div>
       );
@@ -124,14 +124,14 @@ export function DataList<T>({
 
   return (
     <div
-      className={`ui-datalist ${className}`.trim()}
+      className={`dx-datalist ${className}`.trim()}
       style={style}
       aria-busy={effectiveLoading || undefined}
       {...rest}
     >
       {pagerPosition === "top" || pagerPosition === "both" ? pagerNode : null}
       <div
-        className="ui-datalist__grid"
+        className="dx-datalist__grid"
         style={{
           gridTemplateColumns,
           gap,
@@ -145,7 +145,7 @@ export function DataList<T>({
       </div>
       {pagerPosition === "bottom" || pagerPosition === "both" ? pagerNode : null}
       {effectiveLoading ? (
-        <div className="ui-datalist__loading" role="status" aria-label="Loading">
+        <div className="dx-datalist__loading" role="status" aria-label="Loading">
           <ProgressBarCircular indeterminate size={24} strokeWidth={3} showValue={false} />
         </div>
       ) : null}

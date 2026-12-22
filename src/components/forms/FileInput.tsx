@@ -152,7 +152,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(function F
 
   return (
     <div
-      className={`ui-file-input ${dragOver ? "ui-file-input--drag-over" : ""} ${className}`.trim()}
+      className={`dx-file-input ${dragOver ? "dx-file-input--drag-over" : ""} ${className}`.trim()}
       style={style}
       onDragOver={handleDragOver}
       onDragLeave={() => setDragOver(false)}
@@ -168,7 +168,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(function F
         type="file"
         accept={accept}
         disabled={locked}
-        className="ui-file-input__native"
+        className="dx-file-input__native"
         onChange={(e) => {
           selectFile(e.target.files?.[0] ?? null);
           e.target.value = "";
@@ -179,7 +179,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(function F
         {chooseLabel}
       </Button>
       {displayName ? (
-        <span className="ui-file-input__selected">
+        <span className="dx-file-input__selected">
           {previewUrl && value ? (
             <img
               src={previewUrl}
@@ -189,12 +189,12 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(function F
               tabIndex={onImageClick ? 0 : undefined}
               onClick={onImageClick ? () => onImageClick(value) : undefined}
               onKeyDown={onImageClick ? handleImageKeyDown : undefined}
-              className="ui-upload__thumb"
+              className="dx-upload__thumb"
             />
           ) : null}
-          <span className="ui-mono">{displayName}</span>
+          <span className="dx-mono">{displayName}</span>
           {displaySize !== null ? (
-            <span className="ui-file-input__size">({(displaySize / 1024).toFixed(1)} KB)</span>
+            <span className="dx-file-input__size">({(displaySize / 1024).toFixed(1)} KB)</span>
           ) : null}
           {!locked ? (
             <button
@@ -209,17 +209,17 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(function F
                 onChange(null);
                 onFileMetaChange?.({ name: null, size: null });
               }}
-              className="ui-file-input__clear"
+              className="dx-file-input__clear"
             >
               <Icon name="close" size={12} />
             </button>
           ) : null}
         </span>
       ) : (
-        <span className="ui-file-input__empty">No file selected</span>
+        <span className="dx-file-input__empty">No file selected</span>
       )}
       {errorMsg ? (
-        <span role="alert" className="ui-upload__error">
+        <span role="alert" className="dx-upload__error">
           {errorMsg}
         </span>
       ) : null}

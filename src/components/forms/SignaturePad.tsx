@@ -115,7 +115,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
       const p = point(e);
       const resolvedStroke =
         strokeColor ??
-        (getComputedStyle(e.currentTarget).getPropertyValue("--ui-ink-primary").trim() ||
+        (getComputedStyle(e.currentTarget).getPropertyValue("--dx-ink-primary").trim() ||
           "currentColor");
       ctx.strokeStyle = resolvedStroke;
       ctx.lineWidth = strokeWidth;
@@ -149,9 +149,9 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
     return (
       <div
         className={[
-          "ui-signature-pad",
-          invalid ? "ui-signature-pad--invalid" : "",
-          disabled ? "ui-signature-pad--disabled" : "",
+          "dx-signature-pad",
+          invalid ? "dx-signature-pad--invalid" : "",
+          disabled ? "dx-signature-pad--disabled" : "",
           className,
         ]
           .filter(Boolean)
@@ -159,7 +159,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
         style={style}
         {...rest}
       >
-        <div className="ui-signature-pad__canvas-wrap">
+        <div className="dx-signature-pad__canvas-wrap">
           <canvas
             ref={canvasRef}
             role="img"
@@ -179,16 +179,16 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
                 clear();
               }
             }}
-            className="ui-signature-pad__canvas"
+            className="dx-signature-pad__canvas"
           />
           {showPlaceholder ? (
-            <span aria-hidden="true" className="ui-signature-pad__placeholder">
+            <span aria-hidden="true" className="dx-signature-pad__placeholder">
               {placeholder}
             </span>
           ) : null}
         </div>
         {allowClear ? (
-          <div className="ui-signature-pad__actions">
+          <div className="dx-signature-pad__actions">
             <Button
               size="sm"
               disabled={disabled || readOnly}

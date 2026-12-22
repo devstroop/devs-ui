@@ -219,7 +219,7 @@ export function Carousel({
   const nextIconNode = renderIcon(nextIcon, { size: 14 });
 
   const controls = showControls ? (
-    <div className="ui-carousel__controls">
+    <div className="dx-carousel__controls">
       {allowNavigation ? (
         <Button
           type="button"
@@ -237,7 +237,7 @@ export function Carousel({
         <span aria-hidden="true" />
       )}
       {showDots ? (
-        <div className="ui-carousel__dots">
+        <div className="dx-carousel__dots">
           {Array.from({ length: pageCount }, (_, i) => (
             <button
               key={i}
@@ -245,7 +245,7 @@ export function Carousel({
               aria-label={pagerButtonAriaLabelFormat(i)}
               aria-current={i === safeIdx ? "true" : undefined}
               onClick={() => setIndex(i)}
-              className={`ui-carousel__dot ${i === safeIdx ? "ui-carousel__dot--active" : ""}`.trim()}
+              className={`dx-carousel__dot ${i === safeIdx ? "dx-carousel__dot--active" : ""}`.trim()}
             />
           ))}
         </div>
@@ -271,7 +271,7 @@ export function Carousel({
 
   const slideStyle: CSSProperties | undefined =
     perPage > 1
-      ? { display: "grid", gridTemplateColumns: `repeat(${perPage}, minmax(0, 1fr))`, gap: "var(--ui-space-3)" }
+      ? { display: "grid", gridTemplateColumns: `repeat(${perPage}, minmax(0, 1fr))`, gap: "var(--dx-space-3)" }
       : undefined;
 
   const trackStyle: CSSProperties = {
@@ -287,10 +287,10 @@ export function Carousel({
       aria-label={ariaLabel}
       tabIndex={tabIndex}
       className={[
-        "ui-carousel",
-        `ui-carousel--pager-${pagerPosition}`,
-        pagerOverlay ? "ui-carousel--pager-overlay" : "",
-        allowScroll ? "ui-carousel--scrollable" : "",
+        "dx-carousel",
+        `dx-carousel--pager-${pagerPosition}`,
+        pagerOverlay ? "dx-carousel--pager-overlay" : "",
+        allowScroll ? "dx-carousel--scrollable" : "",
         className,
       ]
         .filter(Boolean)
@@ -322,8 +322,8 @@ export function Carousel({
       {...rest}
     >
       {pagerPosition === "top" ? controls : null}
-      <div className="ui-carousel__viewport">
-        <div className="ui-carousel__track" style={trackStyle}>
+      <div className="dx-carousel__viewport">
+        <div className="dx-carousel__track" style={trackStyle}>
           {pages.map((pageItems, pageIdx) => {
             const isActive = pageIdx === safeIdx;
             return (
@@ -334,12 +334,12 @@ export function Carousel({
                 aria-label={slideAriaLabelFormat(pageIdx, pageCount)}
                 aria-hidden={!isActive || undefined}
                 inert={!isActive ? true : undefined}
-                className="ui-carousel__slide"
+                className="dx-carousel__slide"
                 style={slideStyle}
               >
                 {perPage > 1
                   ? pageItems.map((item, i) => (
-                      <div key={pageIdx * perPage + i} className="ui-carousel__item">
+                      <div key={pageIdx * perPage + i} className="dx-carousel__item">
                         {item}
                       </div>
                     ))

@@ -69,7 +69,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       role="radiogroup"
       aria-label={rest["aria-label"] ?? ariaLabel}
       aria-readonly={readOnly || undefined}
-      className={`ui-rating ${disabled ? "ui-rating--disabled" : ""} ${className}`.trim()}
+      className={`dx-rating ${disabled ? "dx-rating--disabled" : ""} ${className}`.trim()}
       style={style}
       onMouseLeave={() => setHover(null)}
       {...rest}
@@ -77,7 +77,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       {cancel && !readOnly ? (
         <button
           type="button"
-          className="ui-rating__cancel"
+          className="dx-rating__cancel"
           aria-label={clearAriaLabel}
           disabled={disabled || value === 0}
           onClick={() => !disabled && !readOnly && onChange?.(0)}
@@ -107,7 +107,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
             onMouseEnter={() => !disabled && !readOnly && setHover(starVal)}
             onClick={() => !disabled && !readOnly && onChange?.(starVal)}
             onKeyDown={(e) => handleKeyDown(e, starVal)}
-            className={`ui-rating__star ${filled ? "ui-rating__star--filled" : ""}`.trim()}
+            className={`dx-rating__star ${filled ? "dx-rating__star--filled" : ""}`.trim()}
           >
             ★
           </button>

@@ -9,7 +9,7 @@ export interface BodyProps extends HTMLAttributes<HTMLElement> {
 export function Body({ ref, footer, className = "", style, children, ...rest }: BodyProps) {
   if (!footer) {
     return (
-      <main ref={ref} className={`ui-body ${className}`.trim()} style={style} {...rest}>
+      <main ref={ref} className={`dx-body ${className}`.trim()} style={style} {...rest}>
         {children}
       </main>
     );
@@ -18,12 +18,12 @@ export function Body({ ref, footer, className = "", style, children, ...rest }: 
   return (
     <main
       ref={ref}
-      className={`ui-body ui-body--with-footer ${className}`.trim()}
+      className={`dx-body dx-body--with-footer ${className}`.trim()}
       style={style}
       {...rest}
     >
-      <div className="ui-body__content">{children}</div>
-      <div className="ui-body__footer">{footer}</div>
+      <div className="dx-body__content">{children}</div>
+      <div className="dx-body__footer">{footer}</div>
     </main>
   );
 }

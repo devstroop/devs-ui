@@ -1,4 +1,4 @@
-/* @devstroop/devs-ui — Material Symbols Icons (variable font) */
+/* @devstroop/dx-ui — Material Symbols Icons (variable font) */
 
 @font-face {
   font-family: "Material Symbols Outlined";
@@ -8,13 +8,13 @@
   src: url("./fonts/MaterialSymbolsOutlined.woff2") format("woff2");
 }
 
-@layer ui.base {
-  .ui-icon {
+@layer dx.base {
+  .dx-icon {
     box-sizing: border-box;
-    font-family: var(--ui-icon-font);
-    font-weight: var(--ui-icon-weight);
+    font-family: var(--dx-icon-font);
+    font-weight: var(--dx-icon-weight);
     font-style: normal;
-    font-size: var(--ui-icon-size);
+    font-size: var(--dx-icon-size);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -28,61 +28,61 @@
     user-select: none;
     flex-shrink: 0;
     font-variation-settings:
-      "FILL" var(--ui-icon-fill),
-      "wght" var(--ui-icon-weight),
-      "GRAD" var(--ui-icon-grade),
-      "opsz" var(--ui-icon-opsz);
+      "FILL" var(--dx-icon-fill),
+      "wght" var(--dx-icon-weight),
+      "GRAD" var(--dx-icon-grade),
+      "opsz" var(--dx-icon-opsz);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "liga";
 
     &--sm {
-      font-size: var(--ui-icon-size-sm);
+      font-size: var(--dx-icon-size-sm);
     }
 
     &--md {
-      font-size: var(--ui-icon-size-md);
+      font-size: var(--dx-icon-size-md);
     }
 
     &--lg {
-      font-size: var(--ui-icon-size-lg);
+      font-size: var(--dx-icon-size-lg);
     }
 
     &--rounded {
-      font-family: "Material Symbols Rounded", var(--ui-icon-font);
+      font-family: "Material Symbols Rounded", var(--dx-icon-font);
     }
 
     &--sharp {
-      font-family: "Material Symbols Sharp", var(--ui-icon-font);
+      font-family: "Material Symbols Sharp", var(--dx-icon-font);
     }
 
     &--filled {
-      --ui-icon-fill: 1;
+      --dx-icon-fill: 1;
     }
 
     &--primary {
-      color: var(--ui-ink-primary);
+      color: var(--dx-ink-primary);
     }
 
     &--muted {
-      color: var(--ui-ink-muted);
+      color: var(--dx-ink-muted);
     }
 
     &--brand {
-      color: var(--ui-brand);
+      color: var(--dx-brand);
     }
 
     &--ok {
-      color: var(--ui-ok-text);
+      color: var(--dx-ok-text);
     }
 
     &--warn {
-      color: var(--ui-warn-text);
+      color: var(--dx-warn-text);
     }
 
     &--err {
-      color: var(--ui-err-text);
+      color: var(--dx-err-text);
     }
   }
 }

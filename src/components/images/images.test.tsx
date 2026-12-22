@@ -17,8 +17,8 @@ describe("Avatar & AvatarGroup", () => {
       />,
     );
     expect(screen.getByText("AK")).toBeInTheDocument();
-    expect(container.querySelector(".ui-avatar--square")).toBeInTheDocument();
-    expect(container.querySelector(".ui-avatar--lg")).toBeInTheDocument();
+    expect(container.querySelector(".dx-avatar--square")).toBeInTheDocument();
+    expect(container.querySelector(".dx-avatar--lg")).toBeInTheDocument();
     expect(screen.getByLabelText("Online")).toBeInTheDocument();
     expect(screen.getByText("3")).toBeInTheDocument();
   });
@@ -42,10 +42,10 @@ describe("Avatar & AvatarGroup", () => {
     const clickable = screen.getByRole("button", { name: "Ada Lovelace, Online" });
     expect(clickable).toHaveAttribute("tabindex", "0");
     expect(screen.getByText("AL")).toBeInTheDocument();
-    expect(container.querySelector(".ui-avatar--rounded")).toBeInTheDocument();
-    expect(container.querySelector(".ui-tone--primary.ui-shade--lighter")).toBeInTheDocument();
+    expect(container.querySelector(".dx-avatar--rounded")).toBeInTheDocument();
+    expect(container.querySelector(".dx-tone--primary.dx-shade--lighter")).toBeInTheDocument();
     // Status dot should be aria-hidden when wrapper already announces "{name}, {status}"
-    const statusDot = container.querySelector(".ui-avatar__status");
+    const statusDot = container.querySelector(".dx-avatar__status");
     expect(statusDot).toHaveAttribute("aria-hidden", "true");
     expect(statusDot).not.toHaveAttribute("aria-label");
 
@@ -54,7 +54,7 @@ describe("Avatar & AvatarGroup", () => {
     expect(onClick).toHaveBeenCalledTimes(2);
 
     // Fallback person icon when no src, initials, name, or icon is given
-    expect(container.querySelector(".ui-avatar__fallback-icon")?.textContent).toBe("person");
+    expect(container.querySelector(".dx-avatar__fallback-icon")?.textContent).toBe("person");
   });
 
   it("falls back to initials when image fails to load", () => {
@@ -78,7 +78,7 @@ describe("Avatar & AvatarGroup", () => {
     expect(screen.getByText("AS")).toBeInTheDocument();
     expect(screen.getByText("BJ")).toBeInTheDocument();
     expect(screen.queryByText("CL")).not.toBeInTheDocument();
-    expect(container.querySelectorAll(".ui-avatar--sm.ui-avatar--rounded").length).toBeGreaterThanOrEqual(2);
+    expect(container.querySelectorAll(".dx-avatar--sm.dx-avatar--rounded").length).toBeGreaterThanOrEqual(2);
 
     const surplusBtn = screen.getByRole("button", { name: "2 more avatars" });
     fireEvent.click(surplusBtn);
@@ -107,10 +107,10 @@ describe("Image", () => {
     render(<Image src="/hero.png" alt="Hero" fit="contain" rounded onClick={onClick} />);
     const img = screen.getByRole("button", { name: "Hero" });
     expect(img).toHaveClass(
-      "ui-image",
-      "ui-image--fit-contain",
-      "ui-image--rounded",
-      "ui-image--clickable",
+      "dx-image",
+      "dx-image--fit-contain",
+      "dx-image--rounded",
+      "dx-image--clickable",
     );
     expect(img).toHaveAttribute("tabindex", "0");
 

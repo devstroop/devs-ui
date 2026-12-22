@@ -146,10 +146,10 @@ export function SelectBar<T = string>({
   };
 
   const classes = [
-    "ui-selectbar",
-    orientation === "vertical" ? "ui-selectbar--vertical" : "",
-    size !== "md" ? `ui-selectbar--${size}` : "",
-    disabled ? "ui-selectbar--disabled" : "",
+    "dx-selectbar",
+    orientation === "vertical" ? "dx-selectbar--vertical" : "",
+    size !== "md" ? `dx-selectbar--${size}` : "",
+    disabled ? "dx-selectbar--disabled" : "",
     className,
   ]
     .filter(Boolean)
@@ -200,7 +200,7 @@ export function SelectBar<T = string>({
             onFocus={() => setFocusedIndex(idx)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             onClick={() => toggle(opt.value)}
-            className={`ui-selectbar__option ${active ? "ui-selectbar__option--active" : ""} ${iconOnly ? "ui-selectbar__option--icon-only" : ""}`.trim()}
+            className={`dx-selectbar__option ${active ? "dx-selectbar__option--active" : ""} ${iconOnly ? "dx-selectbar__option--icon-only" : ""}`.trim()}
           >
             {renderOption ? (
               renderOption(opt, active)
@@ -210,7 +210,7 @@ export function SelectBar<T = string>({
                   <img
                     src={opt.imageUrl}
                     alt={opt.imageAlt ?? ""}
-                    className="ui-selectbar__image"
+                    className="dx-selectbar__image"
                   />
                 ) : null}
                 {opt.icon !== undefined && opt.icon !== null ? (
@@ -218,19 +218,19 @@ export function SelectBar<T = string>({
                     <Icon
                       name={opt.icon}
                       size={ICON_SIZES[size]}
-                      className="ui-selectbar__icon"
+                      className="dx-selectbar__icon"
                       style={opt.iconColor ? { color: opt.iconColor } : undefined}
                     />
                   ) : (
                     <span
-                      className="ui-selectbar__icon"
+                      className="dx-selectbar__icon"
                       style={opt.iconColor ? { color: opt.iconColor } : undefined}
                     >
                       {opt.icon}
                     </span>
                   )
                 ) : null}
-                {hasLabel ? <span className="ui-selectbar__label">{opt.label}</span> : null}
+                {hasLabel ? <span className="dx-selectbar__label">{opt.label}</span> : null}
               </>
             )}
           </button>

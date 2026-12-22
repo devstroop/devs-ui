@@ -110,8 +110,8 @@ export function CarouselPage() {
   const slideNodes = FEATURE_SLIDES.map((item) => <SlideCard key={item.id} item={item} />);
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -289,12 +289,12 @@ export function CarouselPage() {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "interactive-carousel", label: "Interactive Configuration" },
             { id: "multiple-items", label: "Multiple Items per Page" },

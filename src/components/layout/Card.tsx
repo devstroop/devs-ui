@@ -29,9 +29,9 @@ export function Card({
   if (!visible) return null;
 
   const classes = [
-    "ui-card",
-    `ui-card--${variant}`,
-    padding !== "md" ? `ui-card--pad-${padding}` : "",
+    "dx-card",
+    `dx-card--${variant}`,
+    padding !== "md" ? `dx-card--pad-${padding}` : "",
     className,
   ]
     .filter(Boolean)
@@ -40,8 +40,8 @@ export function Card({
   return (
     <section ref={ref} className={classes} style={style} {...rest}>
       {title || action ? (
-        <div className="ui-card-header">
-          {title ? <h2 className="ui-card-title">{title}</h2> : <span />}
+        <div className="dx-card-header">
+          {title ? <h2 className="dx-card-title">{title}</h2> : <span />}
           {action ? <div>{action}</div> : null}
         </div>
       ) : null}

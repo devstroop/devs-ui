@@ -119,7 +119,7 @@ export function ChipList<T = string>({
       role={selectable ? "listbox" : "list"}
       aria-multiselectable={selectable && multiple ? true : undefined}
       aria-disabled={disabled || undefined}
-      className={`ui-chip-list ${disabled ? "ui-chip-list--disabled" : ""} ${className}`.trim()}
+      className={`dx-chip-list ${disabled ? "dx-chip-list--disabled" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >

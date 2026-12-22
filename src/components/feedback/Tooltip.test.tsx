@@ -86,7 +86,7 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
 
-    const wrap = container.querySelector(".ui-tooltip-wrap") as HTMLElement;
+    const wrap = container.querySelector(".dx-tooltip-wrap") as HTMLElement;
     wrap.getBoundingClientRect = () =>
       ({
         top: 5,
@@ -105,7 +105,7 @@ describe("Tooltip", () => {
     Object.defineProperty(tip, "offsetWidth", { value: 100, configurable: true });
 
     fireEvent(window, new Event("resize"));
-    expect(screen.getByRole("tooltip").className).toContain("ui-tooltip--bottom");
+    expect(screen.getByRole("tooltip").className).toContain("dx-tooltip--bottom");
   });
 
   it("supports programmatic TooltipProvider and useTooltip with deferred closeOnDocumentClick", () => {
@@ -144,7 +144,7 @@ describe("Tooltip", () => {
       fireEvent.click(screen.getByRole("button", { name: "Open Point Tip" }));
       const tip = screen.getByRole("tooltip");
       expect(tip).toHaveTextContent("Point (200, 150)");
-      expect(tip.className).toContain("ui-tooltip--info");
+      expect(tip.className).toContain("dx-tooltip--info");
 
       // After the tick, a subsequent document click dismisses it
       act(() => {

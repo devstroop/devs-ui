@@ -29,12 +29,12 @@ export function ChartSynchronizedPage() {
         <Text as="h1" variant="h2">
           Chart — Synchronized Charts
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Hover any chart to move the shared crosshair and tooltip across all charts in the same `syncGroup`.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <CheckBox checked={linked} onChange={setLinked} label="Link charts via syncGroup" />
       </div>
 
@@ -63,7 +63,7 @@ export function ChartSynchronizedPage() {
                 type="line"
                 curve="smooth"
                 categories={CATS}
-                series={[{ ...LATENCY[0], color: "var(--ui-series-2)" }]}
+                series={[{ ...LATENCY[0], color: "var(--dx-series-2)" }]}
                 height={180}
                 syncGroup={group}
                 showLegend={false}
@@ -78,7 +78,7 @@ export function ChartSynchronizedPage() {
               <Chart
                 type="column"
                 categories={CATS}
-                series={[{ ...ERRORS[0], color: "var(--ui-series-3)" }]}
+                series={[{ ...ERRORS[0], color: "var(--dx-series-3)" }]}
                 height={180}
                 syncGroup={group}
                 showLegend={false}

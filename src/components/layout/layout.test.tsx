@@ -47,7 +47,7 @@ describe("Structural layout primitives", () => {
     expect(screen.getByText("Main Content")).toBeInTheDocument();
     expect(screen.getByText("Body Footer")).toBeInTheDocument();
     expect(screen.getByText("Site Footer")).toBeInTheDocument();
-    expect(container.querySelector(".ui-layout-sidebar--fullheight")).toBeInTheDocument();
+    expect(container.querySelector(".dx-layout-sidebar--fullheight")).toBeInTheDocument();
 
     const toggleBtn = screen.getByRole("button", { name: "Collapse sidebar" });
     expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
@@ -61,7 +61,7 @@ describe("Structural layout primitives", () => {
       <SidebarToggle icon="dock_to_left" ariaLabel="Toggle navigation" size="sm" />,
     );
     const btn = screen.getByRole("button", { name: "Toggle navigation" });
-    expect(btn).toHaveClass("ui-sidebar-toggle", "ui-sidebar-toggle--sm");
+    expect(btn).toHaveClass("dx-sidebar-toggle", "dx-sidebar-toggle--sm");
     expect(container.textContent).toContain("dock_to_left");
 
     rerender(<SidebarToggle visible={false} />);
@@ -81,10 +81,10 @@ describe("Structural layout primitives", () => {
       </Layout>,
     );
     expect(
-      container.querySelector(".ui-layout-sidebar--start.ui-layout-sidebar--left"),
+      container.querySelector(".dx-layout-sidebar--start.dx-layout-sidebar--left"),
     ).toBeInTheDocument();
     expect(
-      container.querySelector(".ui-layout-sidebar--end.ui-layout-sidebar--right"),
+      container.querySelector(".dx-layout-sidebar--end.dx-layout-sidebar--right"),
     ).toBeInTheDocument();
   });
 
@@ -103,8 +103,8 @@ describe("Structural layout primitives", () => {
         <Body>Main</Body>
       </Layout>,
     );
-    expect(container.querySelector(".ui-layout-sidebar--overlay")).toBeInTheDocument();
-    const backdrop = container.querySelector(".ui-layout-sidebar-backdrop");
+    expect(container.querySelector(".dx-layout-sidebar--overlay")).toBeInTheDocument();
+    const backdrop = container.querySelector(".dx-layout-sidebar-backdrop");
     expect(backdrop).toBeInTheDocument();
 
     fireEvent.click(backdrop!);
@@ -123,7 +123,7 @@ describe("Structural layout primitives", () => {
         <Body>Main</Body>
       </Layout>,
     );
-    expect(container.querySelector(".ui-layout-sidebar-backdrop")).not.toBeInTheDocument();
+    expect(container.querySelector(".dx-layout-sidebar-backdrop")).not.toBeInTheDocument();
   });
 
   it("supports Sidebar icon-rail mode remaining visible and non-inert when collapsed", () => {
@@ -135,9 +135,9 @@ describe("Structural layout primitives", () => {
         <Body>Main</Body>
       </Layout>,
     );
-    const aside = container.querySelector<HTMLElement>(".ui-layout-sidebar--icon-rail");
+    const aside = container.querySelector<HTMLElement>(".dx-layout-sidebar--icon-rail");
     expect(aside).toBeInTheDocument();
-    expect(aside).toHaveClass("ui-layout-sidebar--collapsed");
+    expect(aside).toHaveClass("dx-layout-sidebar--collapsed");
     expect(aside).not.toHaveAttribute("aria-hidden");
     expect(aside?.inert).toBe(false);
     expect(aside?.style.getPropertyValue("--_sidebar-collapsed-width")).toBe("60px");
@@ -256,12 +256,12 @@ describe("Structural layout primitives", () => {
     expect(screen.getByText("Default Filled")).toBeInTheDocument();
     expect(screen.queryByText("Hidden Card")).not.toBeInTheDocument();
     expect(screen.queryByText("Hidden Group")).not.toBeInTheDocument();
-    expect(container.querySelector(".ui-card--filled")).toBeInTheDocument();
-    expect(container.querySelector(".ui-card--flat.ui-card--pad-sm")).toBeInTheDocument();
-    expect(container.querySelector(".ui-card--outlined")).toBeInTheDocument();
-    expect(container.querySelector(".ui-card--text")).toBeInTheDocument();
-    expect(container.querySelectorAll(".ui-card-group").length).toBe(2);
-    expect(container.querySelectorAll(".ui-card-group--responsive").length).toBe(1);
+    expect(container.querySelector(".dx-card--filled")).toBeInTheDocument();
+    expect(container.querySelector(".dx-card--flat.dx-card--pad-sm")).toBeInTheDocument();
+    expect(container.querySelector(".dx-card--outlined")).toBeInTheDocument();
+    expect(container.querySelector(".dx-card--text")).toBeInTheDocument();
+    expect(container.querySelectorAll(".dx-card-group").length).toBe(2);
+    expect(container.querySelectorAll(".dx-card-group--responsive").length).toBe(1);
     const colA = screen.getByText("Col A");
     expect(colA).toBeInTheDocument();
     expect(colA.style.getPropertyValue("--_col-order")).toBe("9999");
@@ -278,8 +278,8 @@ describe("Structural layout primitives", () => {
       { id: "t2", title: "Tile 2", content: "Body 2" },
     ];
     render(<TileLayout reorderable onReorder={onReorder} items={items} />);
-    const tile1 = screen.getByText("Tile 1").closest<HTMLElement>(".ui-tile-layout__tile");
-    const tile2 = screen.getByText("Tile 2").closest<HTMLElement>(".ui-tile-layout__tile");
+    const tile1 = screen.getByText("Tile 1").closest<HTMLElement>(".dx-tile-layout__tile");
+    const tile2 = screen.getByText("Tile 2").closest<HTMLElement>(".dx-tile-layout__tile");
     expect(tile1).not.toBeNull();
     expect(tile2).not.toBeNull();
     if (!tile1 || !tile2) throw new Error("Expected tile elements");
@@ -324,7 +324,7 @@ describe("Structural layout primitives", () => {
       />,
     );
 
-    expect(container.querySelectorAll(".ui-tile-layout__grid-cell").length).toBe(8);
+    expect(container.querySelectorAll(".dx-tile-layout__grid-cell").length).toBe(8);
     expect(screen.getByText("Custom Header Slot")).toBeInTheDocument();
     expect(container.textContent).toContain("paid");
 
@@ -366,7 +366,7 @@ describe("Structural layout primitives", () => {
       />,
     );
 
-    const headerA = screen.getByText("Tile A").closest<HTMLElement>(".ui-tile-layout__header")!;
+    const headerA = screen.getByText("Tile A").closest<HTMLElement>(".dx-tile-layout__header")!;
     fireEvent.pointerDown(headerA, { button: 0, pointerId: 1, clientX: 0, clientY: 0 });
     fireEvent.pointerMove(headerA, { pointerId: 1, clientX: 0, clientY: 110 });
     fireEvent.pointerUp(headerA, { pointerId: 1, clientX: 0, clientY: 110 });

@@ -107,7 +107,7 @@ describe("Carousel", () => {
       />,
     );
 
-    const track = container.querySelector<HTMLElement>(".ui-carousel__track");
+    const track = container.querySelector<HTMLElement>(".dx-carousel__track");
     expect(track?.style.transitionDuration).toBe("250ms");
     expect(screen.getByRole("button", { name: "Previous slide" })).toHaveTextContent("Back");
     expect(screen.getByRole("button", { name: "Next slide" })).toHaveTextContent("Forward");
@@ -138,8 +138,8 @@ describe("Carousel", () => {
     );
 
     const prevBtn = screen.getByRole("button", { name: "Previous slide" });
-    expect(prevBtn.className).toContain("ui-tone--secondary");
-    expect(prevBtn.className).toContain("ui-shade--lighter");
+    expect(prevBtn.className).toContain("dx-tone--secondary");
+    expect(prevBtn.className).toContain("dx-shade--lighter");
 
     const region = screen.getByRole("region", { name: "Carousel" });
     fireEvent.keyDown(region, { key: "ArrowRight" });
@@ -170,7 +170,7 @@ describe("Panel & Expander", () => {
       <Panel
         header="Alerts"
         icon="notifications"
-        iconColor="var(--ui-brand)"
+        iconColor="var(--dx-brand)"
         collapsible
         collapseTitle="Hide alerts"
         expandTitle="Show alerts"
@@ -178,8 +178,8 @@ describe("Panel & Expander", () => {
         Content
       </Panel>,
     );
-    const iconWrap = container.querySelector<HTMLElement>(".ui-panel__icon");
-    expect(iconWrap?.style.color).toBe("var(--ui-brand)");
+    const iconWrap = container.querySelector<HTMLElement>(".dx-panel__icon");
+    expect(iconWrap?.style.color).toBe("var(--dx-brand)");
     const btn = screen.getByRole("button", { name: "Collapse panel" });
     expect(btn).toHaveAttribute("title", "Hide alerts");
     fireEvent.click(btn);
@@ -226,7 +226,7 @@ describe("Splitter", () => {
         onPaneResize={onPaneResize}
       />,
     );
-    const root = container.querySelector<HTMLElement>(".ui-splitter")!;
+    const root = container.querySelector<HTMLElement>(".dx-splitter")!;
     Object.defineProperty(root, "clientWidth", { configurable: true, value: 1000 });
     const sep = screen.getByRole("separator");
     fireEvent.keyDown(sep, { key: "Home" });

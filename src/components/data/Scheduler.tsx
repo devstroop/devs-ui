@@ -86,14 +86,14 @@ function formatTime(d: Date): string {
 
 function contrastColor(color: string): string {
   const m = color.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-  if (!m) return "var(--ui-on-brand)";
+  if (!m) return "var(--dx-on-brand)";
   let hex = m[1];
   if (hex.length === 3) hex = hex.split("").map((c) => c + c).join("");
   const r = parseInt(hex.slice(0, 2), 16);
   const g = parseInt(hex.slice(2, 4), 16);
   const b = parseInt(hex.slice(4, 6), 16);
   const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return lum > 0.6 ? "var(--ui-ink-primary)" : "var(--ui-on-brand)";
+  return lum > 0.6 ? "var(--dx-ink-primary)" : "var(--dx-on-brand)";
 }
 
 export function Scheduler({
@@ -477,8 +477,8 @@ export function Scheduler({
         }
         onDragEnd={allowMove ? () => setDraggedEventId(null) : undefined}
         onPointerDown={allowMove ? (e) => startEventPointerDrag(e, ev) : undefined}
-        className={`ui-scheduler__event-wrap ${ev.allDay ? "ui-scheduler__event-wrap--allday" : ""} ${
-          allowMove ? "ui-scheduler__event-wrap--draggable" : ""
+        className={`dx-scheduler__event-wrap ${ev.allDay ? "dx-scheduler__event-wrap--allday" : ""} ${
+          allowMove ? "dx-scheduler__event-wrap--draggable" : ""
         }`.trim()}
       >
         <button
@@ -503,7 +503,7 @@ export function Scheduler({
                 }
               : undefined
           }
-          className={`ui-scheduler__event ${customAttrs?.className ?? ""}`.trim()}
+          className={`dx-scheduler__event ${customAttrs?.className ?? ""}`.trim()}
           style={mergedStyle}
         >
           {renderEvent ? renderEvent(ev) : ev.title}
@@ -511,7 +511,7 @@ export function Scheduler({
         {allowResize && showResizeHandle && !ev.allDay ? (
           <button
             type="button"
-            className="ui-scheduler__resize-handle"
+            className="dx-scheduler__resize-handle"
             aria-label={`Extend ${ev.title} by 1 hour`}
             title="Click to extend by 1 hour"
             onClick={(e) => {
@@ -531,20 +531,20 @@ export function Scheduler({
     };
     return (
       <div
-        className={`ui-scheduler__timegrid ${
-          cols.length === 1 ? "ui-scheduler__timegrid--day" : ""
+        className={`dx-scheduler__timegrid ${
+          cols.length === 1 ? "dx-scheduler__timegrid--day" : ""
         }`.trim()}
       >
-        <div className="ui-scheduler__timegrid-head" style={gridColsStyle}>
-          <div className="ui-scheduler__time-gutter" />
+        <div className="dx-scheduler__timegrid-head" style={gridColsStyle}>
+          <div className="dx-scheduler__time-gutter" />
           {cols.map((day) => {
             const k = dateKey(day);
             const isToday = k === todayKey;
             return (
               <div
                 key={k}
-                className={`ui-scheduler__timegrid-colhead ${
-                  isToday ? "ui-scheduler__timegrid-colhead--today" : ""
+                className={`dx-scheduler__timegrid-colhead ${
+                  isToday ? "dx-scheduler__timegrid-colhead--today" : ""
                 }`.trim()}
               >
                 <span>{WEEKDAYS[day.getDay()]}</span>
@@ -555,8 +555,8 @@ export function Scheduler({
         </div>
 
         {/* All-day strip */}
-        <div className="ui-scheduler__timegrid-row ui-scheduler__allday-row" style={gridColsStyle}>
-          <div className="ui-scheduler__time-label">All day</div>
+        <div className="dx-scheduler__timegrid-row dx-scheduler__allday-row" style={gridColsStyle}>
+          <div className="dx-scheduler__time-label">All day</div>
           {cols.map((day) => {
             const k = dateKey(day);
             const allDayEvents = (eventsByDay.get(k) ?? []).filter((ev) => ev.allDay);
@@ -565,7 +565,7 @@ export function Scheduler({
                 key={`allday-${k}`}
                 data-drop-date={allowMove ? day.toISOString() : undefined}
                 data-drop-keep-time={allowMove ? "true" : undefined}
-                className="ui-scheduler__slot ui-scheduler__slot--allday"
+                className="dx-scheduler__slot dx-scheduler__slot--allday"
                 onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                 onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
               >
@@ -575,10 +575,10 @@ export function Scheduler({
           })}
         </div>
 
-        <div className="ui-scheduler__timegrid-body">
+        <div className="dx-scheduler__timegrid-body">
           {hours.map((hour) => (
-            <div key={hour} className="ui-scheduler__timegrid-row" style={gridColsStyle}>
-              <div className="ui-scheduler__time-label">{formatHour(hour)}</div>
+            <div key={hour} className="dx-scheduler__timegrid-row" style={gridColsStyle}>
+              <div className="dx-scheduler__time-label">{formatHour(hour)}</div>
               {cols.map((day) => {
                 const k = dateKey(day);
                 const slotDate = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0);
@@ -600,15 +600,15 @@ export function Scheduler({
                     data-drop-keep-time={allowMove ? "false" : undefined}
                     onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                     onDrop={allowMove ? () => handleDropOnTarget(slotDate, false) : undefined}
-                    className={`ui-scheduler__slot ${
-                      hasSlotHandler ? "ui-scheduler__cell--clickable" : ""
+                    className={`dx-scheduler__slot ${
+                      hasSlotHandler ? "dx-scheduler__cell--clickable" : ""
                     } ${slotAttrs?.className ?? ""}`.trim()}
                     style={slotAttrs?.style}
                   >
                     {hasSlotHandler ? (
                       <button
                         type="button"
-                        className="ui-scheduler__slot-trigger"
+                        className="dx-scheduler__slot-trigger"
                         aria-label={`${day.toLocaleDateString()} ${formatHour(hour)}`}
                         onClick={() => triggerSlotClick(slotDate, 60)}
                       />
@@ -625,10 +625,10 @@ export function Scheduler({
   };
 
   return (
-    <div className={`ui-scheduler ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-scheduler ${className}`.trim()} style={style} {...rest}>
       {showHeader ? (
-        <div className="ui-scheduler__header">
-          <div className="ui-scheduler__nav">
+        <div className="dx-scheduler__header">
+          <div className="dx-scheduler__nav">
             {showNavigationButtons ? (
               <Button
                 size="sm"
@@ -655,8 +655,8 @@ export function Scheduler({
               </Button>
             ) : null}
           </div>
-          {showDateTitle ? <strong className="ui-scheduler__month">{titleLabel}</strong> : null}
-          <div className="ui-scheduler__views" role="group" aria-label="Calendar view">
+          {showDateTitle ? <strong className="dx-scheduler__month">{titleLabel}</strong> : null}
+          <div className="dx-scheduler__views" role="group" aria-label="Calendar view">
             {(
               views ??
               (resources.length > 0
@@ -679,7 +679,7 @@ export function Scheduler({
       ) : null}
 
       {activeView === "year" ? (
-        <div className="ui-scheduler__year">
+        <div className="dx-scheduler__year">
           {yearMonths.map(({ monthIndex, label, days }) => {
             const monthEventIds = new Set<string>();
             for (const day of days) {
@@ -693,13 +693,13 @@ export function Scheduler({
             return (
               <section
                 key={monthIndex}
-                className="ui-scheduler__year-month"
+                className="dx-scheduler__year-month"
                 aria-label={`${label} ${year}`}
               >
-                <div className="ui-scheduler__year-month-head">
+                <div className="dx-scheduler__year-month-head">
                   <button
                     type="button"
-                    className="ui-scheduler__year-month-title"
+                    className="dx-scheduler__year-month-title"
                     onClick={() => {
                       setCursor(new Date(year, monthIndex, 1));
                       setView("month");
@@ -709,7 +709,7 @@ export function Scheduler({
                   </button>
                   {monthEventCount > 0 && (
                     <span
-                      className="ui-scheduler__year-month-count"
+                      className="dx-scheduler__year-month-count"
                       aria-label={`${monthEventCount} ${monthEventCount === 1 ? "event" : "events"}`}
                     >
                       {monthEventCount}
@@ -717,15 +717,15 @@ export function Scheduler({
                   )}
                 </div>
 
-                <div className="ui-scheduler__year-weekdays">
+                <div className="dx-scheduler__year-weekdays">
                   {WEEKDAYS.map((wd) => (
-                    <div key={wd} className="ui-scheduler__year-weekday" title={wd}>
+                    <div key={wd} className="dx-scheduler__year-weekday" title={wd}>
                       {wd[0]}
                     </div>
                   ))}
                 </div>
 
-                <div className="ui-scheduler__year-days">
+                <div className="dx-scheduler__year-days">
                   {days.map((day) => {
                     const k = dateKey(day);
                     const inMonth = day.getMonth() === monthIndex;
@@ -759,20 +759,20 @@ export function Scheduler({
                             setView("day");
                           }
                         }}
-                        className={`ui-scheduler__year-day ${
+                        className={`dx-scheduler__year-day ${
                           !inMonth
-                            ? "ui-scheduler__year-day--outside"
+                            ? "dx-scheduler__year-day--outside"
                             : isToday
-                              ? "ui-scheduler__year-day--today"
+                              ? "dx-scheduler__year-day--today"
                               : dayEvents.length > 0
-                                ? "ui-scheduler__year-day--has-events"
+                                ? "dx-scheduler__year-day--has-events"
                                 : ""
                         }`.trim()}
                       >
                         <span>{day.getDate()}</span>
                         {dayEvents.length > 0 && (
                           <span
-                            className="ui-scheduler__year-dot"
+                            className="dx-scheduler__year-dot"
                             style={firstEvent?.color ? { background: firstEvent.color } : undefined}
                             aria-hidden="true"
                           />
@@ -787,15 +787,15 @@ export function Scheduler({
         </div>
       ) : activeView === "month" ? (
         <>
-          <div className="ui-scheduler__weekdays">
+          <div className="dx-scheduler__weekdays">
             {WEEKDAYS.map((day) => (
-              <div key={day} className="ui-scheduler__weekday">
+              <div key={day} className="dx-scheduler__weekday">
                 {day}
               </div>
             ))}
           </div>
 
-          <div className="ui-scheduler__grid">
+          <div className="dx-scheduler__grid">
             {monthDays.map((day) => {
               const k = dateKey(day);
               const inMonth = day.getMonth() === month;
@@ -806,12 +806,12 @@ export function Scheduler({
               const hasSlotHandler = Boolean(onSelectDate || onSlotSelect);
               const slotAttrs = slotRender?.(day, "month");
 
-              const dayClass = `ui-scheduler__day ${
+              const dayClass = `dx-scheduler__day ${
                 isToday
-                  ? "ui-scheduler__day--today"
+                  ? "dx-scheduler__day--today"
                   : inMonth
                     ? ""
-                    : "ui-scheduler__day--outside"
+                    : "dx-scheduler__day--outside"
               }`.trim();
 
               return (
@@ -828,8 +828,8 @@ export function Scheduler({
                         }
                       : undefined
                   }
-                  className={`ui-scheduler__cell ${inMonth ? "" : "ui-scheduler__cell--outside"} ${
-                    hasSlotHandler ? "ui-scheduler__cell--clickable" : ""
+                  className={`dx-scheduler__cell ${inMonth ? "" : "dx-scheduler__cell--outside"} ${
+                    hasSlotHandler ? "dx-scheduler__cell--clickable" : ""
                   } ${slotAttrs?.className ?? ""}`.trim()}
                   style={slotAttrs?.style}
                 >
@@ -841,7 +841,7 @@ export function Scheduler({
                         e.stopPropagation();
                         triggerSlotClick(day, 1440);
                       }}
-                      className={`${dayClass} ui-scheduler__day--button`}
+                      className={`${dayClass} dx-scheduler__day--button`}
                     >
                       {day.getDate()}
                     </button>
@@ -852,7 +852,7 @@ export function Scheduler({
                   {overflowCount > 0 ? (
                     <button
                       type="button"
-                      className="ui-scheduler__more-btn"
+                      className="dx-scheduler__more-btn"
                       onClick={(e) => {
                         e.stopPropagation();
                         moreTriggerRef.current = e.currentTarget;
@@ -868,26 +868,26 @@ export function Scheduler({
                   {morePopover?.key === k ? (
                     <div
                       ref={morePopoverRef}
-                      className="ui-scheduler__more-popover"
+                      className="dx-scheduler__more-popover"
                       role="dialog"
                       aria-label={`Events on ${day.toLocaleDateString()}`}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <div className="ui-scheduler__more-header">
+                      <div className="dx-scheduler__more-header">
                         <strong>
                           {day.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                         </strong>
                         <button
                           ref={moreCloseBtnRef}
                           type="button"
-                          className="ui-scheduler__more-close"
+                          className="dx-scheduler__more-close"
                           aria-label="Close"
                           onClick={() => setMorePopover(null)}
                         >
                           <Icon name="close" size={14} />
                         </button>
                       </div>
-                      <div className="ui-scheduler__more-list">
+                      <div className="dx-scheduler__more-list">
                         {dayEvents.map((ev) => renderEventButton(ev, false))}
                       </div>
                     </div>
@@ -904,17 +904,17 @@ export function Scheduler({
       ) : activeView === "day" ? (
         renderTimeGrid([cursor])
       ) : activeView === "timeline" ? (
-        <div className="ui-scheduler__timeline" role="grid" aria-label="Resource timeline">
-          <div className="ui-scheduler__timeline-head">
-            <div className="ui-scheduler__timeline-res-head">Resource</div>
+        <div className="dx-scheduler__timeline" role="grid" aria-label="Resource timeline">
+          <div className="dx-scheduler__timeline-head">
+            <div className="dx-scheduler__timeline-res-head">Resource</div>
             {weekDays.map((day) => {
               const k = dateKey(day);
               const isToday = k === todayKey;
               return (
                 <div
                   key={k}
-                  className={`ui-scheduler__timegrid-colhead ${
-                    isToday ? "ui-scheduler__timegrid-colhead--today" : ""
+                  className={`dx-scheduler__timegrid-colhead ${
+                    isToday ? "dx-scheduler__timegrid-colhead--today" : ""
                   }`.trim()}
                 >
                   <span>{WEEKDAYS[day.getDay()]}</span>
@@ -923,14 +923,14 @@ export function Scheduler({
               );
             })}
           </div>
-          <div className="ui-scheduler__timeline-body">
+          <div className="dx-scheduler__timeline-body">
             {(resources.length > 0 ? resources : [{ id: "__default__", label: "All Events" }]).map(
               (res) => (
-                <div key={res.id} className="ui-scheduler__timeline-row" role="row">
-                  <div className="ui-scheduler__timeline-res-cell" role="rowheader">
+                <div key={res.id} className="dx-scheduler__timeline-row" role="row">
+                  <div className="dx-scheduler__timeline-res-cell" role="rowheader">
                     {res.color ? (
                       <span
-                        className="ui-scheduler__agenda-dot"
+                        className="dx-scheduler__agenda-dot"
                         style={{ background: res.color }}
                         aria-hidden="true"
                       />
@@ -947,7 +947,7 @@ export function Scheduler({
                         key={`${res.id}-${k}`}
                         data-drop-date={allowMove ? day.toISOString() : undefined}
                         data-drop-keep-time={allowMove ? "true" : undefined}
-                        className="ui-scheduler__slot"
+                        className="dx-scheduler__slot"
                         onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                         onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
                         onClick={() => triggerSlotClick(day, 60)}
@@ -962,13 +962,13 @@ export function Scheduler({
           </div>
         </div>
       ) : (
-        <div className="ui-scheduler__agenda" role="list" aria-label="Agenda">
+        <div className="dx-scheduler__agenda" role="list" aria-label="Agenda">
           {agendaDays.length === 0 ? (
-            <div className="ui-scheduler__agenda-empty">No events scheduled in this period.</div>
+            <div className="dx-scheduler__agenda-empty">No events scheduled in this period.</div>
           ) : (
             agendaDays.map((group) => (
-              <div key={group.key} className="ui-scheduler__agenda-day" role="listitem">
-                <div className="ui-scheduler__agenda-date">
+              <div key={group.key} className="dx-scheduler__agenda-day" role="listitem">
+                <div className="dx-scheduler__agenda-date">
                   <strong>
                     {group.date.toLocaleDateString(undefined, {
                       weekday: "short",
@@ -977,27 +977,27 @@ export function Scheduler({
                     })}
                   </strong>
                 </div>
-                <div className="ui-scheduler__agenda-events">
+                <div className="dx-scheduler__agenda-events">
                   {group.events.map((ev) => (
                     <button
                       key={ev.id}
                       type="button"
-                      className="ui-scheduler__agenda-item"
+                      className="dx-scheduler__agenda-item"
                       onClick={() => onSelectEvent?.(ev)}
                     >
                       <span
-                        className="ui-scheduler__agenda-dot"
+                        className="dx-scheduler__agenda-dot"
                         style={ev.color ? { background: ev.color } : undefined}
                         aria-hidden="true"
                       />
-                      <span className="ui-scheduler__agenda-time">
+                      <span className="dx-scheduler__agenda-time">
                         {ev.allDay
                           ? "All day"
                           : ev.end
                             ? `${formatTime(ev.start)} – ${formatTime(ev.end)}`
                             : formatTime(ev.start)}
                       </span>
-                      <span className="ui-scheduler__agenda-title">
+                      <span className="dx-scheduler__agenda-title">
                         {renderEvent ? renderEvent(ev) : ev.title}
                       </span>
                     </button>

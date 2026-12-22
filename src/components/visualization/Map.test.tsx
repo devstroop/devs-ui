@@ -46,7 +46,7 @@ describe("Map", () => {
     const { container } = render(
       <Map defaultCenter={[25.5941, 85.1376]} defaultZoom={6} width={600} height={400} />,
     );
-    const tiles = container.querySelectorAll("img.ui-map__tile");
+    const tiles = container.querySelectorAll("img.dx-map__tile");
     expect(tiles.length).toBeGreaterThan(0);
     expect(tiles[0]?.getAttribute("src")).toMatch(
       /^https:\/\/tile\.openstreetmap\.org\/6\/\d+\/\d+\.png$/,
@@ -133,7 +133,7 @@ describe("Map", () => {
     expect(screen.getByText("Bihar capital")).toBeTruthy();
 
     const delhiBtn = screen.getByRole("button", { name: "New Delhi" });
-    expect(delhiBtn.className).toContain("ui-map__marker--circle");
+    expect(delhiBtn.className).toContain("dx-map__marker--circle");
   });
 
   it("renders WKT/GeoJSON polygons, radius circles, and fits bounds automatically", () => {
@@ -176,13 +176,13 @@ describe("Map", () => {
       />,
     );
 
-    const polyEl = container.querySelector("path.ui-map__polygon");
+    const polyEl = container.querySelector("path.dx-map__polygon");
     expect(polyEl).not.toBeNull();
     fireEvent.click(polyEl!);
     expect(onPolygonClick).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("dialog", { name: "Bengaluru Central Zone" })).toBeTruthy();
 
-    const circleEl = container.querySelector("circle.ui-map__circle");
+    const circleEl = container.querySelector("circle.dx-map__circle");
     expect(circleEl).not.toBeNull();
     expect(Number(circleEl?.getAttribute("r"))).toBeGreaterThan(0);
     fireEvent.click(circleEl!);

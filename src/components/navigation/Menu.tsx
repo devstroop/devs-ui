@@ -377,8 +377,8 @@ export function Menu({
     return (
       <div
         role="menu"
-        className={`ui-menu__submenu ${
-          depth > 1 ? "ui-menu__submenu--nested" : ""
+        className={`dx-menu__submenu ${
+          depth > 1 ? "dx-menu__submenu--nested" : ""
         }`.trim()}
       >
         {list.map((child, childIdx) => {
@@ -387,7 +387,7 @@ export function Menu({
               <div
                 key={child.key}
                 role="separator"
-                className="ui-menu__divider"
+                className="dx-menu__divider"
               />
             );
           }
@@ -426,7 +426,7 @@ export function Menu({
           return (
             <div
               key={child.key}
-              className="ui-menu__entry ui-menu__entry--nested"
+              className="dx-menu__entry dx-menu__entry--nested"
               onMouseEnter={() => {
                 if (trigger === "hover" && !child.disabled) {
                   setOpenPath(childPath);
@@ -450,14 +450,14 @@ export function Menu({
                   if (child.disabled) return;
                   setOpenPath(isChildOpen ? parentPath : childPath);
                 }}
-                className={`ui-menu__item ui-menu__subtrigger ${
-                  isChildOpen || isChildActive ? "ui-menu__item--active" : ""
+                className={`dx-menu__item dx-menu__subtrigger ${
+                  isChildOpen || isChildActive ? "dx-menu__item--active" : ""
                 }`.trim()}
               >
                 {child.template !== undefined ? (
                   child.template
                 ) : (
-                  <span className="ui-menu__item-label">
+                  <span className="dx-menu__item-label">
                     {renderIcon(child.icon, { size: 16, color: child.iconColor })}
                     {child.label ? <span>{child.label}</span> : null}
                   </span>
@@ -475,12 +475,12 @@ export function Menu({
   };
 
   const rootClasses = [
-    "ui-menu",
-    `ui-menu--${orientation}`,
-    flyout ? "ui-menu--flyout" : "",
-    responsive ? "ui-menu--responsive" : "",
-    responsive && mobileOpen ? "ui-menu--mobile-open" : "",
-    trigger === "hover" ? "ui-menu--hover" : "",
+    "dx-menu",
+    `dx-menu--${orientation}`,
+    flyout ? "dx-menu--flyout" : "",
+    responsive ? "dx-menu--responsive" : "",
+    responsive && mobileOpen ? "dx-menu--mobile-open" : "",
+    trigger === "hover" ? "dx-menu--hover" : "",
     className,
   ]
     .filter(Boolean)
@@ -498,7 +498,7 @@ export function Menu({
       {responsive ? (
         <button
           type="button"
-          className="ui-btn ui-btn--sm ui-menu__toggle"
+          className="dx-btn dx-btn--sm dx-menu__toggle"
           aria-expanded={mobileOpen}
           aria-label={menuLabel}
           onClick={() => setMobileOpen((v) => !v)}
@@ -508,14 +508,14 @@ export function Menu({
         </button>
       ) : null}
 
-      <div className="ui-menu__list">
+      <div className="dx-menu__list">
         {items.map((item, idx) => {
           if (item.divider) {
             return (
               <div
                 key={item.key}
                 role="separator"
-                className="ui-menu__divider"
+                className="dx-menu__divider"
               />
             );
           }
@@ -531,7 +531,7 @@ export function Menu({
 
           if (!hasChildren) {
             return (
-              <div key={item.key} className="ui-menu__entry">
+              <div key={item.key} className="dx-menu__entry">
                 <MenuItem
                   item={item}
                   active={isActive}
@@ -557,7 +557,7 @@ export function Menu({
           return (
             <div
               key={item.key}
-              className="ui-menu__entry"
+              className="dx-menu__entry"
               onMouseEnter={() => {
                 if (trigger === "hover" && !item.disabled) setOpenPath([item.key]);
               }}
@@ -584,14 +584,14 @@ export function Menu({
                   if (trigger === "hover") return;
                   setOpenPath(isOpen ? [] : [item.key]);
                 }}
-                className={`ui-menu__trigger ${
-                  isOpen || isActive ? "ui-menu__trigger--active" : ""
+                className={`dx-menu__trigger ${
+                  isOpen || isActive ? "dx-menu__trigger--active" : ""
                 }`.trim()}
               >
                 {item.template !== undefined ? (
                   item.template
                 ) : (
-                  <span className="ui-menu__trigger-label">
+                  <span className="dx-menu__trigger-label">
                     {renderIcon(item.icon, { size: 16, color: item.iconColor })}
                     {item.label ? <span>{item.label}</span> : null}
                   </span>

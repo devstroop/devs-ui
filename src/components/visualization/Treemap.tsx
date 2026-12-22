@@ -17,14 +17,14 @@ export interface TreemapProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const PALETTE = [
-  "var(--ui-series-1)",
-  "var(--ui-series-2)",
-  "var(--ui-series-3)",
-  "var(--ui-series-4)",
-  "var(--ui-series-5)",
-  "var(--ui-series-6)",
-  "var(--ui-series-7)",
-  "var(--ui-series-8)",
+  "var(--dx-series-1)",
+  "var(--dx-series-2)",
+  "var(--dx-series-3)",
+  "var(--dx-series-4)",
+  "var(--dx-series-5)",
+  "var(--dx-series-6)",
+  "var(--dx-series-7)",
+  "var(--dx-series-8)",
 ];
 
 interface RectNode {
@@ -106,13 +106,13 @@ export function Treemap({
 
   return (
     <div
-      className={`ui-treemap ${className}`.trim()}
+      className={`dx-treemap ${className}`.trim()}
       style={{ position: "relative", ...style }}
       {...rest}
     >
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="ui-treemap__svg"
+        className="dx-treemap__svg"
         style={{ height }}
         role="img"
         aria-label={`Treemap (${items.length} items)`}
@@ -125,7 +125,7 @@ export function Treemap({
           return (
             <g
               key={r.item.id}
-              className="ui-treemap__node"
+              className="dx-treemap__node"
               role={onItemClick ? "button" : undefined}
               tabIndex={onItemClick ? 0 : undefined}
               aria-label={`${r.item.label}: ${formatValue ? formatValue(r.item.value) : r.item.value}`}
@@ -146,17 +146,17 @@ export function Treemap({
                 rx={3}
                 fill={r.color}
                 fillOpacity={hoverId === null || isHov ? 0.86 : 0.45}
-                stroke={isHov ? "var(--ui-ink-primary)" : "var(--ui-surface-page)"}
+                stroke={isHov ? "var(--dx-ink-primary)" : "var(--dx-surface-page)"}
                 strokeWidth={isHov ? 1.5 : 1}
               />
               {showLabel ? (
                 <text
                   x={r.x + 8}
                   y={r.y + 18}
-                  fill="var(--ui-surface-page)"
+                  fill="var(--dx-surface-page)"
                   fontSize={11}
                   fontWeight={600}
-                  fontFamily="var(--ui-font)"
+                  fontFamily="var(--dx-font)"
                   pointerEvents="none"
                 >
                   {r.item.label}
@@ -166,10 +166,10 @@ export function Treemap({
                 <text
                   x={r.x + 8}
                   y={r.y + 33}
-                  fill="var(--ui-surface-page)"
+                  fill="var(--dx-surface-page)"
                   fillOpacity={0.9}
                   fontSize={10}
-                  fontFamily="var(--ui-mono)"
+                  fontFamily="var(--dx-mono)"
                   pointerEvents="none"
                 >
                   {formatValue ? formatValue(r.item.value) : r.item.value}
@@ -181,11 +181,11 @@ export function Treemap({
       </svg>
 
       {active ? (
-        <div className="ui-chart__tooltip" role="tooltip">
-          <div className="ui-chart__tooltip-title">{active.item.label}</div>
-          <div className="ui-chart__tooltip-row">
-            <span className="ui-chart__tooltip-dot" style={{ background: active.color }} />
-            <strong className="ui-chart__tooltip-val">
+        <div className="dx-chart__tooltip" role="tooltip">
+          <div className="dx-chart__tooltip-title">{active.item.label}</div>
+          <div className="dx-chart__tooltip-row">
+            <span className="dx-chart__tooltip-dot" style={{ background: active.color }} />
+            <strong className="dx-chart__tooltip-val">
               {formatValue ? formatValue(active.item.value) : active.item.value}
             </strong>
           </div>

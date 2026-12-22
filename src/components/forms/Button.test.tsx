@@ -10,18 +10,18 @@ describe("Button — Radzen Variant x Severity x Shade x Size", () => {
   it("defaults to outlined base and resolves orthogonal severity without variant to filled", () => {
     const { rerender } = render(<Button>Default</Button>);
     let btn = screen.getByRole("button", { name: "Default" });
-    expect(btn.className).toContain("ui-variant--outlined");
-    expect(btn.className).toContain("ui-tone--base");
+    expect(btn.className).toContain("dx-variant--outlined");
+    expect(btn.className).toContain("dx-tone--base");
 
     rerender(<Button severity="primary">Primary</Button>);
     btn = screen.getByRole("button", { name: "Primary" });
-    expect(btn.className).toContain("ui-variant--filled");
-    expect(btn.className).toContain("ui-tone--primary");
+    expect(btn.className).toContain("dx-variant--filled");
+    expect(btn.className).toContain("dx-tone--primary");
 
     rerender(<Button severity="danger">Delete</Button>);
     btn = screen.getByRole("button", { name: "Delete" });
-    expect(btn.className).toContain("ui-variant--filled");
-    expect(btn.className).toContain("ui-tone--danger");
+    expect(btn.className).toContain("dx-variant--filled");
+    expect(btn.className).toContain("dx-tone--danger");
   });
 
   it("composes orthogonal variant, severity, shade, and size classes", () => {
@@ -31,18 +31,18 @@ describe("Button — Radzen Variant x Severity x Shade x Size", () => {
       </Button>,
     );
     const btn = screen.getByRole("button", { name: "Purge" });
-    expect(btn.className).toContain("ui-variant--outlined");
-    expect(btn.className).toContain("ui-tone--danger");
-    expect(btn.className).toContain("ui-shade--dark");
-    expect(btn.className).toContain("ui-btn--lg");
-    expect(btn.className).toContain("ui-btn--full");
+    expect(btn.className).toContain("dx-variant--outlined");
+    expect(btn.className).toContain("dx-tone--danger");
+    expect(btn.className).toContain("dx-shade--dark");
+    expect(btn.className).toContain("dx-btn--lg");
+    expect(btn.className).toContain("dx-btn--full");
   });
 
   it("supports xs size and icon-only square buttons", () => {
     render(<Button size="xs" icon="add" aria-label="Add row" />);
     const btn = screen.getByRole("button", { name: "Add row" });
-    expect(btn.className).toContain("ui-btn--xs");
-    expect(btn.className).toContain("ui-btn--icon");
+    expect(btn.className).toContain("dx-btn--xs");
+    expect(btn.className).toContain("dx-btn--icon");
   });
 
   it("ignores shade on light and dark severities (Radzen parity)", () => {
@@ -51,14 +51,14 @@ describe("Button — Radzen Variant x Severity x Shade x Size", () => {
         Light
       </Button>,
     );
-    expect(screen.getByRole("button", { name: "Light" }).className).not.toContain("ui-shade--");
+    expect(screen.getByRole("button", { name: "Light" }).className).not.toContain("dx-shade--");
 
     rerender(
       <Button severity="dark" shade="lighter">
         Dark
       </Button>,
     );
-    expect(screen.getByRole("button", { name: "Dark" }).className).not.toContain("ui-shade--");
+    expect(screen.getByRole("button", { name: "Dark" }).className).not.toContain("dx-shade--");
   });
 
   it("renders nothing when visible is false", () => {
@@ -111,19 +111,19 @@ describe("ButtonGroup — Radzen cascading context & stretch", () => {
     );
 
     const group = screen.getByRole("group");
-    expect(group.className).toContain("ui-button-group--horizontal");
-    expect(group.className).toContain("ui-button-group--stretch");
+    expect(group.className).toContain("dx-button-group--horizontal");
+    expect(group.className).toContain("dx-button-group--stretch");
 
     const inherited = screen.getByRole("button", { name: "Inherited" });
-    expect(inherited.className).toContain("ui-variant--outlined");
-    expect(inherited.className).toContain("ui-tone--secondary");
-    expect(inherited.className).toContain("ui-shade--light");
-    expect(inherited.className).toContain("ui-btn--sm");
+    expect(inherited.className).toContain("dx-variant--outlined");
+    expect(inherited.className).toContain("dx-tone--secondary");
+    expect(inherited.className).toContain("dx-shade--light");
+    expect(inherited.className).toContain("dx-btn--sm");
 
     const override = screen.getByRole("button", { name: "Override" });
-    expect(override.className).toContain("ui-variant--filled");
-    expect(override.className).toContain("ui-tone--danger");
-    expect(override.className).toContain("ui-btn--sm");
+    expect(override.className).toContain("dx-variant--filled");
+    expect(override.className).toContain("dx-tone--danger");
+    expect(override.className).toContain("dx-btn--sm");
   });
 
   it("disables all child Button, ToggleButton, and SplitButton controls when group is disabled", () => {
@@ -155,9 +155,9 @@ describe("ButtonGroup — Radzen cascading context & stretch", () => {
     );
     const btn = screen.getByRole("button", { name: "Active" });
     expect(btn.getAttribute("aria-pressed")).toBe("true");
-    expect(btn.className).toContain("ui-variant--filled");
-    expect(btn.className).toContain("ui-tone--success");
-    expect(btn.className).toContain("ui-shade--dark");
+    expect(btn.className).toContain("dx-variant--filled");
+    expect(btn.className).toContain("dx-tone--success");
+    expect(btn.className).toContain("dx-shade--dark");
   });
 
   it("supports uncontrolled ToggleButton, toggleIcon swap, and default darker shade", () => {
@@ -180,7 +180,7 @@ describe("ButtonGroup — Radzen cascading context & stretch", () => {
     fireEvent.click(btn);
     expect(onPressedChange).toHaveBeenCalledWith(true);
     expect(btn.getAttribute("aria-pressed")).toBe("true");
-    expect(btn.className).toContain("ui-shade--darker");
+    expect(btn.className).toContain("dx-shade--darker");
     expect(btn.textContent).toContain("visibility");
   });
 
@@ -206,7 +206,7 @@ describe("ButtonGroup — Radzen cascading context & stretch", () => {
 
     const archiveItem = screen.getByRole("menuitem", { name: /Archive/ });
     const deleteItem = screen.getByRole("menuitem", { name: /Delete/ });
-    expect(deleteItem.className).toContain("ui-split__item--danger");
+    expect(deleteItem.className).toContain("dx-split__item--danger");
 
     fireEvent.keyDown(archiveItem, { key: "d" });
     expect(document.activeElement).toBe(deleteItem);

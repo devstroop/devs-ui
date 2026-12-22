@@ -10,22 +10,22 @@ import { DemoSection } from "../../components/DemoSection";
 
 const CELL_STYLE = {
   padding: "12px 8px",
-  borderRadius: "var(--ui-radius-md)",
-  background: "var(--ui-surface-subtle)",
-  border: "1px solid var(--ui-border-hairline)",
+  borderRadius: "var(--dx-radius-md)",
+  background: "var(--dx-surface-subtle)",
+  border: "1px solid var(--dx-border-hairline)",
   textAlign: "center" as const,
 };
 
 const ACCENT_CELL_STYLE = {
   ...CELL_STYLE,
-  background: "var(--ui-brand-soft)",
-  border: "1px solid var(--ui-brand)",
+  background: "var(--dx-brand-soft)",
+  border: "1px solid var(--dx-brand)",
 };
 
 export function ColumnPage() {
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -197,12 +197,12 @@ export function ColumnPage() {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "grid-overview", label: "12-Column Grid" },
             { id: "column-sizes", label: "Column Sizes" },

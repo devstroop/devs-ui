@@ -400,9 +400,9 @@ export function Splitter({
   };
 
   const rootClasses = [
-    "ui-splitter",
-    isHorizontal ? "ui-splitter--horizontal" : "ui-splitter--vertical",
-    draggingIndex !== null ? "ui-splitter--dragging" : "",
+    "dx-splitter",
+    isHorizontal ? "dx-splitter--horizontal" : "dx-splitter--vertical",
+    draggingIndex !== null ? "dx-splitter--dragging" : "",
     className,
   ]
     .filter(Boolean)
@@ -432,7 +432,7 @@ export function Splitter({
         return (
           <div key={index} style={{ display: "contents" }}>
             <div
-              className={`ui-splitter__pane ${isCollapsed ? "ui-splitter__pane--collapsed" : ""}`.trim()}
+              className={`dx-splitter__pane ${isCollapsed ? "dx-splitter__pane--collapsed" : ""}`.trim()}
               style={{ flex: isCollapsed ? "0 0 0%" : `1 1 ${pct}%` }}
               aria-hidden={isCollapsed || undefined}
             >
@@ -449,7 +449,7 @@ export function Splitter({
                 aria-label={
                   resizeAriaLabel ?? (pane.label ? `Resize ${pane.label}` : "Resize panes")
                 }
-                className={`ui-splitter__bar ${!isBarResizable ? "ui-splitter__bar--static" : ""}`.trim()}
+                className={`dx-splitter__bar ${!isBarResizable ? "dx-splitter__bar--static" : ""}`.trim()}
                 onPointerDown={isBarResizable ? (e) => handlePointerDown(index, e) : undefined}
                 onPointerMove={isBarResizable ? (e) => handlePointerMove(index, e) : undefined}
                 onPointerUp={isBarResizable ? (e) => handlePointerUp(index, e) : undefined}
@@ -462,7 +462,7 @@ export function Splitter({
                 {canCollapsePrev ? (
                   <button
                     type="button"
-                    className="ui-splitter__collapse"
+                    className="dx-splitter__collapse"
                     aria-label={
                       isCollapsed
                         ? expandAriaLabel
@@ -484,11 +484,11 @@ export function Splitter({
                     )}
                   </button>
                 ) : null}
-                <span aria-hidden="true" className="ui-splitter__grip" />
+                <span aria-hidden="true" className="dx-splitter__grip" />
                 {canCollapseNext ? (
                   <button
                     type="button"
-                    className="ui-splitter__collapse"
+                    className="dx-splitter__collapse"
                     aria-label={
                       collapsed[index + 1]
                         ? expandAriaLabel

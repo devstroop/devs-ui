@@ -659,7 +659,7 @@ export function Map({
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!interactive || e.button !== 0) return;
-    if ((e.target as HTMLElement).closest(".ui-map__controls, .ui-map__marker, .ui-map__attribution, .ui-map__popup, .ui-map__interactive-shape")) {
+    if ((e.target as HTMLElement).closest(".dx-map__controls, .dx-map__marker, .dx-map__attribution, .dx-map__popup, .dx-map__interactive-shape")) {
       return;
     }
     dragStateRef.current = {
@@ -699,7 +699,7 @@ export function Map({
   };
 
   const handleContainerClick = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest(".ui-map__controls, .ui-map__marker, .ui-map__attribution, .ui-map__popup, .ui-map__interactive-shape")) {
+    if ((e.target as HTMLElement).closest(".dx-map__controls, .dx-map__marker, .dx-map__attribution, .dx-map__popup, .dx-map__interactive-shape")) {
       return;
     }
     setActivePopup(null);
@@ -777,9 +777,9 @@ export function Map({
       role="region"
       aria-label={label}
       className={cx(
-        "ui-map",
-        interactive && "ui-map--interactive",
-        isDragging && "ui-map--dragging",
+        "dx-map",
+        interactive && "dx-map--interactive",
+        isDragging && "dx-map--dragging",
         className,
       )}
       style={containerStyle}
@@ -790,7 +790,7 @@ export function Map({
       onClick={handleContainerClick}
       data-zoom={currentZoom}
     >
-      <div className="ui-map__tiles" aria-hidden="true">
+      <div className="dx-map__tiles" aria-hidden="true">
         {tiles.map((tile) => (
           <img
             key={tile.key}
@@ -799,7 +799,7 @@ export function Map({
             width={TILE_SIZE}
             height={TILE_SIZE}
             draggable={false}
-            className="ui-map__tile"
+            className="dx-map__tile"
             style={{ left: tile.left, top: tile.top }}
             loading="lazy"
             decoding="async"
@@ -809,14 +809,14 @@ export function Map({
 
       {hasOverlay && (
         <svg
-          className="ui-map__overlay"
+          className="dx-map__overlay"
           viewBox={`0 0 ${viewport.width} ${viewport.height}`}
           aria-hidden="false"
         >
           {parsedPolygons.map(({ poly, index, geometry }) => {
             const pathData = buildPolygonPath(geometry);
             if (!pathData) return null;
-            const strokeColor = poly.color ?? "var(--ui-brand)";
+            const strokeColor = poly.color ?? "var(--dx-brand)";
             const fillColor = poly.fillColor ?? strokeColor;
             const interactiveShape = Boolean(poly.label || poly.description || onPolygonClick);
             const activatePolygon = () => {
@@ -845,7 +845,7 @@ export function Map({
                 strokeWidth={poly.strokeWidth ?? 2}
                 strokeDasharray={poly.dashArray}
                 strokeLinejoin="round"
-                className={cx("ui-map__polygon", interactiveShape && "ui-map__interactive-shape")}
+                className={cx("dx-map__polygon", interactiveShape && "dx-map__interactive-shape")}
                 role={interactiveShape ? "button" : undefined}
                 tabIndex={interactiveShape ? 0 : undefined}
                 aria-label={poly.label}
@@ -872,7 +872,7 @@ export function Map({
             const [cxPx, cyPx] = projectPoint(circle.lat, circle.lng);
             const mpp = metersPerPixel(circle.lat, currentZoom);
             const radiusPx = mpp > 0 ? Math.max(0, circle.radiusM / mpp) : 0;
-            const strokeColor = circle.color ?? "var(--ui-brand)";
+            const strokeColor = circle.color ?? "var(--dx-brand)";
             const fillColor = circle.fillColor ?? strokeColor;
             const interactiveShape = Boolean(circle.label || circle.description || onCircleClick);
             return (
@@ -885,7 +885,7 @@ export function Map({
                 fillOpacity={circle.fillOpacity ?? 0.14}
                 stroke={strokeColor}
                 strokeWidth={circle.strokeWidth ?? 2}
-                className={cx("ui-map__circle", interactiveShape && "ui-map__interactive-shape")}
+                className={cx("dx-map__circle", interactiveShape && "dx-map__interactive-shape")}
                 aria-label={circle.label}
                 onClick={(e) => {
                   if (!interactiveShape) return;
@@ -924,12 +924,12 @@ export function Map({
                 key={line.id ?? `line-${index}`}
                 d={pathData}
                 fill="none"
-                stroke={line.color ?? "var(--ui-brand)"}
+                stroke={line.color ?? "var(--dx-brand)"}
                 strokeWidth={line.strokeWidth ?? 3}
                 strokeDasharray={line.dashArray}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="ui-map__polyline"
+                className="dx-map__polyline"
               >
                 {line.label && <title>{line.label}</title>}
               </path>
@@ -938,11 +938,11 @@ export function Map({
         </svg>
       )}
 
-      <div className="ui-map__markers">
+      <div className="dx-map__markers">
         {markers.map((marker, index) => {
           const key = String(marker.id ?? `${index}-${marker.lat}-${marker.lng}`);
           const [x, y] = projectPoint(marker.lat, marker.lng);
-          const markerColor = marker.color ?? "var(--ui-brand)";
+          const markerColor = marker.color ?? "var(--dx-brand)";
           const variant = marker.variant ?? markerVariant;
           const isActive = activePopup?.key === `marker-${key}`;
           return (
@@ -950,9 +950,9 @@ export function Map({
               key={key}
               type="button"
               className={cx(
-                "ui-map__marker",
-                variant === "circle" && "ui-map__marker--circle",
-                isActive && "ui-map__marker--active",
+                "dx-map__marker",
+                variant === "circle" && "dx-map__marker--circle",
+                isActive && "dx-map__marker--active",
               )}
               style={{ left: x, top: y }}
               aria-label={marker.label ?? `Marker ${index + 1}`}
@@ -970,7 +970,7 @@ export function Map({
                     cy="10"
                     r="7"
                     fill={markerColor}
-                    stroke="var(--ui-surface-card)"
+                    stroke="var(--dx-surface-card)"
                     strokeWidth="2.5"
                   />
                 </svg>
@@ -980,7 +980,7 @@ export function Map({
                     d="M12 0C5.373 0 0 5.373 0 12c0 8.5 12 20 12 20s12-11.5 12-20C24 5.373 18.627 0 12 0z"
                     fill={markerColor}
                   />
-                  <circle cx="12" cy="12" r="4.5" fill="var(--ui-surface-card)" />
+                  <circle cx="12" cy="12" r="4.5" fill="var(--dx-surface-card)" />
                 </svg>
               )}
             </button>
@@ -997,25 +997,25 @@ export function Map({
           <div
             role="dialog"
             aria-label={activePopup.title ?? "Feature details"}
-            className="ui-map__popup"
+            className="dx-map__popup"
             style={{
               left: clamp(popupX, 90, Math.max(90, viewport.width - 90)),
               top: Math.max(56, adjustedY - 6),
             }}
           >
-            {activePopup.title && <div className="ui-map__popup-title">{activePopup.title}</div>}
-            {activePopup.description && <div className="ui-map__popup-desc">{activePopup.description}</div>}
-            {activePopup.meta && <div className="ui-map__popup-coords">{activePopup.meta}</div>}
+            {activePopup.title && <div className="dx-map__popup-title">{activePopup.title}</div>}
+            {activePopup.description && <div className="dx-map__popup-desc">{activePopup.description}</div>}
+            {activePopup.meta && <div className="dx-map__popup-coords">{activePopup.meta}</div>}
           </div>
         );
       })()}
 
       {showControls && (
-        <div className="ui-map__controls" role="group" aria-label="Map controls">
-          <div className="ui-map__control-group">
+        <div className="dx-map__controls" role="group" aria-label="Map controls">
+          <div className="dx-map__control-group">
             <button
               type="button"
-              className="ui-map__control-btn"
+              className="dx-map__control-btn"
               aria-label="Zoom in"
               disabled={currentZoom >= maxZoom}
               onClick={handleZoomIn}
@@ -1024,7 +1024,7 @@ export function Map({
             </button>
             <button
               type="button"
-              className="ui-map__control-btn"
+              className="dx-map__control-btn"
               aria-label="Zoom out"
               disabled={currentZoom <= minZoom}
               onClick={handleZoomOut}
@@ -1034,7 +1034,7 @@ export function Map({
           </div>
           <button
             type="button"
-            className="ui-map__control-btn ui-map__control-btn--reset"
+            className="dx-map__control-btn dx-map__control-btn--reset"
             aria-label="Reset view"
             onClick={handleReset}
           >
@@ -1043,7 +1043,7 @@ export function Map({
         </div>
       )}
 
-      <div className="ui-map__attribution">
+      <div className="dx-map__attribution">
         {isOsmDefault ? (
           <a
             href="https://www.openstreetmap.org/copyright"

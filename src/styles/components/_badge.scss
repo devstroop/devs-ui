@@ -1,105 +1,105 @@
-/* @devstroop/devs-ui — Badges & Status Pills (Radzen Blazor orthogonal parity) */
+/* @devstroop/dx-ui — Badges & Status Pills (Radzen Blazor orthogonal parity) */
 
-@layer ui.components {
-  .ui-badge {
+@layer dx.components {
+  .dx-badge {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
     padding: 2px 7px;
-    border-radius: var(--ui-radius-sm);
+    border-radius: var(--dx-radius-sm);
     border: 1px solid transparent;
-    font-size: var(--ui-text-sm);
-    font-weight: var(--ui-weight-semibold);
+    font-size: var(--dx-text-sm);
+    font-weight: var(--dx-weight-semibold);
     line-height: 1.35;
     white-space: nowrap;
     vertical-align: middle;
 
     &--pill {
-      border-radius: var(--ui-badge-radius);
+      border-radius: var(--dx-badge-radius);
       padding-inline: 10px;
     }
 
     /* Size tiers (xs | sm | md | lg | xl) */
     &--xs {
       padding: 1px 5px;
-      font-size: var(--ui-text-xs);
+      font-size: var(--dx-text-xs);
       gap: 4px;
 
-      &.ui-badge--pill {
+      &.dx-badge--pill {
         padding-inline: 7px;
       }
     }
 
     &--sm {
       padding: 1px 6px;
-      font-size: var(--ui-text-xs);
+      font-size: var(--dx-text-xs);
       gap: 4px;
 
-      &.ui-badge--pill {
+      &.dx-badge--pill {
         padding-inline: 8px;
       }
     }
 
     &--lg {
       padding: 3px 10px;
-      font-size: var(--ui-text-base);
+      font-size: var(--dx-text-base);
       gap: 6px;
 
-      &.ui-badge--pill {
+      &.dx-badge--pill {
         padding-inline: 12px;
       }
     }
 
     &--xl {
       padding: 4px 12px;
-      font-size: var(--ui-text-md);
+      font-size: var(--dx-text-md);
       gap: 7px;
 
-      &.ui-badge--pill {
+      &.dx-badge--pill {
         padding-inline: 14px;
       }
     }
 
     /* Orthogonal surface variants consuming --_tone-* from _variants.scss */
-    &.ui-variant--filled {
+    &.dx-variant--filled {
       background: var(--_tone-bg);
       border-color: var(--_tone-border);
       color: var(--_tone-fg);
     }
 
-    &.ui-variant--flat {
+    &.dx-variant--flat {
       background: var(--_tone-bg);
       border-color: var(--_tone-border);
       color: var(--_tone-fg);
       box-shadow: none;
     }
 
-    &.ui-variant--outlined {
+    &.dx-variant--outlined {
       background: transparent;
       border-color: var(--_tone-border);
       color: var(--_tone-text);
     }
 
-    &.ui-variant--text {
+    &.dx-variant--text {
       background: transparent;
       border-color: transparent;
       color: var(--_tone-text);
     }
   }
 
-  .ui-status-dot {
+  .dx-status-dot {
     width: 6px;
     height: 6px;
-    border-radius: var(--ui-radius-pill);
+    border-radius: var(--dx-radius-pill);
     background: currentColor;
     flex-shrink: 0;
   }
 
-  .ui-status-pill.ui-shade--lighter .ui-status-dot,
-  .ui-status-pill.ui-variant--outlined .ui-status-dot,
-  .ui-status-pill.ui-variant--text .ui-status-dot {
+  .dx-status-pill.dx-shade--lighter .dx-status-dot,
+  .dx-status-pill.dx-variant--outlined .dx-status-dot,
+  .dx-status-pill.dx-variant--text .dx-status-dot {
     background: var(--_t-bg);
   }
 }

@@ -13,8 +13,8 @@ export function TraceFooter({
   ...rest
 }: TraceFooterProps) {
   return (
-    <footer className={`ui-trace-footer ${className}`.trim()} style={style} {...rest}>
-      <div className="ui-trace-items">
+    <footer className={`dx-trace-footer ${className}`.trim()} style={style} {...rest}>
+      <div className="dx-trace-items">
         {items.map((item, idx) => (
           <span key={`${item}-${idx}`}>{item}</span>
         ))}

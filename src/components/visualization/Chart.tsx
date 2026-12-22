@@ -190,18 +190,18 @@ export interface ChartProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const PALETTE = [
-  "var(--ui-series-1)",
-  "var(--ui-series-2)",
-  "var(--ui-series-3)",
-  "var(--ui-series-4)",
-  "var(--ui-series-5)",
-  "var(--ui-series-6)",
-  "var(--ui-series-7)",
-  "var(--ui-series-8)",
-  "var(--ui-series-9)",
-  "var(--ui-series-10)",
-  "var(--ui-series-11)",
-  "var(--ui-series-12)",
+  "var(--dx-series-1)",
+  "var(--dx-series-2)",
+  "var(--dx-series-3)",
+  "var(--dx-series-4)",
+  "var(--dx-series-5)",
+  "var(--dx-series-6)",
+  "var(--dx-series-7)",
+  "var(--dx-series-8)",
+  "var(--dx-series-9)",
+  "var(--dx-series-10)",
+  "var(--dx-series-11)",
+  "var(--dx-series-12)",
 ];
 
 type SyncListener = (index: number | null) => void;
@@ -963,10 +963,10 @@ export function Chart({
   }, [type, visibleEntries]);
 
   const rootClasses = [
-    "ui-chart",
-    `ui-chart--legend-${legendPosition}`,
-    animated ? "ui-chart--animated" : "",
-    allowZoom ? "ui-chart--zoomable" : "",
+    "dx-chart",
+    `dx-chart--legend-${legendPosition}`,
+    animated ? "dx-chart--animated" : "",
+    allowZoom ? "dx-chart--zoomable" : "",
     className,
   ]
     .filter(Boolean)
@@ -1011,11 +1011,11 @@ export function Chart({
       };
       if (renderTooltip) return renderTooltip(info);
       return (
-        <div className="ui-chart__tooltip">
-          <div className="ui-chart__tooltip-title">{hoveredSlice.label}</div>
-          <div className="ui-chart__tooltip-row">
-            <span className="ui-chart__tooltip-dot" style={{ background: hoveredSlice.color }} />
-            <strong className="ui-chart__tooltip-val">
+        <div className="dx-chart__tooltip">
+          <div className="dx-chart__tooltip-title">{hoveredSlice.label}</div>
+          <div className="dx-chart__tooltip-row">
+            <span className="dx-chart__tooltip-dot" style={{ background: hoveredSlice.color }} />
+            <strong className="dx-chart__tooltip-val">
               {yAxis?.formatValue ? yAxis.formatValue(hoveredSlice.value) : hoveredSlice.value} (
               {Math.round(hoveredSlice.fraction * 100)}%)
             </strong>
@@ -1035,8 +1035,8 @@ export function Chart({
       };
       if (renderTooltip) return renderTooltip(info);
       return (
-        <div className="ui-chart__tooltip">
-          <div className="ui-chart__tooltip-title">{categories[hoverIdx]}</div>
+        <div className="dx-chart__tooltip">
+          <div className="dx-chart__tooltip-title">{categories[hoverIdx]}</div>
           {visibleEntries.map(({ series: s, color }) => {
             const rawVal = s.data[hoverIdx];
             const displayVal =
@@ -1046,10 +1046,10 @@ export function Chart({
                   ? yAxis.formatValue(rawVal)
                   : rawVal;
             return (
-              <div key={s.name} className="ui-chart__tooltip-row">
-                <span className="ui-chart__tooltip-dot" style={{ background: color }} />
+              <div key={s.name} className="dx-chart__tooltip-row">
+                <span className="dx-chart__tooltip-dot" style={{ background: color }} />
                 <span>{s.name}:</span>
-                <strong className="ui-chart__tooltip-val">{displayVal}</strong>
+                <strong className="dx-chart__tooltip-val">{displayVal}</strong>
               </div>
             );
           })}
@@ -1061,7 +1061,7 @@ export function Chart({
 
   const legendNode =
     showLegend && series.length > 0 ? (
-      <div className="ui-chart__legend">
+      <div className="dx-chart__legend">
         {series.map((s, idx) => {
           const isHidden = Boolean(hiddenSeries[idx]);
           return (
@@ -1070,10 +1070,10 @@ export function Chart({
               type="button"
               aria-pressed={!isHidden}
               onClick={() => toggleSeries(idx)}
-              className={`ui-chart__legend-item ${isHidden ? "ui-chart__legend-item--hidden" : ""}`.trim()}
+              className={`dx-chart__legend-item ${isHidden ? "dx-chart__legend-item--hidden" : ""}`.trim()}
             >
               <span
-                className="ui-chart__legend-dot"
+                className="dx-chart__legend-dot"
                 style={{ background: s.color ?? PALETTE[idx % PALETTE.length] }}
               />
               {s.name}
@@ -1086,13 +1086,13 @@ export function Chart({
   return (
     <div className={rootClasses} style={style} {...rest}>
       {allowZoom && !isRadial && !isFunnel && totalCats > 2 ? (
-        <div className="ui-chart__toolbar" aria-label="Chart zoom controls">
-          <button type="button" className="ui-btn ui-btn--sm" onClick={zoomIn}>
+        <div className="dx-chart__toolbar" aria-label="Chart zoom controls">
+          <button type="button" className="dx-btn dx-btn--sm" onClick={zoomIn}>
             Zoom in
           </button>
           <button
             type="button"
-            className="ui-btn ui-btn--sm"
+            className="dx-btn dx-btn--sm"
             disabled={!zoomRange}
             onClick={zoomOut}
           >
@@ -1100,7 +1100,7 @@ export function Chart({
           </button>
           <button
             type="button"
-            className="ui-btn ui-btn--sm"
+            className="dx-btn dx-btn--sm"
             disabled={!zoomRange}
             onClick={() => setZoomRange(null)}
           >
@@ -1109,14 +1109,14 @@ export function Chart({
         </div>
       ) : null}
 
-      <div className="ui-chart__body">
+      <div className="dx-chart__body">
         {legendPosition === "top" || legendPosition === "left" ? legendNode : null}
 
-        <div className="ui-chart__canvas">
+        <div className="dx-chart__canvas">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${width} ${height}`}
-            className="ui-chart__svg"
+            className="dx-chart__svg"
             style={{
               height,
               touchAction: allowZoom && !isRadial && !isFunnel && zoomRange !== null ? "none" : "pan-y",
@@ -1142,7 +1142,7 @@ export function Chart({
                 const innerR = type === "donut" ? outerR * innerRadiusRatio : 0;
                 const total = pieSlices[0]?.total ?? 0;
                 return (
-                  <g className="ui-chart__radial">
+                  <g className="dx-chart__radial">
                     {pieSlices.map((slice) => {
                       if (slice.fraction <= 0) return null;
                       const isHovered = hoveredSlice !== null && hoveredSlice.syncIdx === slice.syncIdx;
@@ -1163,7 +1163,7 @@ export function Chart({
                             stroke={cornerRadius > 0 ? slice.color : undefined}
                             strokeWidth={cornerRadius > 0 ? Math.min(4, cornerRadius) : undefined}
                             strokeLinejoin={cornerRadius > 0 ? "round" : undefined}
-                            className="ui-chart__slice"
+                            className="dx-chart__slice"
                             role="button"
                             tabIndex={0}
                             onMouseEnter={() => updateHover(slice.syncIdx)}
@@ -1194,10 +1194,10 @@ export function Chart({
                               x={cx + labelR * Math.cos(midAngle)}
                               y={cy + labelR * Math.sin(midAngle) + 4}
                               textAnchor="middle"
-                              fill="var(--ui-ink-primary)"
+                              fill="var(--dx-ink-primary)"
                               fontSize={10}
                               fontWeight={600}
-                              fontFamily="var(--ui-mono)"
+                              fontFamily="var(--dx-mono)"
                               pointerEvents="none"
                             >
                               {Math.round(slice.fraction * 100)}%
@@ -1211,10 +1211,10 @@ export function Chart({
                         x={cx}
                         y={semiCircle ? cy - innerR * 0.25 : cy + 5}
                         textAnchor="middle"
-                        fill="var(--ui-ink-primary)"
+                        fill="var(--dx-ink-primary)"
                         fontSize={16}
                         fontWeight={600}
-                        fontFamily="var(--ui-mono)"
+                        fontFamily="var(--dx-mono)"
                       >
                         {centerLabel ?? Math.round(total * 10) / 10}
                       </text>
@@ -1230,7 +1230,7 @@ export function Chart({
                 const maxW = Math.min(width * 0.72, 420);
                 const cx = width / 2;
                 return (
-                  <g className={type === "pyramid" ? "ui-chart__pyramid" : "ui-chart__funnel"}>
+                  <g className={type === "pyramid" ? "dx-chart__pyramid" : "dx-chart__funnel"}>
                     {pieSlices.map((slice, idx) => {
                       const isPyramid = type === "pyramid";
                       const nextVal = pieSlices[idx + 1]?.value ?? slice.value * 0.72;
@@ -1250,7 +1250,7 @@ export function Chart({
                             points={pts}
                             fill={slice.color}
                             opacity={hoveredSlice === null || isHovered ? 0.92 : 0.48}
-                            className="ui-chart__slice"
+                            className="dx-chart__slice"
                             role="button"
                             tabIndex={0}
                             aria-label={`${slice.label}: ${slice.value}`}
@@ -1281,10 +1281,10 @@ export function Chart({
                             x={cx}
                             y={(y0 + y1) / 2 + 4}
                             textAnchor="middle"
-                            fill="var(--ui-ink-primary)"
+                            fill="var(--dx-ink-primary)"
                             fontSize={11}
                             fontWeight={600}
-                            fontFamily="var(--ui-font)"
+                            fontFamily="var(--dx-font)"
                             pointerEvents="none"
                           >
                             {slice.label} ({slice.value})
@@ -1307,16 +1307,16 @@ export function Chart({
                             y1={padTop}
                             x2={x}
                             y2={padTop + plotH}
-                            stroke="var(--ui-border-hairline)"
+                            stroke="var(--dx-border-hairline)"
                             strokeDasharray={idx === 0 ? undefined : "3 3"}
                           />
                           <text
                             x={x}
                             y={height - 10}
                             textAnchor="middle"
-                            fill="var(--ui-ink-muted)"
+                            fill="var(--dx-ink-muted)"
                             fontSize={10}
-                            fontFamily="var(--ui-mono)"
+                            fontFamily="var(--dx-mono)"
                           >
                             {formatY(val)}
                           </text>
@@ -1336,14 +1336,14 @@ export function Chart({
                     const x1 = xForValue(st.start);
                     const x2 = xForValue(st.end);
                     const w = Math.max(2, Math.abs(x2 - x1));
-                    const fill = st.val >= 0 ? "var(--ui-ok-dot)" : "var(--ui-err-dot)";
+                    const fill = st.val >= 0 ? "var(--dx-ok-dot)" : "var(--dx-err-dot)";
                     const nextStep = waterfallSteps[localIdx + 1];
                     const nextY = nextStep ? padTop + (localIdx + 1) * groupH + (groupH - barH) / 2 : null;
                     return (
                       <g key={`${cat}-${catIdx}`}>
-                        <text x={padLeft - 8} y={cy + 4} textAnchor="end" fill="var(--ui-ink-muted)" fontSize={10} fontFamily="var(--ui-font)">{cat}</text>
+                        <text x={padLeft - 8} y={cy + 4} textAnchor="end" fill="var(--dx-ink-muted)" fontSize={10} fontFamily="var(--dx-font)">{cat}</text>
                         {nextStep && nextY !== null ? (
-                          <line x1={x2} y1={y + barH} x2={x2} y2={nextY} stroke="var(--ui-border-strong)" strokeWidth={1} strokeDasharray="3 3" className="ui-chart__waterfall-connector" />
+                          <line x1={x2} y1={y + barH} x2={x2} y2={nextY} stroke="var(--dx-border-strong)" strokeWidth={1} strokeDasharray="3 3" className="dx-chart__waterfall-connector" />
                         ) : null}
                         <rect
                           x={Math.min(x1, x2)}
@@ -1352,7 +1352,7 @@ export function Chart({
                           height={barH}
                           rx={2}
                           fill={fill}
-                          className="ui-chart__bar"
+                          className="dx-chart__bar"
                           opacity={hoverIdx === null || hoverIdx === catIdx ? 0.92 : 0.45}
                           onMouseEnter={() => updateHover(catIdx)}
                           onClick={() => onSeriesClick?.({ seriesIndex: st.seriesIndex, seriesName: st.seriesName, categoryIndex: catIdx, category: cat, value: st.val })}
@@ -1373,7 +1373,7 @@ export function Chart({
                       const x2 = xForValue(hi);
                       return (
                         <g key={`${cat}-${catIdx}`}>
-                          <text x={padLeft - 8} y={cy + 4} textAnchor="end" fill="var(--ui-ink-muted)" fontSize={10} fontFamily="var(--ui-font)">{cat}</text>
+                          <text x={padLeft - 8} y={cy + 4} textAnchor="end" fill="var(--dx-ink-muted)" fontSize={10} fontFamily="var(--dx-font)">{cat}</text>
                           <rect
                             x={Math.min(x1, x2)}
                             y={y}
@@ -1381,7 +1381,7 @@ export function Chart({
                             height={barH}
                             rx={3}
                             fill={primary.color}
-                            className="ui-chart__range-bar"
+                            className="dx-chart__range-bar"
                             opacity={hoverIdx === null || hoverIdx === catIdx ? 0.88 : 0.45}
                             onMouseEnter={() => updateHover(catIdx)}
                           />
@@ -1393,12 +1393,12 @@ export function Chart({
                     const bgStart = xForValue(minVal);
                     const valEnd = xForValue(val);
                     return (
-                      <g key={`${cat}-${catIdx}`} className="ui-chart__bullet">
-                        <text x={padLeft - 8} y={cy + 4} textAnchor="end" fill="var(--ui-ink-muted)" fontSize={10} fontFamily="var(--ui-font)">{cat}</text>
-                        <rect x={bgStart} y={y - 3} width={Math.max(0, bgEnd - bgStart)} height={barH + 6} rx={2} fill="var(--ui-surface-subtle)" />
+                      <g key={`${cat}-${catIdx}`} className="dx-chart__bullet">
+                        <text x={padLeft - 8} y={cy + 4} textAnchor="end" fill="var(--dx-ink-muted)" fontSize={10} fontFamily="var(--dx-font)">{cat}</text>
+                        <rect x={bgStart} y={y - 3} width={Math.max(0, bgEnd - bgStart)} height={barH + 6} rx={2} fill="var(--dx-surface-subtle)" />
                         <rect x={bgStart} y={y + 2} width={Math.max(2, valEnd - bgStart)} height={Math.max(4, barH - 4)} rx={1.5} fill={primary.color} onMouseEnter={() => updateHover(catIdx)} />
                         {typeof targetVal === "number" ? (
-                          <line x1={xForValue(targetVal)} y1={y - 4} x2={xForValue(targetVal)} y2={y + barH + 4} stroke="var(--ui-ink-primary)" strokeWidth={2} />
+                          <line x1={xForValue(targetVal)} y1={y - 4} x2={xForValue(targetVal)} y2={y + barH + 4} stroke="var(--dx-ink-primary)" strokeWidth={2} />
                         ) : null}
                       </g>
                     );
@@ -1421,9 +1421,9 @@ export function Chart({
                           x={padLeft - 8}
                           y={cy + 4}
                           textAnchor="end"
-                          fill="var(--ui-ink-muted)"
+                          fill="var(--dx-ink-muted)"
                           fontSize={10}
-                          fontFamily="var(--ui-font)"
+                          fontFamily="var(--dx-font)"
                         >
                           {cat}
                         </text>
@@ -1449,7 +1449,7 @@ export function Chart({
                                 height={barH}
                                 rx={1.5}
                                 fill={color}
-                                className="ui-chart__bar"
+                                className="dx-chart__bar"
                                 opacity={hoverIdx === null || hoverIdx === catIdx ? 0.92 : 0.45}
                                 onMouseEnter={() => updateHover(catIdx)}
                                 onClick={() =>
@@ -1467,9 +1467,9 @@ export function Chart({
                                   x={Math.min(x0, x1) + w / 2}
                                   y={y + barH / 2 + 3}
                                   textAnchor="middle"
-                                  fill="var(--ui-ink-primary)"
+                                  fill="var(--dx-ink-primary)"
                                   fontSize={9}
-                                  fontFamily="var(--ui-mono)"
+                                  fontFamily="var(--dx-mono)"
                                   pointerEvents="none"
                                 >
                                   {formatY(val)}
@@ -1493,9 +1493,9 @@ export function Chart({
                         x={padLeft - 8}
                         y={cy + 4}
                         textAnchor="end"
-                        fill="var(--ui-ink-muted)"
+                        fill="var(--dx-ink-muted)"
                         fontSize={10}
-                        fontFamily="var(--ui-font)"
+                        fontFamily="var(--dx-font)"
                       >
                         {cat}
                       </text>
@@ -1514,7 +1514,7 @@ export function Chart({
                               height={barH}
                               rx={2}
                               fill={color}
-                              className="ui-chart__bar"
+                              className="dx-chart__bar"
                               opacity={hoverIdx === null || hoverIdx === catIdx ? 0.92 : 0.45}
                               onMouseEnter={() => updateHover(catIdx)}
                               onClick={() =>
@@ -1532,9 +1532,9 @@ export function Chart({
                                 x={Math.max(x0, x1) + 4}
                                 y={y + barH / 2 + 3}
                                 textAnchor="start"
-                                fill="var(--ui-ink-secondary)"
+                                fill="var(--dx-ink-secondary)"
                                 fontSize={9}
-                                fontFamily="var(--ui-mono)"
+                                fontFamily="var(--dx-mono)"
                               >
                                 {formatY(val)}
                               </text>
@@ -1558,16 +1558,16 @@ export function Chart({
                             y1={y}
                             x2={width - padRight}
                             y2={y}
-                            stroke="var(--ui-border-hairline)"
+                            stroke="var(--dx-border-hairline)"
                             strokeDasharray={idx === 0 ? undefined : "3 3"}
                           />
                           <text
                             x={padLeft - 8}
                             y={y + 4}
                             textAnchor="end"
-                            fill="var(--ui-ink-muted)"
+                            fill="var(--dx-ink-muted)"
                             fontSize={10}
-                            fontFamily="var(--ui-mono)"
+                            fontFamily="var(--dx-mono)"
                           >
                             {formatY(val)}
                           </text>
@@ -1585,10 +1585,10 @@ export function Chart({
                           x={width - padRight + 8}
                           y={y + 4}
                           textAnchor="start"
-                          fill="var(--ui-ink-muted)"
+                          fill="var(--dx-ink-muted)"
                           fontSize={10}
-                          fontFamily="var(--ui-mono)"
-                          className="ui-chart__y2-tick"
+                          fontFamily="var(--dx-mono)"
+                          className="dx-chart__y2-tick"
                         >
                           {formatY2(val)}
                         </text>
@@ -1601,10 +1601,10 @@ export function Chart({
                     x={14}
                     y={padTop + plotH / 2}
                     textAnchor="middle"
-                    fill="var(--ui-ink-secondary)"
+                    fill="var(--dx-ink-secondary)"
                     fontSize={10}
                     fontWeight={600}
-                    fontFamily="var(--ui-font)"
+                    fontFamily="var(--dx-font)"
                     transform={`rotate(-90 14 ${padTop + plotH / 2})`}
                   >
                     {yAxis.title}
@@ -1616,10 +1616,10 @@ export function Chart({
                     x={width - 12}
                     y={padTop + plotH / 2}
                     textAnchor="middle"
-                    fill="var(--ui-ink-secondary)"
+                    fill="var(--dx-ink-secondary)"
                     fontSize={10}
                     fontWeight={600}
-                    fontFamily="var(--ui-font)"
+                    fontFamily="var(--dx-font)"
                     transform={`rotate(90 ${width - 12} ${padTop + plotH / 2})`}
                   >
                     {yAxis2.title}
@@ -1632,9 +1632,9 @@ export function Chart({
                     y1={yFor(yAxis.crossing)}
                     x2={width - padRight}
                     y2={yFor(yAxis.crossing)}
-                    stroke="var(--ui-border-strong)"
+                    stroke="var(--dx-border-strong)"
                     strokeWidth={1.5}
-                    className="ui-chart__axis-crossing"
+                    className="dx-chart__axis-crossing"
                   />
                 ) : null}
 
@@ -1655,9 +1655,9 @@ export function Chart({
                       y1={padTop}
                       x2={crossX}
                       y2={padTop + plotH}
-                      stroke="var(--ui-border-strong)"
+                      stroke="var(--dx-border-strong)"
                       strokeWidth={1.5}
-                      className="ui-chart__axis-crossing"
+                      className="dx-chart__axis-crossing"
                     />
                   );
                 })() : null}
@@ -1667,10 +1667,10 @@ export function Chart({
                     x={padLeft + plotW / 2}
                     y={height - 6}
                     textAnchor="middle"
-                    fill="var(--ui-ink-secondary)"
+                    fill="var(--dx-ink-secondary)"
                     fontSize={10}
                     fontWeight={600}
-                    fontFamily="var(--ui-font)"
+                    fontFamily="var(--dx-font)"
                   >
                     {xAxis.title}
                   </text>
@@ -1693,9 +1693,9 @@ export function Chart({
                       y={y}
                       textAnchor={rot !== 0 ? "end" : "middle"}
                       transform={rot !== 0 ? `rotate(${rot} ${x} ${y})` : undefined}
-                      fill="var(--ui-ink-muted)"
+                      fill="var(--dx-ink-muted)"
                       fontSize={10}
-                      fontFamily="var(--ui-font)"
+                      fontFamily="var(--dx-font)"
                     >
                       {cat}
                     </text>
@@ -1709,9 +1709,9 @@ export function Chart({
                   const botY = Math.min(padTop + plotH, Math.max(yFrom, yTo));
                   const bandH = Math.max(0, botY - topY);
                   if (bandH <= 0) return null;
-                  const rbColor = rb.color ?? "var(--ui-info-dot)";
+                  const rbColor = rb.color ?? "var(--dx-info-dot)";
                   return (
-                    <g key={`band-${idx}`} className="ui-chart__ref-band">
+                    <g key={`band-${idx}`} className="dx-chart__ref-band">
                       <rect
                         x={padLeft}
                         y={topY}
@@ -1729,7 +1729,7 @@ export function Chart({
                           fill={rbColor}
                           fontSize={9}
                           fontWeight={600}
-                          fontFamily="var(--ui-font)"
+                          fontFamily="var(--dx-font)"
                           pointerEvents="none"
                         >
                           {rb.label}
@@ -1742,9 +1742,9 @@ export function Chart({
                 {referenceLines?.map((rl, idx) => {
                   const ry = yFor(rl.value);
                   if (ry < padTop - 4 || ry > padTop + plotH + 4) return null;
-                  const rlColor = rl.color ?? "var(--ui-warn-dot)";
+                  const rlColor = rl.color ?? "var(--dx-warn-dot)";
                   return (
-                    <g key={`ref-${idx}`} className="ui-chart__ref-line">
+                    <g key={`ref-${idx}`} className="dx-chart__ref-line">
                       <line
                         x1={padLeft}
                         y1={ry}
@@ -1762,7 +1762,7 @@ export function Chart({
                           fill={rlColor}
                           fontSize={9}
                           fontWeight={600}
-                          fontFamily="var(--ui-font)"
+                          fontFamily="var(--dx-font)"
                         >
                           {rl.label}
                         </text>
@@ -1777,7 +1777,7 @@ export function Chart({
                     y1={padTop}
                     x2={crosshairX}
                     y2={padTop + plotH}
-                    className="ui-chart__crosshair"
+                    className="dx-chart__crosshair"
                   />
                 ) : null}
 
@@ -1809,7 +1809,7 @@ export function Chart({
                                   height={h}
                                   rx={2}
                                   fill={color}
-                                  className="ui-chart__bar"
+                                  className="dx-chart__bar"
                                   opacity={hoverIdx === null || hoverIdx === catIdx ? 0.92 : 0.45}
                                   onMouseEnter={() => updateHover(catIdx)}
                                   onClick={() =>
@@ -1827,9 +1827,9 @@ export function Chart({
                                     x={x + barW / 2}
                                     y={Math.min(y, zeroY) - 4}
                                     textAnchor="middle"
-                                    fill="var(--ui-ink-secondary)"
+                                    fill="var(--dx-ink-secondary)"
                                     fontSize={9}
-                                    fontFamily="var(--ui-mono)"
+                                    fontFamily="var(--dx-mono)"
                                   >
                                     {formatY(val)}
                                   </text>
@@ -1848,7 +1848,7 @@ export function Chart({
                         const y1 = yFor(st.start);
                         const y2 = yFor(st.end);
                         const h = Math.max(2, Math.abs(y1 - y2));
-                        const fill = st.val >= 0 ? "var(--ui-ok-dot)" : "var(--ui-err-dot)";
+                        const fill = st.val >= 0 ? "var(--dx-ok-dot)" : "var(--dx-err-dot)";
                         const nextStep = waterfallSteps[localIdx + 1];
                         const nextX = nextStep
                           ? padLeft + (localIdx + 1) * groupW + (groupW - barW) / 2
@@ -1861,10 +1861,10 @@ export function Chart({
                                 y1={y2}
                                 x2={nextX}
                                 y2={y2}
-                                stroke="var(--ui-border-strong)"
+                                stroke="var(--dx-border-strong)"
                                 strokeWidth={1}
                                 strokeDasharray="3 3"
-                                className="ui-chart__waterfall-connector"
+                                className="dx-chart__waterfall-connector"
                               />
                             ) : null}
                             <rect
@@ -1874,7 +1874,7 @@ export function Chart({
                               height={h}
                               rx={2}
                               fill={fill}
-                              className="ui-chart__bar"
+                              className="dx-chart__bar"
                               opacity={hoverIdx === null || hoverIdx === st.catIdx ? 0.92 : 0.45}
                               onMouseEnter={() => updateHover(st.catIdx)}
                               onClick={() =>
@@ -1892,9 +1892,9 @@ export function Chart({
                                 x={x + barW / 2}
                                 y={Math.min(y1, y2) - 4}
                                 textAnchor="middle"
-                                fill="var(--ui-ink-secondary)"
+                                fill="var(--dx-ink-secondary)"
                                 fontSize={9}
-                                fontFamily="var(--ui-mono)"
+                                fontFamily="var(--dx-mono)"
                               >
                                 {st.val > 0 ? `+${st.val}` : st.val}
                               </text>
@@ -1941,7 +1941,7 @@ export function Chart({
                                     height={h}
                                     rx={1.5}
                                     fill={color}
-                                    className="ui-chart__bar"
+                                    className="dx-chart__bar"
                                     opacity={hoverIdx === null || hoverIdx === catIdx ? 0.92 : 0.45}
                                     onMouseEnter={() => updateHover(catIdx)}
                                     onClick={() =>
@@ -1966,7 +1966,7 @@ export function Chart({
                           const binW = plotW / Math.max(1, visibleCats.length);
                           const zeroY = yFor(0);
                           return (
-                            <g className="ui-chart__histogram">
+                            <g className="dx-chart__histogram">
                               {visibleCats.map((cat, localIdx) => {
                                 const catIdx = viewStart + localIdx;
                                 const val = primary.series.data[catIdx] ?? 0;
@@ -1981,10 +1981,10 @@ export function Chart({
                                     width={binW}
                                     height={h}
                                     fill={primary.color}
-                                    stroke="var(--ui-surface-card)"
+                                    stroke="var(--dx-surface-card)"
                                     strokeWidth={1}
                                     opacity={hoverIdx === null || hoverIdx === catIdx ? 0.9 : 0.45}
-                                    className="ui-chart__histogram-bin"
+                                    className="dx-chart__histogram-bin"
                                     onMouseEnter={() => updateHover(catIdx)}
                                     onClick={() =>
                                       onSeriesClick?.({
@@ -2027,7 +2027,7 @@ export function Chart({
                               };
                             });
                             return (
-                              <g className="ui-chart__pareto">
+                              <g className="dx-chart__pareto">
                                 {sortedItems.map((item, idx) => {
                                   const x = padLeft + idx * groupW + (groupW - barW) / 2;
                                   const y = yFor(item.val);
@@ -2042,7 +2042,7 @@ export function Chart({
                                       rx={2}
                                       fill={primary.color}
                                       opacity={hoverIdx === null || hoverIdx === item.catIdx ? 0.9 : 0.45}
-                                      className="ui-chart__pareto-bar"
+                                      className="dx-chart__pareto-bar"
                                       onMouseEnter={() => updateHover(item.catIdx)}
                                       onClick={() =>
                                         onSeriesClick?.({
@@ -2059,9 +2059,9 @@ export function Chart({
                                 <path
                                   d={buildLinePath(cumPts, "linear")}
                                   fill="none"
-                                  stroke="var(--ui-series-2)"
+                                  stroke="var(--dx-series-2)"
                                   strokeWidth={2}
-                                  className="ui-chart__pareto-line"
+                                  className="dx-chart__pareto-line"
                                 />
                                 {cumPts.map((pt, idx) => (
                                   <circle
@@ -2069,7 +2069,7 @@ export function Chart({
                                     cx={pt.x}
                                     cy={pt.y}
                                     r={hoverIdx === pt.catIdx ? 4.5 : 3}
-                                    fill="var(--ui-series-2)"
+                                    fill="var(--dx-series-2)"
                                     onMouseEnter={() => updateHover(pt.catIdx)}
                                   />
                                 ))}
@@ -2101,7 +2101,7 @@ export function Chart({
                                     height={Math.max(2, Math.abs(y1 - y2))}
                                     rx={2}
                                     fill={primary.color}
-                                    className="ui-chart__range-column"
+                                    className="dx-chart__range-column"
                                     opacity={hoverIdx === null || hoverIdx === catIdx ? 0.9 : 0.45}
                                     onMouseEnter={() => updateHover(catIdx)}
                                   />
@@ -2113,7 +2113,7 @@ export function Chart({
                                 return (
                                   <g
                                     key={`${cat}-${catIdx}`}
-                                    className="ui-chart__high-low"
+                                    className="dx-chart__high-low"
                                     opacity={hoverIdx === null || hoverIdx === catIdx ? 0.95 : 0.45}
                                     onMouseEnter={() => updateHover(catIdx)}
                                   >
@@ -2129,7 +2129,7 @@ export function Chart({
                                 const op = s.open?.[catIdx] ?? val;
                                 const cl = s.close?.[catIdx] ?? val;
                                 const bullish = cl >= op;
-                                const color = bullish ? "var(--ui-ok-dot)" : "var(--ui-err-dot)";
+                                const color = bullish ? "var(--dx-ok-dot)" : "var(--dx-err-dot)";
                                 const yHi = yFor(Math.max(hi, op, cl));
                                 const yLo = yFor(Math.min(lo, op, cl));
                                 const yOp = yFor(op);
@@ -2137,7 +2137,7 @@ export function Chart({
                                 return (
                                   <g
                                     key={`${cat}-${catIdx}`}
-                                    className={type === "candlestick" ? "ui-chart__candlestick" : "ui-chart__ohlc"}
+                                    className={type === "candlestick" ? "dx-chart__candlestick" : "dx-chart__ohlc"}
                                     onMouseEnter={() => updateHover(catIdx)}
                                   >
                                     <line x1={cx} y1={yHi} x2={cx} y2={yLo} stroke={color} strokeWidth={1.5} />
@@ -2164,7 +2164,7 @@ export function Chart({
                               const med = s.median?.[catIdx] ?? val;
                               const q3 = s.q3?.[catIdx] ?? lo + (hi - lo) * 0.75;
                               return (
-                                <g key={`${cat}-${catIdx}`} className="ui-chart__boxplot" onMouseEnter={() => updateHover(catIdx)}>
+                                <g key={`${cat}-${catIdx}`} className="dx-chart__boxplot" onMouseEnter={() => updateHover(catIdx)}>
                                   <line x1={cx} y1={yFor(hi)} x2={cx} y2={yFor(lo)} stroke={primary.color} strokeWidth={1.5} />
                                   <line x1={cx - bodyW * 0.3} y1={yFor(hi)} x2={cx + bodyW * 0.3} y2={yFor(hi)} stroke={primary.color} strokeWidth={1.5} />
                                   <line x1={cx - bodyW * 0.3} y1={yFor(lo)} x2={cx + bodyW * 0.3} y2={yFor(lo)} stroke={primary.color} strokeWidth={1.5} />
@@ -2203,7 +2203,7 @@ export function Chart({
                               const topD = buildLinePath(hiPts, effCurve);
                               const revLo = [...loPts].reverse().map((p) => `L${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
                               return (
-                                <g className={type === "rangeStepArea" ? "ui-chart__range-step-area" : "ui-chart__range-area"}>
+                                <g className={type === "rangeStepArea" ? "dx-chart__range-step-area" : "dx-chart__range-area"}>
                                   <path d={`${topD} ${revLo} Z`} fill={primary.color} fillOpacity={0.22} />
                                   <path d={topD} fill="none" stroke={primary.color} strokeWidth={1.75} />
                                   <path d={buildLinePath(loPts, effCurve)} fill="none" stroke={primary.color} strokeWidth={1.75} strokeDasharray="4 3" />
@@ -2265,7 +2265,7 @@ export function Chart({
                                     strokeWidth={2}
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    className="ui-chart__line"
+                                    className="dx-chart__line"
                                   />
                                   {topPts.map((p, localIdx) => {
                                     const catIdx = viewStart + localIdx;
@@ -2326,7 +2326,7 @@ export function Chart({
                                     strokeWidth={isSampled ? 1.5 : 2}
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    className="ui-chart__line"
+                                    className="dx-chart__line"
                                   />
                                 ) : null}
                                 {(renderMarkers ? pts : []).map((p) => {
@@ -2350,7 +2350,7 @@ export function Chart({
                                         fillOpacity={type === "bubble" ? 0.52 : 1}
                                         stroke={type === "bubble" ? color : undefined}
                                         strokeWidth={type === "bubble" ? 1.5 : undefined}
-                                        className="ui-chart__point"
+                                        className="dx-chart__point"
                                         onMouseEnter={() => updateHover(p.catIdx)}
                                         onClick={() =>
                                           onSeriesClick?.({
@@ -2367,9 +2367,9 @@ export function Chart({
                                           x={p.x}
                                           y={p.y - radius - 4}
                                           textAnchor="middle"
-                                          fill="var(--ui-ink-secondary)"
+                                          fill="var(--dx-ink-secondary)"
                                           fontSize={9}
-                                          fontFamily="var(--ui-mono)"
+                                          fontFamily="var(--dx-mono)"
                                         >
                                           {formatY(p.v)}
                                         </text>
@@ -2382,15 +2382,15 @@ export function Chart({
                           })}
 
                 {analytics ? (
-                  <g className="ui-chart__analytics" pointerEvents="none">
+                  <g className="dx-chart__analytics" pointerEvents="none">
                     {showMeanLine ? (
-                      <g className="ui-chart__mean-line">
+                      <g className="dx-chart__mean-line">
                         <line
                           x1={padLeft}
                           y1={yFor(analytics.mean)}
                           x2={width - padRight}
                           y2={yFor(analytics.mean)}
-                          stroke="var(--ui-info-dot)"
+                          stroke="var(--dx-info-dot)"
                           strokeWidth={1.5}
                           strokeDasharray="6 3"
                         />
@@ -2398,23 +2398,23 @@ export function Chart({
                           x={padLeft + 4}
                           y={yFor(analytics.mean) - 4}
                           textAnchor="start"
-                          fill="var(--ui-info-dot)"
+                          fill="var(--dx-info-dot)"
                           fontSize={9}
                           fontWeight={600}
-                          fontFamily="var(--ui-font)"
+                          fontFamily="var(--dx-font)"
                         >
                           Mean: {formatY(analytics.mean)}
                         </text>
                       </g>
                     ) : null}
                     {showMedianLine ? (
-                      <g className="ui-chart__median-line">
+                      <g className="dx-chart__median-line">
                         <line
                           x1={padLeft}
                           y1={yFor(analytics.median)}
                           x2={width - padRight}
                           y2={yFor(analytics.median)}
-                          stroke="var(--ui-ok-dot)"
+                          stroke="var(--dx-ok-dot)"
                           strokeWidth={1.5}
                           strokeDasharray="2 3"
                         />
@@ -2422,23 +2422,23 @@ export function Chart({
                           x={width - padRight - 4}
                           y={yFor(analytics.median) - 4}
                           textAnchor="end"
-                          fill="var(--ui-ok-dot)"
+                          fill="var(--dx-ok-dot)"
                           fontSize={9}
                           fontWeight={600}
-                          fontFamily="var(--ui-font)"
+                          fontFamily="var(--dx-font)"
                         >
                           Median: {formatY(analytics.median)}
                         </text>
                       </g>
                     ) : null}
                     {showModeLine ? (
-                      <g className="ui-chart__mode-line">
+                      <g className="dx-chart__mode-line">
                         <line
                           x1={padLeft}
                           y1={yFor(analytics.mode)}
                           x2={width - padRight}
                           y2={yFor(analytics.mode)}
-                          stroke="var(--ui-series-5)"
+                          stroke="var(--dx-series-5)"
                           strokeWidth={1.5}
                           strokeDasharray="4 4"
                         />
@@ -2446,10 +2446,10 @@ export function Chart({
                           x={padLeft + 4}
                           y={yFor(analytics.mode) + 11}
                           textAnchor="start"
-                          fill="var(--ui-series-5)"
+                          fill="var(--dx-series-5)"
                           fontSize={9}
                           fontWeight={600}
-                          fontFamily="var(--ui-font)"
+                          fontFamily="var(--dx-font)"
                         >
                           Mode: {formatY(analytics.mode)}
                         </text>
@@ -2470,10 +2470,10 @@ export function Chart({
                             : xForLocal(analytics.trend.x1)
                         }
                         y2={yFor(analytics.trend.y1)}
-                        stroke="var(--ui-err-dot)"
+                        stroke="var(--dx-err-dot)"
                         strokeWidth={1.75}
                         strokeDasharray="6 4"
-                        className="ui-chart__trend-line"
+                        className="dx-chart__trend-line"
                       />
                     ) : null}
                     {movingAverageWindow && movingAverageWindow >= 2 && analytics.movingAvg.length >= 2 ? (
@@ -2488,16 +2488,16 @@ export function Chart({
                           "smooth",
                         )}
                         fill="none"
-                        stroke="var(--ui-warn-dot)"
+                        stroke="var(--dx-warn-dot)"
                         strokeWidth={1.75}
-                        className="ui-chart__moving-avg"
+                        className="dx-chart__moving-avg"
                       />
                     ) : null}
                   </g>
                 ) : null}
 
                 {annotations && annotations.length > 0 ? (
-                  <g className="ui-chart__annotations" pointerEvents="none">
+                  <g className="dx-chart__annotations" pointerEvents="none">
                     {annotations.map((ann, idx) => {
                       if (ann.categoryIndex < viewStart || ann.categoryIndex > viewEnd) return null;
                       const localIdx = ann.categoryIndex - viewStart;
@@ -2505,17 +2505,17 @@ export function Chart({
                         ? padLeft + ((localIdx + 0.5) * plotW) / Math.max(1, visibleCats.length)
                         : xForLocal(localIdx);
                       const ay = yFor(ann.value);
-                      const color = ann.color ?? "var(--ui-series-1)";
+                      const color = ann.color ?? "var(--dx-series-1)";
                       const labelW = Math.max(28, ann.label.length * 6 + 12);
                       const labelX = Math.max(padLeft + 2, Math.min(width - padRight - labelW - 2, ax - labelW / 2));
                       const labelY = ay - 28 < padTop ? ay + 12 : ay - 28;
                       const lineEndY = labelY > ay ? labelY : labelY + 16;
                       return (
-                        <g key={`ann-${idx}`} className="ui-chart__annotation">
+                        <g key={`ann-${idx}`} className="dx-chart__annotation">
                           <line x1={ax} y1={ay} x2={ax} y2={lineEndY} stroke={color} strokeWidth={1.25} strokeDasharray="3 2" />
-                          <circle cx={ax} cy={ay} r={4} fill={color} stroke="var(--ui-surface-card)" strokeWidth={1.5} />
-                          <rect x={labelX} y={labelY} width={labelW} height={16} rx={3} fill="var(--ui-surface-card)" stroke={color} strokeWidth={1} />
-                          <text x={labelX + labelW / 2} y={labelY + 11} textAnchor="middle" fill={color} fontSize={9} fontWeight={600} fontFamily="var(--ui-font)">
+                          <circle cx={ax} cy={ay} r={4} fill={color} stroke="var(--dx-surface-card)" strokeWidth={1.5} />
+                          <rect x={labelX} y={labelY} width={labelW} height={16} rx={3} fill="var(--dx-surface-card)" stroke={color} strokeWidth={1} />
+                          <text x={labelX + labelW / 2} y={labelY + 11} textAnchor="middle" fill={color} fontSize={9} fontWeight={600} fontFamily="var(--dx-font)">
                             {ann.label}
                           </text>
                         </g>
@@ -2533,7 +2533,7 @@ export function Chart({
         {legendPosition === "bottom" || legendPosition === "right" ? legendNode : null}
       </div>
 
-      <table className={showDataTable ? "ui-chart__table" : "ui-sr-only"}>
+      <table className={showDataTable ? "dx-chart__table" : "dx-sr-only"}>
         <caption>Chart data summary</caption>
         <thead>
           <tr>

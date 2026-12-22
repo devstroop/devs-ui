@@ -31,12 +31,12 @@ export function ChartStylingPage() {
         <Text as="h1" variant="h2">
           Chart — Styling, Dual Axes & Annotations
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
-          Combines custom `--ui-series-*` colors, secondary Y-axis (`yAxis2`), axis crossing, reference bands, and point annotations.
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
+          Combines custom `--dx-series-*` colors, secondary Y-axis (`yAxis2`), axis crossing, reference bands, and point annotations.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={curve}
           onChange={(v) => setCurve(v as ChartCurve)}
@@ -61,15 +61,15 @@ export function ChartStylingPage() {
         <CheckBox checked={showBands} onChange={setShowBands} label="Reference band" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type="line"
           curve={curve}
           legendPosition={legendPos}
           categories={CATS}
           series={[
-            { name: "Revenue ($k)", data: [120, 165, 140, 210, 195, 250], color: "var(--ui-series-1)" },
-            { name: "Gross Margin %", data: [42, 48, 44, 56, 53, 61], color: "var(--ui-series-5)", yAxisIndex: 1 },
+            { name: "Revenue ($k)", data: [120, 165, 140, 210, 195, 250], color: "var(--dx-series-1)" },
+            { name: "Gross Margin %", data: [42, 48, 44, 56, 53, 61], color: "var(--dx-series-5)", yAxisIndex: 1 },
           ]}
           xAxis={{ title: "Quarter", crossing: showCrossing ? 2 : undefined }}
           yAxis={{
@@ -85,14 +85,14 @@ export function ChartStylingPage() {
           }}
           referenceBands={
             showBands
-              ? [{ from: 160, to: 220, label: "Target Range", color: "var(--ui-ok-dot)" }]
+              ? [{ from: 160, to: 220, label: "Target Range", color: "var(--dx-ok-dot)" }]
               : undefined
           }
           annotations={
             showAnnotations
               ? [
-                  { categoryIndex: 3, value: 210, label: "Launch", color: "var(--ui-series-2)" },
-                  { categoryIndex: 5, value: 250, label: "Record", color: "var(--ui-ok-dot)" },
+                  { categoryIndex: 3, value: 210, label: "Launch", color: "var(--dx-series-2)" },
+                  { categoryIndex: 5, value: 250, label: "Record", color: "var(--dx-ok-dot)" },
                 ]
               : undefined
           }

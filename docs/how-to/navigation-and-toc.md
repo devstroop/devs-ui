@@ -1,6 +1,6 @@
 # Navigation and Table of Contents (`Toc`)
 
-`@devstroop/devs-ui` provides layout-agnostic navigation components—`PanelMenu`, `Tabs`, `Breadcrumb`, and `Toc`—that pair cleanly with `Layout` / `Sidebar` / `Body` or `AppShell`.
+`@devstroop/dx-ui` provides layout-agnostic navigation components—`PanelMenu`, `Tabs`, `Breadcrumb`, and `Toc`—that pair cleanly with `Layout` / `Sidebar` / `Body` or `AppShell`.
 
 ## Build a collapsible sidebar with `PanelMenu`
 
@@ -8,7 +8,7 @@
 
 ```tsx
 import { useState } from "react";
-import { PanelMenu, type PanelMenuItemData } from "@devstroop/devs-ui";
+import { PanelMenu, type PanelMenuItemData } from "@devstroop/dx-ui";
 
 const MENU_ITEMS: PanelMenuItemData[] = [
   { key: "overview", label: "Overview", icon: "home" },
@@ -43,7 +43,7 @@ To implement sidebar search (as used in `preview/layouts/MainLayout.tsx`), pass 
 
 ```tsx
 import { useState } from "react";
-import { Breadcrumb, Stack, Tabs } from "@devstroop/devs-ui";
+import { Breadcrumb, Stack, Tabs } from "@devstroop/dx-ui";
 
 export function SectionHeader() {
   const [tab, setTab] = useState("overview");
@@ -73,10 +73,10 @@ export function SectionHeader() {
 
 ## Configure scroll-spy `Toc` inside a custom scroll container
 
-`Toc` tracks heading visibility and highlights the active section as the user scrolls. When your page scrolls inside a container other than `window` (for example, `.ui-body` inside `Layout`), pass its CSS selector to `scrollContainer`.
+`Toc` tracks heading visibility and highlights the active section as the user scrolls. When your page scrolls inside a container other than `window` (for example, `.dx-body` inside `Layout`), pass its CSS selector to `scrollContainer`.
 
 ```tsx
-import { Toc, type TocItem } from "@devstroop/devs-ui";
+import { Toc, type TocItem } from "@devstroop/dx-ui";
 
 const TOC_ITEMS: TocItem[] = [
   { id: "overview", label: "Overview" },
@@ -91,7 +91,7 @@ export function DocPageWithToc() {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "var(--ui-space-6)",
+        gap: "var(--dx-space-6)",
         alignItems: "start",
       }}
     >
@@ -102,8 +102,8 @@ export function DocPageWithToc() {
         <section id="api"><h2>API</h2></section>
       </article>
 
-      <aside style={{ flex: "0 1 220px", position: "sticky", top: "var(--ui-space-6)" }}>
-        <Toc items={TOC_ITEMS} scrollContainer=".ui-body" />
+      <aside style={{ flex: "0 1 220px", position: "sticky", top: "var(--dx-space-6)" }}>
+        <Toc items={TOC_ITEMS} scrollContainer=".dx-body" />
       </aside>
     </div>
   );
@@ -112,6 +112,6 @@ export function DocPageWithToc() {
 
 ### Preventing ToC scroll drift
 
-- **Match `scrollContainer` to the actual scrolling ancestor**: `Toc` first resolves `navRef.current.closest(scrollContainer)` before falling back to `document.querySelector(scrollContainer)`. If `.ui-body` is the scroll container, pass `scrollContainer=".ui-body"`.
-- **Pin sticky offset relative to the scroll container**: When sticky-positioning a `Toc` inside `.ui-body` (which already sits below the fixed 52px header), use `top: var(--ui-space-6)` rather than adding the header height again, and cap height with `max-height: calc(100dvh - 52px - var(--ui-space-6) * 2)`.
+- **Match `scrollContainer` to the actual scrolling ancestor**: `Toc` first resolves `navRef.current.closest(scrollContainer)` before falling back to `document.querySelector(scrollContainer)`. If `.dx-body` is the scroll container, pass `scrollContainer=".dx-body"`.
+- **Pin sticky offset relative to the scroll container**: When sticky-positioning a `Toc` inside `.dx-body` (which already sits below the fixed 52px header), use `top: var(--dx-space-6)` rather than adding the header height again, and cap height with `max-height: calc(100dvh - 52px - var(--dx-space-6) * 2)`.
 - **Inline arrays are safe**: `Toc` keys its scroll-spy effect on item IDs rather than the `items` array reference, so passing a freshly constructed `items` array on re-render will not reset the scroll listener.

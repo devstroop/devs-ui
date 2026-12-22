@@ -29,22 +29,22 @@ describe("Icon", () => {
         opticalSize={24}
       />,
     );
-    const el = container.querySelector(".ui-icon") as HTMLElement;
+    const el = container.querySelector(".dx-icon") as HTMLElement;
     expect(el).toHaveAttribute("aria-hidden", "true");
     expect(el).toHaveClass(
-      "ui-icon",
+      "dx-icon",
       "notranslate",
-      "ui-icon--lg",
-      "ui-icon--rounded",
-      "ui-icon--filled",
-      "ui-icon--primary",
+      "dx-icon--lg",
+      "dx-icon--rounded",
+      "dx-icon--filled",
+      "dx-icon--primary",
     );
     expect(el.textContent).toBe("search");
 
     rerender(<Icon name="search" label="Search records" size={20} color="red" iconStyle="sharp" />);
     const labeled = screen.getByRole("img", { name: "Search records" });
     expect(labeled).not.toHaveAttribute("aria-hidden");
-    expect(labeled).toHaveClass("notranslate", "ui-icon--sharp");
+    expect(labeled).toHaveClass("notranslate", "dx-icon--sharp");
     expect(labeled.style.fontSize).toBe("20px");
   });
 });
@@ -68,14 +68,14 @@ describe("Text", () => {
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).toHaveAttribute("id", "overview");
     expect(heading).toHaveClass(
-      "ui-text--h2",
-      "ui-text--align-center",
-      "ui-text--muted",
-      "ui-text--mono",
-      "ui-text--truncate",
-      "ui-text--nowrap",
+      "dx-text--h2",
+      "dx-text--align-center",
+      "dx-text--muted",
+      "dx-text--mono",
+      "dx-text--truncate",
+      "dx-text--nowrap",
     );
-    const anchor = heading.querySelector("a.ui-text__anchor");
+    const anchor = heading.querySelector("a.dx-text__anchor");
     expect(anchor).toHaveAttribute("href", "#overview");
     expect(anchor).toHaveAttribute("aria-label", "Copy overview link");
   });
@@ -104,7 +104,7 @@ describe("Text", () => {
     expect(screen.getByText("Btn").tagName).toBe("SPAN");
     const pre = screen.getByText("Code");
     expect(pre.tagName).toBe("PRE");
-    expect(pre).toHaveClass("ui-text--align-justifyAll");
+    expect(pre).toHaveClass("dx-text--align-justifyAll");
   });
 });
 
@@ -113,14 +113,14 @@ describe("Skeleton", () => {
     const { container, rerender } = render(
       <Skeleton variant="circular" animation="wave" width={40} height={40} />,
     );
-    const el = container.querySelector(".ui-skeleton") as HTMLElement;
+    const el = container.querySelector(".dx-skeleton") as HTMLElement;
     expect(el).toHaveAttribute("aria-hidden", "true");
-    expect(el).toHaveClass("ui-skeleton--circular", "ui-skeleton--wave");
+    expect(el).toHaveClass("dx-skeleton--circular", "dx-skeleton--wave");
     expect(el.style.width).toBe("40px");
     expect(el.style.height).toBe("40px");
 
     rerender(<Skeleton variant="rounded" width={120} height={48} />);
-    expect(container.querySelector(".ui-skeleton--rounded")).toBeInTheDocument();
+    expect(container.querySelector(".dx-skeleton--rounded")).toBeInTheDocument();
   });
 });
 
@@ -234,7 +234,7 @@ describe("Shortcut, ShortcutLabel & ShortcutProvider", () => {
         <Shortcut keys="Ctrl+Y, Ctrl+Shift+Z" onTrigger={onRedo} />
       </div>,
     );
-    expect(container.querySelector(".ui-shortcut--lg")).toBeInTheDocument();
+    expect(container.querySelector(".dx-shortcut--lg")).toBeInTheDocument();
     expect(screen.getAllByText("then").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("or")).toBeInTheDocument();
 

@@ -13,7 +13,7 @@ import {
 
 const DEFAULT_VALUES: Record<BarcodeFormat, string> = {
   CODE128B: "DEV-2026-042",
-  CODE39: "DEVS-UI-39",
+  CODE39: "DX-UI-39",
   EAN13: "590123412345",
   EAN8: "9638507",
   UPCA: "03600029145",
@@ -54,7 +54,7 @@ export function BarcodePage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={format}
           onChange={handleFormatChange}
@@ -84,7 +84,7 @@ export function BarcodePage() {
         </div>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Barcode value={value} format={format} height={height} showValue={showValue} />
       </div>
     </Stack>

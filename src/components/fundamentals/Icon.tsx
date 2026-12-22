@@ -12,7 +12,7 @@ export interface IconProps extends Omit<HTMLAttributes<HTMLSpanElement>, "childr
   variant?: IconVariant;
   /**
    * Material Symbols font style variant (`outlined` | `rounded` | `sharp`). Defaults to `"outlined"`.
-   * Note: Only `"Material Symbols Outlined"` is bundled by `@devstroop/devs-ui`; load
+   * Note: Only `"Material Symbols Outlined"` is bundled by `@devstroop/dx-ui`; load
    * `"Material Symbols Rounded"` or `"Material Symbols Sharp"` in your host app to use those styles
    * (otherwise they gracefully fall back to Outlined).
    */
@@ -46,18 +46,18 @@ export function Icon({
   style,
   ...rest
 }: IconProps) {
-  const classes = ["ui-icon", "notranslate"];
+  const classes = ["dx-icon", "notranslate"];
   if (size === "sm" || size === "md" || size === "lg") {
-    classes.push(`ui-icon--${size}`);
+    classes.push(`dx-icon--${size}`);
   }
   if (iconStyle && iconStyle !== "outlined") {
-    classes.push(`ui-icon--${iconStyle}`);
+    classes.push(`dx-icon--${iconStyle}`);
   }
   if (filled) {
-    classes.push("ui-icon--filled");
+    classes.push("dx-icon--filled");
   }
   if (variant && variant !== "inherit") {
-    classes.push(`ui-icon--${variant}`);
+    classes.push(`dx-icon--${variant}`);
   }
   if (className) {
     classes.push(className);
@@ -77,16 +77,16 @@ export function Icon({
     inlineStyle.color = color;
   }
   if (filled) {
-    inlineStyle["--ui-icon-fill"] = 1;
+    inlineStyle["--dx-icon-fill"] = 1;
   }
   if (weight !== undefined) {
-    inlineStyle["--ui-icon-weight"] = weight;
+    inlineStyle["--dx-icon-weight"] = weight;
   }
   if (grade !== undefined) {
-    inlineStyle["--ui-icon-grade"] = grade;
+    inlineStyle["--dx-icon-grade"] = grade;
   }
   if (opticalSize !== undefined) {
-    inlineStyle["--ui-icon-opsz"] = opticalSize;
+    inlineStyle["--dx-icon-opsz"] = opticalSize;
   }
 
   const effectiveLabel = label ?? rest["aria-label"];

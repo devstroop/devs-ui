@@ -82,8 +82,8 @@ export function OverlayPage() {
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -103,7 +103,7 @@ export function OverlayPage() {
               bare
             >
               <Stack gap={12}>
-                <div className="ui-preview-toolbar">
+                <div className="dx-preview-toolbar">
                   <Stack orientation="horizontal" gap={12} align="end" wrap>
                     <Button
                       variant="filled"
@@ -160,7 +160,7 @@ export function OverlayPage() {
 
             <DemoSection id="keyboard-and-focus" title="Keyboard & Focus (Blur & ShowBackdrop)" bare>
               <Stack gap={12}>
-                <div className="ui-preview-toolbar">
+                <div className="dx-preview-toolbar">
                   <Stack orientation="horizontal" gap={16} align="center" wrap>
                     <Switch checked={formBlur} onChange={setFormBlur} label="Blur" />
                     <Switch
@@ -249,7 +249,7 @@ export function OverlayPage() {
                 </Overlay>
 
                 <div
-                  className="ui-preview-stage"
+                  className="dx-preview-stage"
                   style={{ position: "relative", overflow: "hidden" }}
                 >
                   <Stack gap={12}>
@@ -340,12 +340,12 @@ export function OverlayPage() {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             {
               id: "scoped-loading-overlay-delay-minimumduration",

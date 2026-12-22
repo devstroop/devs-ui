@@ -101,7 +101,7 @@ describe("TemplateForm & Validators", () => {
     expect(invalidEvt.defaultPrevented).toBe(true);
     expect(onInvalidSubmit).toHaveBeenCalledTimes(1);
 
-    fireEvent.change(screen.getByLabelText("Query"), { target: { value: "devs-ui" } });
+    fireEvent.change(screen.getByLabelText("Query"), { target: { value: "dx-ui" } });
     const validEvt = new Event("submit", { bubbles: true, cancelable: true });
     form.dispatchEvent(validEvt);
     expect(validEvt.defaultPrevented).toBe(false);

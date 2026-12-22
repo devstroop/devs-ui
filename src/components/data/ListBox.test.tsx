@@ -26,7 +26,7 @@ describe("ListBox", () => {
       />,
     );
 
-    expect(ref.current).toHaveClass("ui-listbox--xs", "ui-listbox--invalid");
+    expect(ref.current).toHaveClass("dx-listbox--xs", "dx-listbox--invalid");
     const listbox = screen.getByRole("listbox");
     expect(listbox).toHaveAttribute("aria-readonly", "true");
     expect(listbox).toHaveAttribute("aria-invalid", "true");

@@ -152,15 +152,15 @@ export const Numeric = forwardRef<HTMLInputElement, NumericProps>(function Numer
   const isInvalid = Boolean(invalid || outOfRange);
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
 
   return (
-    <div className="ui-numeric">
+    <div className="dx-numeric">
       <input
         ref={ref}
         type="text"
@@ -220,18 +220,18 @@ export const Numeric = forwardRef<HTMLInputElement, NumericProps>(function Numer
           }
           onBlur?.(e);
         }}
-        className={`ui-input ui-input--mono ${sizeClass} ${showUpDown ? "ui-numeric__input--with-steppers" : ""} ${className}`.trim()}
+        className={`dx-input dx-input--mono ${sizeClass} ${showUpDown ? "dx-numeric__input--with-steppers" : ""} ${className}`.trim()}
         style={{ ...(textAlign ? { textAlign } : undefined), ...style }}
         {...rest}
       />
       {showUpDown ? (
-        <div className="ui-numeric__steppers">
+        <div className="dx-numeric__steppers">
           <button
             type="button"
             disabled={disabled || readOnly}
             aria-label={upAriaLabel}
             onClick={() => bump(step)}
-            className="ui-numeric__step ui-numeric__step--up"
+            className="dx-numeric__step dx-numeric__step--up"
           >
             <Icon name="keyboard_arrow_up" size={11} />
           </button>
@@ -240,7 +240,7 @@ export const Numeric = forwardRef<HTMLInputElement, NumericProps>(function Numer
             disabled={disabled || readOnly}
             aria-label={downAriaLabel}
             onClick={() => bump(-step)}
-            className="ui-numeric__step"
+            className="dx-numeric__step"
           >
             <Icon name="keyboard_arrow_down" size={11} />
           </button>

@@ -55,12 +55,12 @@ export function Divider({
   const hasInset = inset !== false && inset !== undefined && inset !== "";
 
   const classes = [
-    "ui-divider",
-    `ui-divider--${orientation}`,
-    `ui-divider--${lineType}`,
-    hasInset ? "ui-divider--inset" : "",
-    hasContent ? "ui-divider--with-content" : "",
-    hasContent ? `ui-divider--align-${alignment}` : "",
+    "dx-divider",
+    `dx-divider--${orientation}`,
+    `dx-divider--${lineType}`,
+    hasInset ? "dx-divider--inset" : "",
+    hasContent ? "dx-divider--with-content" : "",
+    hasContent ? `dx-divider--align-${alignment}` : "",
     className,
   ]
     .filter(Boolean)
@@ -98,9 +98,9 @@ export function Divider({
         style={mergedStyle}
         {...rest}
       >
-        <span className="ui-divider__content">
-          {iconNode ? <span className="ui-divider__icon" aria-hidden="true">{iconNode}</span> : null}
-          {hasText ? <span className="ui-divider__text">{text}</span> : null}
+        <span className="dx-divider__content">
+          {iconNode ? <span className="dx-divider__icon" aria-hidden="true">{iconNode}</span> : null}
+          {hasText ? <span className="dx-divider__text">{text}</span> : null}
           {hasChildren ? children : null}
         </span>
       </div>

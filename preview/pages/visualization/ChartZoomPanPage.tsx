@@ -28,12 +28,12 @@ export function ChartZoomPanPage() {
         <Text as="h1" variant="h2">
           Chart — Zoom and Pan
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Scroll over the chart to zoom in/out, drag while zoomed to pan, or adjust the window below.
         </Text>
       </Stack>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Stack gap={16}>
           <Chart
             type="line"

@@ -4,7 +4,7 @@ import { Button, type ButtonProps } from "./Button.js";
 export type FabProps = ButtonProps & {
   /** Optional text label for an extended pill FAB (alias for children). */
   label?: string;
-  /** Position absolutely using `--ui-fab-inset-*` tokens inside a positioned container. */
+  /** Position absolutely using `--dx-fab-inset-*` tokens inside a positioned container. */
   floating?: boolean;
 };
 
@@ -23,9 +23,9 @@ export function Fab({
   const isExtended = Boolean(content);
 
   const classes = [
-    "ui-fab",
-    isExtended ? "ui-fab--extended" : "",
-    floating ? "ui-fab--floating" : "",
+    "dx-fab",
+    isExtended ? "dx-fab--extended" : "",
+    floating ? "dx-fab--floating" : "",
     className,
   ]
     .filter(Boolean)

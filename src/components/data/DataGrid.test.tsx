@@ -190,13 +190,13 @@ describe("DataGrid", () => {
     );
 
     const nameHeader = screen.getByRole("button", { name: /Name/i }).closest("th")!;
-    expect(nameHeader.className).toContain("ui-datagrid__cell--pinned-left");
-    expect(nameHeader.className).toContain("ui-datagrid__cell--pinned-left-edge");
+    expect(nameHeader.className).toContain("dx-datagrid__cell--pinned-left");
+    expect(nameHeader.className).toContain("dx-datagrid__cell--pinned-left-edge");
     expect(nameHeader.style.insetInlineStart).toBe("36px");
 
     const latencyHeader = screen.getByRole("button", { name: /Latency/i }).closest("th")!;
-    expect(latencyHeader.className).toContain("ui-datagrid__cell--pinned-right");
-    expect(latencyHeader.className).toContain("ui-datagrid__cell--pinned-right-edge");
+    expect(latencyHeader.className).toContain("dx-datagrid__cell--pinned-right");
+    expect(latencyHeader.className).toContain("dx-datagrid__cell--pinned-right-edge");
     expect(latencyHeader.style.insetInlineEnd).toBe("0px");
   });
 
@@ -268,7 +268,7 @@ describe("DataGrid", () => {
     );
 
     expect(screen.getByText("Metrics").closest("th")).toHaveAttribute("colspan", "2");
-    expect(screen.getByText("Name").closest("th")?.className).toContain("ui-datagrid__cell--pinned-left");
+    expect(screen.getByText("Name").closest("th")?.className).toContain("dx-datagrid__cell--pinned-left");
 
     // CheckboxList filter
     fireEvent.click(screen.getByRole("button", { name: /Filter Region/i }));

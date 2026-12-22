@@ -204,7 +204,7 @@ export function Popup({
       ref={panelRef}
       id={panelId}
       tabIndex={-1}
-      className={`ui-popup-panel ${className}`.trim()}
+      className={`dx-popup-panel ${className}`.trim()}
       role="dialog"
       hidden={!isOpen}
       aria-hidden={!isOpen || undefined}
@@ -216,9 +216,9 @@ export function Popup({
   );
 
   return (
-    <div ref={triggerRef} className="ui-popup">
+    <div ref={triggerRef} className="dx-popup">
       <div
-        className="ui-popup__trigger"
+        className="dx-popup__trigger"
         onMouseDown={preventDefault ? (e) => e.preventDefault() : undefined}
         onClick={() => setOpen(!isOpen)}
       >

@@ -1,18 +1,18 @@
 # Z-Index and Overlay Stacking
 
-Overlay bugs—such as a tooltip hidden behind a modal, or a dropdown clipped by a drawer—almost always come from ad-hoc numeric `z-index` values (`999`, `9999`, `10000`). `@devstroop/devs-ui` replaces ad-hoc numbers with a single 7-tier scale in `src/styles/_tokens-default.scss`.
+Overlay bugs—such as a tooltip hidden behind a modal, or a dropdown clipped by a drawer—almost always come from ad-hoc numeric `z-index` values (`999`, `9999`, `10000`). `@devstroop/dx-ui` replaces ad-hoc numbers with a single 7-tier scale in `src/styles/_tokens-default.scss`.
 
 ## The 7-tier stack
 
 | Tier | Token | Value | Components |
 | :--- | :--- | :--- | :--- |
-| 1 | `--ui-z-sticky` | `20` | Sticky table headers, sticky `Toc`, pinned toolbars |
-| 2 | `--ui-z-dropdown` | `60` | `DropDown`, `AutoComplete`, `SplitButton` menus, `ContextMenu` |
-| 3 | `--ui-z-drawer` | `80` | `Drawer` slide-over panels |
-| 4 | `--ui-z-modal` | `100` | `Dialog`, `ConfirmDialog` |
-| 5 | `--ui-z-popover` | `120` | `Popup` interactive popovers |
-| 6 | `--ui-z-toast` | `200` | `Notification` toast queue |
-| 7 | `--ui-z-tooltip` | `250` | `Tooltip` hover/focus hints |
+| 1 | `--dx-z-sticky` | `20` | Sticky table headers, sticky `Toc`, pinned toolbars |
+| 2 | `--dx-z-dropdown` | `60` | `DropDown`, `AutoComplete`, `SplitButton` menus, `ContextMenu` |
+| 3 | `--dx-z-drawer` | `80` | `Drawer` slide-over panels |
+| 4 | `--dx-z-modal` | `100` | `Dialog`, `ConfirmDialog` |
+| 5 | `--dx-z-popover` | `120` | `Popup` interactive popovers |
+| 6 | `--dx-z-toast` | `200` | `Notification` toast queue |
+| 7 | `--dx-z-tooltip` | `250` | `Tooltip` hover/focus hints |
 
 ## Why the tiers are ordered this way
 
@@ -24,4 +24,4 @@ Overlay bugs—such as a tooltip hidden behind a modal, or a dropdown clipped by
 
 ## Enforcing the scale
 
-`pnpm lint:tokens` rejects any raw numeric `zIndex` inside `src/components/**/*.tsx`. Whenever a component needs layering, it references one of the `--ui-z-*` tokens in CSS or inline style, keeping the stacking hierarchy auditable in one place.
+`pnpm lint:tokens` rejects any raw numeric `zIndex` inside `src/components/**/*.tsx`. Whenever a component needs layering, it references one of the `--dx-z-*` tokens in CSS or inline style, keeping the stacking hierarchy auditable in one place.

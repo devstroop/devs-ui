@@ -29,9 +29,9 @@ describe("DatePicker", () => {
     expect(screen.queryByRole("dialog", { name: "Choose date" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Open calendar" }));
-    const initialMonth = screen.getByRole("dialog").querySelector(".ui-datepicker__month")!.textContent;
+    const initialMonth = screen.getByRole("dialog").querySelector(".dx-datepicker__month")!.textContent;
     fireEvent.click(screen.getByRole("button", { name: "Next month" }));
-    const nextMonth = screen.getByRole("dialog").querySelector(".ui-datepicker__month")!.textContent;
+    const nextMonth = screen.getByRole("dialog").querySelector(".dx-datepicker__month")!.textContent;
     expect(nextMonth).not.toBe(initialMonth);
   });
 
@@ -162,7 +162,7 @@ describe("DateRangePicker", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Open calendar" }));
     const dialog = screen.getByRole("dialog", { name: "Choose date range" });
-    expect(dialog.querySelectorAll(".ui-daterange__month-panel")).toHaveLength(2);
+    expect(dialog.querySelectorAll(".dx-daterange__month-panel")).toHaveLength(2);
 
     // First click picks start (Dec 12)
     fireEvent.click(dialog.querySelector('button[data-iso="2026-12-12"]')!);
@@ -249,14 +249,14 @@ describe("DateRangePicker", () => {
     const startBtn = document.querySelector('button[data-iso="2026-12-05"]')!;
     const midBtn = document.querySelector('button[data-iso="2026-12-07"]')!;
     const hoverBtn = document.querySelector('button[data-iso="2026-12-10"]')!;
-    const monthsEl = document.querySelector(".ui-daterange__months")!;
+    const monthsEl = document.querySelector(".dx-daterange__months")!;
 
     fireEvent.click(startBtn);
     fireEvent.mouseEnter(hoverBtn);
-    expect(midBtn.className).toContain("ui-datepicker__day--in-range");
+    expect(midBtn.className).toContain("dx-datepicker__day--in-range");
 
     fireEvent.mouseLeave(monthsEl);
-    expect(midBtn.className).not.toContain("ui-datepicker__day--in-range");
+    expect(midBtn.className).not.toContain("dx-datepicker__day--in-range");
   });
 
   it("completes a single-day range when clicking the pending start date again", () => {

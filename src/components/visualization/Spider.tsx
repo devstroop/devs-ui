@@ -26,12 +26,12 @@ export interface SpiderProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const PALETTE = [
-  "var(--ui-series-1)",
-  "var(--ui-series-2)",
-  "var(--ui-series-3)",
-  "var(--ui-series-4)",
-  "var(--ui-series-5)",
-  "var(--ui-series-6)",
+  "var(--dx-series-1)",
+  "var(--dx-series-2)",
+  "var(--dx-series-3)",
+  "var(--dx-series-4)",
+  "var(--dx-series-5)",
+  "var(--dx-series-6)",
 ];
 
 export function Spider({
@@ -101,7 +101,7 @@ export function Spider({
 
   const legendNode =
     showLegend && series.length > 0 ? (
-      <div className="ui-chart__legend">
+      <div className="dx-chart__legend">
         {series.map((s, idx) => {
           const isHidden = Boolean(hiddenSeries[idx]);
           return (
@@ -110,10 +110,10 @@ export function Spider({
               type="button"
               aria-pressed={!isHidden}
               onClick={() => toggleSeries(idx)}
-              className={`ui-chart__legend-item ${isHidden ? "ui-chart__legend-item--hidden" : ""}`.trim()}
+              className={`dx-chart__legend-item ${isHidden ? "dx-chart__legend-item--hidden" : ""}`.trim()}
             >
               <span
-                className="ui-chart__legend-dot"
+                className="dx-chart__legend-dot"
                 style={{ background: s.color ?? PALETTE[idx % PALETTE.length] }}
               />
               {s.name}
@@ -125,18 +125,18 @@ export function Spider({
 
   return (
     <div
-      className={`ui-spider ui-chart--legend-${legendPosition} ${className}`.trim()}
+      className={`dx-spider dx-chart--legend-${legendPosition} ${className}`.trim()}
       style={style}
       {...rest}
     >
       {legendPosition === "top" || legendPosition === "left" ? legendNode : null}
 
-      <div className="ui-spider__canvas" style={{ position: "relative" }}>
+      <div className="dx-spider__canvas" style={{ position: "relative" }}>
         <svg
           viewBox={`0 0 ${size} ${size}`}
           width={size}
           height={size}
-          className="ui-spider__svg"
+          className="dx-spider__svg"
           role="img"
           aria-label={mode === "polar" ? "Polar column chart" : "Spider radar chart"}
           onMouseLeave={() => setHoverAxis(null)}
@@ -151,7 +151,7 @@ export function Spider({
                   cy={cy}
                   r={radius * ratio}
                   fill="none"
-                  stroke="var(--ui-border-hairline)"
+                  stroke="var(--dx-border-hairline)"
                   strokeDasharray={lvlIdx + 1 === levels ? undefined : "2 2"}
                 />
               );
@@ -167,7 +167,7 @@ export function Spider({
                 key={lvlIdx}
                 points={pts}
                 fill="none"
-                stroke="var(--ui-border-hairline)"
+                stroke="var(--dx-border-hairline)"
                 strokeDasharray={lvlIdx + 1 === levels ? undefined : "2 2"}
               />
             );
@@ -183,17 +183,17 @@ export function Spider({
                   y1={cy}
                   x2={edge.x}
                   y2={edge.y}
-                  stroke={hoverAxis === i ? "var(--ui-border-strong)" : "var(--ui-border-hairline)"}
+                  stroke={hoverAxis === i ? "var(--dx-border-strong)" : "var(--dx-border-hairline)"}
                 />
                 {axis ? (
                   <text
                     x={labelPt.x}
                     y={labelPt.y + 4}
                     textAnchor="middle"
-                    fill={hoverAxis === i ? "var(--ui-ink-primary)" : "var(--ui-ink-muted)"}
+                    fill={hoverAxis === i ? "var(--dx-ink-primary)" : "var(--dx-ink-muted)"}
                     fontSize={10}
                     fontWeight={hoverAxis === i ? 600 : 400}
-                    fontFamily="var(--ui-font)"
+                    fontFamily="var(--dx-font)"
                   >
                     {axis}
                   </text>
@@ -255,7 +255,7 @@ export function Spider({
                             cy={p.y}
                             r={hoverAxis === i ? markerSize + 1.5 : markerSize}
                             fill={color}
-                            className="ui-chart__point"
+                            className="dx-chart__point"
                             onMouseEnter={() => setHoverAxis(i)}
                           />
                         ))
@@ -266,15 +266,15 @@ export function Spider({
         </svg>
 
         {hoverAxis !== null && displayAxes[hoverAxis] ? (
-          <div className="ui-chart__tooltip">
-            <div className="ui-chart__tooltip-title">{displayAxes[hoverAxis]}</div>
+          <div className="dx-chart__tooltip">
+            <div className="dx-chart__tooltip-title">{displayAxes[hoverAxis]}</div>
             {visibleEntries.map(({ series: s, color }) => {
               const v = s.values[hoverAxis] ?? 0;
               return (
-                <div key={s.name} className="ui-chart__tooltip-row">
-                  <span className="ui-chart__tooltip-dot" style={{ background: color }} />
+                <div key={s.name} className="dx-chart__tooltip-row">
+                  <span className="dx-chart__tooltip-dot" style={{ background: color }} />
                   <span>{s.name}:</span>
-                  <strong className="ui-chart__tooltip-val">
+                  <strong className="dx-chart__tooltip-val">
                     {formatValue ? formatValue(v) : v}
                   </strong>
                 </div>

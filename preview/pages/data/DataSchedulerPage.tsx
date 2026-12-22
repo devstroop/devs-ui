@@ -12,9 +12,9 @@ import {
 } from "../../../src";
 
 const RESOURCES: SchedulerResource[] = [
-  { id: "r-edge", label: "Edge Fleet", color: "var(--ui-brand)" },
-  { id: "r-sec", label: "Security Ops", color: "var(--ui-err-dot)" },
-  { id: "r-net", label: "Network Core", color: "var(--ui-ok-dot)" },
+  { id: "r-edge", label: "Edge Fleet", color: "var(--dx-brand)" },
+  { id: "r-sec", label: "Security Ops", color: "var(--dx-err-dot)" },
+  { id: "r-net", label: "Network Core", color: "var(--dx-ok-dot)" },
 ];
 
 export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => void }) {
@@ -31,7 +31,7 @@ export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => voi
       end: new Date(y, m, d, 23, 59),
       allDay: true,
       resourceId: "r-edge",
-      color: "var(--ui-info-dot)",
+      color: "var(--dx-info-dot)",
     },
     {
       id: "e2",
@@ -46,7 +46,7 @@ export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => voi
       start: new Date(y, m, Math.min(28, d + 1), 14, 0),
       end: new Date(y, m, Math.min(28, d + 1), 16, 0),
       resourceId: "r-edge",
-      color: "var(--ui-warn-dot)",
+      color: "var(--dx-warn-dot)",
     },
     {
       id: "e4",
@@ -54,7 +54,7 @@ export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => voi
       start: new Date(y, m, d, 13, 0),
       end: new Date(y, m, d, 14, 0),
       resourceId: "r-sec",
-      color: "var(--ui-err-dot)",
+      color: "var(--dx-err-dot)",
     },
     {
       id: "e5",
@@ -62,7 +62,7 @@ export function DataSchedulerPage({ onAction }: { onAction: (msg: string) => voi
       start: new Date(y, m, d, 15, 0),
       end: new Date(y, m, d, 16, 0),
       resourceId: "r-net",
-      color: "var(--ui-ok-dot)",
+      color: "var(--dx-ok-dot)",
     },
     {
       id: "e6",

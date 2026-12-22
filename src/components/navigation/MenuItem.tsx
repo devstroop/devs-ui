@@ -48,7 +48,7 @@ export function MenuItem({
     return (
       <div
         role="separator"
-        className={`ui-menu__divider ${className}`.trim()}
+        className={`dx-menu__divider ${className}`.trim()}
         style={style}
       />
     );
@@ -61,9 +61,9 @@ export function MenuItem({
   };
 
   const itemClass = [
-    "ui-menu__item",
-    active ? "ui-menu__item--active" : "",
-    item.disabled ? "ui-menu__item--disabled" : "",
+    "dx-menu__item",
+    active ? "dx-menu__item--active" : "",
+    item.disabled ? "dx-menu__item--disabled" : "",
     className,
   ]
     .filter(Boolean)
@@ -74,12 +74,12 @@ export function MenuItem({
       item.template
     ) : (
       <>
-        <span className="ui-menu__item-label">
+        <span className="dx-menu__item-label">
           {renderIcon(item.icon, { size: 16, color: item.iconColor })}
           {item.label ? <span>{item.label}</span> : null}
         </span>
         {item.badge !== undefined ? (
-          <span className="ui-nav-count">{item.badge}</span>
+          <span className="dx-nav-count">{item.badge}</span>
         ) : null}
       </>
     );

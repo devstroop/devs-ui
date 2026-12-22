@@ -24,7 +24,7 @@ describe("Pass 2 — Text, Numeric & Masked Inputs", () => {
     );
 
     const input = screen.getByLabelText("Name");
-    expect(input).toHaveClass("ui-input--xs");
+    expect(input).toHaveClass("dx-input--xs");
     ref.current?.focus();
     expect(document.activeElement).toBe(input);
 
@@ -55,7 +55,7 @@ describe("Pass 2 — Text, Numeric & Masked Inputs", () => {
     );
 
     const ta = screen.getByLabelText("Notes");
-    expect(ta).toHaveClass("ui-input--xs", "ui-textarea--auto");
+    expect(ta).toHaveClass("dx-input--xs", "dx-textarea--auto");
     expect(ta).toHaveAttribute("cols", "30");
     ref.current?.focus();
     expect(document.activeElement).toBe(ta);
@@ -86,7 +86,7 @@ describe("Pass 2 — Text, Numeric & Masked Inputs", () => {
     );
 
     const input = screen.getByLabelText("API Key") as HTMLInputElement;
-    expect(input).toHaveClass("ui-input--xs");
+    expect(input).toHaveClass("dx-input--xs");
     expect(input).toHaveAttribute("autocomplete", "new-password");
     expect(input.type).toBe("password");
     expect(input.readOnly).toBe(true);
@@ -122,7 +122,7 @@ describe("Pass 2 — Text, Numeric & Masked Inputs", () => {
     );
 
     const input = screen.getByLabelText("Hex");
-    expect(input).toHaveClass("ui-input--xs");
+    expect(input).toHaveClass("dx-input--xs");
     ref.current?.focus();
     expect(document.activeElement).toBe(input);
 
@@ -157,7 +157,7 @@ describe("Pass 2 — Text, Numeric & Masked Inputs", () => {
     );
 
     const input = screen.getByRole("spinbutton", { name: "Amount" });
-    expect(input).toHaveClass("ui-input--xs");
+    expect(input).toHaveClass("dx-input--xs");
     expect(input).toHaveStyle({ textAlign: "right" });
     expect(input).toHaveAttribute("aria-valuenow", "10");
     expect(input).toHaveAttribute("aria-valuemin", "0");

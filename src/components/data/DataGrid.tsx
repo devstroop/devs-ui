@@ -732,14 +732,14 @@ export function DataGrid<T>({
     if (side === "left") {
       const isEdge = pinMeta.lastLeftKey === col.key;
       return {
-        className: `ui-datagrid__cell--pinned-left ${isEdge ? "ui-datagrid__cell--pinned-left-edge" : ""}`.trim(),
+        className: `dx-datagrid__cell--pinned-left ${isEdge ? "dx-datagrid__cell--pinned-left-edge" : ""}`.trim(),
         style: { insetInlineStart: pinMeta.leftOffsets.get(col.key) ?? 0 },
       };
     }
     if (side === "right") {
       const isEdge = pinMeta.firstRightKey === col.key;
       return {
-        className: `ui-datagrid__cell--pinned-right ${isEdge ? "ui-datagrid__cell--pinned-right-edge" : ""}`.trim(),
+        className: `dx-datagrid__cell--pinned-right ${isEdge ? "dx-datagrid__cell--pinned-right-edge" : ""}`.trim(),
         style: { insetInlineEnd: pinMeta.rightOffsets.get(col.key) ?? 0 },
       };
     }
@@ -1112,20 +1112,20 @@ export function DataGrid<T>({
   const bottomSpacerHeight = useVirtualWindow ? (pagedRows.length - endIdx) * rowHeight : 0;
 
   const gridClasses = [
-    "ui-datagrid",
-    density === "compact" ? "ui-datagrid--compact" : "",
-    gridLines === "both" ? "ui-datagrid--lines-both" : "",
-    gridLines === "vertical" ? "ui-datagrid--lines-vertical" : "",
-    gridLines === "none" ? "ui-datagrid--lines-none" : "",
+    "dx-datagrid",
+    density === "compact" ? "dx-datagrid--compact" : "",
+    gridLines === "both" ? "dx-datagrid--lines-both" : "",
+    gridLines === "vertical" ? "dx-datagrid--lines-vertical" : "",
+    gridLines === "none" ? "dx-datagrid--lines-none" : "",
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
-  const tableClasses = ["ui-table", striped ? "ui-table--striped" : ""].filter(Boolean).join(" ");
+  const tableClasses = ["dx-table", striped ? "dx-table--striped" : ""].filter(Boolean).join(" ");
   const scrollClasses = [
-    "ui-table-wrap",
-    effectiveMaxHeight !== undefined ? "ui-datagrid__scroll--sticky" : "",
+    "dx-table-wrap",
+    effectiveMaxHeight !== undefined ? "dx-datagrid__scroll--sticky" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -1208,7 +1208,7 @@ export function DataGrid<T>({
         onDragOver={allowColumnReorder && !hasBandedHeaders ? (e) => e.preventDefault() : undefined}
         onDrop={allowColumnReorder && !hasBandedHeaders ? () => handleColumnDrop(col.key) : undefined}
         className={`${col.headerClassName ?? ""} ${
-          allowColumnReorder && !hasBandedHeaders ? "ui-datagrid__th--reorderable" : ""
+          allowColumnReorder && !hasBandedHeaders ? "dx-datagrid__th--reorderable" : ""
         } ${pinned.className}`.trim()}
         style={{
           width: colWidths[col.key] ?? col.width,
@@ -1223,30 +1223,30 @@ export function DataGrid<T>({
             <button
               type="button"
               onClick={(e) => toggleSort(col.key, e.shiftKey)}
-              className="ui-datagrid__sort-btn"
+              className="dx-datagrid__sort-btn"
             >
               <span>{col.header}</span>
               <span
-                className={`ui-datagrid__sort-icon ${isSorted ? "ui-datagrid__sort-icon--active" : ""}`.trim()}
+                className={`dx-datagrid__sort-icon ${isSorted ? "dx-datagrid__sort-icon--active" : ""}`.trim()}
               >
                 <Icon name={sortIconName} size={14} />
                 {showMultiColumnSortingIndex && sorts.length > 1 && isSorted ? (
-                  <span className="ui-datagrid__sort-badge">{sortIndex + 1}</span>
+                  <span className="dx-datagrid__sort-badge">{sortIndex + 1}</span>
                 ) : null}
               </span>
             </button>
           ) : (
-            <span className="ui-datagrid__sort-btn">
+            <span className="dx-datagrid__sort-btn">
               <span>{col.header}</span>
               <button
                 type="button"
                 aria-label={`Sort by ${col.filterLabel ?? col.key}`}
                 onClick={(e) => toggleSort(col.key, e.shiftKey)}
-                className={`ui-datagrid__sort-icon ${isSorted ? "ui-datagrid__sort-icon--active" : ""}`.trim()}
+                className={`dx-datagrid__sort-icon ${isSorted ? "dx-datagrid__sort-icon--active" : ""}`.trim()}
               >
                 <Icon name={sortIconName} size={14} />
                 {showMultiColumnSortingIndex && sorts.length > 1 && isSorted ? (
-                  <span className="ui-datagrid__sort-badge">{sortIndex + 1}</span>
+                  <span className="dx-datagrid__sort-badge">{sortIndex + 1}</span>
                 ) : null}
               </button>
             </span>
@@ -1267,7 +1267,7 @@ export function DataGrid<T>({
                   aria-valuemax={maxW}
                   aria-valuenow={currentW}
                   aria-label={`Resize ${typeof col.header === "string" ? col.header : col.key} column`}
-                  className="ui-datagrid__resizer"
+                  className="dx-datagrid__resizer"
                   onPointerDown={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -1288,9 +1288,9 @@ export function DataGrid<T>({
     const isEditingRow = showRowActionsCol && editingKey === key;
     const isDragOver = allowRowReorder && dragOverRowKey === key;
     const rowClasses = [
-      isSelected ? "ui-datagrid__row--selected" : "",
-      rowClickable ? "ui-datagrid__row--clickable" : "",
-      isDragOver ? "ui-datagrid__row--drag-over" : "",
+      isSelected ? "dx-datagrid__row--selected" : "",
+      rowClickable ? "dx-datagrid__row--clickable" : "",
+      isDragOver ? "dx-datagrid__row--drag-over" : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -1353,14 +1353,14 @@ export function DataGrid<T>({
         >
           {allowRowReorder ? (
             <td
-              className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
+              className="dx-datagrid__drag-col dx-datagrid__cell--pinned-left"
               style={{ insetInlineStart: dragColOffset }}
               onClick={(e) => e.stopPropagation()}
               title="Drag or use arrow keys to reorder row"
             >
               <button
                 type="button"
-                className="ui-datagrid__drag-handle"
+                className="dx-datagrid__drag-handle"
                 aria-label="Reorder row. Press ArrowUp or ArrowDown to move."
                 onPointerDown={(e) => startRowPointerDrag(e, key)}
                 onKeyDown={(e) => {
@@ -1383,13 +1383,13 @@ export function DataGrid<T>({
           ) : null}
           {showExpandCol ? (
             <td
-              className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+              className="dx-datagrid__expand-col dx-datagrid__cell--pinned-left"
               style={{ insetInlineStart: expandColOffset }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
-                className="ui-datagrid__expand-btn"
+                className="dx-datagrid__expand-btn"
                 aria-expanded={isExpanded}
                 aria-label={isExpanded ? "Collapse row" : "Expand row"}
                 onClick={() => toggleExpand(key)}
@@ -1404,7 +1404,7 @@ export function DataGrid<T>({
           ) : null}
           {selectionMode !== "none" ? (
             <td
-              className="ui-datagrid__cell--pinned-left"
+              className="dx-datagrid__cell--pinned-left"
               style={{ insetInlineStart: selectColOffset }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -1445,7 +1445,7 @@ export function DataGrid<T>({
                   onCellContextMenu ? (e) => onCellContextMenu(row, col, e) : undefined
                 }
                 className={`${col.className ?? ""} ${pinned.className} ${
-                  isCellEditableTarget ? "ui-datagrid__cell--editable" : ""
+                  isCellEditableTarget ? "dx-datagrid__cell--editable" : ""
                 }`.trim() || undefined}
                 style={{
                   minWidth: col.minWidth,
@@ -1484,7 +1484,7 @@ export function DataGrid<T>({
                           : undefined
                       }
                       aria-label={`Edit ${typeof col.header === "string" ? col.header : col.key}`}
-                      className="ui-input ui-datagrid__edit-input"
+                      className="dx-input dx-datagrid__edit-input"
                     />
                   )
                 ) : col.render ? (
@@ -1497,12 +1497,12 @@ export function DataGrid<T>({
           })}
           {showRowActionsCol ? (
             <td
-              className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+              className="dx-datagrid__actions-col dx-datagrid__cell--pinned-right"
               style={{ insetInlineEnd: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
               {isEditingRow ? (
-                <div className="ui-datagrid__edit-actions">
+                <div className="dx-datagrid__edit-actions">
                   <Button
                     size="sm"
                     variant="filled"
@@ -1524,7 +1524,7 @@ export function DataGrid<T>({
           ) : null}
         </tr>
         {isExpanded && renderExpandedRow ? (
-          <tr className="ui-datagrid__expanded-row">
+          <tr className="dx-datagrid__expanded-row">
             <td colSpan={totalColSpan}>{renderExpandedRow(row)}</td>
           </tr>
         ) : null}
@@ -1536,12 +1536,12 @@ export function DataGrid<T>({
 
   return (
     <div className={gridClasses} style={style} aria-busy={loading || undefined} {...rest}>
-      {header ? <div className="ui-datagrid__header">{header}</div> : null}
+      {header ? <div className="dx-datagrid__header">{header}</div> : null}
 
       {searchable || allowColumnPicking || exportable ? (
-        <div className="ui-filter-bar ui-datagrid__toolbar">
+        <div className="dx-filter-bar dx-datagrid__toolbar">
           {searchable ? (
-            <div className="ui-search-field">
+            <div className="dx-search-field">
               <Icon name="search" size={15} />
               <input
                 type="search"
@@ -1552,13 +1552,13 @@ export function DataGrid<T>({
                 }}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="ui-search-field__input"
+                className="dx-search-field__input"
               />
             </div>
           ) : (
             <span />
           )}
-          <div className="ui-datagrid__toolbar-actions">
+          <div className="dx-datagrid__toolbar-actions">
             {exportable ? (
               <Button
                 size="sm"
@@ -1590,7 +1590,7 @@ export function DataGrid<T>({
               </Button>
             ) : null}
             {allowColumnPicking ? (
-              <div className="ui-datagrid__picker">
+              <div className="dx-datagrid__picker">
                 <Button
                   size="sm"
                   aria-expanded={pickerOpen}
@@ -1600,12 +1600,12 @@ export function DataGrid<T>({
                   Columns
                 </Button>
                 {pickerOpen ? (
-                  <div className="ui-datagrid__picker-menu" role="group" aria-label="Columns">
+                  <div className="dx-datagrid__picker-menu" role="group" aria-label="Columns">
                     {orderedColumns.map((col) => {
                       const checked = !hiddenCols.has(col.key);
                       const label = typeof col.header === "string" ? col.header : col.key;
                       return (
-                        <label key={col.key} className="ui-datagrid__picker-item">
+                        <label key={col.key} className="dx-datagrid__picker-item">
                           <input
                             type="checkbox"
                             checked={checked}
@@ -1645,21 +1645,21 @@ export function DataGrid<T>({
                     {levelIdx === 0 && allowRowReorder ? (
                       <th
                         rowSpan={headerRowCount}
-                        className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
+                        className="dx-datagrid__drag-col dx-datagrid__cell--pinned-left"
                         style={{ insetInlineStart: dragColOffset }}
                       />
                     ) : null}
                     {levelIdx === 0 && showExpandCol ? (
                       <th
                         rowSpan={headerRowCount}
-                        className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+                        className="dx-datagrid__expand-col dx-datagrid__cell--pinned-left"
                         style={{ insetInlineStart: expandColOffset }}
                       />
                     ) : null}
                     {levelIdx === 0 && selectionMode !== "none" ? (
                       <th
                         rowSpan={headerRowCount}
-                        className="ui-datagrid__select-col ui-datagrid__cell--pinned-left"
+                        className="dx-datagrid__select-col dx-datagrid__cell--pinned-left"
                         style={{ insetInlineStart: selectColOffset }}
                       >
                         {selectionMode === "multiple" ? (
@@ -1680,7 +1680,7 @@ export function DataGrid<T>({
                         <th
                           key={`band-${cell.col.key}`}
                           colSpan={cell.colSpan}
-                          className={`ui-datagrid__band-header ${cell.col.headerClassName ?? ""}`.trim()}
+                          className={`dx-datagrid__band-header ${cell.col.headerClassName ?? ""}`.trim()}
                           style={{ textAlign: cell.col.align ?? "center" }}
                         >
                           {cell.col.header}
@@ -1690,7 +1690,7 @@ export function DataGrid<T>({
                     {levelIdx === 0 && showRowActionsCol ? (
                       <th
                         rowSpan={headerRowCount}
-                        className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+                        className="dx-datagrid__actions-col dx-datagrid__cell--pinned-right"
                         style={{ insetInlineEnd: 0 }}
                       >
                         Actions
@@ -1702,19 +1702,19 @@ export function DataGrid<T>({
                 <tr>
                   {allowRowReorder ? (
                     <th
-                      className="ui-datagrid__drag-col ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__drag-col dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: dragColOffset }}
                     />
                   ) : null}
                   {showExpandCol ? (
                     <th
-                      className="ui-datagrid__expand-col ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__expand-col dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: expandColOffset }}
                     />
                   ) : null}
                   {selectionMode !== "none" ? (
                     <th
-                      className="ui-datagrid__select-col ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__select-col dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: selectColOffset }}
                     >
                       {selectionMode === "multiple" ? (
@@ -1731,7 +1731,7 @@ export function DataGrid<T>({
                   {visibleColumns.map((col) => renderLeafHeaderCell(col))}
                   {showRowActionsCol ? (
                     <th
-                      className="ui-datagrid__actions-col ui-datagrid__cell--pinned-right"
+                      className="dx-datagrid__actions-col dx-datagrid__cell--pinned-right"
                       style={{ insetInlineEnd: 0 }}
                     >
                       Actions
@@ -1740,22 +1740,22 @@ export function DataGrid<T>({
                 </tr>
               )}
               {hasColumnFilters ? (
-                <tr className="ui-datagrid__filter-row">
+                <tr className="dx-datagrid__filter-row">
                   {allowRowReorder ? (
                     <th
-                      className="ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: dragColOffset }}
                     />
                   ) : null}
                   {showExpandCol ? (
                     <th
-                      className="ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: expandColOffset }}
                     />
                   ) : null}
                   {selectionMode !== "none" ? (
                     <th
-                      className="ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: selectColOffset }}
                     />
                   ) : null}
@@ -1784,12 +1784,12 @@ export function DataGrid<T>({
                           col.filterRender ? (
                             col.filterRender(value, handleChange)
                           ) : effectiveColFilterMode === "checkboxList" ? (
-                            <div className="ui-datagrid__cb-filter">
+                            <div className="dx-datagrid__cb-filter">
                               <button
                                 type="button"
-                                className={`ui-datagrid__cb-filter-trigger ${
+                                className={`dx-datagrid__cb-filter-trigger ${
                                   selectedVals.length > 0
-                                    ? "ui-datagrid__cb-filter-trigger--active"
+                                    ? "dx-datagrid__cb-filter-trigger--active"
                                     : ""
                                 }`.trim()}
                                 aria-expanded={isMenuOpen}
@@ -1809,14 +1809,14 @@ export function DataGrid<T>({
                               </button>
                               {isMenuOpen ? (
                                 <div
-                                  className="ui-datagrid__cb-filter-menu"
+                                  className="dx-datagrid__cb-filter-menu"
                                   role="group"
                                   aria-label={`Filter options for ${label}`}
                                 >
-                                  <div className="ui-datagrid__cb-filter-actions">
+                                  <div className="dx-datagrid__cb-filter-actions">
                                     <button
                                       type="button"
-                                      className="ui-datagrid__cb-filter-link"
+                                      className="dx-datagrid__cb-filter-link"
                                       onClick={() => {
                                         setCheckboxFilters((prev) => ({
                                           ...prev,
@@ -1829,7 +1829,7 @@ export function DataGrid<T>({
                                     </button>
                                     <button
                                       type="button"
-                                      className="ui-datagrid__cb-filter-link"
+                                      className="dx-datagrid__cb-filter-link"
                                       onClick={() => {
                                         setCheckboxFilters((prev) => ({
                                           ...prev,
@@ -1841,11 +1841,11 @@ export function DataGrid<T>({
                                       Clear
                                     </button>
                                   </div>
-                                  <div className="ui-datagrid__cb-filter-list">
+                                  <div className="dx-datagrid__cb-filter-list">
                                     {distinctVals.map((opt) => {
                                       const checked = selectedVals.includes(opt);
                                       return (
-                                        <label key={opt} className="ui-datagrid__picker-item">
+                                        <label key={opt} className="dx-datagrid__picker-item">
                                           <input
                                             type="checkbox"
                                             checked={checked}
@@ -1875,7 +1875,7 @@ export function DataGrid<T>({
                               onChange={(e) => handleChange(e.target.value)}
                               placeholder={`Filter ${label}…`}
                               aria-label={`Filter ${label}`}
-                              className="ui-input ui-datagrid__filter-input"
+                              className="dx-input dx-datagrid__filter-input"
                             />
                           )
                         ) : null}
@@ -1883,7 +1883,7 @@ export function DataGrid<T>({
                     );
                   })}
                   {showRowActionsCol ? (
-                    <th className="ui-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
+                    <th className="dx-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
                   ) : null}
                 </tr>
               ) : null}
@@ -1903,11 +1903,11 @@ export function DataGrid<T>({
                     globalRowIndex += entries.length;
                     return (
                       <Fragment key={`group-${gKey}`}>
-                        <tr className="ui-datagrid__group-row">
+                        <tr className="dx-datagrid__group-row">
                           <td colSpan={totalColSpan}>
                             <button
                               type="button"
-                              className="ui-datagrid__group-toggle"
+                              className="dx-datagrid__group-toggle"
                               aria-expanded={!isCollapsed}
                               onClick={() =>
                                 setCollapsedGroups((prev) => {
@@ -1926,7 +1926,7 @@ export function DataGrid<T>({
                               <span>
                                 {renderGroupHeader ? renderGroupHeader(gKey, groupRows) : gKey}
                               </span>
-                              <span className="ui-datagrid__group-count">{entries.length}</span>
+                              <span className="dx-datagrid__group-count">{entries.length}</span>
                             </button>
                           </td>
                         </tr>
@@ -1942,7 +1942,7 @@ export function DataGrid<T>({
               ) : (
                 <>
                   {topSpacerHeight > 0 ? (
-                    <tr aria-hidden="true" className="ui-datagrid__spacer-row">
+                    <tr aria-hidden="true" className="dx-datagrid__spacer-row">
                       <td colSpan={totalColSpan} style={{ height: topSpacerHeight, padding: 0 }} />
                     </tr>
                   ) : null}
@@ -1952,7 +1952,7 @@ export function DataGrid<T>({
                       renderDataRow(row, visibleKeys[startIdx + sliceIdx], startIdx + sliceIdx),
                     )}
                   {bottomSpacerHeight > 0 ? (
-                    <tr aria-hidden="true" className="ui-datagrid__spacer-row">
+                    <tr aria-hidden="true" className="dx-datagrid__spacer-row">
                       <td colSpan={totalColSpan} style={{ height: bottomSpacerHeight, padding: 0 }} />
                     </tr>
                   ) : null}
@@ -1964,19 +1964,19 @@ export function DataGrid<T>({
                 <tr>
                   {allowRowReorder ? (
                     <td
-                      className="ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: dragColOffset }}
                     />
                   ) : null}
                   {showExpandCol ? (
                     <td
-                      className="ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: expandColOffset }}
                     />
                   ) : null}
                   {selectionMode !== "none" ? (
                     <td
-                      className="ui-datagrid__cell--pinned-left"
+                      className="dx-datagrid__cell--pinned-left"
                       style={{ insetInlineStart: selectColOffset }}
                     />
                   ) : null}
@@ -1993,7 +1993,7 @@ export function DataGrid<T>({
                     );
                   })}
                   {showRowActionsCol ? (
-                    <td className="ui-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
+                    <td className="dx-datagrid__cell--pinned-right" style={{ insetInlineEnd: 0 }} />
                   ) : null}
                 </tr>
               </tfoot>
@@ -2017,7 +2017,7 @@ export function DataGrid<T>({
       ) : null}
 
       {loading ? (
-        <div className="ui-datagrid__loading" role="status" aria-label="Loading">
+        <div className="dx-datagrid__loading" role="status" aria-label="Loading">
           <ProgressBarCircular indeterminate size={28} strokeWidth={3} showValue={false} />
         </div>
       ) : null}

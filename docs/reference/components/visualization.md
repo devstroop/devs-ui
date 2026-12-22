@@ -1,6 +1,6 @@
 # Visualization Components
 
-Charts, sparklines, gauges, linear gauges, heatmaps, treemaps, range navigators, Sankey diagrams, and spider/polar charts colored with `--ui-series-1` through `--ui-series-12` (`src/components/visualization/`).
+Charts, sparklines, gauges, linear gauges, heatmaps, treemaps, range navigators, Sankey diagrams, and spider/polar charts colored with `--dx-series-1` through `--dx-series-12` (`src/components/visualization/`).
 
 | Component | Key props | Notes |
 | :--- | :--- | :--- |
@@ -10,9 +10,9 @@ Charts, sparklines, gauges, linear gauges, heatmaps, treemaps, range navigators,
 | `RadialGauge` | `value`, `min?`, `max?`, `size?`, `ranges?`, `startAngle?`, `endAngle?`, `showTicks?`, `tickStep?`, `tickPosition?`, `pointers?`, `formatValue?`, `centerContent?`, `label?`, `unit?` | Dial gauge with configurable sweep, inner/outer ticks, and multiple line/needle pointers. |
 | `LinearGauge` | `value`, `min?`, `max?`, `orientation?`, `thickness?`, `length?`, `ranges?`, `pointers?`, `showTicks?`, `tickStep?`, `formatValue?`, `draggable?`, `onValueChange?`, `label?`, `unit?` | Horizontal or vertical linear meter/slider with RTL support, ranges, and multiple pointers. |
 | `RangeNavigator` | `values`, `series?`, `categories?`, `range`, `height?`, `compact?`, `showSliders?`, `formatLabel?`, `onRangeChange` | Interactive mini-chart brush with direct pointer drag/resize/pan handles, optional sliders, and multi-series preview. |
-| `Heatmap` | `xLabels`, `yLabels`, `data`, `min?`, `max?`, `width?`, `height?`, `color?`, `showValues?`, `formatValue?`, `onCellClick?` | Pure SVG matrix heatmap with `--ui-*` token opacity scaling, tooltips, and keyboard activation. |
+| `Heatmap` | `xLabels`, `yLabels`, `data`, `min?`, `max?`, `width?`, `height?`, `color?`, `showValues?`, `formatValue?`, `onCellClick?` | Pure SVG matrix heatmap with `--dx-*` token opacity scaling, tooltips, and keyboard activation. |
 | `Treemap` | `items`, `width?`, `height?`, `showValues?`, `formatValue?`, `onItemClick?` | Pure SVG slice-and-dice proportional treemap with hover tooltips and click/keyboard callbacks. |
-| `Barcode` | `value`, `format?`, `height?`, `moduleWidth?`, `barColor?`, `background?`, `quietZone?`, `showValue?`, `label?` | Pure SVG 1D barcode encoder supporting 14 symbologies (`CODE128B`, `CODE39`, `EAN13`, `EAN8`, `UPCA`, `ITF`, `CODABAR`, `POSTNET`, `RM4SCC`, `PHARMACODE`, `ISBN`, `ISSN`, `MSI`, and `TELEPEN`) with check-digit computation and `--ui-*` token defaults. |
+| `Barcode` | `value`, `format?`, `height?`, `moduleWidth?`, `barColor?`, `background?`, `quietZone?`, `showValue?`, `label?` | Pure SVG 1D barcode encoder supporting 14 symbologies (`CODE128B`, `CODE39`, `EAN13`, `EAN8`, `UPCA`, `ITF`, `CODABAR`, `POSTNET`, `RM4SCC`, `PHARMACODE`, `ISBN`, `ISSN`, `MSI`, and `TELEPEN`) with check-digit computation and `--dx-*` token defaults. |
 | `QRCode` | `value`, `level?`, `size?`, `fgColor?`, `bgColor?`, `margin?`, `label?` | Pure SVG byte-mode QR code generator (versions 1–6, ECC `L`/`M`/`Q`/`H`, GF(256) Reed-Solomon with block interleaving). |
 | `Sankey` | `nodes`, `links`, `width?`, `height?`, `nodeWidth?`, `nodePadding?`, `showNodeValues?`, `colorScheme?`, `animated?`, `onNodeClick?`, `onLinkClick?`, `renderTooltip?` | Multi-stage SVG flow diagram with topological layout, color schemes, optional animated flow links (respecting `prefers-reduced-motion`), custom tooltips, and keyboard/click activation. |
 | `Spider` | `axes`, `series`, `maxValue?`, `levels?`, `size?`, `showLegend?`, `legendPosition?`, `gridShape?`, `mode?`, `showMarkers?`, `markerSize?`, `formatValue?` | Multi-axis SVG radar or polar-column comparison chart with polygon/circle grids, toggleable legend, and hover tooltips. |

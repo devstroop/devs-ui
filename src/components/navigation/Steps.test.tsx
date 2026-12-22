@@ -149,15 +149,15 @@ describe("Steps", () => {
     const { container, rerender } = render(
       <Steps steps={steps} transition="fade" transitionDuration={300} />,
     );
-    const fadePanel = container.querySelector(".ui-steps__panel") as HTMLElement | null;
-    expect(fadePanel?.className).toContain("ui-steps__panel--fade");
+    const fadePanel = container.querySelector(".dx-steps__panel") as HTMLElement | null;
+    expect(fadePanel?.className).toContain("dx-steps__panel--fade");
     expect(fadePanel?.style.animationDuration).toBe("300ms");
 
     rerender(<Steps steps={steps} transition="slide" transitionDuration={250} />);
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(container.querySelector(".ui-steps__panel--slide-forward")).not.toBeNull();
+    expect(container.querySelector(".dx-steps__panel--slide-forward")).not.toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Previous" }));
-    expect(container.querySelector(".ui-steps__panel--slide-backward")).not.toBeNull();
+    expect(container.querySelector(".dx-steps__panel--slide-backward")).not.toBeNull();
   });
 });

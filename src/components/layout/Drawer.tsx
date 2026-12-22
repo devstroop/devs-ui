@@ -349,19 +349,19 @@ export function Drawer({
   const renderHeader = showTitle || showClose;
 
   const backdropClasses = [
-    "ui-drawer-backdrop",
-    `ui-drawer-backdrop--${side}`,
-    !showMask ? "ui-drawer-backdrop--no-mask" : "",
+    "dx-drawer-backdrop",
+    `dx-drawer-backdrop--${side}`,
+    !showMask ? "dx-drawer-backdrop--no-mask" : "",
     wrapperClassName,
   ]
     .filter(Boolean)
     .join(" ");
 
   const drawerClasses = [
-    "ui-drawer",
-    `ui-drawer--${side}`,
-    resizable ? "ui-drawer--resizable" : "",
-    resizing ? "ui-drawer--resizing" : "",
+    "dx-drawer",
+    `dx-drawer--${side}`,
+    resizable ? "dx-drawer--resizable" : "",
+    resizing ? "dx-drawer--resizing" : "",
     className,
   ]
     .filter(Boolean)
@@ -396,20 +396,20 @@ export function Drawer({
             aria-valuemin={minLimit}
             aria-valuemax={viewportLimit}
             aria-valuenow={currentDimensionPx}
-            className={`ui-drawer__resize-bar ui-drawer__resize-bar--${side}`}
+            className={`dx-drawer__resize-bar dx-drawer__resize-bar--${side}`}
             onPointerDown={handleResizePointerDown}
             onPointerMove={handleResizePointerMove}
             onPointerUp={handleResizePointerUp}
             onPointerCancel={handleResizePointerUp}
             onKeyDown={handleResizeKeyDown}
           >
-            <span className="ui-drawer__resize-grip" aria-hidden="true" />
+            <span className="dx-drawer__resize-grip" aria-hidden="true" />
           </div>
         ) : null}
         {renderHeader ? (
-          <div className="ui-drawer__header">
+          <div className="dx-drawer__header">
             {showTitle ? (
-              <strong id={hasVisibleTitle ? titleId : undefined} className="ui-drawer__title">
+              <strong id={hasVisibleTitle ? titleId : undefined} className="dx-drawer__title">
                 {title}
               </strong>
             ) : (
@@ -418,7 +418,7 @@ export function Drawer({
             {showClose && allowCloseButton ? (
               <button
                 type="button"
-                className="ui-btn ui-btn--sm"
+                className="dx-btn dx-btn--sm"
                 onClick={() => void attemptClose()}
                 aria-label={closeAriaLabel}
               >
@@ -427,8 +427,8 @@ export function Drawer({
             ) : null}
           </div>
         ) : null}
-        <div className={`ui-drawer__body ${contentClassName}`.trim()}>{children}</div>
-        {footer ? <div className="ui-drawer__footer">{footer}</div> : null}
+        <div className={`dx-drawer__body ${contentClassName}`.trim()}>{children}</div>
+        {footer ? <div className="dx-drawer__footer">{footer}</div> : null}
       </aside>
     </div>
   );

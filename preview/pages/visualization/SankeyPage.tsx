@@ -47,7 +47,7 @@ export function SankeyPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={scheme}
           onChange={(v) => setScheme(v as SankeyColorScheme)}
@@ -61,7 +61,7 @@ export function SankeyPage() {
         <CheckBox checked={animated} onChange={setAnimated} label="Animated flow" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Stack gap={8}>
           <Sankey
             nodes={NODES}

@@ -27,37 +27,37 @@ const CORNER_OPTIONS: Array<{ label: string; value: CornerKey }> = [
 
 const CORNER_STYLES: Record<CornerKey, CSSProperties> = {
   "bottom-right": {
-    "--ui-fab-inset-block-start": "auto",
-    "--ui-fab-inset-block-end": "1rem",
-    "--ui-fab-inset-inline-start": "auto",
-    "--ui-fab-inset-inline-end": "1rem",
+    "--dx-fab-inset-block-start": "auto",
+    "--dx-fab-inset-block-end": "1rem",
+    "--dx-fab-inset-inline-start": "auto",
+    "--dx-fab-inset-inline-end": "1rem",
   } as CSSProperties,
   "bottom-left": {
-    "--ui-fab-inset-block-start": "auto",
-    "--ui-fab-inset-block-end": "1rem",
-    "--ui-fab-inset-inline-start": "1rem",
-    "--ui-fab-inset-inline-end": "auto",
+    "--dx-fab-inset-block-start": "auto",
+    "--dx-fab-inset-block-end": "1rem",
+    "--dx-fab-inset-inline-start": "1rem",
+    "--dx-fab-inset-inline-end": "auto",
   } as CSSProperties,
   "top-right": {
-    "--ui-fab-inset-block-start": "1rem",
-    "--ui-fab-inset-block-end": "auto",
-    "--ui-fab-inset-inline-start": "auto",
-    "--ui-fab-inset-inline-end": "1rem",
+    "--dx-fab-inset-block-start": "1rem",
+    "--dx-fab-inset-block-end": "auto",
+    "--dx-fab-inset-inline-start": "auto",
+    "--dx-fab-inset-inline-end": "1rem",
   } as CSSProperties,
   "top-left": {
-    "--ui-fab-inset-block-start": "1rem",
-    "--ui-fab-inset-block-end": "auto",
-    "--ui-fab-inset-inline-start": "1rem",
-    "--ui-fab-inset-inline-end": "auto",
+    "--dx-fab-inset-block-start": "1rem",
+    "--dx-fab-inset-block-end": "auto",
+    "--dx-fab-inset-inline-start": "1rem",
+    "--dx-fab-inset-inline-end": "auto",
   } as CSSProperties,
 };
 
 const STAGE_STYLE: CSSProperties = {
   position: "relative",
   height: 220,
-  borderRadius: "var(--ui-radius-md)",
-  border: "1px solid var(--ui-border-hairline)",
-  background: "var(--ui-surface-subtle)",
+  borderRadius: "var(--dx-radius-md)",
+  border: "1px solid var(--dx-border-hairline)",
+  background: "var(--dx-surface-subtle)",
   padding: 16,
   overflow: "hidden",
 };
@@ -92,8 +92,8 @@ export function FabPage({ onAction }: { onAction: (msg: string) => void }) {
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -159,7 +159,7 @@ export function FabPage({ onAction }: { onAction: (msg: string) => void }) {
             <DemoSection
               id="fab-position"
               title="FAB Position"
-              description="Override --ui-fab-inset-* CSS custom properties to anchor a floating FAB to any corner."
+              description="Override --dx-fab-inset-* CSS custom properties to anchor a floating FAB to any corner."
             >
               <Stack gap={12}>
                 <SelectBar
@@ -206,8 +206,8 @@ export function FabPage({ onAction }: { onAction: (msg: string) => void }) {
                   aria-label="Open chat"
                   style={
                     {
-                      "--ui-fab-inset-block-end": "5.25rem",
-                      "--ui-fab-inset-inline-end": "1.75rem",
+                      "--dx-fab-inset-block-end": "5.25rem",
+                      "--dx-fab-inset-inline-end": "1.75rem",
                     } as CSSProperties
                   }
                   onClick={() => onAction("Open chat")}
@@ -266,12 +266,12 @@ export function FabPage({ onAction }: { onAction: (msg: string) => void }) {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "basic-usage", label: "Basic Usage & Variants" },
             { id: "fab-position", label: "FAB Position" },

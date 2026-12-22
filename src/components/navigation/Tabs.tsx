@@ -464,13 +464,13 @@ export function Tabs({
     return (
       <>
         {tab.icon !== undefined && tab.icon !== null && tab.icon !== false ? (
-          <span className="ui-tab__icon">
+          <span className="dx-tab__icon">
             {renderIcon(tab.icon, { size: 16, color: tab.iconColor })}
           </span>
         ) : null}
-        <span className="ui-tab__label">{tab.label}</span>
+        <span className="dx-tab__label">{tab.label}</span>
         {tab.badge !== undefined && tab.badge !== null ? (
-          <span className="ui-tab__badge">{tab.badge}</span>
+          <span className="dx-tab__badge">{tab.badge}</span>
         ) : null}
       </>
     );
@@ -487,12 +487,12 @@ export function Tabs({
     resolvedOverflow === "scroll";
 
   const tablistClasses = [
-    "ui-tabs",
-    `ui-tabs--${tabPosition}`,
-    isScrollableList ? "ui-tabs--scrollable" : "",
-    resolvedOverflow === "wrap" ? "ui-tabs--wrap" : "",
-    resolvedOverflow === "scroll" ? "ui-tabs--overflow-scroll" : "",
-    resolvedOverflow === "collapse" ? "ui-tabs--overflow-collapse" : "",
+    "dx-tabs",
+    `dx-tabs--${tabPosition}`,
+    isScrollableList ? "dx-tabs--scrollable" : "",
+    resolvedOverflow === "wrap" ? "dx-tabs--wrap" : "",
+    resolvedOverflow === "scroll" ? "dx-tabs--overflow-scroll" : "",
+    resolvedOverflow === "collapse" ? "dx-tabs--overflow-collapse" : "",
     needsWrapper ? "" : className,
   ]
     .filter(Boolean)
@@ -544,8 +544,8 @@ export function Tabs({
             disabled={tab.disabled}
             tabIndex={tabIndex}
             draggable={!isClosable && allowReorder && !tab.disabled}
-            className={`ui-tab ${active ? "ui-tab--active" : ""} ${
-              isDragOver && !isClosable ? "ui-tab--drag-over" : ""
+            className={`dx-tab ${active ? "dx-tab--active" : ""} ${
+              isDragOver && !isClosable ? "dx-tab--drag-over" : ""
             }`.trim()}
             onClick={() => tryChange(tab.id)}
             onFocus={() => setFocusedId(tab.id)}
@@ -576,8 +576,8 @@ export function Tabs({
             key={tab.id}
             data-tab-id={tab.id}
             draggable={allowReorder && !tab.disabled}
-            className={`ui-tab-item ${active ? "ui-tab-item--active" : ""} ${
-              isDragOver ? "ui-tab--drag-over" : ""
+            className={`dx-tab-item ${active ? "dx-tab-item--active" : ""} ${
+              isDragOver ? "dx-tab--drag-over" : ""
             }`.trim()}
             onDragStart={(e) => handleDragStart(e, tab.id)}
             onDragOver={(e) => handleDragOver(e, tab.id)}
@@ -587,7 +587,7 @@ export function Tabs({
             {tabButton}
             <button
               type="button"
-              className="ui-tab__close"
+              className="dx-tab__close"
               title={closeBtnTitle}
               aria-label={closeBtnAria}
               disabled={tab.disabled}
@@ -614,17 +614,17 @@ export function Tabs({
   }
 
   const containerClasses = [
-    "ui-tabs-container",
-    `ui-tabs-container--${tabPosition}`,
+    "dx-tabs-container",
+    `dx-tabs-container--${tabPosition}`,
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
   const headerClasses = [
-    "ui-tabs__header",
-    isRightAligned ? "ui-tabs__header--end" : "",
-    isVertical ? "ui-tabs__header--vertical" : "",
+    "dx-tabs__header",
+    isRightAligned ? "dx-tabs__header--end" : "",
+    isVertical ? "dx-tabs__header--vertical" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -636,13 +636,13 @@ export function Tabs({
       <div ref={headerRef} className={headerClasses}>
         {resolvedOverflow === "scroll" ? (
           <div
-            className={`ui-tabs__scroll-wrapper ${
-              isVertical ? "ui-tabs__scroll-wrapper--vertical" : ""
+            className={`dx-tabs__scroll-wrapper ${
+              isVertical ? "dx-tabs__scroll-wrapper--vertical" : ""
             }`.trim()}
           >
             <button
               type="button"
-              className="ui-tabs__scroll-btn"
+              className="dx-tabs__scroll-btn"
               aria-label={scrollPrevAriaLabel}
               disabled={!canScrollPrev}
               onClick={() => scrollTabs(-1)}
@@ -655,7 +655,7 @@ export function Tabs({
             {tablistElement}
             <button
               type="button"
-              className="ui-tabs__scroll-btn"
+              className="dx-tabs__scroll-btn"
               aria-label={scrollNextAriaLabel}
               disabled={!canScrollNext}
               onClick={() => scrollTabs(1)}
@@ -671,11 +671,11 @@ export function Tabs({
         )}
 
         {resolvedOverflow === "collapse" && overflowTabs.length > 0 ? (
-          <div ref={moreContainerRef} className="ui-tabs__more">
+          <div ref={moreContainerRef} className="dx-tabs__more">
             <button
               ref={moreBtnRef}
               type="button"
-              className="ui-tabs__more-btn"
+              className="dx-tabs__more-btn"
               aria-haspopup="menu"
               aria-expanded={moreOpen}
               aria-label={overflowButtonAriaLabel}
@@ -686,7 +686,7 @@ export function Tabs({
             </button>
             {moreOpen ? (
               <div
-                className="ui-tabs__more-menu"
+                className="dx-tabs__more-menu"
                 role="menu"
                 aria-label={overflowButtonAriaLabel}
               >
@@ -696,8 +696,8 @@ export function Tabs({
                     type="button"
                     role="menuitem"
                     disabled={tab.disabled}
-                    className={`ui-tabs__more-item ${
-                      tab.id === activeId ? "ui-tabs__more-item--active" : ""
+                    className={`dx-tabs__more-item ${
+                      tab.id === activeId ? "dx-tabs__more-item--active" : ""
                     }`.trim()}
                     onClick={() => {
                       setMoreOpen(false);
@@ -724,7 +724,7 @@ export function Tabs({
       </div>
 
       {hasPanels ? (
-        <div className="ui-tabs__panels">
+        <div className="dx-tabs__panels">
           {renderMode === "keepMounted"
             ? visibleTabs.map((tab) => {
                 if (tab.content === undefined) return null;
@@ -737,7 +737,7 @@ export function Tabs({
                     aria-labelledby={`${baseId}-tab-${tab.id}`}
                     tabIndex={0}
                     hidden={!active}
-                    className="ui-tabs__panel"
+                    className="dx-tabs__panel"
                   >
                     {tab.content}
                   </div>
@@ -750,7 +750,7 @@ export function Tabs({
                   role="tabpanel"
                   aria-labelledby={`${baseId}-tab-${activeTab.id}`}
                   tabIndex={0}
-                  className="ui-tabs__panel"
+                  className="dx-tabs__panel"
                 >
                   {activeTab.content}
                 </div>

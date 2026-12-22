@@ -15,10 +15,10 @@ describe("Popup", () => {
       />,
     );
 
-    const popupRoot = container.querySelector(".ui-popup") as HTMLElement;
+    const popupRoot = container.querySelector(".dx-popup") as HTMLElement;
     Object.defineProperty(popupRoot, "offsetWidth", { value: 260, configurable: true });
 
-    const triggerWrap = container.querySelector(".ui-popup__trigger") as HTMLElement;
+    const triggerWrap = container.querySelector(".dx-popup__trigger") as HTMLElement;
     const mousedown = new MouseEvent("mousedown", { bubbles: true, cancelable: true });
     triggerWrap.dispatchEvent(mousedown);
     expect(mousedown.defaultPrevented).toBe(true);
@@ -51,7 +51,7 @@ describe("Popup", () => {
     );
 
     // Mounted even before first open (hidden)
-    expect(document.querySelector(".ui-popup-panel")?.hasAttribute("hidden")).toBe(true);
+    expect(document.querySelector(".dx-popup-panel")?.hasAttribute("hidden")).toBe(true);
 
     fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
     fireEvent.click(screen.getByRole("button", { name: "Count: 0" }));
@@ -74,7 +74,7 @@ describe("Popup", () => {
       />,
     );
 
-    const popupRoot = container.querySelector(".ui-popup") as HTMLElement;
+    const popupRoot = container.querySelector(".dx-popup") as HTMLElement;
     popupRoot.getBoundingClientRect = () =>
       ({
         top: window.innerHeight - 30,

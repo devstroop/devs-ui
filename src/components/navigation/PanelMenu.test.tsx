@@ -81,11 +81,11 @@ describe("PanelMenu", () => {
     );
 
     const nav = screen.getByRole("navigation", { name: "Rail" });
-    expect(nav.className).toContain("ui-panel-menu--stacked");
-    expect(container.querySelector(".ui-panel-menu__chevron")).toBeNull();
+    expect(nav.className).toContain("dx-panel-menu--stacked");
+    expect(container.querySelector(".dx-panel-menu__chevron")).toBeNull();
 
     // Collapsed branch stays mounted in DOM with hidden attribute
-    const childrenWrap = container.querySelector(".ui-panel-menu__children");
+    const childrenWrap = container.querySelector(".dx-panel-menu__children");
     expect(childrenWrap).not.toBeNull();
     expect(childrenWrap).toHaveAttribute("hidden");
   });

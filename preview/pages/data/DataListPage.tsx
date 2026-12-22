@@ -47,7 +47,7 @@ export function DataListPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar">
+      <div className="dx-preview-toolbar">
         <Stack orientation="horizontal" gap={12} align="center" wrap>
           <Switch checked={wrapItems} onChange={setWrapItems} label="Responsive wrap" />
           <Switch checked={loading} onChange={setLoading} label="Loading" />

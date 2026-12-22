@@ -40,7 +40,7 @@ describe("theme helpers", () => {
 
   it("exposes UI_THEMES metadata and getThemeMeta lookup", () => {
     expect(UI_THEMES.length).toBe(6);
-    expect(getThemeMeta("devstroop")?.stylesheet).toBe("@devstroop/devs-ui/themes/devstroop.css");
+    expect(getThemeMeta("devstroop")?.stylesheet).toBe("@devstroop/dx-ui/themes/devstroop.css");
     expect(getThemeMeta("material3")?.label).toBe("Material 3");
     expect(getThemeMeta("default")).toBeUndefined();
     expect(getThemeMeta("unknown")).toBeUndefined();
@@ -65,14 +65,14 @@ describe("theme helpers", () => {
   });
 
   it("manages and persists color mode via useColorMode", () => {
-    render(<ModeHarness storageKey="ui-test-mode" />);
+    render(<ModeHarness storageKey="dx-test-mode" />);
     expect(screen.getByTestId("mode")).toHaveTextContent("light");
     expect(document.documentElement.dataset.theme).toBe("light");
 
     fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
     expect(screen.getByTestId("mode")).toHaveTextContent("dark");
     expect(screen.getByTestId("resolved")).toHaveTextContent("dark");
-    expect(window.localStorage.getItem("ui-test-mode")).toBe("dark");
+    expect(window.localStorage.getItem("dx-test-mode")).toBe("dark");
 
     fireEvent.click(screen.getByRole("button", { name: "System" }));
     expect(screen.getByTestId("mode")).toHaveTextContent("system");

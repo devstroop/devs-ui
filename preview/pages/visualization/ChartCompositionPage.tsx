@@ -40,7 +40,7 @@ export function ChartCompositionPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={chartType}
           onChange={(v) => setChartType(v as ChartType)}
@@ -59,7 +59,7 @@ export function ChartCompositionPage() {
         ) : null}
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type={chartType}
           categories={isStacked ? STACK_CATS : FUNNEL_CATS}

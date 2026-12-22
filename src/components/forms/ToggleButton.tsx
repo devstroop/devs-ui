@@ -134,14 +134,14 @@ export function ToggleButton({
   const iconStyle = iconColor ? { color: iconColor } : undefined;
 
   const classes = [
-    "ui-btn",
-    `ui-variant--${axes.variant}`,
-    `ui-tone--${axes.severity}`,
-    !unshaded && axes.shade !== "default" ? `ui-shade--${axes.shade}` : "",
-    useDefaultActiveHighlight ? "ui-btn--active" : "",
-    effectiveSize !== "md" ? `ui-btn--${effectiveSize}` : "",
-    isIconOnly ? "ui-btn--icon" : "",
-    fullWidth ? "ui-btn--full" : "",
+    "dx-btn",
+    `dx-variant--${axes.variant}`,
+    `dx-tone--${axes.severity}`,
+    !unshaded && axes.shade !== "default" ? `dx-shade--${axes.shade}` : "",
+    useDefaultActiveHighlight ? "dx-btn--active" : "",
+    effectiveSize !== "md" ? `dx-btn--${effectiveSize}` : "",
+    isIconOnly ? "dx-btn--icon" : "",
+    fullWidth ? "dx-btn--full" : "",
     className,
   ]
     .filter(Boolean)

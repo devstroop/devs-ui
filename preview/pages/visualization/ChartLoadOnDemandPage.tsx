@@ -89,13 +89,13 @@ export function ChartLoadOnDemandPage() {
         <Text as="h1" variant="h2">
           Chart — Load on Demand
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Simulates querying {TOTAL_READINGS.toLocaleString()} readings into {BUCKETS} aggregated{" "}
           {mode === "candlestick" ? "candles" : "points"} per window ({loadCount} range loads).
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={mode}
           onChange={(v) => setMode(v as "line" | "candlestick")}
@@ -104,13 +104,13 @@ export function ChartLoadOnDemandPage() {
             { value: "candlestick", label: "Candlestick" },
           ]}
         />
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Range: {data.startIdx.toLocaleString()}–{data.endIdx.toLocaleString()} (step{" "}
           {data.step.toLocaleString()})
         </Text>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Stack gap={16}>
           <Chart
             type={mode}

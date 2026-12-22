@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const CORE_ROUTES: { path: string; heading: RegExp }[] = [
-  { path: "/overview", heading: /devs ui|overview/i },
+  { path: "/overview", heading: /dx ui|overview/i },
   { path: "/fundamentals/typography", heading: /typography/i },
   { path: "/layout/dialog", heading: /^dialog$/i },
   { path: "/feedback/toasts", heading: /toasts/i },

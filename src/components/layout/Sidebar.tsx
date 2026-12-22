@@ -130,18 +130,18 @@ export function Sidebar({
   const canonicalPosition = position === "left" ? "start" : position === "right" ? "end" : position;
   const physicalPositionClass =
     position === "left"
-      ? "ui-layout-sidebar--left"
+      ? "dx-layout-sidebar--left"
       : position === "right"
-        ? "ui-layout-sidebar--right"
+        ? "dx-layout-sidebar--right"
         : "";
 
   const classes = [
-    "ui-layout-sidebar",
-    isExpanded ? "ui-layout-sidebar--expanded" : "ui-layout-sidebar--collapsed",
-    responsive ? "ui-layout-sidebar--responsive" : "",
-    fullHeight ? "ui-layout-sidebar--fullheight" : "",
-    mode !== "push" ? `ui-layout-sidebar--${mode}` : "",
-    `ui-layout-sidebar--${canonicalPosition}`,
+    "dx-layout-sidebar",
+    isExpanded ? "dx-layout-sidebar--expanded" : "dx-layout-sidebar--collapsed",
+    responsive ? "dx-layout-sidebar--responsive" : "",
+    fullHeight ? "dx-layout-sidebar--fullheight" : "",
+    mode !== "push" ? `dx-layout-sidebar--${mode}` : "",
+    `dx-layout-sidebar--${canonicalPosition}`,
     physicalPositionClass,
     className,
   ]
@@ -149,7 +149,7 @@ export function Sidebar({
     .join(" ");
 
   const mergedStyle = {
-    "--ui-sidebar-width": toCssLength(width),
+    "--dx-sidebar-width": toCssLength(width),
     ...(mode === "icon-rail" ? { "--_sidebar-collapsed-width": toCssLength(collapsedWidth) } : {}),
     ...style,
   } as CSSProperties;
@@ -164,9 +164,9 @@ export function Sidebar({
       className={classes}
       style={mergedStyle}
     >
-      {header ? <div className="ui-layout-sidebar__header">{header}</div> : null}
-      <div className="ui-layout-sidebar__body">{children}</div>
-      {footer ? <div className="ui-layout-sidebar__footer">{footer}</div> : null}
+      {header ? <div className="dx-layout-sidebar__header">{header}</div> : null}
+      <div className="dx-layout-sidebar__body">{children}</div>
+      {footer ? <div className="dx-layout-sidebar__footer">{footer}</div> : null}
     </aside>
   );
 
@@ -174,7 +174,7 @@ export function Sidebar({
     return (
       <>
         <div
-          className="ui-layout-sidebar-backdrop"
+          className="dx-layout-sidebar-backdrop"
           aria-hidden="true"
           onClick={() => {
             if (closeOnBackdropClick) updateExpanded(false);

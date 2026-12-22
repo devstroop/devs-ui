@@ -78,9 +78,9 @@ export function ValidatorMessage({
   ...rest
 }: ValidatorMessageProps) {
   const classes = [
-    "ui-validator",
-    popup ? "ui-validator--popup" : "",
-    popup ? `ui-validator--popup-${popupPosition}` : "",
+    "dx-validator",
+    popup ? "dx-validator--popup" : "",
+    popup ? `dx-validator--popup-${popupPosition}` : "",
     className,
   ]
     .filter(Boolean)

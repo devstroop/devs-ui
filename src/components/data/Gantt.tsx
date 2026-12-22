@@ -280,7 +280,7 @@ export function Gantt({
   ...rest
 }: GanttProps) {
   const [internalZoom, setInternalZoom] = useState<GanttZoomLevel>(defaultZoomLevel);
-  const arrowMarkerId = `ui-gantt-arrow-${useId().replace(/:/g, "")}`;
+  const arrowMarkerId = `dx-gantt-arrow-${useId().replace(/:/g, "")}`;
   const zoom = controlledZoom ?? internalZoom;
   const setZoom = useCallback(
     (next: GanttZoomLevel) => {
@@ -746,13 +746,13 @@ export function Gantt({
   const totalBodyHeight = rows.length * rowHeight;
 
   return (
-    <div className={`ui-gantt ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-gantt ${className}`.trim()} style={style} {...rest}>
       {showToolbar ? (
-        <div className="ui-gantt__toolbar">
-          <div className="ui-gantt__toolbar-group" role="group" aria-label="Timeline navigation">
+        <div className="dx-gantt__toolbar">
+          <div className="dx-gantt__toolbar-group" role="group" aria-label="Timeline navigation">
             <button
               type="button"
-              className="ui-gantt__tool-btn"
+              className="dx-gantt__tool-btn"
               onClick={() => setPanOffsetDays((d) => d - panStepDays)}
               aria-label="Pan backward"
             >
@@ -760,14 +760,14 @@ export function Gantt({
             </button>
             <button
               type="button"
-              className="ui-gantt__tool-btn"
+              className="dx-gantt__tool-btn"
               onClick={() => setPanOffsetDays(0)}
             >
               Fit
             </button>
             <button
               type="button"
-              className="ui-gantt__tool-btn"
+              className="dx-gantt__tool-btn"
               onClick={() => setPanOffsetDays((d) => d + panStepDays)}
               aria-label="Pan forward"
             >
@@ -778,7 +778,7 @@ export function Gantt({
           {searchable ? (
             <input
               type="search"
-              className="ui-pivot__filter-input"
+              className="dx-pivot__filter-input"
               placeholder="Filter tasks..."
               aria-label="Filter tasks"
               value={controlledFilter ?? internalFilter}
@@ -789,12 +789,12 @@ export function Gantt({
             />
           ) : null}
 
-          <div className="ui-gantt__toolbar-group" role="group" aria-label="Zoom level">
+          <div className="dx-gantt__toolbar-group" role="group" aria-label="Zoom level">
             {(["day", "week", "month", "quarter", "year"] as GanttZoomLevel[]).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
-                className={`ui-gantt__tool-btn ${zoom === lvl ? "ui-gantt__tool-btn--active" : ""}`.trim()}
+                className={`dx-gantt__tool-btn ${zoom === lvl ? "dx-gantt__tool-btn--active" : ""}`.trim()}
                 aria-pressed={zoom === lvl}
                 onClick={() => setZoom(lvl)}
               >
@@ -805,26 +805,26 @@ export function Gantt({
         </div>
       ) : null}
 
-      <div className="ui-gantt__split">
+      <div className="dx-gantt__split">
         {/* Left task table pane */}
-        <div className="ui-gantt__left-pane" style={{ width: `${leftWidth}px`, minWidth: `${leftWidth}px` }}>
-          <div className="ui-gantt__pane-header">
+        <div className="dx-gantt__left-pane" style={{ width: `${leftWidth}px`, minWidth: `${leftWidth}px` }}>
+          <div className="dx-gantt__pane-header">
             {columns && columns.length > 0 ? (
               columns.map((col) => (
                 <div
                   key={col.id}
-                  className="ui-gantt__col-cell"
+                  className="dx-gantt__col-cell"
                   style={col.width ? { width: `${col.width}px`, flex: "none" } : undefined}
                 >
                   {col.title}
                 </div>
               ))
             ) : (
-              <div className="ui-gantt__col-cell">Task</div>
+              <div className="dx-gantt__col-cell">Task</div>
             )}
           </div>
 
-          <div className="ui-gantt__left-body">
+          <div className="dx-gantt__left-body">
             {rows.map((row) => {
               const { task, depth, isSummary } = row;
               const isExpanded = expandedIds.has(task.id);
@@ -832,7 +832,7 @@ export function Gantt({
               return (
                 <div
                   key={task.id}
-                  className={`ui-gantt__left-row ${isSummary ? "ui-gantt__left-row--summary" : ""} ${hoveredTaskId === task.id ? "ui-gantt__left-row--hover" : ""}`.trim()}
+                  className={`dx-gantt__left-row ${isSummary ? "dx-gantt__left-row--summary" : ""} ${hoveredTaskId === task.id ? "dx-gantt__left-row--hover" : ""}`.trim()}
                   style={{ height: `${rowHeight}px` }}
                   onMouseEnter={() => setHoveredTaskId(task.id)}
                   onMouseLeave={() => setHoveredTaskId(null)}
@@ -841,18 +841,18 @@ export function Gantt({
                     columns.map((col, colIdx) => (
                       <div
                         key={col.id}
-                        className="ui-gantt__col-cell"
+                        className="dx-gantt__col-cell"
                         style={col.width ? { width: `${col.width}px`, flex: "none" } : undefined}
                       >
                         {colIdx === 0 ? (
                           <span
-                            className="ui-gantt__tree-cell"
+                            className="dx-gantt__tree-cell"
                             style={{ paddingInlineStart: `${depth * 16}px` }}
                           >
                             {isSummary ? (
                               <button
                                 type="button"
-                                className="ui-gantt__expand-btn"
+                                className="dx-gantt__expand-btn"
                                 onClick={() => toggleExpand(task.id)}
                                 aria-label={isExpanded ? `Collapse ${task.title}` : `Expand ${task.title}`}
                                 aria-expanded={isExpanded}
@@ -860,12 +860,12 @@ export function Gantt({
                                 <Icon name={isExpanded ? "expand_more" : "chevron_right"} size={14} />
                               </button>
                             ) : (
-                              <span className="ui-gantt__expand-spacer" aria-hidden="true" />
+                              <span className="dx-gantt__expand-spacer" aria-hidden="true" />
                             )}
                             {editingTaskId === task.id ? (
                               <input
                                 type="text"
-                                className="ui-gantt__inline-input"
+                                className="dx-gantt__inline-input"
                                 aria-label={`Edit ${task.title}`}
                                 value={editingTitle}
                                 autoFocus
@@ -880,7 +880,7 @@ export function Gantt({
                               col.render(task, { depth, isSummary })
                             ) : (
                               <span
-                                className={`ui-gantt__task-title ${isCritical ? "ui-gantt__task-title--critical" : ""}`.trim()}
+                                className={`dx-gantt__task-title ${isCritical ? "dx-gantt__task-title--critical" : ""}`.trim()}
                                 onDoubleClick={() => {
                                   if (!allowEdit) return;
                                   setEditingTaskId(task.id);
@@ -900,14 +900,14 @@ export function Gantt({
                     ))
                   ) : (
                     <div
-                      className="ui-gantt__col-cell ui-gantt__label-col"
+                      className="dx-gantt__col-cell dx-gantt__label-col"
                       style={{ paddingInlineStart: `${12 + depth * 16}px` }}
                     >
-                      <div className="ui-gantt__tree-cell">
+                      <div className="dx-gantt__tree-cell">
                         {isSummary ? (
                           <button
                             type="button"
-                            className="ui-gantt__expand-btn"
+                            className="dx-gantt__expand-btn"
                             onClick={() => toggleExpand(task.id)}
                             aria-label={isExpanded ? `Collapse ${task.title}` : `Expand ${task.title}`}
                             aria-expanded={isExpanded}
@@ -915,11 +915,11 @@ export function Gantt({
                             <Icon name={isExpanded ? "expand_more" : "chevron_right"} size={14} />
                           </button>
                         ) : null}
-                        <div className="ui-gantt__task-meta">
+                        <div className="dx-gantt__task-meta">
                           {editingTaskId === task.id ? (
                             <input
                               type="text"
-                              className="ui-gantt__inline-input"
+                              className="dx-gantt__inline-input"
                               aria-label={`Edit ${task.title}`}
                               value={editingTitle}
                               autoFocus
@@ -932,7 +932,7 @@ export function Gantt({
                             />
                           ) : (
                             <span
-                              className={`ui-gantt__task-title ${isCritical ? "ui-gantt__task-title--critical" : ""}`.trim()}
+                              className={`dx-gantt__task-title ${isCritical ? "dx-gantt__task-title--critical" : ""}`.trim()}
                               onDoubleClick={() => {
                                 if (!allowEdit) return;
                                 setEditingTaskId(task.id);
@@ -942,7 +942,7 @@ export function Gantt({
                               {task.title}
                             </span>
                           )}
-                          {task.group ? <span className="ui-gantt__task-group">{task.group}</span> : null}
+                          {task.group ? <span className="dx-gantt__task-group">{task.group}</span> : null}
                         </div>
                       </div>
                     </div>
@@ -955,7 +955,7 @@ export function Gantt({
 
         {/* Splitter handle */}
         <div
-          className="ui-gantt__splitter"
+          className="dx-gantt__splitter"
           role="separator"
           tabIndex={0}
           aria-orientation="vertical"
@@ -983,13 +983,13 @@ export function Gantt({
         />
 
         {/* Right timeline pane */}
-        <div className="ui-gantt__timeline-pane" ref={timelineScrollRef}>
-          <div className="ui-gantt__timeline-canvas" style={{ width: `${totalWidthPx}px` }}>
-            <div className="ui-gantt__timeline-head">
+        <div className="dx-gantt__timeline-pane" ref={timelineScrollRef}>
+          <div className="dx-gantt__timeline-canvas" style={{ width: `${totalWidthPx}px` }}>
+            <div className="dx-gantt__timeline-head">
               {ticks.map((tick, idx) => (
                 <span
                   key={idx}
-                  className="ui-gantt__tick"
+                  className="dx-gantt__tick"
                   style={{ insetInlineStart: `${tick.leftPx}px` }}
                 >
                   {tick.label}
@@ -997,12 +997,12 @@ export function Gantt({
               ))}
             </div>
 
-            <div className="ui-gantt__timeline-body" style={{ height: `${totalBodyHeight}px` }}>
+            <div className="dx-gantt__timeline-body" style={{ height: `${totalBodyHeight}px` }}>
               {/* Vertical grid lines */}
               {ticks.map((tick, idx) => (
                 <div
                   key={`grid-${idx}`}
-                  className="ui-gantt__gridline"
+                  className="dx-gantt__gridline"
                   style={{ insetInlineStart: `${tick.leftPx}px` }}
                   aria-hidden="true"
                 />
@@ -1012,7 +1012,7 @@ export function Gantt({
               {weekendStrips.map((w, idx) => (
                 <div
                   key={`wk-${idx}`}
-                  className="ui-gantt__weekend"
+                  className="dx-gantt__weekend"
                   style={{ insetInlineStart: `${w.leftPx}px`, width: `${w.widthPx}px` }}
                   aria-hidden="true"
                 />
@@ -1021,11 +1021,11 @@ export function Gantt({
               {/* Today line */}
               {todayLeftPx !== null ? (
                 <div
-                  className="ui-gantt__today-line"
+                  className="dx-gantt__today-line"
                   style={{ insetInlineStart: `${todayLeftPx}px` }}
                   title="Today"
                 >
-                  <span className="ui-gantt__today-badge">Today</span>
+                  <span className="dx-gantt__today-badge">Today</span>
                 </div>
               ) : null}
 
@@ -1037,7 +1037,7 @@ export function Gantt({
                 return (
                   <div
                     key={`marker-${idx}`}
-                    className="ui-gantt__marker"
+                    className="dx-gantt__marker"
                     style={{
                       insetInlineStart: `${leftPx}px`,
                       ...(marker.color ? { borderInlineStartColor: marker.color } : undefined),
@@ -1046,7 +1046,7 @@ export function Gantt({
                   >
                     {marker.label ? (
                       <span
-                        className="ui-gantt__marker-label"
+                        className="dx-gantt__marker-label"
                         style={marker.color ? { background: marker.color } : undefined}
                       >
                         {marker.label}
@@ -1059,7 +1059,7 @@ export function Gantt({
               {/* SVG dependency connectors */}
               {dependencyPaths.length > 0 ? (
                 <svg
-                  className="ui-gantt__deps-svg"
+                  className="dx-gantt__deps-svg"
                   width={totalWidthPx}
                   height={totalBodyHeight}
                   aria-hidden="true"
@@ -1081,7 +1081,7 @@ export function Gantt({
                     <path
                       key={p.key}
                       d={p.d}
-                      className={`ui-gantt__dep-line ${p.critical ? "ui-gantt__dep-line--critical" : ""}`.trim()}
+                      className={`dx-gantt__dep-line ${p.critical ? "dx-gantt__dep-line--critical" : ""}`.trim()}
                       markerEnd={`url(#${arrowMarkerId})`}
                     />
                   ))}
@@ -1109,14 +1109,14 @@ export function Gantt({
                 return (
                   <div
                     key={task.id}
-                    className={`ui-gantt__track-row ${hoveredTaskId === task.id ? "ui-gantt__track-row--hover" : ""}`.trim()}
+                    className={`dx-gantt__track-row ${hoveredTaskId === task.id ? "dx-gantt__track-row--hover" : ""}`.trim()}
                     style={{ height: `${rowHeight}px` }}
                     onMouseEnter={() => setHoveredTaskId(task.id)}
                     onMouseLeave={() => setHoveredTaskId(null)}
                   >
                     {hasBaseline ? (
                       <div
-                        className="ui-gantt__baseline"
+                        className="dx-gantt__baseline"
                         style={{
                           insetInlineStart: `${baseLeftPx}px`,
                           width: `${baseWidthPx}px`,
@@ -1128,7 +1128,7 @@ export function Gantt({
                     {task.milestone ? (
                       <button
                         type="button"
-                        className={`ui-gantt__milestone ${isCritical ? "ui-gantt__milestone--critical" : ""}`.trim()}
+                        className={`dx-gantt__milestone ${isCritical ? "dx-gantt__milestone--critical" : ""}`.trim()}
                         style={{
                           insetInlineStart: `${leftPx}px`,
                           ...(task.color ? { background: task.color } : undefined),
@@ -1140,7 +1140,7 @@ export function Gantt({
                       />
                     ) : (
                       <div
-                        className={`ui-gantt__bar ${isSummary ? "ui-gantt__bar--summary" : ""} ${isCritical ? "ui-gantt__bar--critical" : ""} ${allowMove && !isSummary ? "ui-gantt__bar--draggable" : ""}`.trim()}
+                        className={`dx-gantt__bar ${isSummary ? "dx-gantt__bar--summary" : ""} ${isCritical ? "dx-gantt__bar--critical" : ""} ${allowMove && !isSummary ? "dx-gantt__bar--draggable" : ""}`.trim()}
                         style={{
                           insetInlineStart: `${leftPx}px`,
                           width: `${widthPx}px`,
@@ -1167,22 +1167,22 @@ export function Gantt({
                       >
                         {effectiveProgress > 0 ? (
                           <span
-                            className="ui-gantt__progress"
+                            className="dx-gantt__progress"
                             style={{ width: `${effectiveProgress}%` }}
                             aria-hidden="true"
                           />
                         ) : null}
-                        <span className="ui-gantt__bar-label">{task.title}</span>
+                        <span className="dx-gantt__bar-label">{task.title}</span>
 
                         {allowResize && !isSummary ? (
                           <>
                             <span
-                              className="ui-gantt__resize-handle ui-gantt__resize-handle--start"
+                              className="dx-gantt__resize-handle dx-gantt__resize-handle--start"
                               onPointerDown={(e) => startBarDrag(e, row, "resize-start")}
                               aria-label={`Resize start of ${task.title}`}
                             />
                             <span
-                              className="ui-gantt__resize-handle ui-gantt__resize-handle--end"
+                              className="dx-gantt__resize-handle dx-gantt__resize-handle--end"
                               onPointerDown={(e) => startBarDrag(e, row, "resize-end")}
                               aria-label={`Resize end of ${task.title}`}
                             />

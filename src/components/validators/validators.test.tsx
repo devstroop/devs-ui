@@ -78,7 +78,7 @@ describe("Validators Suite", () => {
           <RequiredValidator value="" text={`Err ${pos}`} popup popupPosition={pos} />,
         );
         const alert = screen.getByRole("alert");
-        expect(alert).toHaveClass("ui-validator", "ui-validator--popup", `ui-validator--popup-${pos}`);
+        expect(alert).toHaveClass("dx-validator", "dx-validator--popup", `dx-validator--popup-${pos}`);
         unmount();
       }
     });
@@ -289,7 +289,7 @@ describe("Validators Suite", () => {
       rerender(<EmailValidator value="bad" popup popupPosition="top" />);
       const alert = screen.getByRole("alert");
       expect(alert).toHaveTextContent("Enter a valid email address");
-      expect(alert).toHaveClass("ui-validator--popup", "ui-validator--popup-top");
+      expect(alert).toHaveClass("dx-validator--popup", "dx-validator--popup-top");
     });
   });
 

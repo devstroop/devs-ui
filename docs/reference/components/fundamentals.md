@@ -4,7 +4,7 @@ Primitives for typography, icons, loading placeholders, text highlighting, keybo
 
 ## `Icon` and `renderIcon`
 
-Renders a Material Symbols glyph using `--ui-icon-*` tokens. Applies the `notranslate` class automatically so browser translation does not alter ligature names.
+Renders a Material Symbols glyph using `--dx-icon-*` tokens. Applies the `notranslate` class automatically so browser translation does not alter ligature names.
 
 | Prop | Type | Notes |
 | :--- | :--- | :--- |
@@ -34,7 +34,7 @@ Animated placeholder block for loading states.
 
 ## `Text`
 
-Polymorphic typography component wired to `--ui-text-*`, `--ui-weight-*`, and `--ui-ink-*` tokens.
+Polymorphic typography component wired to `--dx-text-*`, `--dx-weight-*`, and `--dx-ink-*` tokens.
 
 | Prop | Type | Notes |
 | :--- | :--- | :--- |
@@ -43,8 +43,8 @@ Polymorphic typography component wired to `--ui-text-*`, `--ui-weight-*`, and `-
 | `align` | `"start" \| "center" \| "end" \| "justify" \| "left" \| "right" \| "justifyAll"` | Text alignment. |
 | `anchor` | `boolean \| string` | Renders a `#` deep-link anchor using `id`, the provided slug string, or an auto-slugified text value. |
 | `anchorAriaLabel` | `string` | Custom accessible label for the deep-link anchor element. |
-| `muted` | `boolean` | Uses `--ui-ink-muted` (default `false`). |
-| `mono` | `boolean` | Uses `--ui-mono` (default `false`). |
+| `muted` | `boolean` | Uses `--dx-ink-muted` (default `false`). |
+| `mono` | `boolean` | Uses `--dx-mono` (default `false`). |
 | `truncate` | `boolean` | Single-line ellipsis truncation (default `false`). |
 | `nowrap` | `boolean` | Prevents line wrapping (default `false`). |
 | `children` | `ReactNode` | **Required.** Text content. |

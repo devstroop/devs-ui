@@ -36,7 +36,7 @@ export function SparklinePage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={type}
           onChange={(v) => setType(v as SparklineType)}

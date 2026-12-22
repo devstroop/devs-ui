@@ -167,8 +167,8 @@ export function Toc({
     <nav
       ref={navRef}
       aria-label={ariaLabel ?? htmlAriaLabel ?? "Table of contents"}
-      className={`ui-toc ui-toc--${orientation} ${
-        sticky ? "ui-toc--sticky" : ""
+      className={`dx-toc dx-toc--${orientation} ${
+        sticky ? "dx-toc--sticky" : ""
       } ${className}`.trim()}
       style={style}
       {...rest}
@@ -203,8 +203,8 @@ export function Toc({
                 if (!isControlled) setInternalActiveId(item.id);
               }
             }}
-            className={`ui-toc__link ${
-              active ? "ui-toc__link--active" : ""
+            className={`dx-toc__link ${
+              active ? "dx-toc__link--active" : ""
             }`.trim()}
             style={indent ? { paddingLeft: 10 + indent } : undefined}
           >

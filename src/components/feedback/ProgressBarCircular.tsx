@@ -72,9 +72,9 @@ export function ProgressBarCircular({
     bufferPct !== undefined ? circ - (bufferPct / 100) * circ : undefined;
 
   const classes = [
-    "ui-progress-circular",
-    `ui-tone--${severity}`,
-    typeof size === "string" ? `ui-progress-circular--${size}` : "",
+    "dx-progress-circular",
+    `dx-tone--${severity}`,
+    typeof size === "string" ? `dx-progress-circular--${size}` : "",
     className,
   ]
     .filter(Boolean)
@@ -93,14 +93,14 @@ export function ProgressBarCircular({
       <svg
         width={safeSize}
         height={safeSize}
-        className={isIndeterminate ? "ui-spinner" : "ui-progress-circular__svg"}
+        className={isIndeterminate ? "dx-spinner" : "dx-progress-circular__svg"}
       >
         <circle
           cx={safeSize / 2}
           cy={safeSize / 2}
           r={r}
           fill="none"
-          className="ui-progress-circular__track"
+          className="dx-progress-circular__track"
           strokeWidth={resolvedStroke}
         />
         {!isIndeterminate && bufferOffset !== undefined ? (
@@ -109,7 +109,7 @@ export function ProgressBarCircular({
             cy={safeSize / 2}
             r={r}
             fill="none"
-            className="ui-progress-circular__buffer"
+            className="dx-progress-circular__buffer"
             strokeWidth={resolvedStroke}
             strokeDasharray={circ}
             strokeDashoffset={bufferOffset}
@@ -121,7 +121,7 @@ export function ProgressBarCircular({
           cy={safeSize / 2}
           r={r}
           fill="none"
-          className="ui-progress-circular__fill"
+          className="dx-progress-circular__fill"
           strokeWidth={resolvedStroke}
           strokeDasharray={circ}
           strokeDashoffset={offset}
@@ -129,7 +129,7 @@ export function ProgressBarCircular({
         />
       </svg>
       {showValue && !isIndeterminate ? (
-        <span className="ui-progress-circular__label">
+        <span className="dx-progress-circular__label">
           {template !== undefined
             ? template
             : unit === "%"

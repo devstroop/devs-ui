@@ -116,7 +116,7 @@ export function Column({
   };
 
   return (
-    <div className={`ui-col ${className}`.trim()} style={colStyle} {...rest}>
+    <div className={`dx-col ${className}`.trim()} style={colStyle} {...rest}>
       {children}
     </div>
   );

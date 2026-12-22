@@ -70,14 +70,14 @@ export function Chip({
   const content = children ?? label;
 
   const classes = [
-    "ui-chip",
-    `ui-tone--${severity}`,
-    `ui-variant--${variant}`,
-    shade !== "default" ? `ui-shade--${shade}` : "",
-    size !== "md" ? `ui-chip--${size}` : "",
-    selected ? "ui-chip--selected" : "",
-    interactive ? "ui-chip--clickable" : "",
-    disabled ? "ui-chip--disabled" : "",
+    "dx-chip",
+    `dx-tone--${severity}`,
+    `dx-variant--${variant}`,
+    shade !== "default" ? `dx-shade--${shade}` : "",
+    size !== "md" ? `dx-chip--${size}` : "",
+    selected ? "dx-chip--selected" : "",
+    interactive ? "dx-chip--clickable" : "",
+    disabled ? "dx-chip--disabled" : "",
     className,
   ]
     .filter(Boolean)
@@ -126,17 +126,17 @@ export function Chip({
     >
       {icon !== undefined && icon !== null ? (
         typeof icon === "string" ? (
-          <Icon name={icon} size={ICON_SIZES[size]} className="ui-chip__icon" />
+          <Icon name={icon} size={ICON_SIZES[size]} className="dx-chip__icon" />
         ) : (
-          <span className="ui-chip__icon">{icon}</span>
+          <span className="dx-chip__icon">{icon}</span>
         )
       ) : null}
       {content !== undefined && content !== null ? (
-        <span className="ui-chip__label">{content}</span>
+        <span className="dx-chip__label">{content}</span>
       ) : null}
       {isRemovable ? (
         <span
-          className="ui-chip__remove"
+          className="dx-chip__remove"
           title={removeChipTitle}
           aria-hidden="true"
           onClick={(e) => {

@@ -31,7 +31,7 @@ function renderInline(text: string): ReactNode[] {
           key={i}
           src={safeSrc}
           alt={alt}
-          className="ui-markdown__image"
+          className="dx-markdown__image"
           loading="lazy"
         />
       );
@@ -47,7 +47,7 @@ function renderInline(text: string): ReactNode[] {
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={i} className="ui-markdown__inline-code">
+        <code key={i} className="dx-markdown__inline-code">
           {part.slice(1, -1)}
         </code>
       );
@@ -128,7 +128,7 @@ export function Markdown({
     }
 
     if (/^\s*(?:---+|___+|\*\*\*+)\s*$/.test(line)) {
-      blocks.push(<hr key={`hr-${i}`} className="ui-markdown__hr" />);
+      blocks.push(<hr key={`hr-${i}`} className="dx-markdown__hr" />);
       i += 1;
       continue;
     }
@@ -142,7 +142,7 @@ export function Markdown({
       }
       i += 1;
       blocks.push(
-        <pre key={`code-${i}`} className="ui-logs ui-markdown__code-block">
+        <pre key={`code-${i}`} className="dx-logs dx-markdown__code-block">
           <code>{codeLines.join("\n")}</code>
         </pre>,
       );
@@ -156,10 +156,10 @@ export function Markdown({
       const id = makeHeadingId(heading[2]);
       const showAnchor = autoLinkHeadings && level <= autoLinkHeadingDepth;
       blocks.push(
-        <HeadingTag key={`h-${i}`} id={id} className={`ui-markdown__h${level}`}>
+        <HeadingTag key={`h-${i}`} id={id} className={`dx-markdown__h${level}`}>
           {renderInline(heading[2])}
           {showAnchor ? (
-            <a href={`#${id}`} className="ui-markdown__heading-anchor" aria-label={`Link to ${heading[2]}`}>
+            <a href={`#${id}`} className="dx-markdown__heading-anchor" aria-label={`Link to ${heading[2]}`}>
               #
             </a>
           ) : null}
@@ -176,7 +176,7 @@ export function Markdown({
         i += 1;
       }
       blocks.push(
-        <blockquote key={`q-${i}`} className="ui-markdown__quote">
+        <blockquote key={`q-${i}`} className="dx-markdown__quote">
           {renderInline(quoteLines.join(" "))}
         </blockquote>,
       );
@@ -197,8 +197,8 @@ export function Markdown({
         i += 1;
       }
       blocks.push(
-        <div key={`tbl-${i}`} className="ui-table-wrap ui-markdown__table-wrap">
-          <table className="ui-table ui-markdown__table">
+        <div key={`tbl-${i}`} className="dx-table-wrap dx-markdown__table-wrap">
+          <table className="dx-table dx-markdown__table">
             <thead>
               <tr>
                 {headers.map((h, idx) => (
@@ -240,11 +240,11 @@ export function Markdown({
         i += 1;
       }
       blocks.push(
-        <ul key={`task-${i}`} className="ui-markdown__task-list">
+        <ul key={`task-${i}`} className="dx-markdown__task-list">
           {taskItems.map((item, idx) => (
             <li
               key={idx}
-              className="ui-markdown__task-item"
+              className="dx-markdown__task-item"
               style={item.indent > 0 ? { paddingInlineStart: `${item.indent * 18}px` } : undefined}
             >
               <input
@@ -252,7 +252,7 @@ export function Markdown({
                 checked={item.checked}
                 readOnly
                 tabIndex={-1}
-                className="ui-markdown__task-checkbox"
+                className="dx-markdown__task-checkbox"
               />
               <span>{renderInline(item.text)}</span>
             </li>
@@ -273,7 +273,7 @@ export function Markdown({
         i += 1;
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="ui-markdown__list">
+        <ul key={`ul-${i}`} className="dx-markdown__list">
           {items.map((item, idx) => (
             <li
               key={idx}
@@ -297,7 +297,7 @@ export function Markdown({
         i += 1;
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="ui-markdown__list ui-markdown__list--ordered">
+        <ol key={`ol-${i}`} className="dx-markdown__list dx-markdown__list--ordered">
           {items.map((item, idx) => (
             <li
               key={idx}
@@ -312,7 +312,7 @@ export function Markdown({
     }
 
     blocks.push(
-      <p key={`p-${i}`} className="ui-markdown__p">
+      <p key={`p-${i}`} className="dx-markdown__p">
         {renderInline(line)}
       </p>,
     );
@@ -320,7 +320,7 @@ export function Markdown({
   }
 
   return (
-    <div className={`ui-markdown ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-markdown ${className}`.trim()} style={style} {...rest}>
       {blocks}
     </div>
   );

@@ -95,7 +95,7 @@ export function RadioButtonList<T = string>({
       aria-readonly={readOnly || undefined}
       aria-disabled={disabled || undefined}
       onKeyDown={handleKeyDown}
-      className={`ui-radio-list ui-radio-list--${orientation} ${className}`.trim()}
+      className={`dx-radio-list dx-radio-list--${orientation} ${className}`.trim()}
       style={layoutStyle}
       {...rest}
     >
@@ -105,7 +105,7 @@ export function RadioButtonList<T = string>({
         return (
           <label
             key={`${String(opt.value)}-${idx}`}
-            className={`ui-radio-list__option ${isDisabled ? "ui-radio-list__option--disabled" : ""}`.trim()}
+            className={`dx-radio-list__option ${isDisabled ? "dx-radio-list__option--disabled" : ""}`.trim()}
           >
             <input
               ref={(el) => {
@@ -118,9 +118,9 @@ export function RadioButtonList<T = string>({
               onChange={() => {
                 if (!readOnly && !isDisabled) onChange(opt.value);
               }}
-              className="ui-radio-list__input"
+              className="dx-radio-list__input"
             />
-            <span className="ui-radio-list__label">
+            <span className="dx-radio-list__label">
               {renderOption ? renderOption(opt, isChecked) : opt.label}
             </span>
           </label>

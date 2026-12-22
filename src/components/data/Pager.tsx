@@ -98,13 +98,13 @@ export function Pager({
     pages.push(p);
   }
 
-  const btnSizeClass = size === "md" ? "ui-btn--md" : size === "lg" ? "ui-btn--lg" : "ui-btn--sm";
+  const btnSizeClass = size === "md" ? "dx-btn--md" : size === "lg" ? "dx-btn--lg" : "dx-btn--sm";
   const summaryInfo: PagingSummaryInfo = { page: current, totalPages, total, start, end };
 
   const pagerClasses = [
-    "ui-pager",
-    horizontalAlign !== "justify" ? `ui-pager--align-${horizontalAlign}` : "",
-    density === "compact" ? "ui-pager--compact" : "",
+    "dx-pager",
+    horizontalAlign !== "justify" ? `dx-pager--align-${horizontalAlign}` : "",
+    density === "compact" ? "dx-pager--compact" : "",
     className,
   ]
     .filter(Boolean)
@@ -112,10 +112,10 @@ export function Pager({
 
   return (
     <div className={pagerClasses} style={style} {...rest}>
-      <div className="ui-pager__nav">
+      <div className="dx-pager__nav">
         <button
           type="button"
-          className={`ui-btn ${btnSizeClass} ui-btn--icon`}
+          className={`dx-btn ${btnSizeClass} dx-btn--icon`}
           disabled={current <= 1}
           onClick={() => onPageChange(1)}
           aria-label={firstPageAriaLabel ?? firstPageTitle}
@@ -125,7 +125,7 @@ export function Pager({
         </button>
         <button
           type="button"
-          className={`ui-btn ${btnSizeClass} ui-btn--icon`}
+          className={`dx-btn ${btnSizeClass} dx-btn--icon`}
           disabled={current <= 1}
           onClick={() => onPageChange(current - 1)}
           aria-label={prevPageAriaLabel ?? prevPageTitle}
@@ -137,8 +137,8 @@ export function Pager({
           <button
             key={p}
             type="button"
-            className={`ui-btn ${btnSizeClass} ui-pager__page ${
-              p === current ? "ui-variant--filled ui-tone--primary" : ""
+            className={`dx-btn ${btnSizeClass} dx-pager__page ${
+              p === current ? "dx-variant--filled dx-tone--primary" : ""
             }`.trim()}
             aria-current={p === current ? "page" : undefined}
             onClick={() => onPageChange(p)}
@@ -148,7 +148,7 @@ export function Pager({
         ))}
         <button
           type="button"
-          className={`ui-btn ${btnSizeClass} ui-btn--icon`}
+          className={`dx-btn ${btnSizeClass} dx-btn--icon`}
           disabled={current >= totalPages}
           onClick={() => onPageChange(current + 1)}
           aria-label={nextPageAriaLabel ?? nextPageTitle}
@@ -158,7 +158,7 @@ export function Pager({
         </button>
         <button
           type="button"
-          className={`ui-btn ${btnSizeClass} ui-btn--icon`}
+          className={`dx-btn ${btnSizeClass} dx-btn--icon`}
           disabled={current >= totalPages}
           onClick={() => onPageChange(totalPages)}
           aria-label={lastPageAriaLabel ?? lastPageTitle}
@@ -169,7 +169,7 @@ export function Pager({
         {allowReload ? (
           <button
             type="button"
-            className={`ui-btn ${btnSizeClass} ui-btn--icon`}
+            className={`dx-btn ${btnSizeClass} dx-btn--icon`}
             onClick={() => onReload?.()}
             aria-label={reloadTitle}
             title={reloadTitle}
@@ -179,12 +179,12 @@ export function Pager({
         ) : null}
       </div>
 
-      <div className="ui-pager__meta">
+      <div className="dx-pager__meta">
         {pageSizeOptions && onPageSizeChange ? (
-          <label className="ui-pager__size">
+          <label className="dx-pager__size">
             <span>{pageSizeText}</span>
             <select
-              className="ui-pager__select"
+              className="dx-pager__select"
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
             >
@@ -197,7 +197,7 @@ export function Pager({
           </label>
         ) : null}
         {showSummary ? (
-          <span className="ui-pager__summary">
+          <span className="dx-pager__summary">
             {pagingSummaryTemplate
               ? pagingSummaryTemplate(summaryInfo)
               : pagingSummaryFormat

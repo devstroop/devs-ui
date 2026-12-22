@@ -157,7 +157,7 @@ export function Accordion({
   };
 
   return (
-    <div className={`ui-accordion ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-accordion ${className}`.trim()} style={style} {...rest}>
       {items.map((item, idx) => {
         const isOpen = openIds.includes(item.id);
         const headerId = `${baseId}-head-${item.id}`;
@@ -167,11 +167,11 @@ export function Accordion({
         const btnAriaLabel = isOpen ? item.collapseAriaLabel : item.expandAriaLabel;
 
         return (
-          <div key={item.id} className="ui-accordion__item">
+          <div key={item.id} className="dx-accordion__item">
             <div
               role="heading"
               aria-level={ariaLevel}
-              className="ui-accordion__heading"
+              className="dx-accordion__heading"
             >
               <button
                 ref={(el) => {
@@ -186,15 +186,15 @@ export function Accordion({
                 aria-controls={shouldRender ? panelId : undefined}
                 onClick={() => toggle(item.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`ui-accordion__header ${
-                  isOpen ? "ui-accordion__header--open" : ""
+                className={`dx-accordion__header ${
+                  isOpen ? "dx-accordion__header--open" : ""
                 }`.trim()}
               >
-                <span className="ui-accordion__title">
+                <span className="dx-accordion__title">
                   {renderIcon(item.icon, { size: 16, color: item.iconColor })}
                   {item.title}
                 </span>
-                <span className="ui-accordion__chevron" aria-hidden="true">
+                <span className="dx-accordion__chevron" aria-hidden="true">
                   <Icon name="keyboard_arrow_down" size={14} />
                 </span>
               </button>
@@ -205,7 +205,7 @@ export function Accordion({
                 role="region"
                 aria-labelledby={headerId}
                 hidden={!isOpen}
-                className="ui-accordion__content"
+                className="dx-accordion__content"
               >
                 {item.content}
               </div>

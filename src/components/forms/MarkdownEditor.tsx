@@ -178,10 +178,10 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
     };
 
     return (
-      <div className={`ui-md-editor ${className}`.trim()} style={style} {...rest}>
+      <div className={`dx-md-editor ${className}`.trim()} style={style} {...rest}>
         {showToolbar ? (
-          <div role="toolbar" aria-label="Markdown formatting" className="ui-md-editor__toolbar">
-            <div className="ui-md-editor__group">
+          <div role="toolbar" aria-label="Markdown formatting" className="dx-md-editor__toolbar">
+            <div className="dx-md-editor__group">
               <Button
                 size="sm"
                 disabled={locked || history.past.length === 0}
@@ -267,7 +267,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
               </Button>
               {toolbarExtra}
             </div>
-            <div className="ui-md-editor__group">
+            <div className="dx-md-editor__group">
               {(["write", "split", "preview"] as const).map((m) => (
                 <Button
                   key={m}
@@ -285,7 +285,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
         ) : null}
 
         <div
-          className={`ui-md-editor__body ${mode === "split" ? "ui-md-editor__body--split" : ""}`.trim()}
+          className={`dx-md-editor__body ${mode === "split" ? "dx-md-editor__body--split" : ""}`.trim()}
           style={{ minHeight }}
         >
           {mode !== "preview" ? (
@@ -301,11 +301,11 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
               onChange={(e) => {
                 if (!readOnly) commit(e.target.value);
               }}
-              className="ui-md-editor__textarea"
+              className="dx-md-editor__textarea"
             />
           ) : null}
           {mode !== "write" ? (
-            <div className="ui-md-editor__preview">
+            <div className="dx-md-editor__preview">
               <Markdown content={value || "*Nothing to preview*"} />
             </div>
           ) : null}

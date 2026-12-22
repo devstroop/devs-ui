@@ -1,8 +1,8 @@
-/* @devstroop/devs-ui — Chart & ArcGauge */
+/* @devstroop/dx-ui — Chart & ArcGauge */
 @use "../mixins" as mx;
 
-@layer ui.components {
-  @keyframes ui-chart-fade-in {
+@layer dx.components {
+  @keyframes dx-chart-fade-in {
     from {
       opacity: 0;
     }
@@ -11,17 +11,17 @@
     }
   }
 
-  .ui-chart {
+  .dx-chart {
     display: flex;
     flex-direction: column;
     gap: 10px;
 
     &--animated {
-      .ui-chart__line,
-      .ui-chart__bar,
-      .ui-chart__slice,
-      .ui-chart__point {
-        animation: ui-chart-fade-in var(--ui-duration-slow) var(--ui-ease) both;
+      .dx-chart__line,
+      .dx-chart__bar,
+      .dx-chart__slice,
+      .dx-chart__point {
+        animation: dx-chart-fade-in var(--dx-duration-slow) var(--dx-ease) both;
       }
     }
 
@@ -49,7 +49,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: var(--ui-space-1);
+      gap: var(--dx-space-1);
     }
 
     &__canvas {
@@ -65,7 +65,7 @@
     }
 
     &__crosshair {
-      stroke: var(--ui-border-strong);
+      stroke: var(--dx-border-strong);
       stroke-width: 1;
       stroke-dasharray: 4 3;
       pointer-events: none;
@@ -75,7 +75,7 @@
     &__slice,
     &__point {
       cursor: pointer;
-      transition: opacity var(--ui-duration-fast) var(--ui-ease);
+      transition: opacity var(--dx-duration-fast) var(--dx-ease);
     }
 
     &__tooltip {
@@ -83,11 +83,11 @@
       top: 8px;
       inset-inline-end: 12px;
       padding: 6px 10px;
-      border-radius: var(--ui-radius-sm);
-      border: 1px solid var(--ui-border-strong);
-      background: var(--ui-surface-page);
-      font-size: var(--ui-text-sm);
-      box-shadow: var(--ui-shadow-elevated);
+      border-radius: var(--dx-radius-sm);
+      border: 1px solid var(--dx-border-strong);
+      background: var(--dx-surface-page);
+      font-size: var(--dx-text-sm);
+      box-shadow: var(--dx-shadow-elevated);
       pointer-events: none;
     }
 
@@ -100,17 +100,17 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: var(--ui-text-xs);
+      font-size: var(--dx-text-xs);
     }
 
     &__tooltip-dot {
       width: 8px;
       height: 8px;
-      border-radius: var(--ui-radius-pill);
+      border-radius: var(--dx-radius-pill);
     }
 
     &__tooltip-val {
-      font-family: var(--ui-mono);
+      font-family: var(--dx-mono);
     }
 
     &__legend {
@@ -118,7 +118,7 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      font-size: var(--ui-text-sm);
+      font-size: var(--dx-text-sm);
     }
 
     &__legend-item {
@@ -126,19 +126,19 @@
       border: 0;
       background: transparent;
       padding: 2px 4px;
-      border-radius: var(--ui-radius-sm);
+      border-radius: var(--dx-radius-sm);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--ui-font);
+      font-family: var(--dx-font);
       font-size: inherit;
-      color: var(--ui-ink-secondary);
+      color: var(--dx-ink-secondary);
       cursor: pointer;
-      transition: var(--ui-transition-colors), opacity var(--ui-duration-fast) var(--ui-ease);
+      transition: var(--dx-transition-colors), opacity var(--dx-duration-fast) var(--dx-ease);
 
       &:hover {
-        background: var(--ui-surface-hover);
-        color: var(--ui-ink-primary);
+        background: var(--dx-surface-hover);
+        color: var(--dx-ink-primary);
       }
 
       &--hidden {
@@ -152,37 +152,37 @@
     &__legend-dot {
       width: 10px;
       height: 10px;
-      border-radius: var(--ui-radius-pill);
+      border-radius: var(--dx-radius-pill);
     }
 
     &__table {
       width: 100%;
       border-collapse: collapse;
-      font-size: var(--ui-text-xs);
-      color: var(--ui-ink-secondary);
+      font-size: var(--dx-text-xs);
+      color: var(--dx-ink-secondary);
 
       caption {
         text-align: start;
-        font-weight: var(--ui-weight-semibold);
-        color: var(--ui-ink-primary);
-        margin-bottom: var(--ui-space-1);
+        font-weight: var(--dx-weight-semibold);
+        color: var(--dx-ink-primary);
+        margin-bottom: var(--dx-space-1);
       }
 
       th,
       td {
         padding: 4px 8px;
-        border: 1px solid var(--ui-border-hairline);
+        border: 1px solid var(--dx-border-hairline);
         text-align: start;
       }
 
       th {
-        background: var(--ui-surface-band);
-        font-weight: var(--ui-weight-medium);
+        background: var(--dx-surface-band);
+        font-weight: var(--dx-weight-medium);
       }
     }
   }
 
-  .ui-sr-only {
+  .dx-sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -195,32 +195,32 @@
   }
 
   /* ArcGauge & RadialGauge */
-  .ui-arc-gauge,
-  .ui-radial-gauge {
+  .dx-arc-gauge,
+  .dx-radial-gauge {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
 
     &__label {
-      font-size: var(--ui-text-xs);
-      color: var(--ui-ink-muted);
+      font-size: var(--dx-text-xs);
+      color: var(--dx-ink-muted);
       text-align: center;
       margin-top: 2px;
     }
   }
 
-  .ui-arc-gauge {
+  .dx-arc-gauge {
     &__progress {
-      transition: stroke-dashoffset var(--ui-duration-slow) var(--ui-ease);
+      transition: stroke-dashoffset var(--dx-duration-slow) var(--dx-ease);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-chart--animated {
-      .ui-chart__line,
-      .ui-chart__bar,
-      .ui-chart__slice,
-      .ui-chart__point {
+    .dx-chart--animated {
+      .dx-chart__line,
+      .dx-chart__bar,
+      .dx-chart__slice,
+      .dx-chart__point {
         animation: none;
       }
     }

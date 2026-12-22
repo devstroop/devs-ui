@@ -82,14 +82,14 @@ describe("Tabs", () => {
     const { container, rerender } = render(
       <Tabs tabs={tabs} activeId="a" onChange={() => {}} tabPosition="top-right" />,
     );
-    expect(container.querySelector(".ui-tabs-container--top-right")).not.toBeNull();
-    expect(container.querySelector(".ui-tabs__header--end")).not.toBeNull();
+    expect(container.querySelector(".dx-tabs-container--top-right")).not.toBeNull();
+    expect(container.querySelector(".dx-tabs__header--end")).not.toBeNull();
 
     rerender(
       <Tabs tabs={tabs} activeId="a" onChange={() => {}} tabPosition="bottom-right" />,
     );
-    expect(container.querySelector(".ui-tabs-container--bottom-right")).not.toBeNull();
-    expect(container.querySelector(".ui-tabs__header--end")).not.toBeNull();
+    expect(container.querySelector(".dx-tabs-container--bottom-right")).not.toBeNull();
+    expect(container.querySelector(".dx-tabs__header--end")).not.toBeNull();
   });
 
   it("supports Delete key on focused closable tabs and custom closeTitle/closeAriaLabel", () => {

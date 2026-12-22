@@ -83,10 +83,10 @@ describe("Gantt", () => {
       />,
     );
 
-    const paths = container.querySelectorAll(".ui-gantt__dep-line");
+    const paths = container.querySelectorAll(".dx-gantt__dep-line");
     expect(paths.length).toBe(1);
 
-    const bars = container.querySelectorAll(".ui-gantt__bar");
+    const bars = container.querySelectorAll(".dx-gantt__bar");
     fireEvent.click(bars[1]);
     expect(onTaskClick).toHaveBeenCalledWith(expect.objectContaining({ id: "t1" }));
   });
@@ -133,7 +133,7 @@ describe("Gantt", () => {
     );
 
     // Bar drag pointercancel cleanup
-    const bars = container.querySelectorAll(".ui-gantt__bar");
+    const bars = container.querySelectorAll(".dx-gantt__bar");
     fireEvent.pointerDown(bars[1], { clientX: 100 });
     fireEvent.pointerMove(window, { clientX: 200 });
     fireEvent.pointerCancel(window);

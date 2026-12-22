@@ -1,41 +1,41 @@
-/* @devstroop/devs-ui — Dialog, ConfirmDialog & AlertDialog */
+/* @devstroop/dx-ui — Dialog, ConfirmDialog & AlertDialog */
 
-@layer ui.components {
-  .ui-dialog-backdrop {
+@layer dx.components {
+  .dx-dialog-backdrop {
     position: fixed;
     inset: 0;
-    z-index: var(--ui-z-modal);
-    background: var(--ui-backdrop);
+    z-index: var(--dx-z-modal);
+    background: var(--dx-backdrop);
     backdrop-filter: blur(2px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--ui-space-4);
+    padding: var(--dx-space-4);
 
     &--no-mask {
       background: transparent;
       backdrop-filter: none;
       pointer-events: none;
 
-      > .ui-dialog {
+      > .dx-dialog {
         pointer-events: auto;
       }
     }
   }
 
-  .ui-dialog {
+  .dx-dialog {
     position: relative;
     width: 100%;
-    background: var(--ui-surface-card);
-    color: var(--ui-ink-primary);
-    border: 1px solid var(--ui-border-hairline);
-    border-radius: var(--ui-dialog-radius);
-    box-shadow: var(--ui-dialog-shadow);
+    background: var(--dx-surface-card);
+    color: var(--dx-ink-primary);
+    border: 1px solid var(--dx-border-hairline);
+    border-radius: var(--dx-dialog-radius);
+    box-shadow: var(--dx-dialog-shadow);
     overflow: hidden;
     display: flex;
     flex-direction: column;
 
-    &--draggable .ui-dialog-head {
+    &--draggable .dx-dialog-head {
       cursor: move;
       user-select: none;
       touch-action: none;
@@ -46,7 +46,7 @@
       user-select: none;
     }
 
-    &--resizable .ui-dialog-body {
+    &--resizable .dx-dialog-body {
       flex: 1 1 auto;
       max-height: none;
     }
@@ -59,7 +59,7 @@
       height: 16px;
       cursor: nwse-resize;
       touch-action: none;
-      z-index: var(--ui-z-sticky);
+      z-index: var(--dx-z-sticky);
 
       &::after {
         content: "";
@@ -68,36 +68,36 @@
         bottom: 4px;
         width: 7px;
         height: 7px;
-        border-inline-end: 2px solid var(--ui-border-strong);
-        border-bottom: 2px solid var(--ui-border-strong);
+        border-inline-end: 2px solid var(--dx-border-strong);
+        border-bottom: 2px solid var(--dx-border-strong);
         border-end-end-radius: 1px;
-        transition: var(--ui-transition-colors);
+        transition: var(--dx-transition-colors);
       }
 
       &:hover::after,
       &:focus-visible::after {
-        border-color: var(--ui-brand);
+        border-color: var(--dx-brand);
       }
 
       &:focus-visible {
-        outline: var(--ui-focus-ring);
+        outline: var(--dx-focus-ring);
         outline-offset: -2px;
       }
     }
   }
 
-  .ui-dialog-head {
-    padding: var(--ui-space-4) var(--ui-space-6);
-    border-bottom: 1px solid var(--ui-border-hairline);
+  .dx-dialog-head {
+    padding: var(--dx-space-4) var(--dx-space-6);
+    border-bottom: 1px solid var(--dx-border-hairline);
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--ui-space-3);
+    gap: var(--dx-space-3);
 
     &__main {
       display: flex;
       align-items: flex-start;
-      gap: var(--ui-space-2);
+      gap: var(--dx-space-2);
       min-width: 0;
     }
 
@@ -106,79 +106,79 @@
     }
   }
 
-  .ui-dialog-icon {
+  .dx-dialog-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     margin-top: 2px;
-    color: var(--ui-ink-secondary);
+    color: var(--dx-ink-secondary);
   }
 
-  .ui-dialog-title {
+  .dx-dialog-title {
     margin: 0;
-    font-size: var(--ui-text-lg);
+    font-size: var(--dx-text-lg);
     font-weight: 600;
-    color: var(--ui-ink-primary);
+    color: var(--dx-ink-primary);
   }
 
-  .ui-dialog-subtitle {
+  .dx-dialog-subtitle {
     margin: 4px 0 0;
-    font-size: var(--ui-text-sm);
-    color: var(--ui-ink-muted);
+    font-size: var(--dx-text-sm);
+    color: var(--dx-ink-muted);
   }
 
-  .ui-dialog-close {
+  .dx-dialog-close {
     appearance: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: var(--ui-control-sm);
-    height: var(--ui-control-sm);
+    width: var(--dx-control-sm);
+    height: var(--dx-control-sm);
     border: 0;
     background: transparent;
-    color: var(--ui-ink-muted);
-    font-size: var(--ui-text-xl);
+    color: var(--dx-ink-muted);
+    font-size: var(--dx-text-xl);
     line-height: 1;
     padding: 0;
-    border-radius: var(--ui-radius-sm);
+    border-radius: var(--dx-radius-sm);
     cursor: pointer;
 
     &:hover:not(:disabled) {
-      background: var(--ui-surface-band);
-      color: var(--ui-ink-primary);
+      background: var(--dx-surface-band);
+      color: var(--dx-ink-primary);
     }
 
     &:disabled {
-      opacity: var(--ui-disabled-opacity);
+      opacity: var(--dx-disabled-opacity);
       cursor: not-allowed;
     }
   }
 
-  .ui-dialog-body {
-    padding: var(--ui-space-6);
+  .dx-dialog-body {
+    padding: var(--dx-space-6);
     display: flex;
     flex-direction: column;
-    gap: var(--ui-space-4);
+    gap: var(--dx-space-4);
     max-height: calc(100vh - 200px);
     overflow-y: auto;
   }
 
-  .ui-dialog-foot {
-    padding: var(--ui-space-3) var(--ui-space-6);
-    border-top: 1px solid var(--ui-border-hairline);
-    background: var(--ui-dialog-foot-bg);
+  .dx-dialog-foot {
+    padding: var(--dx-space-3) var(--dx-space-6);
+    border-top: 1px solid var(--dx-border-hairline);
+    background: var(--dx-dialog-foot-bg);
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--ui-space-2);
+    gap: var(--dx-space-2);
   }
 
   /* ConfirmDialog & AlertDialog */
-  .ui-confirm-dialog {
+  .dx-confirm-dialog {
     &__description {
-      color: var(--ui-ink-secondary);
+      color: var(--dx-ink-secondary);
       line-height: 1.55;
     }
   }

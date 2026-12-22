@@ -83,7 +83,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
         header: "ID",
         sortable: true,
         footer: `${INITIAL_ROWS.length} POPs`,
-        render: (r) => <span className="ui-mono">{r.id}</span>,
+        render: (r) => <span className="dx-mono">{r.id}</span>,
       },
       { key: "name", header: "Name", sortable: true, filterable: true, render: (r) => r.name },
       { key: "region", header: "Region", sortable: true, filterable: true, render: (r) => r.region },
@@ -93,7 +93,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
         sortable: true,
         align: "right",
         footer: `Avg ${avgLatency}ms`,
-        render: (r) => <span className="ui-mono">{r.latencyMs}ms</span>,
+        render: (r) => <span className="dx-mono">{r.latencyMs}ms</span>,
       },
       {
         key: "rps",
@@ -101,7 +101,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
         sortable: true,
         align: "right",
         footer: `${totalRps.toLocaleString()} rps`,
-        render: (r) => <span className="ui-mono">{r.rps.toLocaleString()}</span>,
+        render: (r) => <span className="dx-mono">{r.rps.toLocaleString()}</span>,
       },
       {
         key: "status",
@@ -145,7 +145,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
         frozen: "left",
         width: 110,
         sortable: true,
-        render: (r) => <span className="ui-mono">{r.id}</span>,
+        render: (r) => <span className="dx-mono">{r.id}</span>,
       },
       {
         key: "identity",
@@ -187,7 +187,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
 
   const editableColumns = useMemo<DataGridColumn<PopRow>[]>(
     () => [
-      { key: "id", header: "ID", editable: false, width: 100, render: (r) => <span className="ui-mono">{r.id}</span> },
+      { key: "id", header: "ID", editable: false, width: 100, render: (r) => <span className="dx-mono">{r.id}</span> },
       { key: "name", header: "Name", sortable: true, render: (r) => r.name },
       { key: "region", header: "Region", sortable: true, render: (r) => r.region },
       { key: "latencyMs", header: "Latency (ms)", align: "right", render: (r) => `${r.latencyMs}ms` },
@@ -225,7 +225,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
 
       {activeTab === "overview" ? (
         <Stack gap={12}>
-          <div className="ui-preview-toolbar">
+          <div className="dx-preview-toolbar">
             <Stack orientation="horizontal" gap={12} align="center" wrap>
               <Switch checked={striped} onChange={setStriped} label="Striped" />
               <Switch checked={loading} onChange={setLoading} label="Loading" />

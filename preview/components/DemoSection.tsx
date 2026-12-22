@@ -26,10 +26,10 @@ export function DemoSection({
   children,
 }: DemoSectionProps) {
   return (
-    <section id={id} className={`ui-preview-section ${className}`.trim()}>
+    <section id={id} className={`dx-preview-section ${className}`.trim()}>
       {title || action || description ? (
-        <div className="ui-preview-section__head">
-          <div className="ui-preview-section__titles">
+        <div className="dx-preview-section__head">
+          <div className="dx-preview-section__titles">
             {title ? (
               <Text as="h2" variant="h4">
                 {title}
@@ -41,13 +41,13 @@ export function DemoSection({
               </Text>
             ) : null}
           </div>
-          {action ? <div className="ui-preview-section__action">{action}</div> : null}
+          {action ? <div className="dx-preview-section__action">{action}</div> : null}
         </div>
       ) : null}
       {bare ? (
         children
       ) : (
-        <div className={`ui-preview-stage ${stageClassName}`.trim()} style={stageStyle}>
+        <div className={`dx-preview-stage ${stageClassName}`.trim()} style={stageStyle}>
           {children}
         </div>
       )}

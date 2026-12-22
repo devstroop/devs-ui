@@ -28,7 +28,7 @@ describe("ArcGauge", () => {
     );
     expect(screen.getByTestId("center")).toHaveTextContent("OK");
     expect(container.querySelectorAll("line").length).toBeGreaterThanOrEqual(5);
-    fireEvent.mouseEnter(container.querySelector(".ui-arc-gauge")!);
+    fireEvent.mouseEnter(container.querySelector(".dx-arc-gauge")!);
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
   });
 });

@@ -1,16 +1,16 @@
 # Overlays and Feedback
 
-`@devstroop/devs-ui` ships a layered set of overlay and feedback primitives (`Dialog`, `ConfirmDialog`, `Drawer`, `Popup`, `Tooltip`, `Overlay`, and `Notification`) aligned to a shared z-index scale in `src/styles/_tokens-default.scss`.
+`@devstroop/dx-ui` ships a layered set of overlay and feedback primitives (`Dialog`, `ConfirmDialog`, `Drawer`, `Popup`, `Tooltip`, `Overlay`, and `Notification`) aligned to a shared z-index scale in `src/styles/_tokens-default.scss`.
 
 ## Choose the right layer
 
 | Component | Z-index token | Use when… |
 | :--- | :--- | :--- |
-| `Drawer` | `--ui-z-drawer` (`80`) | Editing a record or showing contextual details alongside a page |
-| `Dialog` / `ConfirmDialog` | `--ui-z-modal` (`100`) | Blocking user attention for a focused task or destructive confirmation |
-| `Popup` | `--ui-z-popover` (`120`) | Anchoring interactive menus, filters, or mini-forms to a trigger element |
-| `Notification` | `--ui-z-toast` (`200`) | Surfacing non-blocking status toasts (`info`, `success`, `warning`, `error`) |
-| `Tooltip` | `--ui-z-tooltip` (`250`) | Showing short hover/focus hints on controls |
+| `Drawer` | `--dx-z-drawer` (`80`) | Editing a record or showing contextual details alongside a page |
+| `Dialog` / `ConfirmDialog` | `--dx-z-modal` (`100`) | Blocking user attention for a focused task or destructive confirmation |
+| `Popup` | `--dx-z-popover` (`120`) | Anchoring interactive menus, filters, or mini-forms to a trigger element |
+| `Notification` | `--dx-z-toast` (`200`) | Surfacing non-blocking status toasts (`info`, `success`, `warning`, `error`) |
+| `Tooltip` | `--dx-z-tooltip` (`250`) | Showing short hover/focus hints on controls |
 | `Overlay` | Scoped or fullscreen | Blocking a card, table, or entire viewport while work is in progress |
 
 ## Show a modal `Dialog` or `ConfirmDialog`
@@ -19,7 +19,7 @@ Use `Dialog` for custom forms or rich content, and `ConfirmDialog` for quick yes
 
 ```tsx
 import { useState } from "react";
-import { Button, ConfirmDialog, Dialog, Stack } from "@devstroop/devs-ui";
+import { Button, ConfirmDialog, Dialog, Stack } from "@devstroop/dx-ui";
 
 export function ModalExamples() {
   const [infoOpen, setInfoOpen] = useState(false);
@@ -67,7 +67,7 @@ export function ModalExamples() {
 `Popup` accepts either static `ReactNode` content or a render function `({ close }) => ReactNode` so actions inside the popover can dismiss it cleanly.
 
 ```tsx
-import { Button, Popup, Stack, Tooltip } from "@devstroop/devs-ui";
+import { Button, Popup, Stack, Tooltip } from "@devstroop/dx-ui";
 
 export function PopoverAndTooltip() {
   return (
@@ -101,7 +101,7 @@ export function PopoverAndTooltip() {
 Wrap a region (such as a `Card` or table container) in `Overlay` to block interaction while loading. Set `delay` to avoid flashing the spinner on fast requests and `minimumDuration` to prevent jarring flicker.
 
 ```tsx
-import { Card, Overlay } from "@devstroop/devs-ui";
+import { Card, Overlay } from "@devstroop/dx-ui";
 
 export function BusyCard({ saving }: { saving: boolean }) {
   return (
@@ -127,7 +127,7 @@ Pass `fullScreen` when an operation must lock the entire viewport.
 Wrap your app in `ToastProvider` to trigger toasts via `useToast()` (with optional countdown progress bars, click handlers, rich `ReactNode` content, and payloads), or manage `NotificationItem[]` state directly with `Notification`.
 
 ```tsx
-import { Button, ToastProvider, useToast } from "@devstroop/devs-ui";
+import { Button, ToastProvider, useToast } from "@devstroop/dx-ui";
 
 function SaveButton() {
   const toast = useToast();
