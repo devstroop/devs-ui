@@ -80,6 +80,15 @@
   margin-inline: auto;
 }
 
+.dx-preview-empty-layout {
+  min-height: 100%;
+}
+
+.dx-preview-empty-layout__inner {
+  width: 100%;
+  max-width: 960px;
+}
+
 .dx-preview-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
