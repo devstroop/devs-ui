@@ -5,7 +5,11 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkgRoot = resolve(__dirname, "..");
 const repoRoot = pkgRoot;
-const tokensPath = join(pkgRoot, "src/styles/_tokens-default.scss");
+const tokenSourcePaths = [
+  join(pkgRoot, "src/styles/_tokens-scale.scss"),
+  join(pkgRoot, "src/styles/_tokens-semantic.scss"),
+  join(pkgRoot, "src/styles/themes/_default-vars.scss"),
+];
 const componentsRoot = join(pkgRoot, "src/components");
 
 function walk(dir, exts, out = []) {
@@ -28,7 +32,7 @@ function walk(dir, exts, out = []) {
   return out;
 }
 
-const tokensCss = readFileSync(tokensPath, "utf8");
+const tokensCss = tokenSourcePaths.map((p) => readFileSync(p, "utf8")).join("\n");
 const definedTokens = new Set(
   Array.from(tokensCss.matchAll(/(--dx-[a-z0-9-]+)\s*:/g), (m) => m[1]),
 );
@@ -78,18 +82,21 @@ for (const file of allSourceFiles) {
   });
 }
 
-// 2. Validate --dx-* declarations (LHS) in theme stylesheets against _tokens-default.scss
-//    and enforce a required-token contract (both light & dark) on every full theme.
+// 2. Validate --dx-* declarations (LHS) in theme stylesheets against the token contract
+//    and enforce a required-token contract (both light & dark) on every full theme partial.
 const themesRoot = join(pkgRoot, "src/styles/themes");
-const themeFiles = walk(themesRoot, [".scss"]);
+const allThemeFiles = walk(themesRoot, [".scss"]);
+const themeTokenPartials = allThemeFiles.filter((f) => /^_.*-vars\.scss$/.test(basename(f)));
 
-const NON_FULL_THEMES = new Set(["wcag.scss"]);
 const REQUIRED_THEME_TOKENS = [
   "--dx-surface-page",
   "--dx-surface-subtle",
   "--dx-surface-band",
   "--dx-surface-card",
+  "--dx-surface-hover",
+  "--dx-surface-active",
   "--dx-ink-primary",
+  "--dx-ink-heading",
   "--dx-ink-secondary",
   "--dx-ink-muted",
   "--dx-border-hairline",
@@ -108,9 +115,14 @@ const REQUIRED_THEME_TOKENS = [
   "--dx-warn-bg",
   "--dx-warn-text",
   "--dx-warn-dot",
+  "--dx-on-warn",
   "--dx-err-bg",
   "--dx-err-text",
   "--dx-err-dot",
+  "--dx-shadow-sm",
+  "--dx-shadow-card",
+  "--dx-shadow-elevated",
+  "--dx-shadow-lg",
   "--dx-series-1",
   "--dx-series-2",
   "--dx-series-3",
@@ -219,7 +231,7 @@ function extractMixinBlock(content, mixinName) {
   return results.join("\n");
 }
 
-for (const file of themeFiles) {
+for (const file of allThemeFiles) {
   const rel = relative(repoRoot, file);
   const fileName = basename(file);
   const content = readFileSync(file, "utf8");
@@ -232,13 +244,13 @@ for (const file of themeFiles) {
     for (const m of trimmed.matchAll(/(--dx-[a-z0-9-]+)\s*:/g)) {
       const token = m[1];
       if (!definedTokens.has(token)) {
-        errors.push(`${rel}:${idx + 1}: unknown theme token declaration ${token} (not in _tokens-default.scss)`);
+        errors.push(`${rel}:${idx + 1}: unknown theme token declaration ${token} (not in token contract)`);
       }
       counts.set(token, (counts.get(token) ?? 0) + 1);
     }
   });
 
-  if (!NON_FULL_THEMES.has(fileName)) {
+  if (/^_.*-vars\.scss$/.test(fileName)) {
     const lightBlock = extractMixinBlock(content, "light");
     const darkBlock = extractMixinBlock(content, "dark");
     for (const reqToken of REQUIRED_THEME_TOKENS) {
@@ -356,5 +368,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Token audit passed: ${definedTokens.size} tokens in _tokens-default.scss, ${themeFiles.length} themes, ${componentScssFiles.length} component SCSS partials, ${componentFiles.length} components and ${allSourceFiles.length} workspace files verified with 0 violations.`,
+  `Token audit passed: ${definedTokens.size} tokens in token contract, ${themeTokenPartials.length} themes, ${componentScssFiles.length} component SCSS partials, ${componentFiles.length} components and ${allSourceFiles.length} workspace files verified with 0 violations.`,
 );
