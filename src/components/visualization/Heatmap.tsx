@@ -131,7 +131,15 @@ export function Heatmap({
     const observer = new MutationObserver(updatePalette);
     const observeOpts = {
       attributes: true,
-      attributeFilter: ["class", "style", "data-theme", "data-mode"],
+      attributeFilter: [
+        "class",
+        "style",
+        "data-theme",
+        "data-resolved-theme",
+        "data-mode",
+        "data-contrast",
+        "data-ui-theme",
+      ],
     };
     let node: Element | null = rootRef.current;
     const observed = new Set<Element>();
