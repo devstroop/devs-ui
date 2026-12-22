@@ -96,23 +96,40 @@ export function resolveColorMode(mode: ColorMode): ResolvedColorMode {
 }
 
 const colorModeListeners = new Set<(mode: ColorMode) => void>();
-const lastColorModeAttribute = new WeakMap<HTMLElement, string>();
+const customColorModeAttributes = new WeakMap<HTMLElement, Set<string>>();
 
-/** Sets color mode attribute (default `data-theme`) and, for the default attribute, `data-resolved-theme` on the target element. */
+/**
+ * Sets color mode attributes on the target element. Always keeps `data-theme`
+ * (raw mode) and `data-resolved-theme` (resolved light/dark) in sync so built-in
+ * theme stylesheets work, and writes the resolved mode to any custom attribute.
+ */
 export function setColorMode(mode: ColorMode, target?: HTMLElement, attribute = "data-theme"): void {
   const el = target ?? (typeof document !== "undefined" ? document.documentElement : null);
   if (!el) return;
-  const prevAttr = lastColorModeAttribute.get(el);
-  if (prevAttr && prevAttr !== attribute) {
-    el.removeAttribute(prevAttr);
+  const attr = attribute.toLowerCase();
+  const isCustom = attr !== "data-theme" && attr !== "data-resolved-theme";
+  const resolved = resolveColorMode(mode);
+
+  const prevCustom = customColorModeAttributes.get(el);
+  if (prevCustom) {
+    for (const prev of [...prevCustom]) {
+      if (prev !== attr) {
+        el.removeAttribute(prev);
+        prevCustom.delete(prev);
+      }
+    }
   }
-  el.setAttribute(attribute, mode);
-  lastColorModeAttribute.set(el, attribute);
-  if (attribute === "data-theme") {
-    el.dataset.resolvedTheme = resolveColorMode(mode);
-  } else {
-    delete el.dataset.theme;
-    delete el.dataset.resolvedTheme;
+
+  el.dataset.theme = mode;
+  el.dataset.resolvedTheme = resolved;
+  if (isCustom) {
+    el.setAttribute(attr, resolved);
+    let set = prevCustom;
+    if (!set) {
+      set = new Set<string>();
+      customColorModeAttributes.set(el, set);
+    }
+    set.add(attr);
   }
   if (!target || (typeof document !== "undefined" && target === document.documentElement)) {
     for (const listener of colorModeListeners) {
@@ -164,9 +181,12 @@ function readStoredMode(storageKey: string | undefined): ColorMode | null {
   return null;
 }
 
+/** Reads the canonical raw mode from `data-theme`, falling back to `attribute` when `data-theme` is absent (e.g. SSR/host markup). */
 function readDocumentMode(attribute = "data-theme"): ColorMode | null {
   if (typeof document === "undefined") return null;
-  const raw = document.documentElement.getAttribute(attribute);
+  const raw =
+    document.documentElement.dataset.theme ??
+    document.documentElement.getAttribute(attribute.toLowerCase());
   if (raw === "light" || raw === "dark" || raw === "system") return raw;
   return null;
 }
