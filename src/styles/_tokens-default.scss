@@ -203,6 +203,10 @@
     --dx-input-radius: var(--dx-radius-sm);
     --dx-input-bg: var(--dx-surface-page);
     --dx-input-border: var(--dx-border-strong);
+    --dx-input-focus-outline: 2px solid transparent;
+    --dx-input-focus-offset: 0px;
+    --dx-input-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-brand) 26%, transparent);
+    --dx-input-focus-shadow-error: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 26%, transparent);
 
     --dx-card-radius: var(--dx-radius-md);
     --dx-card-border: var(--dx-border-hairline);

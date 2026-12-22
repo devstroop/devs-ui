@@ -54,6 +54,10 @@
     /* Focus & selection */
     --dx-focus-ring: 2px solid var(--dx-ink-primary);
     --dx-focus-offset: 1px;
+    --dx-input-focus-outline: 2px solid transparent;
+    --dx-input-focus-offset: 0px;
+    --dx-input-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-ink-primary) 22%, transparent);
+    --dx-input-focus-shadow-error: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 22%, transparent);
     --dx-selection-bg: var(--dx-brand-soft);
     --dx-selection-text: var(--dx-ink-primary);
 

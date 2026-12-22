@@ -39,9 +39,10 @@
     }
 
     &:focus {
-      outline: none;
+      outline: var(--dx-input-focus-outline);
+      outline-offset: var(--dx-input-focus-offset);
       border-color: var(--dx-brand);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-brand) 18%, transparent);
+      box-shadow: var(--dx-input-focus-shadow);
     }
 
     &:disabled {
@@ -52,9 +53,10 @@
       border-color: var(--dx-err-dot);
 
       &:focus {
-        outline: none;
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
         border-color: var(--dx-err-dot);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 18%, transparent);
+        box-shadow: var(--dx-input-focus-shadow-error);
       }
     }
   }
@@ -111,18 +113,20 @@
     }
 
     &:focus-within {
-      outline: none;
+      outline: var(--dx-input-focus-outline);
+      outline-offset: var(--dx-input-focus-offset);
       border-color: var(--dx-brand);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-brand) 18%, transparent);
+      box-shadow: var(--dx-input-focus-shadow);
     }
 
     &--invalid {
       border-color: var(--dx-err-dot);
 
       &:focus-within {
-        outline: none;
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
         border-color: var(--dx-err-dot);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 18%, transparent);
+        box-shadow: var(--dx-input-focus-shadow-error);
       }
     }
 
@@ -187,9 +191,10 @@
     }
 
     &:focus-within {
-      outline: none;
+      outline: var(--dx-input-focus-outline);
+      outline-offset: var(--dx-input-focus-offset);
       border-color: var(--dx-brand);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-brand) 18%, transparent);
+      box-shadow: var(--dx-input-focus-shadow);
     }
 
     &__input {

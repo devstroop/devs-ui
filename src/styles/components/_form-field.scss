@@ -31,9 +31,10 @@
         }
 
         &:focus-within {
-          outline: none;
+          outline: var(--dx-input-focus-outline);
+          outline-offset: var(--dx-input-focus-offset);
           border-color: var(--dx-brand);
-          box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-brand) 18%, transparent);
+          box-shadow: var(--dx-input-focus-shadow);
         }
 
         .dx-input,
@@ -180,9 +181,10 @@
     &--error:not(&--filled):not(&--flat) &__control:has(.dx-form-field__affix):focus-within,
     &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-input:focus,
     &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-textarea:focus {
-      outline: none;
+      outline: var(--dx-input-focus-outline);
+      outline-offset: var(--dx-input-focus-offset);
       border-color: var(--dx-err-dot);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 18%, transparent);
+      box-shadow: var(--dx-input-focus-shadow-error);
     }
 
     &--filled#{&}--error &__control:has(.dx-form-field__affix),

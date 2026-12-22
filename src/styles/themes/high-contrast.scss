@@ -54,6 +54,10 @@
     /* Prominent focus & selection */
     --dx-focus-ring: 3px solid var(--dx-brand);
     --dx-focus-offset: 2px;
+    --dx-input-focus-outline: var(--dx-focus-ring);
+    --dx-input-focus-offset: var(--dx-focus-offset);
+    --dx-input-focus-shadow: none;
+    --dx-input-focus-shadow-error: none;
     --dx-selection-bg: var(--dx-brand-soft);
     --dx-selection-text: var(--dx-ink-primary);
 
