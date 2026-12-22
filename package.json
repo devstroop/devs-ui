@@ -60,6 +60,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "build": "pnpm build:css && pnpm build:js && tsc --noEmit",
+    "prepare": "pnpm build",
     "lint:tokens": "node scripts/audit-tokens.mjs"
   },
   "peerDependencies": {
