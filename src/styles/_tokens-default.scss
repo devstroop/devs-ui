@@ -323,6 +323,95 @@
     --dx-logs-scrollbar-thumb-hover: rgba(156, 163, 175, 0.75);
   }
 
+  /* Public semantic palette, shade, and on-* contrast tokens (Radzen parity).
+   * Scoped to :root, [data-dx-theme], and [data-theme] so var() and color-mix()
+   * resolve against the active theme & color mode rather than stale :root values.
+   */
+  :root,
+  [data-dx-theme],
+  [data-theme] {
+    /* Primary (aliases --dx-brand) */
+    --dx-primary: var(--dx-brand);
+    --dx-primary-lighter: var(--dx-brand-soft);
+    --dx-primary-light: color-mix(in srgb, var(--dx-brand) 78%, var(--dx-surface-page));
+    --dx-primary-dark: color-mix(in srgb, var(--dx-brand) 82%, var(--dx-ink-primary));
+    --dx-primary-darker: color-mix(in srgb, var(--dx-brand) 65%, var(--dx-ink-primary));
+    --dx-on-primary: var(--dx-on-brand);
+    --dx-on-primary-lighter: var(--dx-brand-text);
+    --dx-on-primary-light: var(--dx-on-brand);
+    --dx-on-primary-dark: var(--dx-on-brand);
+    --dx-on-primary-darker: var(--dx-on-brand);
+
+    /* Secondary */
+    --dx-secondary-lighter: var(--dx-surface-hover);
+    --dx-secondary-light: color-mix(in srgb, var(--dx-secondary) 78%, var(--dx-surface-page));
+    --dx-secondary-dark: color-mix(in srgb, var(--dx-secondary) 82%, var(--dx-ink-primary));
+    --dx-secondary-darker: color-mix(in srgb, var(--dx-secondary) 65%, var(--dx-ink-primary));
+    --dx-on-secondary-lighter: var(--dx-ink-secondary);
+    --dx-on-secondary-light: var(--dx-on-secondary);
+    --dx-on-secondary-dark: var(--dx-on-secondary);
+    --dx-on-secondary-darker: var(--dx-on-secondary);
+
+    /* Base (neutral surface tone) */
+    --dx-base: var(--dx-surface-band);
+    --dx-base-lighter: var(--dx-surface-hover);
+    --dx-base-light: color-mix(in srgb, var(--dx-surface-band) 78%, var(--dx-surface-page));
+    --dx-base-dark: color-mix(in srgb, var(--dx-surface-band) 82%, var(--dx-ink-primary));
+    --dx-base-darker: color-mix(in srgb, var(--dx-surface-band) 65%, var(--dx-ink-primary));
+    --dx-on-base: var(--dx-ink-primary);
+    --dx-on-base-lighter: var(--dx-ink-primary);
+    --dx-on-base-light: var(--dx-ink-primary);
+    --dx-on-base-dark: var(--dx-ink-primary);
+    --dx-on-base-darker: var(--dx-surface-page);
+
+    /* Info */
+    --dx-info: var(--dx-info-dot);
+    --dx-info-lighter: var(--dx-info-bg);
+    --dx-info-light: color-mix(in srgb, var(--dx-info-dot) 78%, var(--dx-surface-page));
+    --dx-info-dark: color-mix(in srgb, var(--dx-info-dot) 82%, var(--dx-ink-primary));
+    --dx-info-darker: color-mix(in srgb, var(--dx-info-dot) 65%, var(--dx-ink-primary));
+    --dx-on-info-lighter: var(--dx-info-text);
+    --dx-on-info-light: var(--dx-on-info);
+    --dx-on-info-dark: var(--dx-on-info);
+    --dx-on-info-darker: var(--dx-on-info);
+
+    /* Success (aliases --dx-ok-*) */
+    --dx-success: var(--dx-ok-dot);
+    --dx-success-lighter: var(--dx-ok-bg);
+    --dx-success-light: color-mix(in srgb, var(--dx-ok-dot) 78%, var(--dx-surface-page));
+    --dx-success-dark: color-mix(in srgb, var(--dx-ok-dot) 82%, var(--dx-ink-primary));
+    --dx-success-darker: color-mix(in srgb, var(--dx-ok-dot) 65%, var(--dx-ink-primary));
+    --dx-on-success: var(--dx-on-ok);
+    --dx-on-success-lighter: var(--dx-ok-text);
+    --dx-on-success-light: var(--dx-on-ok);
+    --dx-on-success-dark: var(--dx-on-ok);
+    --dx-on-success-darker: var(--dx-on-ok);
+
+    /* Warning (aliases --dx-warn-*) */
+    --dx-warning: var(--dx-warn-dot);
+    --dx-warning-lighter: var(--dx-warn-bg);
+    --dx-warning-light: color-mix(in srgb, var(--dx-warn-dot) 78%, var(--dx-surface-page));
+    --dx-warning-dark: color-mix(in srgb, var(--dx-warn-dot) 82%, var(--dx-ink-primary));
+    --dx-warning-darker: color-mix(in srgb, var(--dx-warn-dot) 65%, var(--dx-ink-primary));
+    --dx-on-warning: var(--dx-on-warn);
+    --dx-on-warning-lighter: var(--dx-warn-text);
+    --dx-on-warning-light: var(--dx-on-warn);
+    --dx-on-warning-dark: var(--dx-on-warn);
+    --dx-on-warning-darker: var(--dx-on-warn);
+
+    /* Danger (aliases --dx-err-*) */
+    --dx-danger: var(--dx-err-dot);
+    --dx-danger-lighter: var(--dx-err-bg);
+    --dx-danger-light: color-mix(in srgb, var(--dx-err-dot) 78%, var(--dx-surface-page));
+    --dx-danger-dark: color-mix(in srgb, var(--dx-err-dot) 82%, var(--dx-ink-primary));
+    --dx-danger-darker: color-mix(in srgb, var(--dx-err-dot) 65%, var(--dx-ink-primary));
+    --dx-on-danger: var(--dx-on-err);
+    --dx-on-danger-lighter: var(--dx-err-text);
+    --dx-on-danger-light: var(--dx-on-err);
+    --dx-on-danger-dark: var(--dx-on-err);
+    --dx-on-danger-darker: var(--dx-on-err);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :root {
       --dx-duration-fast: 0ms;
