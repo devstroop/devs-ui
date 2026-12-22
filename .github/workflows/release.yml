@@ -106,7 +106,7 @@ jobs:
         id: pack
         shell: bash
         run: |
-          TARBALL="$(pnpm pack --json | node -e 'const path = require("path"); const raw = JSON.parse(require("fs").readFileSync(0, "utf8")); const entry = Array.isArray(raw) ? raw[0] : raw; if (typeof entry?.filename !== "string" || !entry.filename) { console.error("Invalid pnpm pack --json output"); process.exit(1); } console.log(path.resolve(process.cwd(), entry.filename));')"
+          TARBALL="$(npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP" --json | node -e 'const path = require("path"); const raw = JSON.parse(require("fs").readFileSync(0, "utf8")); const entry = Array.isArray(raw) ? raw[0] : raw; if (typeof entry?.filename !== "string" || !entry.filename) { console.error("Invalid npm pack --json output"); process.exit(1); } console.log(path.resolve(process.env.RUNNER_TEMP, entry.filename));')"
           test -f "$TARBALL"
           echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
           CONTENTS="$(tar -tzf "$TARBALL")"
