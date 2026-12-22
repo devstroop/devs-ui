@@ -284,4 +284,40 @@ describe("DataGrid", () => {
     expect(onRowSave).toHaveBeenCalledWith(ROWS[3], { name: "Edge Delta Updated" });
     expect(onSettingsChange).toHaveBeenCalled();
   });
+
+  it("wires ARIA attributes, Escape focus return, and outside-pointer dismissal on checkboxList filter menu", () => {
+    const cols: DataGridColumn<ServerRow>[] = [
+      { key: "name", header: "Name", render: (r) => r.name },
+      {
+        key: "region",
+        header: "Region",
+        filterable: true,
+        filterMode: "checkboxList",
+        render: (r) => r.region,
+      },
+    ];
+    render(
+      <DataGrid rows={ROWS} columns={cols} getRowKey={(r) => r.id} paginated={false} />,
+    );
+
+    const trigger = screen.getByRole("button", { name: /Filter Region/i });
+    expect(trigger).toHaveAttribute("aria-haspopup", "true");
+    const menuId = trigger.getAttribute("aria-controls");
+    expect(menuId).toBeTruthy();
+
+    fireEvent.click(trigger);
+    const menu = screen.getByRole("group", { name: "Filter options for Region" });
+    expect(menu).toHaveAttribute("id", menuId);
+
+    // Escape closes and returns focus to trigger
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("group", { name: "Filter options for Region" })).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+
+    // Outside pointerdown closes menu without stealing focus
+    fireEvent.click(trigger);
+    expect(screen.getByRole("group", { name: "Filter options for Region" })).toBeInTheDocument();
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("group", { name: "Filter options for Region" })).not.toBeInTheDocument();
+  });
 });

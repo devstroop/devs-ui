@@ -1,6 +1,7 @@
 import {
   Fragment,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -453,7 +454,10 @@ export function DataGrid<T>({
   const [checkboxFilters, setCheckboxFilters] = useState<Record<string, string[]>>(
     settings?.checkboxFilters ?? {},
   );
+  const gridId = useId();
   const [openCheckboxFilterKey, setOpenCheckboxFilterKey] = useState<string | null>(null);
+  const cbFilterTriggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const cbFilterMenuRef = useRef<HTMLDivElement | null>(null);
   const [sorts, setSorts] = useState<DataGridSortDescriptor[]>(settings?.sorts ?? []);
   const [page, setPage] = useState(settings?.page ?? 1);
   const [pageSize, setPageSize] = useState(settings?.pageSize ?? initialPageSize);
@@ -505,6 +509,34 @@ export function DataGrid<T>({
     },
     [],
   );
+
+  useEffect(() => {
+    if (!openCheckboxFilterKey) return;
+    const activeKey = openCheckboxFilterKey;
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpenCheckboxFilterKey(null);
+        cbFilterTriggerRefs.current.get(activeKey)?.focus();
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (
+        target &&
+        !cbFilterMenuRef.current?.contains(target) &&
+        !cbFilterTriggerRefs.current.get(activeKey)?.contains(target)
+      ) {
+        setOpenCheckboxFilterKey(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [openCheckboxFilterKey]);
 
   useEffect(() => {
     setPageSize(initialPageSize);
@@ -1773,6 +1805,7 @@ export function DataGrid<T>({
                     const distinctVals = distinctColumnValues.get(col.key) ?? [];
                     const selectedVals = checkboxFilters[col.key] ?? [];
                     const isMenuOpen = openCheckboxFilterKey === col.key;
+                    const menuId = `${gridId}-cb-filter-${col.key}`;
 
                     return (
                       <th
@@ -1786,6 +1819,10 @@ export function DataGrid<T>({
                           ) : effectiveColFilterMode === "checkboxList" ? (
                             <div className="dx-datagrid__cb-filter">
                               <button
+                                ref={(el) => {
+                                  if (el) cbFilterTriggerRefs.current.set(col.key, el);
+                                  else cbFilterTriggerRefs.current.delete(col.key);
+                                }}
                                 type="button"
                                 className={`dx-datagrid__cb-filter-trigger ${
                                   selectedVals.length > 0
@@ -1793,6 +1830,8 @@ export function DataGrid<T>({
                                     : ""
                                 }`.trim()}
                                 aria-expanded={isMenuOpen}
+                                aria-haspopup="true"
+                                aria-controls={menuId}
                                 aria-label={`Filter ${label}`}
                                 onClick={() =>
                                   setOpenCheckboxFilterKey((prev) =>
@@ -1809,6 +1848,8 @@ export function DataGrid<T>({
                               </button>
                               {isMenuOpen ? (
                                 <div
+                                  ref={cbFilterMenuRef}
+                                  id={menuId}
                                   className="dx-datagrid__cb-filter-menu"
                                   role="group"
                                   aria-label={`Filter options for ${label}`}
