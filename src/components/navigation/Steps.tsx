@@ -59,6 +59,7 @@ export interface StepsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChan
   transition?: StepsTransition;
   transitionDuration?: number;
   onFinish?: () => void;
+  bordered?: boolean;
   ref?: Ref<StepsRef>;
 }
 
@@ -90,6 +91,7 @@ export function Steps({
   transition = "none",
   transitionDuration = 200,
   onFinish,
+  bordered = false,
   ref,
   className = "",
   style,
@@ -256,6 +258,7 @@ export function Steps({
 
   const panelClasses = [
     "dx-steps__panel",
+    bordered ? "dx-steps__panel--bordered" : "",
     transition === "fade" ? "dx-steps__panel--fade" : "",
     transition === "slide"
       ? direction === "forward"
