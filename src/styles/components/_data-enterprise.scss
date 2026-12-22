@@ -618,16 +618,43 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 6px;
+      width: 24px;
+      max-width: 50%;
       cursor: ew-resize;
       touch-action: none;
+      outline: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: 4px;
+        width: 3px;
+        border-radius: 2px;
+        background: transparent;
+        transition: var(--dx-transition-colors);
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        background: var(--dx-on-brand);
+      }
+
+      @include mx.focus-ring(-2px);
 
       &--start {
         inset-inline-start: 0;
+
+        &::after {
+          inset-inline-start: 2px;
+        }
       }
 
       &--end {
         inset-inline-end: 0;
+
+        &::after {
+          inset-inline-end: 2px;
+        }
       }
     }
   }

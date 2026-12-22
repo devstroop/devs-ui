@@ -159,4 +159,55 @@ describe("Gantt", () => {
 
     removeSpy.mockRestore();
   });
+
+  it("supports keyboard move/resize on task bars and focusable separator resize handles", () => {
+    const onTaskMove = vi.fn();
+    const onTaskResize = vi.fn();
+    const { container } = render(
+      <Gantt
+        tasks={TASKS}
+        allowMove
+        allowResize
+        onTaskMove={onTaskMove}
+        onTaskResize={onTaskResize}
+      />,
+    );
+
+    const bars = container.querySelectorAll(".dx-gantt__bar");
+    const summaryBar = bars[0];
+    const designBar = bars[1];
+
+    // Summary rows ignore keyboard move/resize
+    fireEvent.keyDown(summaryBar, { key: "ArrowRight" });
+    fireEvent.keyDown(summaryBar, { key: "ArrowRight", shiftKey: true });
+    expect(onTaskMove).not.toHaveBeenCalled();
+    expect(onTaskResize).not.toHaveBeenCalled();
+
+    // Plain ArrowRight moves task +1 day
+    fireEvent.keyDown(designBar, { key: "ArrowRight" });
+    expect(onTaskMove).toHaveBeenCalledTimes(1);
+    const [, movedStart, movedEnd] = onTaskMove.mock.calls[0];
+    expect(movedStart.getDate()).toBe(2);
+    expect(movedEnd.getDate()).toBe(6);
+
+    // Shift+ArrowRight resizes end date +1 day
+    fireEvent.keyDown(designBar, { key: "ArrowRight", shiftKey: true });
+    expect(onTaskResize).toHaveBeenCalledTimes(1);
+    expect(onTaskResize.mock.calls[0][2].getDate()).toBe(6);
+
+    // Focusable separator handles resize start/end in 1-day (or 7-day with Shift) steps
+    onTaskResize.mockClear();
+    const startHandle = screen.getByRole("separator", { name: "Resize start of Design" });
+    const endHandle = screen.getByRole("separator", { name: "Resize end of Design" });
+    expect(startHandle).toHaveAttribute("tabindex", "0");
+    expect(endHandle).toHaveAttribute("tabindex", "0");
+
+    fireEvent.keyDown(startHandle, { key: "ArrowRight" });
+    expect(onTaskResize).toHaveBeenCalledTimes(1);
+    expect(onTaskResize.mock.calls[0][1].getDate()).toBe(2);
+
+    fireEvent.keyDown(endHandle, { key: "ArrowRight", shiftKey: true });
+    expect(onTaskResize).toHaveBeenCalledTimes(2);
+    expect(onTaskResize.mock.calls[1][2].getDate()).toBe(12);
+  });
 });

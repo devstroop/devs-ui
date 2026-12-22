@@ -1161,6 +1161,21 @@ export function Gantt({
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
                             onTaskClick?.(task);
+                            return;
+                          }
+                          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                          if (isSummary) return;
+                          const origStartMs = row.effectiveStart.getTime();
+                          const origEndMs = Math.max(origStartMs + DAY_MS, row.effectiveEnd.getTime());
+                          const deltaMs = (e.key === "ArrowRight" ? 1 : -1) * DAY_MS;
+                          if (e.shiftKey || e.altKey) {
+                            if (!allowResize) return;
+                            e.preventDefault();
+                            const newEnd = new Date(Math.max(origStartMs + DAY_MS, origEndMs + deltaMs));
+                            onTaskResize?.(task, new Date(origStartMs), newEnd);
+                          } else if (allowMove) {
+                            e.preventDefault();
+                            onTaskMove?.(task, new Date(origStartMs + deltaMs), new Date(origEndMs + deltaMs));
                           }
                         }}
                         title={`${task.title}: ${formatShortDate(new Date(startMs))} – ${formatShortDate(new Date(endMs))} (${effectiveProgress}%)`}
@@ -1177,14 +1192,44 @@ export function Gantt({
                         {allowResize && !isSummary ? (
                           <>
                             <span
+                              role="separator"
+                              tabIndex={0}
+                              aria-orientation="vertical"
+                              aria-label={`Resize start of ${task.title}`}
                               className="dx-gantt__resize-handle dx-gantt__resize-handle--start"
                               onPointerDown={(e) => startBarDrag(e, row, "resize-start")}
-                              aria-label={`Resize start of ${task.title}`}
+                              onClick={(e) => e.stopPropagation()}
+                              onKeyDown={(e) => {
+                                if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                                e.preventDefault();
+                                e.stopPropagation();
+                                const origStartMs = row.effectiveStart.getTime();
+                                const origEndMs = Math.max(origStartMs + DAY_MS, row.effectiveEnd.getTime());
+                                const step = (e.shiftKey ? 7 : 1) * DAY_MS;
+                                const deltaMs = (e.key === "ArrowRight" ? 1 : -1) * step;
+                                const newStart = new Date(Math.min(origEndMs - DAY_MS, origStartMs + deltaMs));
+                                onTaskResize?.(task, newStart, new Date(origEndMs));
+                              }}
                             />
                             <span
+                              role="separator"
+                              tabIndex={0}
+                              aria-orientation="vertical"
+                              aria-label={`Resize end of ${task.title}`}
                               className="dx-gantt__resize-handle dx-gantt__resize-handle--end"
                               onPointerDown={(e) => startBarDrag(e, row, "resize-end")}
-                              aria-label={`Resize end of ${task.title}`}
+                              onClick={(e) => e.stopPropagation()}
+                              onKeyDown={(e) => {
+                                if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                                e.preventDefault();
+                                e.stopPropagation();
+                                const origStartMs = row.effectiveStart.getTime();
+                                const origEndMs = Math.max(origStartMs + DAY_MS, row.effectiveEnd.getTime());
+                                const step = (e.shiftKey ? 7 : 1) * DAY_MS;
+                                const deltaMs = (e.key === "ArrowRight" ? 1 : -1) * step;
+                                const newEnd = new Date(Math.max(origStartMs + DAY_MS, origEndMs + deltaMs));
+                                onTaskResize?.(task, new Date(origStartMs), newEnd);
+                              }}
                             />
                           </>
                         ) : null}
