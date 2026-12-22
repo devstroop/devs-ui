@@ -87,21 +87,39 @@ describe("theme helpers", () => {
 
     setColorMode("dark", el, "data-color-mode");
     expect(el.getAttribute("data-color-mode")).toBe("dark");
-    expect(el.dataset.theme).toBeUndefined();
-    expect(el.dataset.resolvedTheme).toBeUndefined();
+    expect(el.dataset.theme).toBe("dark");
+    expect(el.dataset.resolvedTheme).toBe("dark");
 
-    setColorMode("light", el);
+    setColorMode("system", el, "data-color-mode");
+    expect(el.getAttribute("data-color-mode")).toBe(resolveColorMode("system"));
+    expect(el.dataset.theme).toBe("system");
+    expect(el.dataset.resolvedTheme).toBe(resolveColorMode("system"));
+
+    setColorMode("light", el, "DATA-THEME");
     expect(el.getAttribute("data-color-mode")).toBeNull();
     expect(el.dataset.theme).toBe("light");
     expect(el.dataset.resolvedTheme).toBe("light");
 
+    setColorMode("dark", el, "data-resolved-theme");
+    expect(el.dataset.theme).toBe("dark");
+    expect(el.dataset.resolvedTheme).toBe("dark");
+
     document.documentElement.removeAttribute("data-app-mode");
     render(<ModeHarness attribute="data-app-mode" />);
     expect(document.documentElement.getAttribute("data-app-mode")).toBe("light");
-    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.dataset.resolvedTheme).toBe("light");
 
     fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
     expect(document.documentElement.getAttribute("data-app-mode")).toBe("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(document.documentElement.dataset.resolvedTheme).toBe("dark");
+
+    // Remount after system mode was mirrored to data-theme while data-app-mode holds resolved value
+    setColorMode("system", document.documentElement, "data-app-mode");
+    const { unmount } = render(<ModeHarness attribute="data-app-mode" />);
+    expect(screen.getAllByTestId("mode").at(-1)).toHaveTextContent("system");
+    unmount();
     document.documentElement.removeAttribute("data-app-mode");
   });
 });
