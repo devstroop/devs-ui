@@ -49,27 +49,22 @@ function NavButton({
   onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <Button
+      variant={selected ? "flat" : "text"}
+      severity={selected ? "primary" : "base"}
+      size="sm"
+      fullWidth
+      icon={icon}
+      iconOnly={compact}
       title={label}
+      aria-label={compact ? label : undefined}
+      onClick={onClick}
       style={{
-        display: "flex",
-        alignItems: "center",
         justifyContent: compact ? "center" : "flex-start",
-        gap: 8,
-        width: "100%",
-        padding: "6px 8px",
-        borderRadius: "var(--dx-radius-sm)",
-        border: 0,
-        cursor: "pointer",
-        background: selected ? "var(--dx-brand-soft)" : "transparent",
-        color: selected ? "var(--dx-brand-text)" : "var(--dx-ink-primary)",
       }}
     >
-      <Icon name={icon} size={18} />
-      {compact ? null : <span>{label}</span>}
-    </button>
+      {compact ? undefined : label}
+    </Button>
   );
 }
 
