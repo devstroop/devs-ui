@@ -1121,7 +1121,7 @@ export function Chart({
               height,
               touchAction: allowZoom && !isRadial && !isFunnel && zoomRange !== null ? "none" : "pan-y",
             }}
-            role="img"
+            role={(isRadial || isFunnel) && onSeriesClick ? "group" : "img"}
             aria-label={`Chart (${type})`}
             data-sampling={sampling}
             onMouseLeave={() => updateHover(null)}
@@ -1164,8 +1164,9 @@ export function Chart({
                             strokeWidth={cornerRadius > 0 ? Math.min(4, cornerRadius) : undefined}
                             strokeLinejoin={cornerRadius > 0 ? "round" : undefined}
                             className="dx-chart__slice"
-                            role="button"
-                            tabIndex={0}
+                            role={onSeriesClick ? "button" : undefined}
+                            tabIndex={onSeriesClick ? 0 : undefined}
+                            aria-label={onSeriesClick ? `${slice.label}: ${slice.value}` : undefined}
                             onMouseEnter={() => updateHover(slice.syncIdx)}
                             onClick={() =>
                               onSeriesClick?.({
@@ -1251,9 +1252,9 @@ export function Chart({
                             fill={slice.color}
                             opacity={hoveredSlice === null || isHovered ? 0.92 : 0.48}
                             className="dx-chart__slice"
-                            role="button"
-                            tabIndex={0}
-                            aria-label={`${slice.label}: ${slice.value}`}
+                            role={onSeriesClick ? "button" : undefined}
+                            tabIndex={onSeriesClick ? 0 : undefined}
+                            aria-label={onSeriesClick ? `${slice.label}: ${slice.value}` : undefined}
                             onMouseEnter={() => updateHover(slice.syncIdx)}
                             onClick={() =>
                               onSeriesClick?.({

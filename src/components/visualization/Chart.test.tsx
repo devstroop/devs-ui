@@ -286,4 +286,31 @@ describe("Chart", () => {
     );
     expect(container.querySelector(".dx-chart__range-step-area")).toBeInTheDocument();
   });
+
+  it("uses group role and focusable slice buttons only when onSeriesClick is provided", () => {
+    const onSeriesClick = vi.fn();
+    const pieSeries = [{ name: "Share", data: [60, 40] }];
+    const { rerender } = render(
+      <Chart categories={["A", "B"]} series={pieSeries} type="pie" />,
+    );
+
+    expect(screen.getByRole("img", { name: "Chart (pie)" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "A: 60" })).toBeNull();
+
+    rerender(
+      <Chart
+        categories={["A", "B"]}
+        series={pieSeries}
+        type="pie"
+        onSeriesClick={onSeriesClick}
+      />,
+    );
+
+    expect(screen.getByRole("group", { name: "Chart (pie)" })).toBeInTheDocument();
+    const sliceBtn = screen.getByRole("button", { name: "A: 60" });
+    expect(sliceBtn).toHaveAttribute("tabindex", "0");
+    fireEvent.keyDown(sliceBtn, { key: "Enter" });
+    expect(onSeriesClick).toHaveBeenCalledTimes(1);
+    expect(onSeriesClick.mock.calls[0][0]).toMatchObject({ category: "A", value: 60 });
+  });
 });
