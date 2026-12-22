@@ -5,14 +5,26 @@ import {
   Breadcrumb,
   Button,
   Chat,
+  DropDown,
   Stack,
   Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
   Text,
   Toc,
   type ChatAttachment,
   type ChatMessage,
   type ChatToolCall,
 } from "../../../src";
+
+const MODEL_OPTIONS = [
+  { value: "gemini-2.5-pro", label: "gemini-2.5-pro" },
+  { value: "gemini-2.5-flash", label: "gemini-2.5-flash" },
+];
 import { DemoSection } from "../../components/DemoSection";
 
 const INITIAL_MESSAGES: ChatMessage[] = [
@@ -187,27 +199,27 @@ export function ChatPage() {
               Generative UI
             </Badge>
           </div>
-          <table style={{ width: "100%", fontSize: "12px", borderCollapse: "collapse" }}>
-            <thead>
-              <tr>
-                <th style={{ textAlign: "left", padding: "2px 4px" }}>Node</th>
-                <th style={{ textAlign: "right", padding: "2px 4px" }}>p50</th>
-                <th style={{ textAlign: "right", padding: "2px 4px" }}>p95</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style={{ padding: "2px 4px" }}>edge-01</td>
-                <td style={{ textAlign: "right", padding: "2px 4px" }}>12 ms</td>
-                <td style={{ textAlign: "right", padding: "2px 4px" }}>24 ms</td>
-              </tr>
-              <tr>
-                <td style={{ padding: "2px 4px" }}>edge-02</td>
-                <td style={{ textAlign: "right", padding: "2px 4px" }}>16 ms</td>
-                <td style={{ textAlign: "right", padding: "2px 4px" }}>31 ms</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table density="compact">
+            <TableHeader>
+              <TableRow>
+                <TableHeaderCell>Node</TableHeaderCell>
+                <TableHeaderCell style={{ textAlign: "right" }}>p50</TableHeaderCell>
+                <TableHeaderCell style={{ textAlign: "right" }}>p95</TableHeaderCell>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell>edge-01</TableCell>
+                <TableCell style={{ textAlign: "right" }}>12 ms</TableCell>
+                <TableCell style={{ textAlign: "right" }}>24 ms</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>edge-02</TableCell>
+                <TableCell style={{ textAlign: "right" }}>16 ms</TableCell>
+                <TableCell style={{ textAlign: "right" }}>31 ms</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       );
     }
@@ -274,15 +286,14 @@ export function ChatPage() {
                 <Chat
                   title="Ops Assistant"
                   header={
-                    <select
-                      className="dx-datafilter__select dx-ai-prompt__model"
+                    <DropDown
+                      options={MODEL_OPTIONS}
                       value={model}
-                      onChange={(e) => setModel(e.target.value)}
+                      onChange={(next) => {
+                        if (next) setModel(next);
+                      }}
                       aria-label="Chat model"
-                    >
-                      <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                      <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                    </select>
+                    />
                   }
                   showClearButton
                   onClear={() => {
