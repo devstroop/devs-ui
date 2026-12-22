@@ -99,7 +99,7 @@ export function Heatmap({
   max,
   width = 560,
   height = 240,
-  color = "var(--ui-brand)",
+  color = "var(--dx-brand)",
   showValues = false,
   formatValue,
   onCellClick,
@@ -118,10 +118,10 @@ export function Heatmap({
     const updatePalette = () => {
       const el = rootRef.current;
       setPalette({
-        bgRgb: resolveColorRgb("var(--ui-surface-card)", el, FALLBACK_COLORS.bgRgb),
+        bgRgb: resolveColorRgb("var(--dx-surface-card)", el, FALLBACK_COLORS.bgRgb),
         cellRgb: resolveColorRgb(color, el, FALLBACK_COLORS.cellRgb),
-        inkRgb: resolveColorRgb("var(--ui-ink-primary)", el, FALLBACK_COLORS.inkRgb),
-        pageRgb: resolveColorRgb("var(--ui-surface-page)", el, FALLBACK_COLORS.pageRgb),
+        inkRgb: resolveColorRgb("var(--dx-ink-primary)", el, FALLBACK_COLORS.inkRgb),
+        pageRgb: resolveColorRgb("var(--dx-surface-page)", el, FALLBACK_COLORS.pageRgb),
       });
     };
 
@@ -138,7 +138,7 @@ export function Heatmap({
         "data-resolved-theme",
         "data-mode",
         "data-contrast",
-        "data-ui-theme",
+        "data-dx-theme",
       ],
     };
     let node: Element | null = rootRef.current;
@@ -180,8 +180,8 @@ export function Heatmap({
     ];
     const cellLum = relativeLuminance(blended);
     return contrastRatio(cellLum, pageLum) > contrastRatio(cellLum, inkLum)
-      ? "var(--ui-surface-page)"
-      : "var(--ui-ink-primary)";
+      ? "var(--dx-surface-page)"
+      : "var(--dx-ink-primary)";
   };
 
   const padLeft = 64;
@@ -196,13 +196,13 @@ export function Heatmap({
   return (
     <div
       ref={rootRef}
-      className={`ui-heatmap ${className}`.trim()}
+      className={`dx-heatmap ${className}`.trim()}
       style={{ position: "relative", ...style }}
       {...rest}
     >
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="ui-heatmap__svg"
+        className="dx-heatmap__svg"
         style={{ height }}
         role="img"
         aria-label={`Heatmap (${yLabels.length} by ${xLabels.length})`}
@@ -214,9 +214,9 @@ export function Heatmap({
               x={padLeft - 8}
               y={padTop + r * cellH + cellH / 2 + 4}
               textAnchor="end"
-              fill="var(--ui-ink-muted)"
+              fill="var(--dx-ink-muted)"
               fontSize={10}
-              fontFamily="var(--ui-font)"
+              fontFamily="var(--dx-font)"
             >
               {yl}
             </text>
@@ -237,9 +237,9 @@ export function Heatmap({
                     rx={2}
                     fill={color}
                     fillOpacity={fillOpacity}
-                    stroke={isHov ? "var(--ui-ink-primary)" : "transparent"}
+                    stroke={isHov ? "var(--dx-ink-primary)" : "transparent"}
                     strokeWidth={isHov ? 1.5 : 0}
-                    className="ui-heatmap__cell"
+                    className="dx-heatmap__cell"
                     role={onCellClick ? "button" : undefined}
                     tabIndex={onCellClick ? 0 : undefined}
                     aria-label={`${yl}, ${xl}: ${formatValue ? formatValue(val) : val}`}
@@ -273,7 +273,7 @@ export function Heatmap({
                       textAnchor="middle"
                       fill={pickTextColor(fillOpacity)}
                       fontSize={9}
-                      fontFamily="var(--ui-mono)"
+                      fontFamily="var(--dx-mono)"
                       pointerEvents="none"
                     >
                       {formatValue ? formatValue(val) : Math.round(val * 10) / 10}
@@ -291,9 +291,9 @@ export function Heatmap({
             x={padLeft + c * cellW + cellW / 2}
             y={height - 10}
             textAnchor="middle"
-            fill="var(--ui-ink-muted)"
+            fill="var(--dx-ink-muted)"
             fontSize={10}
-            fontFamily="var(--ui-font)"
+            fontFamily="var(--dx-font)"
           >
             {xl}
           </text>
@@ -301,13 +301,13 @@ export function Heatmap({
       </svg>
 
       {hovered ? (
-        <div className="ui-chart__tooltip" role="tooltip">
-          <div className="ui-chart__tooltip-title">
+        <div className="dx-chart__tooltip" role="tooltip">
+          <div className="dx-chart__tooltip-title">
             {yLabels[hovered.r]} · {xLabels[hovered.c]}
           </div>
-          <div className="ui-chart__tooltip-row">
-            <span className="ui-chart__tooltip-dot" style={{ background: color }} />
-            <strong className="ui-chart__tooltip-val">
+          <div className="dx-chart__tooltip-row">
+            <span className="dx-chart__tooltip-dot" style={{ background: color }} />
+            <strong className="dx-chart__tooltip-val">
               {formatValue ? formatValue(hovered.val) : hovered.val}
             </strong>
           </div>

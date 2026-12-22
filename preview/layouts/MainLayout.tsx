@@ -144,7 +144,7 @@ export function MainLayout({
   return (
     <Layout>
       <Header>
-        <Stack orientation="horizontal" align="center" gap={12} className="ui-preview-header-left">
+        <Stack orientation="horizontal" align="center" gap={12} className="dx-preview-header-left">
           <SidebarToggle
             size="sm"
             expanded={sidebarExpanded}
@@ -153,8 +153,8 @@ export function MainLayout({
           />
           <a
             href={BASE_URL}
-            aria-label="Devs UI"
-            className="ui-brand ui-preview-brand"
+            aria-label="Dx UI"
+            className="dx-brand dx-preview-brand"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
@@ -164,20 +164,20 @@ export function MainLayout({
             <img
               src={`${BASE_URL}logo.svg`}
               alt=""
-              className="ui-brand-logo"
+              className="dx-brand-logo"
               width={24}
               height={24}
             />
-            <span className="ui-brand-name">Devs UI</span>
-            <span className="ui-brand-subtitle">Component Library</span>
+            <span className="dx-brand-name">Dx UI</span>
+            <span className="dx-brand-subtitle">Component Library</span>
           </a>
         </Stack>
-        <Stack orientation="horizontal" align="center" gap={8} className="ui-preview-header-controls">
-          {/* <span className="ui-preview-header-action">
+        <Stack orientation="horizontal" align="center" gap={8} className="dx-preview-header-controls">
+          {/* <span className="dx-preview-header-action">
             <Badge severity="info" shade="lighter" pill>Action: {lastAction}</Badge>
           </span> */}
           <DropDown
-            className="ui-preview-theme-picker"
+            className="dx-preview-theme-picker"
             options={themeOptions}
             value={themeStyle}
             onChange={(next) => {
@@ -194,7 +194,7 @@ export function MainLayout({
             <Icon name={dark ? "light_mode" : "dark_mode"} size={16} />
           </ToggleButton>
           <Button
-            href="https://github.com/devstroop/devs-ui"
+            href="https://github.com/devstroop/dx-ui"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View repository on GitHub"
@@ -239,7 +239,7 @@ export function MainLayout({
             }}
           />
         ) : (
-          <Text variant="body2" muted as="p" className="ui-preview-sidebar-empty">
+          <Text variant="body2" muted as="p" className="dx-preview-sidebar-empty">
             No matching components
           </Text>
         )}
@@ -249,7 +249,7 @@ export function MainLayout({
         ref={bodyRef}
         footer={
           <Footer>
-            <span>@devstroop/devs-ui · v{APP_VERSION}</span>
+            <span>@devstroop/dx-ui · v{APP_VERSION}</span>
             <span>
               Powered by{" "}
               <Link href="https://devstroop.com" target="_blank" rel="noopener noreferrer">
@@ -259,7 +259,7 @@ export function MainLayout({
           </Footer>
         }
       >
-        <div className="ui-preview-page-wrap">{children}</div>
+        <div className="dx-preview-page-wrap">{children}</div>
       </Body>
     </Layout>
   );

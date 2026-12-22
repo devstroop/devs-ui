@@ -96,7 +96,7 @@ export function AppearanceToggle({
       aria-pressed={isDark}
       aria-label={ariaLabel ?? activeLabel}
       title={title ?? activeLabel}
-      className={`ui-appearance-toggle ${className}`.trim()}
+      className={`dx-appearance-toggle ${className}`.trim()}
       onClick={handleClick}
       {...rest}
     >

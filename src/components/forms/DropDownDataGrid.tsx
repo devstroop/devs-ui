@@ -508,11 +508,11 @@ function DropDownDataGridInner<T>(
     multiple && chips && selectedRows.length > 0 && selectedRows.length <= maxSelectedLabels;
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
 
   const formatSummaryText = (): string => {
@@ -540,9 +540,9 @@ function DropDownDataGridInner<T>(
   };
 
   const tableClasses = [
-    "ui-table",
-    density === "compact" ? "ui-ddg__table--compact" : "",
-    gridLines !== "default" ? `ui-ddg__table--lines-${gridLines}` : "",
+    "dx-table",
+    density === "compact" ? "dx-ddg__table--compact" : "",
+    gridLines !== "default" ? `dx-ddg__table--lines-${gridLines}` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -559,7 +559,7 @@ function DropDownDataGridInner<T>(
   const panel = (
     <div
       ref={panelRef}
-      className="ui-dropdown-panel ui-dropdown-panel--portal ui-ddg__panel"
+      className="dx-dropdown-panel dx-dropdown-panel--portal dx-ddg__panel"
       style={{
         ...(pos
           ? { top: pos.top, left: pos.left, minWidth: pos.minWidth }
@@ -567,10 +567,10 @@ function DropDownDataGridInner<T>(
         ...popupStyle,
       }}
     >
-      {headerTemplate ? <div className="ui-dropdown__header">{headerTemplate}</div> : null}
+      {headerTemplate ? <div className="dx-dropdown__header">{headerTemplate}</div> : null}
       {showSearch ? (
-        <div className="ui-filter-bar">
-          <div className="ui-search-field">
+        <div className="dx-filter-bar">
+          <div className="dx-search-field">
             <Icon name="search" size={15} />
             <input
               ref={searchRef}
@@ -589,13 +589,13 @@ function DropDownDataGridInner<T>(
               }}
               placeholder={searchPlaceholder}
               aria-label="Search records"
-              className="ui-search-field__input"
+              className="dx-search-field__input"
             />
             {query ? (
               <button
                 type="button"
                 aria-label="Clear search"
-                className="ui-ddg__search-clear"
+                className="dx-ddg__search-clear"
                 onClick={() => {
                   setQuery("");
                   searchRef.current?.focus();
@@ -607,7 +607,7 @@ function DropDownDataGridInner<T>(
           </div>
         </div>
       ) : null}
-      <div className="ui-ddg__scroll">
+      <div className="dx-ddg__scroll">
         <table
           id={gridId}
           role="grid"
@@ -617,7 +617,7 @@ function DropDownDataGridInner<T>(
           <thead>
             <tr>
               {multiple ? (
-                <th className="ui-ddg__check-col">
+                <th className="dx-ddg__check-col">
                   {allowSelectAll ? (
                     <input
                       type="checkbox"
@@ -635,7 +635,7 @@ function DropDownDataGridInner<T>(
                   c.width !== undefined
                     ? { width: typeof c.width === "number" ? `${c.width}px` : c.width }
                     : undefined;
-                const alignClass = c.align ? `ui-ddg__align-${c.align}` : "";
+                const alignClass = c.align ? `dx-ddg__align-${c.align}` : "";
                 return (
                   <th
                     key={c.key}
@@ -647,12 +647,12 @@ function DropDownDataGridInner<T>(
                           ? "descending"
                           : undefined
                     }
-                    className={`${alignClass} ${isSortable ? "ui-ddg__th--sortable" : ""}`.trim()}
+                    className={`${alignClass} ${isSortable ? "dx-ddg__th--sortable" : ""}`.trim()}
                   >
                     {isSortable ? (
                       <button
                         type="button"
-                        className="ui-ddg__sort-btn"
+                        className="dx-ddg__sort-btn"
                         onClick={() => toggleSort(c)}
                       >
                         <span>{c.header}</span>
@@ -678,7 +678,7 @@ function DropDownDataGridInner<T>(
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={totalColSpan} className="ui-dropdown__empty">
+                <td colSpan={totalColSpan} className="dx-dropdown__empty">
                   {loadingTemplate ?? "Loading…"}
                 </td>
               </tr>
@@ -707,13 +707,13 @@ function DropDownDataGridInner<T>(
                       aria-selected={isSelected}
                       onClick={selectRow}
                       onKeyDown={(e) => handleRowKeyDown(e, idx, selectRow)}
-                      className={`ui-ddg__row ${isSelected ? "ui-ddg__row--selected" : ""}`.trim()}
+                      className={`dx-ddg__row ${isSelected ? "dx-ddg__row--selected" : ""}`.trim()}
                     >
                       {multiple ? (
-                        <td className="ui-ddg__check-col">
+                        <td className="dx-ddg__check-col">
                           <span
                             aria-hidden="true"
-                            className={`ui-dropdown__checkbox ${isSelected ? "ui-dropdown__checkbox--checked" : ""}`.trim()}
+                            className={`dx-dropdown__checkbox ${isSelected ? "dx-dropdown__checkbox--checked" : ""}`.trim()}
                           >
                             {isSelected ? <Icon name="check" size={12} /> : null}
                           </span>
@@ -722,7 +722,7 @@ function DropDownDataGridInner<T>(
                       {columns.map((c) => (
                         <td
                           key={c.key}
-                          className={c.align ? `ui-ddg__align-${c.align}` : undefined}
+                          className={c.align ? `dx-ddg__align-${c.align}` : undefined}
                         >
                           {c.render(row)}
                         </td>
@@ -732,7 +732,7 @@ function DropDownDataGridInner<T>(
                 })}
                 {pageRows.length === 0 ? (
                   <tr>
-                    <td colSpan={totalColSpan} className="ui-dropdown__empty">
+                    <td colSpan={totalColSpan} className="dx-dropdown__empty">
                       {emptyTemplate ?? "No matches"}
                     </td>
                   </tr>
@@ -743,24 +743,24 @@ function DropDownDataGridInner<T>(
         </table>
       </div>
       {showPager ? (
-        <div className="ui-ddg__pager">
-          <div className="ui-ddg__pager-controls">
+        <div className="dx-ddg__pager">
+          <div className="dx-ddg__pager-controls">
             {pageSize && pageSize > 0 && totalPages > 1 ? (
               <>
                 <button
                   type="button"
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                 >
                   Prev
                 </button>
-                <span className="ui-ddg__page-info">
+                <span className="dx-ddg__page-info">
                   {safePage} / {totalPages}
                 </span>
                 <button
                   type="button"
-                  className="ui-btn ui-btn--sm"
+                  className="dx-btn dx-btn--sm"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 >
@@ -769,16 +769,16 @@ function DropDownDataGridInner<T>(
               </>
             ) : null}
           </div>
-          <div className="ui-ddg__pager-controls">
+          <div className="dx-ddg__pager-controls">
             {showPagingSummary ? (
-              <span className="ui-ddg__summary">
+              <span className="dx-ddg__summary">
                 {startIdx}–{endIdx} of {totalCount}
               </span>
             ) : null}
             {pageSizeOptions && pageSizeOptions.length > 0 ? (
               <select
                 aria-label="Rows per page"
-                className="ui-ddg__page-size"
+                className="dx-ddg__page-size"
                 value={pageSize ?? pageSizeOptions[0]}
                 onChange={(e) => setPageSize(Number(e.target.value))}
               >
@@ -792,13 +792,13 @@ function DropDownDataGridInner<T>(
           </div>
         </div>
       ) : null}
-      {footerTemplate ? <div className="ui-dropdown__footer">{footerTemplate}</div> : null}
+      {footerTemplate ? <div className="dx-dropdown__footer">{footerTemplate}</div> : null}
     </div>
   );
 
   return (
-    <div ref={rootRef} className={`ui-dropdown ${className}`.trim()} style={style} {...rest}>
-      <div className="ui-dropdown__control">
+    <div ref={rootRef} className={`dx-dropdown ${className}`.trim()} style={style} {...rest}>
+      <div className="dx-dropdown__control">
         <div
           ref={triggerRef}
           role="combobox"
@@ -813,22 +813,22 @@ function DropDownDataGridInner<T>(
             if (!disabled && !readOnly) setOpen((v) => !v);
           }}
           onKeyDown={handleTriggerKeyDown}
-          className={`ui-input ${sizeClass} ui-dropdown__trigger ${showInlineChips ? "ui-dropdown__trigger--chips" : ""} ${showClear ? "ui-dropdown__trigger--clearable" : ""} ${disabled ? "ui-dropdown__trigger--disabled" : ""}`.trim()}
+          className={`dx-input ${sizeClass} dx-dropdown__trigger ${showInlineChips ? "dx-dropdown__trigger--chips" : ""} ${showClear ? "dx-dropdown__trigger--clearable" : ""} ${disabled ? "dx-dropdown__trigger--disabled" : ""}`.trim()}
         >
           {showInlineChips ? (
-            <div className="ui-dropdown__chips-inline">
+            <div className="dx-dropdown__chips-inline">
               {selectedRows.map((row) => {
                 const key = getRowKey(row);
                 const label = getRowLabel(row);
                 return (
-                  <span key={key} className="ui-chip ui-chip--xs">
+                  <span key={key} className="dx-chip dx-chip--xs">
                     <span>{label}</span>
                     {!disabled && !readOnly ? (
                       <button
                         type="button"
                         tabIndex={-1}
                         aria-label={`Remove ${label}`}
-                        className="ui-chip__remove"
+                        className="dx-chip__remove"
                         onClick={(e) => {
                           e.stopPropagation();
                           toggleMulti(key);
@@ -843,7 +843,7 @@ function DropDownDataGridInner<T>(
             </div>
           ) : (
             <span
-              className={`ui-dropdown__value ${hasSelection ? "" : "ui-dropdown__value--placeholder"}`.trim()}
+              className={`dx-dropdown__value ${hasSelection ? "" : "dx-dropdown__value--placeholder"}`.trim()}
             >
               {multiple
                 ? formatMultiDisplay()
@@ -854,7 +854,7 @@ function DropDownDataGridInner<T>(
                   : placeholder}
             </span>
           )}
-          <span className="ui-dropdown__actions">
+          <span className="dx-dropdown__actions">
             <Icon name="keyboard_arrow_down" size={14} />
           </span>
         </div>
@@ -863,7 +863,7 @@ function DropDownDataGridInner<T>(
             type="button"
             aria-label="Clear selection"
             onClick={clearSelection}
-            className="ui-dropdown__clear"
+            className="dx-dropdown__clear"
           >
             <Icon name="close" size={13} />
           </button>

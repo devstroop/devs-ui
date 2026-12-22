@@ -12,10 +12,10 @@ describe("Markdown", () => {
     );
 
     expect(container.querySelector("del")?.textContent).toBe("Old");
-    expect(container.querySelector("hr.ui-markdown__hr")).toBeTruthy();
-    expect(container.querySelectorAll(".ui-markdown__task-checkbox").length).toBe(2);
+    expect(container.querySelector("hr.dx-markdown__hr")).toBeTruthy();
+    expect(container.querySelectorAll(".dx-markdown__task-checkbox").length).toBe(2);
     expect(screen.getByAltText("Logo")).toBeTruthy();
-    expect(container.querySelector("a.ui-markdown__heading-anchor")?.getAttribute("href")).toBe(
+    expect(container.querySelector("a.dx-markdown__heading-anchor")?.getAttribute("href")).toBe(
       "#overview",
     );
   });

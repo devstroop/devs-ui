@@ -21,8 +21,8 @@ describe("RadialGauge", () => {
         tickStep={20}
         tickPosition="outer"
         pointers={[
-          { value: 40, color: "var(--ui-brand)", shape: "needle" },
-          { value: 75, color: "var(--ui-err-dot)", shape: "line" },
+          { value: 40, color: "var(--dx-brand)", shape: "needle" },
+          { value: 75, color: "var(--dx-err-dot)", shape: "line" },
         ]}
         centerContent={<span data-testid="rg-center">40</span>}
       />,

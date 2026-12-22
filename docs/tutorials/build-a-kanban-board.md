@@ -4,7 +4,7 @@ In this tutorial, you will build an interactive multi-column Kanban board using 
 
 ## Prerequisites
 
-- A React 19 project with `@devstroop/devs-ui` installed (see [Quickstart](quickstart.md)).
+- A React 19 project with `@devstroop/dx-ui` installed (see [Quickstart](quickstart.md)).
 
 ## Step 1: Model tasks and columns
 
@@ -20,7 +20,7 @@ import {
   Stack,
   Text,
   type DropZoneItemEventArgs,
-} from "@devstroop/devs-ui";
+} from "@devstroop/dx-ui";
 
 type ColumnStatus = "backlog" | "in-progress" | "review" | "done";
 
@@ -138,7 +138,7 @@ Pass `data`, `itemSelector`, `getItemKey`, and `renderItem` to `DropZoneContaine
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "var(--ui-space-4)",
+            gap: "var(--dx-space-4)",
           }}
         >
           {COLUMNS.map((col) => {
@@ -177,7 +177,7 @@ Pass `data`, `itemSelector`, `getItemKey`, and `renderItem` to `DropZoneContaine
 ## What you built
 
 - A 4-column drag-and-drop board powered by **`DropZoneContainer`** and **`DropZone`**.
-- Semantic column tones (`neutral`, `info`, `warn`, `ok`) driven by `--ui-*` tokens.
+- Semantic column tones (`neutral`, `info`, `warn`, `ok`) driven by `--dx-*` tokens.
 - Declarative transition validation via `canDrop` and state updates via `onDrop`.
 - Move-to buttons inside `renderItem` give touch and keyboard users an equivalent path that respects the same `canDrop` rules; `DropZone` cards themselves are HTML5 draggable list items without built-in touch or keyboard handlers.
 

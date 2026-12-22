@@ -17,17 +17,17 @@ describe("Overlay", () => {
       </Overlay>,
     );
 
-    const wrapper = container.querySelector(".ui-overlay-container") as HTMLElement;
-    expect(wrapper.className).toContain("ui-overlay-container--active");
+    const wrapper = container.querySelector(".dx-overlay-container") as HTMLElement;
+    expect(wrapper.className).toContain("dx-overlay-container--active");
 
     const overlay = screen.getByRole("status");
     expect(overlay.getAttribute("aria-live")).toBe("polite");
-    expect(overlay.className).toContain("ui-overlay--transparent");
+    expect(overlay.className).toContain("dx-overlay--transparent");
     expect(overlay.style.zIndex).toBe("120");
 
     // Spinner is hidden from AT when text is present
-    const spinner = container.querySelector(".ui-progress-circular") as HTMLElement;
-    expect(spinner.className).toContain("ui-tone--danger");
+    const spinner = container.querySelector(".dx-progress-circular") as HTMLElement;
+    expect(spinner.className).toContain("dx-tone--danger");
     expect(spinner.style.width).toBe("64px");
     expect(spinner.getAttribute("aria-hidden")).toBe("true");
   });
@@ -38,7 +38,7 @@ describe("Overlay", () => {
         <div>Body</div>
       </Overlay>,
     );
-    const spinner = container.querySelector(".ui-progress-circular") as HTMLElement;
+    const spinner = container.querySelector(".dx-progress-circular") as HTMLElement;
     expect(spinner.getAttribute("aria-label")).toBe("Busy");
 
     rerender(
@@ -69,10 +69,10 @@ describe("Overlay", () => {
       );
 
       // Overlay is mounted immediately with animationDelay to catch clicks & mark content inert
-      const overlay = container.querySelector(".ui-overlay") as HTMLElement;
+      const overlay = container.querySelector(".dx-overlay") as HTMLElement;
       expect(overlay).not.toBeNull();
       expect(overlay.style.animationDelay).toBe("300ms");
-      const content = container.querySelector(".ui-overlay-content") as HTMLElement;
+      const content = container.querySelector(".dx-overlay-content") as HTMLElement;
       expect(content.hasAttribute("inert")).toBe(true);
       expect(document.activeElement).not.toBe(btn);
 
@@ -85,7 +85,7 @@ describe("Overlay", () => {
           <button type="button">Action</button>
         </Overlay>,
       );
-      expect(container.querySelector(".ui-overlay")).toBeNull();
+      expect(container.querySelector(".dx-overlay")).toBeNull();
       expect(document.activeElement).toBe(btn);
     } finally {
       vi.useRealTimers();
@@ -103,11 +103,11 @@ describe("Overlay", () => {
       act(() => {
         vi.advanceTimersByTime(200);
       });
-      fireEvent.click(container.querySelector(".ui-overlay") as HTMLElement);
+      fireEvent.click(container.querySelector(".dx-overlay") as HTMLElement);
       expect(onClose).toHaveBeenCalledTimes(1);
 
       rerender(<Overlay isBusy={false} minimumDuration={1000} closeOnClick onClose={onClose} />);
-      expect(container.querySelector(".ui-overlay")).toBeNull();
+      expect(container.querySelector(".dx-overlay")).toBeNull();
     } finally {
       vi.useRealTimers();
     }

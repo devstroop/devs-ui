@@ -149,7 +149,7 @@ export function Notification({
   if (items.length === 0) return null;
   return (
     <div
-      className={`ui-notifications ui-notifications--${position} ${className}`.trim()}
+      className={`dx-notifications dx-notifications--${position} ${className}`.trim()}
       aria-live="polite"
       style={style}
       {...rest}
@@ -177,9 +177,9 @@ export function Notification({
         };
 
         const itemClasses = [
-          "ui-notification",
-          isInteractive ? "ui-notification--clickable" : "",
-          isInteractive && Boolean(onDismiss) ? "ui-notification--dismissible" : "",
+          "dx-notification",
+          isInteractive ? "dx-notification--clickable" : "",
+          isInteractive && Boolean(onDismiss) ? "dx-notification--dismissible" : "",
           item.className ?? "",
         ]
           .filter(Boolean)
@@ -190,7 +190,7 @@ export function Notification({
             {isInteractive ? (
               <>
                 <div
-                  className="ui-notification__body"
+                  className="dx-notification__body"
                   role="button"
                   tabIndex={0}
                   onClick={activateItem}
@@ -212,7 +212,7 @@ export function Notification({
                     type="button"
                     onClick={() => dismissItem(item)}
                     aria-label={item.closeAriaLabel ?? "Close alert"}
-                    className="ui-alert__close ui-notification__close"
+                    className="dx-alert__close dx-notification__close"
                   >
                     <Icon name="close" size={14} />
                   </button>
@@ -237,7 +237,7 @@ export function Notification({
                 value={100}
                 severity={item.severity ?? "info"}
                 height={3}
-                className="ui-notification__progress"
+                className="dx-notification__progress"
                 aria-hidden="true"
                 style={{ "--_toast-duration": `${effectiveMs}ms` } as CSSProperties}
               />

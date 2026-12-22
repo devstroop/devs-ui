@@ -50,15 +50,15 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(function Pas
   const displayed = immediate ? value : draft;
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
 
   return (
-    <div className="ui-password">
+    <div className="dx-password">
       <input
         ref={ref}
         type={revealed ? "text" : "password"}
@@ -85,7 +85,7 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(function Pas
           }
           onKeyDown?.(e);
         }}
-        className={`ui-input ${sizeClass} ${allowReveal ? "ui-password__input--reveal" : ""} ${className}`.trim()}
+        className={`dx-input ${sizeClass} ${allowReveal ? "dx-password__input--reveal" : ""} ${className}`.trim()}
         style={style}
         {...rest}
       />
@@ -96,7 +96,7 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(function Pas
           aria-pressed={revealed}
           onClick={() => setRevealed((v) => !v)}
           aria-label={revealed ? hideAriaLabel : showAriaLabel}
-          className="ui-password__toggle"
+          className="dx-password__toggle"
         >
           {revealed ? (
             <Icon name="visibility_off" size={size === "xs" ? 13 : 15} />

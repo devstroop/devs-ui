@@ -17,8 +17,8 @@ export function TocPage({ onAction }: { onAction: (msg: string) => void }) {
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -61,8 +61,8 @@ export function TocPage({ onAction }: { onAction: (msg: string) => void }) {
                   height: 220,
                   overflow: "auto",
                   padding: 12,
-                  border: "1px solid var(--ui-border-hairline)",
-                  borderRadius: "var(--ui-radius-md)",
+                  border: "1px solid var(--dx-border-hairline)",
+                  borderRadius: "var(--dx-radius-md)",
                 }}
               >
                 <Stack gap={16}>
@@ -103,12 +103,12 @@ export function TocPage({ onAction }: { onAction: (msg: string) => void }) {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "toc-horizontal", label: "Toc (Horizontal)" },
             { id: "toc-vertical", label: "Toc (Vertical)" },

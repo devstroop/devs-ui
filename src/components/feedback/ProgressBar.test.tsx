@@ -8,8 +8,8 @@ describe("ProgressBar", () => {
     const { container, rerender } = render(
       <ProgressBar value={65} severity="success" showValue />,
     );
-    const root = container.querySelector(".ui-progress");
-    expect(root?.className).toContain("ui-tone--success");
+    const root = container.querySelector(".dx-progress");
+    expect(root?.className).toContain("dx-tone--success");
     expect(screen.getByText("65%")).toBeInTheDocument();
 
     rerender(<ProgressBar value={65} severity="danger" visible={false} />);
@@ -58,13 +58,13 @@ describe("ProgressBarCircular", () => {
     );
 
     const bar = screen.getByRole("progressbar");
-    expect(bar.className).toContain("ui-tone--warning");
-    expect(bar.className).toContain("ui-progress-circular--lg");
+    expect(bar.className).toContain("dx-tone--warning");
+    expect(bar.className).toContain("dx-progress-circular--lg");
     expect(bar.getAttribute("aria-valuemin")).toBe("20");
     expect(bar.getAttribute("aria-valuemax")).toBe("80");
     expect(bar.getAttribute("aria-valuenow")).toBe("50");
     expect(bar.style.width).toBe("64px");
-    expect(container.querySelector(".ui-progress-circular__buffer")).not.toBeNull();
+    expect(container.querySelector(".dx-progress-circular__buffer")).not.toBeNull();
     expect(screen.getByText("50 MB")).toBeInTheDocument();
 
     rerender(
@@ -88,8 +88,8 @@ describe("ProgressBarCircular", () => {
     );
     const bar = screen.getByRole("progressbar");
     expect(bar.getAttribute("aria-valuenow")).toBeNull();
-    expect(container.querySelector("svg.ui-spinner")).not.toBeNull();
-    expect(container.querySelector(".ui-progress-circular__buffer")).toBeNull();
-    expect(container.querySelector(".ui-progress-circular__label")).toBeNull();
+    expect(container.querySelector("svg.dx-spinner")).not.toBeNull();
+    expect(container.querySelector(".dx-progress-circular__buffer")).toBeNull();
+    expect(container.querySelector(".dx-progress-circular__label")).toBeNull();
   });
 });

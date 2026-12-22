@@ -29,13 +29,13 @@ export function RangeNavigatorPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <CheckBox checked={compact} onChange={setCompact} label="Compact" />
         <CheckBox checked={showSliders} onChange={setShowSliders} label="Show sliders" />
         <CheckBox checked={multiSeries} onChange={setMultiSeries} label="Multi-series" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Stack gap={16}>
           <Chart
             type="area"

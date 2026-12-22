@@ -180,9 +180,9 @@ export function ChatPage() {
   const renderGenerativeToolCall = (tc: ChatToolCall) => {
     if (tc.name === "query_edge_metrics") {
       return (
-        <div className="ui-chat__tool">
-          <div className="ui-chat__tool-head">
-            <code className="ui-chat__tool-name">{tc.name}</code>
+        <div className="dx-chat__tool">
+          <div className="dx-chat__tool-head">
+            <code className="dx-chat__tool-name">{tc.name}</code>
             <Badge severity="success" variant="flat">
               Generative UI
             </Badge>
@@ -212,19 +212,19 @@ export function ChatPage() {
       );
     }
     return (
-      <div className="ui-chat__tool">
-        <div className="ui-chat__tool-head">
-          <code className="ui-chat__tool-name">{tc.name}</code>
-          <span className="ui-chat__tool-status">{tc.status}</span>
+      <div className="dx-chat__tool">
+        <div className="dx-chat__tool-head">
+          <code className="dx-chat__tool-name">{tc.name}</code>
+          <span className="dx-chat__tool-status">{tc.status}</span>
         </div>
-        {tc.result ? <div className="ui-chat__tool-result">{tc.result}</div> : null}
+        {tc.result ? <div className="dx-chat__tool-result">{tc.result}</div> : null}
       </div>
     );
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -275,7 +275,7 @@ export function ChatPage() {
                   title="Ops Assistant"
                   header={
                     <select
-                      className="ui-datafilter__select ui-ai-prompt__model"
+                      className="dx-datafilter__select dx-ai-prompt__model"
                       value={model}
                       onChange={(e) => setModel(e.target.value)}
                       aria-label="Chat model"
@@ -348,12 +348,12 @@ export function ChatPage() {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "interactive", label: "Interactive & Streaming" },
             { id: "agentic", label: "Tools, Approvals & Citations" },

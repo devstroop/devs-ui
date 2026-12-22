@@ -165,8 +165,8 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
   const totalAll = CURATED_SYMBOLS.reduce((acc, g) => acc + g.names.length, 0);
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
       <Stack gap={4}>
         <Breadcrumb
@@ -222,7 +222,7 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
                   <Stack orientation="horizontal" align="center" gap={6}>
                     <Icon
                       name="palette"
-                      color="var(--ui-series-8)"
+                      color="var(--dx-series-8)"
                       label="Custom token color"
                       filled={filled}
                       weight={weight}
@@ -299,16 +299,16 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
                             alignItems: "center",
                             gap: 6,
                             padding: "10px 6px",
-                            borderRadius: "var(--ui-radius-sm)",
-                            border: "1px solid var(--ui-border-hairline)",
-                            background: "var(--ui-surface-card)",
-                            color: "var(--ui-ink-primary)",
+                            borderRadius: "var(--dx-radius-sm)",
+                            border: "1px solid var(--dx-border-hairline)",
+                            background: "var(--dx-surface-card)",
+                            color: "var(--dx-ink-primary)",
                             cursor: "pointer",
-                            fontSize: "var(--ui-text-xs)",
+                            fontSize: "var(--dx-text-xs)",
                           }}
                         >
                           <Icon name={name} size={size} filled={filled} weight={weight} />
-                          <span className="ui-mono" style={{ fontSize: "var(--ui-text-xs)" }}>
+                          <span className="dx-mono" style={{ fontSize: "var(--dx-text-xs)" }}>
                             {name}
                           </span>
                         </button>
@@ -322,19 +322,19 @@ export function IconsPage({ onAction }: { onAction: (msg: string) => void }) {
             <DemoSection id="custom-icon-fonts" title="Custom Icon Fonts">
               <Text variant="body2" muted>
                 Override{" "}
-                <code className="ui-mono">--ui-icon-font</code> on <code className="ui-mono">:root</code>{" "}
+                <code className="dx-mono">--dx-icon-font</code> on <code className="dx-mono">:root</code>{" "}
                 or a container to swap to Material Symbols Rounded, Sharp, or another ligature font.
               </Text>
             </DemoSection>
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={
             [
             { id: "variations-styling", label: "Variations & Styling" },

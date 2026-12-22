@@ -204,7 +204,7 @@ export function SpeechToTextButton({
       title={supported ? (listening ? listeningLabel : idleLabel) : "Speech recognition not supported"}
       {...rest}
       onClick={toggle}
-      className={`ui-btn ui-speech-btn ${listening ? "ui-speech-btn--listening" : ""} ${className}`.trim()}
+      className={`dx-btn dx-speech-btn ${listening ? "dx-speech-btn--listening" : ""} ${className}`.trim()}
       style={style}
     >
       <Icon name={listening ? "mic_off" : "mic"} size={15} />

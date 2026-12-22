@@ -87,7 +87,7 @@ export function ArcGauge({
   const trackD = describeArc(cx, cy, r, startAngle, effectiveEnd);
 
   const matchedRange = ranges?.find((rg) => clamped >= rg.from && clamped <= rg.to);
-  const activeColor = color ?? matchedRange?.color ?? "var(--ui-brand)";
+  const activeColor = color ?? matchedRange?.color ?? "var(--dx-brand)";
 
   const formatted = formatValue
     ? formatValue(clamped)
@@ -103,7 +103,7 @@ export function ArcGauge({
 
   return (
     <div
-      className={`ui-arc-gauge ${className}`.trim()}
+      className={`dx-arc-gauge ${className}`.trim()}
       style={{ width: size, position: "relative", ...style }}
       onMouseEnter={() => showTooltip && setHovered(true)}
       onMouseLeave={() => showTooltip && setHovered(false)}
@@ -119,7 +119,7 @@ export function ArcGauge({
         <path
           d={trackD}
           fill="none"
-          stroke="var(--ui-border-hairline)"
+          stroke="var(--dx-border-hairline)"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
         />
@@ -149,7 +149,7 @@ export function ArcGauge({
           strokeLinecap="round"
           strokeDasharray={arcLen}
           strokeDashoffset={dashOffset}
-          className={animated ? "ui-arc-gauge__progress" : undefined}
+          className={animated ? "dx-arc-gauge__progress" : undefined}
         />
         {ticks.map((tv) => {
           const tRatio = (tv - min) / span;
@@ -164,16 +164,16 @@ export function ArcGauge({
                 y1={inner.y}
                 x2={outer.x}
                 y2={outer.y}
-                stroke="var(--ui-ink-muted)"
+                stroke="var(--dx-ink-muted)"
                 strokeWidth={1}
               />
               <text
                 x={labelPt.x}
                 y={labelPt.y + 3}
                 textAnchor="middle"
-                fill="var(--ui-ink-muted)"
+                fill="var(--dx-ink-muted)"
                 fontSize={9}
-                fontFamily="var(--ui-mono)"
+                fontFamily="var(--dx-mono)"
               >
                 {formatValue ? formatValue(tv) : tv}
               </text>
@@ -185,10 +185,10 @@ export function ArcGauge({
             x={cx}
             y={isSemi ? cy - 10 : cy + 6}
             textAnchor="middle"
-            fill="var(--ui-ink-primary)"
+            fill="var(--dx-ink-primary)"
             fontSize={22}
             fontWeight={600}
-            fontFamily="var(--ui-font)"
+            fontFamily="var(--dx-font)"
           >
             {formatted}
           </text>
@@ -196,7 +196,7 @@ export function ArcGauge({
       </svg>
       {centerContent !== undefined ? (
         <div
-          className="ui-arc-gauge__center"
+          className="dx-arc-gauge__center"
           style={{
             position: "absolute",
             insetInlineStart: 0,
@@ -210,17 +210,17 @@ export function ArcGauge({
         </div>
       ) : null}
       {showTooltip && hovered ? (
-        <div className="ui-chart__tooltip" role="tooltip">
-          <div className="ui-chart__tooltip-title">{label ?? "Value"}</div>
-          <div className="ui-chart__tooltip-row">
-            <span className="ui-chart__tooltip-dot" style={{ background: activeColor }} />
-            <strong className="ui-chart__tooltip-val">
+        <div className="dx-chart__tooltip" role="tooltip">
+          <div className="dx-chart__tooltip-title">{label ?? "Value"}</div>
+          <div className="dx-chart__tooltip-row">
+            <span className="dx-chart__tooltip-dot" style={{ background: activeColor }} />
+            <strong className="dx-chart__tooltip-val">
               {formatted} ({Math.round(ratio * 100)}%)
             </strong>
           </div>
         </div>
       ) : null}
-      {label ? <div className="ui-arc-gauge__label">{label}</div> : null}
+      {label ? <div className="dx-arc-gauge__label">{label}</div> : null}
     </div>
   );
 }

@@ -133,14 +133,14 @@ export function Button(props: ButtonProps) {
   const iconStyle = iconColor ? { color: iconColor } : undefined;
 
   const classes = [
-    "ui-btn",
-    `ui-variant--${axes.variant}`,
-    `ui-tone--${axes.severity}`,
-    !unshaded && axes.shade !== "default" ? `ui-shade--${axes.shade}` : "",
-    effectiveSize !== "md" ? `ui-btn--${effectiveSize}` : "",
-    isIconOnly ? "ui-btn--icon" : "",
-    fullWidth ? "ui-btn--full" : "",
-    isBusy ? "ui-btn--busy" : "",
+    "dx-btn",
+    `dx-variant--${axes.variant}`,
+    `dx-tone--${axes.severity}`,
+    !unshaded && axes.shade !== "default" ? `dx-shade--${axes.shade}` : "",
+    effectiveSize !== "md" ? `dx-btn--${effectiveSize}` : "",
+    isIconOnly ? "dx-btn--icon" : "",
+    fullWidth ? "dx-btn--full" : "",
+    isBusy ? "dx-btn--busy" : "",
     className,
   ]
     .filter(Boolean)
@@ -149,7 +149,7 @@ export function Button(props: ButtonProps) {
   const content = (
     <>
       {isBusy ? (
-        <span className="ui-btn__spinner ui-spinner" aria-hidden="true" />
+        <span className="dx-btn__spinner dx-spinner" aria-hidden="true" />
       ) : (
         renderIcon(icon, { size: iconSize, style: iconStyle })
       )}

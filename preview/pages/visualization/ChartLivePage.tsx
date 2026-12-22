@@ -68,12 +68,12 @@ export function ChartLivePage() {
         <Text as="h1" variant="h2">
           Chart — Live Streaming
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Sliding-window time series updating at a configurable interval with pause/resume and reset controls.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <Button variant={running ? "outlined" : "filled"} onClick={() => setRunning((r) => !r)}>
           {running ? "Pause" : "Resume"}
         </Button>
@@ -89,12 +89,12 @@ export function ChartLivePage() {
             { value: "2000", label: "2s" },
           ]}
         />
-        <Text variant="subtitle2" style={{ color: "var(--ui-ink-secondary)" }}>
+        <Text variant="subtitle2" style={{ color: "var(--dx-ink-secondary)" }}>
           CPU: {latest?.cpu ?? 0}% · Memory: {latest?.mem ?? 0}%
         </Text>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type="area"
           curve="smooth"
@@ -105,7 +105,7 @@ export function ChartLivePage() {
             { name: "Memory %", data: samples.map((s) => s.mem) },
           ]}
           yAxis={{ min: 0, max: 100, title: "Utilization (%)", formatValue: (v) => `${Math.round(v)}%` }}
-          referenceLines={[{ value: 85, label: "Alert Threshold", color: "var(--ui-err-dot)" }]}
+          referenceLines={[{ value: 85, label: "Alert Threshold", color: "var(--dx-err-dot)" }]}
         />
       </div>
     </Stack>

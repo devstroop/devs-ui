@@ -2,15 +2,15 @@ import { Breadcrumb, Column, Image, Row, Stack, Text, Toc } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
 const SAMPLE_BANNER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Crect width='320' height='120' fill='%230051c3'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'%3EDevs UI Banner (320x120)%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Crect width='320' height='120' fill='%230051c3'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'%3EDx UI Banner (320x120)%3C/text%3E%3C/svg%3E";
 
 const SAMPLE_SQUARE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23059669'/%3E%3Ccircle cx='80' cy='80' r='44' fill='white' fill-opacity='0.25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14'%3E160x160%3C/text%3E%3C/svg%3E";
 
 export function ImagePage({ onAction }: { onAction?: (msg: string) => void }) {
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -30,7 +30,7 @@ export function ImagePage({ onAction }: { onAction?: (msg: string) => void }) {
                   <Text variant="caption" muted>
                     Default
                   </Text>
-                  <Image src={SAMPLE_BANNER} alt="Devs UI Banner" width={280} height={105} />
+                  <Image src={SAMPLE_BANNER} alt="Dx UI Banner" width={280} height={105} />
                 </Stack>
                 <Stack gap={4}>
                   <Text variant="caption" muted>
@@ -38,7 +38,7 @@ export function ImagePage({ onAction }: { onAction?: (msg: string) => void }) {
                   </Text>
                   <Image
                     src={SAMPLE_BANNER}
-                    alt="Devs UI Banner rounded"
+                    alt="Dx UI Banner rounded"
                     width={280}
                     height={105}
                     rounded
@@ -61,12 +61,12 @@ export function ImagePage({ onAction }: { onAction?: (msg: string) => void }) {
                       </Text>
                       <div
                         style={{
-                          border: "1px dashed var(--ui-border-strong)",
-                          borderRadius: "var(--ui-radius-sm)",
+                          border: "1px dashed var(--dx-border-strong)",
+                          borderRadius: "var(--dx-radius-sm)",
                           overflow: "hidden",
                           width: 200,
                           height: 110,
-                          background: "var(--ui-surface-subtle)",
+                          background: "var(--dx-surface-subtle)",
                         }}
                       >
                         <Image
@@ -90,7 +90,7 @@ export function ImagePage({ onAction }: { onAction?: (msg: string) => void }) {
             >
               <Image
                 src={SAMPLE_BANNER}
-                alt="Interactive Devs UI Banner"
+                alt="Interactive Dx UI Banner"
                 width={300}
                 height={112}
                 rounded
@@ -100,12 +100,12 @@ export function ImagePage({ onAction }: { onAction?: (msg: string) => void }) {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "image-default", label: "Default & Rounded" },
             { id: "object-fit", label: "Object Fit Modes" },

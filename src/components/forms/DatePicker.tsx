@@ -609,10 +609,10 @@ export function DatePicker({
   const renderCalendarHeader = () => {
     if (navigationMode === "dropDown" && viewMode === "days") {
       return (
-        <div className="ui-datepicker__header">
+        <div className="dx-datepicker__header">
           <button
             type="button"
-            className="ui-datepicker__nav-btn"
+            className="dx-datepicker__nav-btn"
             aria-label="Previous month"
             onClick={() => {
               const next = shiftYearMonth(view.year, view.month, -1);
@@ -621,10 +621,10 @@ export function DatePicker({
           >
             <Icon name="chevron_left" size={16} />
           </button>
-          <div className="ui-datepicker__dropdowns">
+          <div className="dx-datepicker__dropdowns">
             <select
               aria-label="Month"
-              className="ui-datepicker__select"
+              className="dx-datepicker__select"
               value={view.month}
               onChange={(e) => updateView(view.year, Number(e.target.value))}
             >
@@ -636,7 +636,7 @@ export function DatePicker({
             </select>
             <select
               aria-label="Year"
-              className="ui-datepicker__select ui-datepicker__select--year"
+              className="dx-datepicker__select dx-datepicker__select--year"
               value={view.year}
               onChange={(e) => updateView(Number(e.target.value), view.month)}
             >
@@ -649,7 +649,7 @@ export function DatePicker({
           </div>
           <button
             type="button"
-            className="ui-datepicker__nav-btn"
+            className="dx-datepicker__nav-btn"
             aria-label="Next month"
             onClick={() => {
               const next = shiftYearMonth(view.year, view.month, 1);
@@ -705,10 +705,10 @@ export function DatePicker({
           : "Next years";
 
     return (
-      <div className="ui-datepicker__header">
+      <div className="dx-datepicker__header">
         <button
           type="button"
-          className="ui-datepicker__nav-btn"
+          className="dx-datepicker__nav-btn"
           aria-label={prevLabel}
           onClick={handlePrev}
         >
@@ -716,7 +716,7 @@ export function DatePicker({
         </button>
         <button
           type="button"
-          className="ui-datepicker__month ui-datepicker__title-btn"
+          className="dx-datepicker__month dx-datepicker__title-btn"
           disabled={viewMode === "years"}
           onClick={() => {
             if (viewMode === "days") setViewMode("months");
@@ -728,7 +728,7 @@ export function DatePicker({
         </button>
         <button
           type="button"
-          className="ui-datepicker__nav-btn"
+          className="dx-datepicker__nav-btn"
           aria-label={nextLabel}
           onClick={handleNext}
         >
@@ -744,11 +744,11 @@ export function DatePicker({
     const isPm = parsedTime.hours >= 12;
 
     return (
-      <div className="ui-datepicker__timepicker">
-        <div className="ui-datepicker__time-unit">
+      <div className="dx-datepicker__timepicker">
+        <div className="dx-datepicker__time-unit">
           <button
             type="button"
-            className="ui-datepicker__time-step"
+            className="dx-datepicker__time-step"
             aria-label="Increment hours"
             disabled={disabled || readOnly}
             onClick={() =>
@@ -757,10 +757,10 @@ export function DatePicker({
           >
             <Icon name="expand_less" size={16} />
           </button>
-          <span className="ui-datepicker__time-val">{pad2(displayHour)}</span>
+          <span className="dx-datepicker__time-val">{pad2(displayHour)}</span>
           <button
             type="button"
-            className="ui-datepicker__time-step"
+            className="dx-datepicker__time-step"
             aria-label="Decrement hours"
             disabled={disabled || readOnly}
             onClick={() =>
@@ -770,11 +770,11 @@ export function DatePicker({
             <Icon name="expand_more" size={16} />
           </button>
         </div>
-        <span className="ui-datepicker__time-sep">:</span>
-        <div className="ui-datepicker__time-unit">
+        <span className="dx-datepicker__time-sep">:</span>
+        <div className="dx-datepicker__time-unit">
           <button
             type="button"
-            className="ui-datepicker__time-step"
+            className="dx-datepicker__time-step"
             aria-label="Increment minutes"
             disabled={disabled || readOnly}
             onClick={() =>
@@ -783,10 +783,10 @@ export function DatePicker({
           >
             <Icon name="expand_less" size={16} />
           </button>
-          <span className="ui-datepicker__time-val">{pad2(parsedTime.minutes)}</span>
+          <span className="dx-datepicker__time-val">{pad2(parsedTime.minutes)}</span>
           <button
             type="button"
-            className="ui-datepicker__time-step"
+            className="dx-datepicker__time-step"
             aria-label="Decrement minutes"
             disabled={disabled || readOnly}
             onClick={() =>
@@ -798,11 +798,11 @@ export function DatePicker({
         </div>
         {showSeconds ? (
           <>
-            <span className="ui-datepicker__time-sep">:</span>
-            <div className="ui-datepicker__time-unit">
+            <span className="dx-datepicker__time-sep">:</span>
+            <div className="dx-datepicker__time-unit">
               <button
                 type="button"
-                className="ui-datepicker__time-step"
+                className="dx-datepicker__time-step"
                 aria-label="Increment seconds"
                 disabled={disabled || readOnly}
                 onClick={() =>
@@ -815,10 +815,10 @@ export function DatePicker({
               >
                 <Icon name="expand_less" size={16} />
               </button>
-              <span className="ui-datepicker__time-val">{pad2(parsedTime.seconds)}</span>
+              <span className="dx-datepicker__time-val">{pad2(parsedTime.seconds)}</span>
               <button
                 type="button"
-                className="ui-datepicker__time-step"
+                className="dx-datepicker__time-step"
                 aria-label="Decrement seconds"
                 disabled={disabled || readOnly}
                 onClick={() =>
@@ -837,7 +837,7 @@ export function DatePicker({
         {is12 ? (
           <button
             type="button"
-            className="ui-datepicker__ampm"
+            className="dx-datepicker__ampm"
             aria-label="Toggle AM/PM"
             disabled={disabled || readOnly}
             onClick={() =>
@@ -880,21 +880,21 @@ export function DatePicker({
           {renderCalendarHeader()}
           {viewMode === "days" ? (
             <div
-              className={`ui-datepicker__grid ${showCalendarWeek ? "ui-datepicker__grid--weeks" : ""}`.trim()}
+              className={`dx-datepicker__grid ${showCalendarWeek ? "dx-datepicker__grid--weeks" : ""}`.trim()}
               role="grid"
             >
               {showCalendarWeek ? (
-                <span className="ui-datepicker__weekday ui-datepicker__week-col">Wk</span>
+                <span className="dx-datepicker__weekday dx-datepicker__week-col">Wk</span>
               ) : null}
               {WEEKDAYS.map((w) => (
-                <span key={w} className="ui-datepicker__weekday" role="columnheader">
+                <span key={w} className="dx-datepicker__weekday" role="columnheader">
                   {w}
                 </span>
               ))}
               {weeks.map((week, wIdx) => (
-                <div key={`w-${wIdx}`} className="ui-datepicker__week-row" role="row">
+                <div key={`w-${wIdx}`} className="dx-datepicker__week-row" role="row">
                   {showCalendarWeek ? (
-                    <span className="ui-datepicker__week-num">{week.weekNumber}</span>
+                    <span className="dx-datepicker__week-num">{week.weekNumber}</span>
                   ) : null}
                   {week.days.map((iso, dIdx) => {
                     if (!iso) return <span key={`empty-${wIdx}-${dIdx}`} />;
@@ -916,9 +916,9 @@ export function DatePicker({
                         title={meta?.title}
                         style={meta?.style}
                         className={[
-                          "ui-datepicker__day",
-                          isSelected ? "ui-datepicker__day--selected" : "",
-                          isToday ? "ui-datepicker__day--today" : "",
+                          "dx-datepicker__day",
+                          isSelected ? "dx-datepicker__day--selected" : "",
+                          isToday ? "dx-datepicker__day--today" : "",
                           meta?.className ?? "",
                         ]
                           .filter(Boolean)
@@ -934,7 +934,7 @@ export function DatePicker({
               ))}
             </div>
           ) : viewMode === "months" ? (
-            <div className="ui-datepicker__months" role="group" aria-label="Months">
+            <div className="dx-datepicker__months" role="group" aria-label="Months">
               {MONTH_SHORT.map((label, mIdx) => {
                 const ym = `${String(view.year).padStart(4, "0")}-${pad2(mIdx + 1)}`;
                 const isSelected = multiple
@@ -947,7 +947,7 @@ export function DatePicker({
                     type="button"
                     disabled={monthDisabled}
                     aria-pressed={isSelected}
-                    className={`ui-datepicker__cell ${isSelected ? "ui-datepicker__cell--selected" : ""}`.trim()}
+                    className={`dx-datepicker__cell ${isSelected ? "dx-datepicker__cell--selected" : ""}`.trim()}
                     onClick={() => {
                       updateView(view.year, mIdx);
                       if (!showDays) {
@@ -963,7 +963,7 @@ export function DatePicker({
               })}
             </div>
           ) : (
-            <div className="ui-datepicker__years" role="group" aria-label="Years">
+            <div className="dx-datepicker__years" role="group" aria-label="Years">
               {Array.from({ length: 12 }, (_, i) => decadeStart + i).map((y) => {
                 const outOfBounds = y < minYear || y > maxYear;
                 const isSelected = view.year === y;
@@ -973,7 +973,7 @@ export function DatePicker({
                     type="button"
                     disabled={outOfBounds}
                     aria-pressed={isSelected}
-                    className={`ui-datepicker__cell ${isSelected ? "ui-datepicker__cell--selected" : ""}`.trim()}
+                    className={`dx-datepicker__cell ${isSelected ? "dx-datepicker__cell--selected" : ""}`.trim()}
                     onClick={() => {
                       updateView(y, view.month);
                       setViewMode("months");
@@ -990,7 +990,7 @@ export function DatePicker({
 
       {showTime || timeOnly ? renderTimePicker() : null}
 
-      {footerContent ? <div className="ui-datepicker__footer">{footerContent}</div> : null}
+      {footerContent ? <div className="dx-datepicker__footer">{footerContent}</div> : null}
     </>
   );
 
@@ -998,7 +998,7 @@ export function DatePicker({
     return (
       <div
         ref={panelRef}
-        className={`ui-datepicker__inline ${disabled ? "ui-datepicker--disabled" : ""} ${className}`.trim()}
+        className={`dx-datepicker__inline ${disabled ? "dx-datepicker--disabled" : ""} ${className}`.trim()}
         style={style}
         {...(rest as HTMLAttributes<HTMLDivElement>)}
       >
@@ -1009,8 +1009,8 @@ export function DatePicker({
 
   const hasValue = multiple ? selectedList.length > 0 : Boolean(singleValue);
   const showClearBtn = allowClear && hasValue && !disabled && !readOnly;
-  const sizeClass = size !== "md" ? `ui-datepicker--${size}` : "";
-  const inputSizeClass = size !== "md" ? `ui-input--${size}` : "";
+  const sizeClass = size !== "md" ? `dx-datepicker--${size}` : "";
+  const inputSizeClass = size !== "md" ? `dx-input--${size}` : "";
   const defaultPlaceholder = timeOnly
     ? showSeconds
       ? "HH:mm:ss"
@@ -1063,11 +1063,11 @@ export function DatePicker({
     <div
       ref={rootRef}
       className={[
-        "ui-datepicker",
+        "dx-datepicker",
         sizeClass,
-        !showInput ? "ui-datepicker--button-only" : "",
-        showClearBtn ? "ui-datepicker--has-clear" : "",
-        !showButton ? "ui-datepicker--no-button" : "",
+        !showInput ? "dx-datepicker--button-only" : "",
+        showClearBtn ? "dx-datepicker--has-clear" : "",
+        !showButton ? "dx-datepicker--no-button" : "",
         className,
       ]
         .filter(Boolean)
@@ -1086,7 +1086,7 @@ export function DatePicker({
           aria-invalid={invalid || undefined}
           aria-expanded={open}
           aria-controls={open ? popupId : undefined}
-          className={`ui-input ui-input--mono ui-datepicker__input ${inputSizeClass}`.trim()}
+          className={`dx-input dx-input--mono dx-datepicker__input ${inputSizeClass}`.trim()}
           onFocus={handleInputFocus}
           onBlur={handleInputBlur}
           onClick={(e) => {
@@ -1111,7 +1111,7 @@ export function DatePicker({
         <button
           type="button"
           aria-label="Clear date"
-          className="ui-datepicker__clear"
+          className="dx-datepicker__clear"
           onClick={handleClear}
         >
           <Icon name="close" size={14} />
@@ -1127,7 +1127,7 @@ export function DatePicker({
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? popupId : undefined}
-          className={`ui-datepicker__toggle ${!showInput ? "ui-datepicker__toggle--standalone" : ""}`.trim()}
+          className={`dx-datepicker__toggle ${!showInput ? "dx-datepicker__toggle--standalone" : ""}`.trim()}
           onClick={() => {
             if (disabled || readOnly) return;
             if (open) closePopup(false);
@@ -1145,7 +1145,7 @@ export function DatePicker({
               id={popupId}
               role="dialog"
               aria-label={timeOnly ? "Choose time" : "Choose date"}
-              className="ui-datepicker__popup"
+              className="dx-datepicker__popup"
               style={
                 pos
                   ? { top: pos.top, left: pos.left }

@@ -98,7 +98,7 @@ export function TimelinePage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={orientation}
           onChange={(v) => setOrientation(v as TimelineOrientation)}

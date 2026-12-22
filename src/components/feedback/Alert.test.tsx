@@ -12,21 +12,21 @@ describe("Alert — Orthogonal Variant x Severity x Shade x Size", () => {
     );
     const alert = screen.getByRole("alert");
     expect(alert.getAttribute("aria-atomic")).toBe("true");
-    expect(alert.className).toContain("ui-variant--outlined");
-    expect(alert.className).toContain("ui-tone--danger");
-    expect(alert.className).toContain("ui-shade--dark");
-    expect(alert.className).toContain("ui-alert--lg");
+    expect(alert.className).toContain("dx-variant--outlined");
+    expect(alert.className).toContain("dx-tone--danger");
+    expect(alert.className).toContain("dx-shade--dark");
+    expect(alert.className).toContain("dx-alert--lg");
     expect(screen.getByText("Outage")).toBeInTheDocument();
     expect(screen.getByText("Primary region unreachable.")).toBeInTheDocument();
   });
 
   it("shows automatic contextual icon by default and hides it when showIcon is false", () => {
     const { container, rerender } = render(<Alert severity="success" text="Saved." />);
-    expect(container.querySelector(".ui-icon")?.textContent).toBe("check_circle");
+    expect(container.querySelector(".dx-icon")?.textContent).toBe("check_circle");
     expect(screen.getByText("Saved.")).toBeInTheDocument();
 
     rerender(<Alert severity="success" showIcon={false} text="Saved." />);
-    expect(container.querySelector(".ui-alert__icon")).toBeNull();
+    expect(container.querySelector(".dx-alert__icon")).toBeNull();
   });
 
   it("supports custom icon name and ignores shade on light/dark severities", () => {
@@ -34,8 +34,8 @@ describe("Alert — Orthogonal Variant x Severity x Shade x Size", () => {
       <Alert severity="dark" shade="lighter" icon="bolt" text="Fast path" />,
     );
     const alert = screen.getByRole("alert");
-    expect(alert.className).not.toContain("ui-shade--");
-    expect(container.querySelector(".ui-icon")?.textContent).toBe("bolt");
+    expect(alert.className).not.toContain("dx-shade--");
+    expect(container.querySelector(".dx-icon")?.textContent).toBe("bolt");
   });
 
   it("respects visible={false} and handles controlled vs uncontrolled allowClose", () => {

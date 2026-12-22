@@ -74,11 +74,11 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
 
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
 
   return (
@@ -102,7 +102,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
         }
         onBlur?.(e);
       }}
-      className={`ui-input ui-textarea ${sizeClass} ${mono ? "ui-input--mono" : ""} ${autoResize ? "ui-textarea--auto" : ""} ${className}`.trim()}
+      className={`dx-input dx-textarea ${sizeClass} ${mono ? "dx-input--mono" : ""} ${autoResize ? "dx-textarea--auto" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     />

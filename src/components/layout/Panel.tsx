@@ -58,29 +58,29 @@ export function Panel({
 
   return (
     <section
-      className={`ui-panel ${isCollapsed ? "ui-panel--collapsed" : ""} ${className}`.trim()}
+      className={`dx-panel ${isCollapsed ? "dx-panel--collapsed" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
       {header || subtitle || iconNode || actions || collapsible ? (
-        <div className="ui-panel__header">
-          <div className="ui-panel__heading" id={headerId}>
+        <div className="dx-panel__header">
+          <div className="dx-panel__heading" id={headerId}>
             {iconNode ? (
-              <span className="ui-panel__icon" style={iconColor ? { color: iconColor } : undefined}>
+              <span className="dx-panel__icon" style={iconColor ? { color: iconColor } : undefined}>
                 {iconNode}
               </span>
             ) : null}
-            <div className="ui-panel__titles">
-              {header ? <div className="ui-panel__title">{header}</div> : null}
-              {subtitle ? <div className="ui-panel__subtitle">{subtitle}</div> : null}
+            <div className="dx-panel__titles">
+              {header ? <div className="dx-panel__title">{header}</div> : null}
+              {subtitle ? <div className="dx-panel__subtitle">{subtitle}</div> : null}
             </div>
           </div>
-          <div className="ui-panel__actions">
+          <div className="dx-panel__actions">
             {actions}
             {collapsible ? (
               <button
                 type="button"
-                className="ui-panel__toggle"
+                className="dx-panel__toggle"
                 aria-expanded={!isCollapsed}
                 aria-controls={contentId}
                 aria-label={isCollapsed ? expandAriaLabel : collapseAriaLabel}
@@ -95,18 +95,18 @@ export function Panel({
       ) : null}
 
       {isCollapsed ? (
-        summary ? <div className="ui-panel__summary">{summary}</div> : null
+        summary ? <div className="dx-panel__summary">{summary}</div> : null
       ) : (
         <>
           <div
             id={contentId}
             role="region"
             aria-labelledby={header ? headerId : undefined}
-            className="ui-panel__body"
+            className="dx-panel__body"
           >
             {children}
           </div>
-          {footer ? <div className="ui-panel__footer">{footer}</div> : null}
+          {footer ? <div className="dx-panel__footer">{footer}</div> : null}
         </>
       )}
     </section>

@@ -18,7 +18,7 @@ describe("DataList", () => {
       />,
     );
 
-    const grid = container.querySelector(".ui-datalist__grid") as HTMLElement;
+    const grid = container.querySelector(".dx-datalist__grid") as HTMLElement;
     expect(grid.style.gridTemplateColumns).toContain("auto-fill");
     expect(screen.getAllByText("1–2 of 6")).toHaveLength(2);
 

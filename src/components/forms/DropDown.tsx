@@ -596,11 +596,11 @@ function DropDownInner<T = string>(
 
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
 
   const renderOptionRow = (opt: DropDownOption<T>, idx: number, showGroupHeader: boolean) => {
@@ -618,7 +618,7 @@ function DropDownInner<T = string>(
     return (
       <div key={`${String(opt.value)}-${idx}`}>
         {showGroupHeader ? (
-          <div className="ui-dropdown__group-header" role="presentation">
+          <div className="dx-dropdown__group-header" role="presentation">
             {renderGroupHeader ? renderGroupHeader(opt.group!) : opt.group}
           </div>
         ) : null}
@@ -647,18 +647,18 @@ function DropDownInner<T = string>(
               focusTrigger();
             }
           }}
-          className={`ui-option ${isSelected ? "ui-option--selected" : ""} ${extraClass}`.trim()}
+          className={`dx-option ${isSelected ? "dx-option--selected" : ""} ${extraClass}`.trim()}
           {...restOptionProps}
         >
           {multiple ? (
             <span
               aria-hidden="true"
-              className={`ui-dropdown__checkbox ${isSelected ? "ui-dropdown__checkbox--checked" : ""}`.trim()}
+              className={`dx-dropdown__checkbox ${isSelected ? "dx-dropdown__checkbox--checked" : ""}`.trim()}
             >
               {isSelected ? <Icon name="check" size={12} /> : null}
             </span>
           ) : null}
-          <span className="ui-dropdown__option-content">
+          <span className="dx-dropdown__option-content">
             {renderOption ? renderOption(opt, isSelected) : opt.label}
           </span>
         </button>
@@ -668,10 +668,10 @@ function DropDownInner<T = string>(
 
   const renderOptionsList = () => {
     if (loading) {
-      return <div className="ui-dropdown__empty">{loadingTemplate ?? "Loading…"}</div>;
+      return <div className="dx-dropdown__empty">{loadingTemplate ?? "Loading…"}</div>;
     }
     if (filtered.length === 0) {
-      return <div className="ui-dropdown__empty">{emptyTemplate ?? "No matches"}</div>;
+      return <div className="dx-dropdown__empty">{emptyTemplate ?? "No matches"}</div>;
     }
 
     if (virtualize && !hasGroups && filtered.length > 0) {
@@ -706,7 +706,7 @@ function DropDownInner<T = string>(
       id={listId}
       role="listbox"
       aria-multiselectable={multiple || undefined}
-      className="ui-dropdown-panel ui-dropdown-panel--portal"
+      className="dx-dropdown-panel dx-dropdown-panel--portal"
       style={{
         ...(pos
           ? { top: pos.top, left: pos.left, width: pos.width }
@@ -714,11 +714,11 @@ function DropDownInner<T = string>(
         ...popupStyle,
       }}
     >
-      {headerTemplate ? <div className="ui-dropdown__header">{headerTemplate}</div> : null}
+      {headerTemplate ? <div className="dx-dropdown__header">{headerTemplate}</div> : null}
       {searchable || (multiple && allowSelectAll) ? (
-        <div className="ui-filter-bar ui-dropdown__filter-row">
+        <div className="dx-filter-bar dx-dropdown__filter-row">
           {multiple && allowSelectAll ? (
-            <label className="ui-dropdown__select-all" title={selectAllText}>
+            <label className="dx-dropdown__select-all" title={selectAllText}>
               <input
                 type="checkbox"
                 checked={allSelected}
@@ -729,7 +729,7 @@ function DropDownInner<T = string>(
             </label>
           ) : null}
           {searchable ? (
-            <div className="ui-search-field ui-dropdown__search">
+            <div className="dx-search-field dx-dropdown__search">
               <Icon name="search" size={15} />
               <input
                 ref={searchInputRef}
@@ -748,7 +748,7 @@ function DropDownInner<T = string>(
                 }}
                 placeholder={filterPlaceholder}
                 aria-label="Filter options"
-                className="ui-search-field__input"
+                className="dx-search-field__input"
               />
             </div>
           ) : null}
@@ -756,21 +756,21 @@ function DropDownInner<T = string>(
       ) : null}
       <div
         ref={listRef}
-        className="ui-dropdown__list"
+        className="dx-dropdown__list"
         onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
       >
         {renderOptionsList()}
       </div>
-      {footerTemplate ? <div className="ui-dropdown__footer">{footerTemplate}</div> : null}
+      {footerTemplate ? <div className="dx-dropdown__footer">{footerTemplate}</div> : null}
     </div>
   );
 
   return (
-    <div ref={rootRef} className={`ui-dropdown ${className}`.trim()} style={style} {...rest}>
-      <div className="ui-dropdown__control">
+    <div ref={rootRef} className={`dx-dropdown ${className}`.trim()} style={style} {...rest}>
+      <div className="dx-dropdown__control">
         {editable && !multiple ? (
           <div
-            className={`ui-input ${sizeClass} ui-dropdown__editable ${showClear ? "ui-dropdown__trigger--clearable" : ""}`.trim()}
+            className={`dx-input ${sizeClass} dx-dropdown__editable ${showClear ? "dx-dropdown__trigger--clearable" : ""}`.trim()}
           >
             <input
               ref={editableRef}
@@ -803,7 +803,7 @@ function DropDownInner<T = string>(
                   }
                 }
               }}
-              className="ui-dropdown__editable-input"
+              className="dx-dropdown__editable-input"
             />
             <button
               type="button"
@@ -813,7 +813,7 @@ function DropDownInner<T = string>(
               onClick={() => {
                 if (!disabled && !readOnly) setOpen((v) => !v);
               }}
-              className="ui-dropdown__caret"
+              className="dx-dropdown__caret"
             >
               <Icon name="keyboard_arrow_down" size={14} />
             </button>
@@ -838,21 +838,21 @@ function DropDownInner<T = string>(
             }}
             onKeyDown={handleTriggerKeyDown}
             className={[
-              "ui-input",
+              "dx-input",
               sizeClass,
-              "ui-dropdown__trigger",
-              showClear ? "ui-dropdown__trigger--clearable" : "",
-              disabled ? "ui-dropdown__trigger--disabled" : "",
+              "dx-dropdown__trigger",
+              showClear ? "dx-dropdown__trigger--clearable" : "",
+              disabled ? "dx-dropdown__trigger--disabled" : "",
             ]
               .filter(Boolean)
               .join(" ")}
           >
             <span
-              className={`ui-dropdown__value ${hasSelection || showValueTemplateOnEmpty ? "" : "ui-dropdown__value--placeholder"}`.trim()}
+              className={`dx-dropdown__value ${hasSelection || showValueTemplateOnEmpty ? "" : "dx-dropdown__value--placeholder"}`.trim()}
             >
               {multiple ? formatMultiSummary() : formatSingleSummary()}
             </span>
-            <span className="ui-dropdown__actions">
+            <span className="dx-dropdown__actions">
               <Icon name="keyboard_arrow_down" size={14} />
             </span>
           </div>
@@ -865,7 +865,7 @@ function DropDownInner<T = string>(
               e.stopPropagation();
               clearSelection();
             }}
-            className="ui-dropdown__clear"
+            className="dx-dropdown__clear"
           >
             <Icon name="close" size={13} />
           </button>
@@ -873,15 +873,15 @@ function DropDownInner<T = string>(
       </div>
 
       {showInlineChips ? (
-        <div className="ui-dropdown__chips-inline">
+        <div className="dx-dropdown__chips-inline">
           {selectedList.map((opt) => (
-            <span key={String(opt.value)} className="ui-chip ui-chip--xs">
+            <span key={String(opt.value)} className="dx-chip dx-chip--xs">
               <span>{renderValue ? renderValue(opt) : opt.label}</span>
               {!disabled && !readOnly ? (
                 <button
                   type="button"
                   aria-label={`Remove ${opt.label}`}
-                  className="ui-chip__remove"
+                  className="dx-chip__remove"
                   onClick={(e) => {
                     e.stopPropagation();
                     toggleMulti(opt.value);

@@ -72,7 +72,7 @@ export const SecurityCode = forwardRef<HTMLInputElement, SecurityCodeProps>(func
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`ui-security-code ${className}`.trim()}
+      className={`dx-security-code ${className}`.trim()}
       style={{ ...(resolvedGap ? { gap: resolvedGap } : undefined), ...style }}
       {...rest}
     >
@@ -115,7 +115,7 @@ export const SecurityCode = forwardRef<HTMLInputElement, SecurityCodeProps>(func
               refs.current[idx + 1]?.focus();
             }
           }}
-          className="ui-input ui-input--mono ui-security-code__cell"
+          className="dx-input dx-input--mono dx-security-code__cell"
         />
       ))}
     </div>

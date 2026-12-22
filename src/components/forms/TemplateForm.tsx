@@ -133,7 +133,7 @@ export const TemplateForm = forwardRef<TemplateFormHandle, TemplateFormProps>(
             setSubmitted(false);
             onReset?.();
           }}
-          className={`ui-form ${className}`.trim()}
+          className={`dx-form ${className}`.trim()}
           style={style}
           {...rest}
         >

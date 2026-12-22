@@ -18,12 +18,12 @@ describe("Timeline", () => {
       />,
     );
 
-    const titles = Array.from(container.querySelectorAll(".ui-timeline__title")).map(
+    const titles = Array.from(container.querySelectorAll(".dx-timeline__title")).map(
       (el) => el.textContent,
     );
     expect(titles).toEqual(["Second", "First"]);
     expect(screen.getByText("09:00")).toBeTruthy();
-    expect(container.querySelector(".ui-timeline__dot--outlined")).toBeTruthy();
-    expect(container.querySelector(".ui-timeline__dot--shadow")).toBeTruthy();
+    expect(container.querySelector(".dx-timeline__dot--outlined")).toBeTruthy();
+    expect(container.querySelector(".dx-timeline__dot--shadow")).toBeTruthy();
   });
 });

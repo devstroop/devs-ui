@@ -45,7 +45,7 @@ export function Stack({
 
   return (
     <div
-      className={`ui-stack ${className}`.trim()}
+      className={`dx-stack ${className}`.trim()}
       style={{
         display: "flex",
         flexDirection,

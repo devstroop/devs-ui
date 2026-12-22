@@ -27,9 +27,9 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(
 
   const content = children ?? text;
   const classes = [
-    "ui-label",
-    muted ? "ui-label--muted" : "",
-    textStyle ? `ui-text--${textStyle}` : "",
+    "dx-label",
+    muted ? "dx-label--muted" : "",
+    textStyle ? `dx-text--${textStyle}` : "",
     className,
   ]
     .filter(Boolean)
@@ -39,7 +39,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(
     <label ref={ref} className={classes} style={style} {...rest}>
       <span>{content}</span>
       {required ? (
-        <span aria-hidden="true" className="ui-label__required">
+        <span aria-hidden="true" className="dx-label__required">
           *
         </span>
       ) : null}

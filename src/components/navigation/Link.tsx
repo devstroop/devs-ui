@@ -52,13 +52,13 @@ export function Link({
         }
         onClick?.(e);
       }}
-      className={`ui-link ui-link--underline-${underline} ${
-        active ? "ui-link--active" : ""
-      } ${disabled ? "ui-link--disabled" : ""} ${className}`.trim()}
+      className={`dx-link dx-link--underline-${underline} ${
+        active ? "dx-link--active" : ""
+      } ${disabled ? "dx-link--disabled" : ""} ${className}`.trim()}
       style={style}
     >
       {image ? (
-        <img src={image} alt={imageAlt} className="ui-link__image" />
+        <img src={image} alt={imageAlt} className="dx-link__image" />
       ) : (
         renderIcon(icon, { size: 16, color: iconColor })
       )}

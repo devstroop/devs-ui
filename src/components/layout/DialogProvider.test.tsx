@@ -72,7 +72,7 @@ describe("Dialog accessibility, dismiss guards, drag & resize", () => {
       </Dialog>,
     );
     const dialog = screen.getByRole("dialog");
-    const header = dialog.querySelector(".ui-dialog-head")!;
+    const header = dialog.querySelector(".dx-dialog-head")!;
     fireEvent.pointerDown(header, { button: 0, clientX: 100, clientY: 100, pointerId: 1 });
     fireEvent.pointerMove(header, { clientX: 140, clientY: 125, pointerId: 1 });
     fireEvent.pointerUp(header, { pointerId: 1 });

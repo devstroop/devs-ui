@@ -216,9 +216,9 @@ function TreeBranch({
         onDrop={draggable ? (e) => onDropNode(e, node) : undefined}
         onDragEnd={draggable ? onDragEndNode : undefined}
         onContextMenu={onNodeContextMenu ? (e) => onNodeContextMenu(node, e) : undefined}
-        className={`ui-tree__row ${isSelected ? "ui-tree__row--selected" : ""} ${
-          node.disabled ? "ui-tree__row--disabled" : ""
-        } ${dropPos ? `ui-tree__row--drop-${dropPos}` : ""}`.trim()}
+        className={`dx-tree__row ${isSelected ? "dx-tree__row--selected" : ""} ${
+          node.disabled ? "dx-tree__row--disabled" : ""
+        } ${dropPos ? `dx-tree__row--drop-${dropPos}` : ""}`.trim()}
         style={{ paddingInlineStart: 6 + depth * 18 }}
       >
         {hasChildren ? (
@@ -227,10 +227,10 @@ function TreeBranch({
             disabled={node.disabled || isLoading}
             aria-label={isOpen ? "Collapse" : "Expand"}
             onClick={() => onToggle(node)}
-            className="ui-tree__toggle"
+            className="dx-tree__toggle"
           >
             {isLoading ? (
-              <span className="ui-tree__spinner" aria-hidden="true" />
+              <span className="dx-tree__spinner" aria-hidden="true" />
             ) : isOpen ? (
               <Icon name="keyboard_arrow_down" size={13} />
             ) : (
@@ -238,7 +238,7 @@ function TreeBranch({
             )}
           </button>
         ) : (
-          <span className="ui-tree__spacer" />
+          <span className="dx-tree__spacer" />
         )}
         {checkable ? (
           <button
@@ -247,11 +247,11 @@ function TreeBranch({
             aria-label={`Select ${node.label}`}
             aria-pressed={isIndeterminate ? "mixed" : isChecked}
             onClick={() => onToggleCheck(node)}
-            className={`ui-tree__checkbox ${
-              isChecked || isIndeterminate ? "ui-tree__checkbox--checked" : ""
+            className={`dx-tree__checkbox ${
+              isChecked || isIndeterminate ? "dx-tree__checkbox--checked" : ""
             }`.trim()}
           >
-            <span className="ui-tree__checkbox-box" aria-hidden="true">
+            <span className="dx-tree__checkbox-box" aria-hidden="true">
               {isChecked ? (
                 <Icon name="check" size={10} />
               ) : isIndeterminate ? (
@@ -267,7 +267,7 @@ function TreeBranch({
           tabIndex={!node.disabled && node.id === tabStopId ? 0 : -1}
           onClick={() => onSelect?.(node)}
           onKeyDown={(e) => onNavigate(e, node, hasChildren, isOpen)}
-          className="ui-tree__label"
+          className="dx-tree__label"
         >
           {renderIcon(node.icon, { size: 15 })}
           <span>{renderLabel ? renderLabel(node) : node.label}</span>
@@ -495,7 +495,7 @@ export function Tree({
     isOpen: boolean,
   ) => {
     const labels = Array.from(
-      treeRef.current?.querySelectorAll<HTMLButtonElement>(".ui-tree__label:not(:disabled)") ?? [],
+      treeRef.current?.querySelectorAll<HTMLButtonElement>(".dx-tree__label:not(:disabled)") ?? [],
     );
     const idx = labels.indexOf(e.currentTarget);
     if (e.key === "ArrowDown") {
@@ -522,7 +522,7 @@ export function Tree({
         const parent = parentMap.get(node.id);
         if (parent) {
           const parentBtn = treeRef.current?.querySelector<HTMLButtonElement>(
-            `.ui-tree__label[data-node-id="${CSS.escape(parent.id)}"]`,
+            `.dx-tree__label[data-node-id="${CSS.escape(parent.id)}"]`,
           );
           parentBtn?.focus();
         }
@@ -538,13 +538,13 @@ export function Tree({
       ref={treeRef}
       role="tree"
       aria-label={ariaLabel}
-      className={`ui-tree ${className}`.trim()}
+      className={`dx-tree ${className}`.trim()}
       style={style}
       {...rest}
     >
       {searchable ? (
-        <div className="ui-tree__search">
-          <div className="ui-search-field">
+        <div className="dx-tree__search">
+          <div className="dx-search-field">
             <Icon name="search" size={15} />
             <input
               type="search"
@@ -555,7 +555,7 @@ export function Tree({
               }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="ui-search-field__input"
+              className="dx-search-field__input"
             />
           </div>
         </div>

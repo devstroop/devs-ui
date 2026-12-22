@@ -45,7 +45,7 @@ export function LinkPage({ onAction }: { onAction: (msg: string) => void }) {
           <NavLink
             href="#guide"
             icon="menu_book"
-            iconColor="var(--ui-brand)"
+            iconColor="var(--dx-brand)"
             text="Guide (Icon)"
             onClick={(e) => {
               e.preventDefault();

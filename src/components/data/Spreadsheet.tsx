@@ -1172,13 +1172,13 @@ export function Spreadsheet({
   const renderTabs = showSheetTabs ?? isMultiSheet;
 
   return (
-    <div className={`ui-spreadsheet ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-spreadsheet ${className}`.trim()} style={style} {...rest}>
       {showToolbar && !readOnly ? (
-        <div className="ui-spreadsheet__toolbar" role="toolbar" aria-label="Spreadsheet formatting">
-          <div className="ui-spreadsheet__toolbar-group">
+        <div className="dx-spreadsheet__toolbar" role="toolbar" aria-label="Spreadsheet formatting">
+          <div className="dx-spreadsheet__toolbar-group">
             <button
               type="button"
-              className="ui-spreadsheet__tool-btn"
+              className="dx-spreadsheet__tool-btn"
               onClick={handleUndo}
               disabled={undoStack.length === 0}
               aria-label="Undo"
@@ -1188,7 +1188,7 @@ export function Spreadsheet({
             </button>
             <button
               type="button"
-              className="ui-spreadsheet__tool-btn"
+              className="dx-spreadsheet__tool-btn"
               onClick={handleRedo}
               disabled={redoStack.length === 0}
               aria-label="Redo"
@@ -1198,10 +1198,10 @@ export function Spreadsheet({
             </button>
           </div>
 
-          <div className="ui-spreadsheet__toolbar-group">
+          <div className="dx-spreadsheet__toolbar-group">
             <button
               type="button"
-              className={`ui-spreadsheet__tool-btn ${activeStyle.bold ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              className={`dx-spreadsheet__tool-btn ${activeStyle.bold ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
               aria-pressed={Boolean(activeStyle.bold)}
               aria-label="Bold"
               onClick={() => applyStyleToSelection({ bold: !activeStyle.bold })}
@@ -1210,7 +1210,7 @@ export function Spreadsheet({
             </button>
             <button
               type="button"
-              className={`ui-spreadsheet__tool-btn ${activeStyle.italic ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              className={`dx-spreadsheet__tool-btn ${activeStyle.italic ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
               aria-pressed={Boolean(activeStyle.italic)}
               aria-label="Italic"
               onClick={() => applyStyleToSelection({ italic: !activeStyle.italic })}
@@ -1219,7 +1219,7 @@ export function Spreadsheet({
             </button>
             <button
               type="button"
-              className={`ui-spreadsheet__tool-btn ${activeStyle.underline ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              className={`dx-spreadsheet__tool-btn ${activeStyle.underline ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
               aria-pressed={Boolean(activeStyle.underline)}
               aria-label="Underline"
               onClick={() => applyStyleToSelection({ underline: !activeStyle.underline })}
@@ -1228,7 +1228,7 @@ export function Spreadsheet({
             </button>
             <button
               type="button"
-              className={`ui-spreadsheet__tool-btn ${activeStyle.strikethrough ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              className={`dx-spreadsheet__tool-btn ${activeStyle.strikethrough ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
               aria-pressed={Boolean(activeStyle.strikethrough)}
               aria-label="Strikethrough"
               title="Strikethrough"
@@ -1238,12 +1238,12 @@ export function Spreadsheet({
             </button>
           </div>
 
-          <div className="ui-spreadsheet__toolbar-group">
+          <div className="dx-spreadsheet__toolbar-group">
             {(["left", "center", "right"] as const).map((al) => (
               <button
                 key={al}
                 type="button"
-                className={`ui-spreadsheet__tool-btn ${activeStyle.align === al ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+                className={`dx-spreadsheet__tool-btn ${activeStyle.align === al ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
                 aria-pressed={activeStyle.align === al}
                 aria-label={`Align ${al}`}
                 onClick={() => applyStyleToSelection({ align: al })}
@@ -1261,7 +1261,7 @@ export function Spreadsheet({
               <button
                 key={key}
                 type="button"
-                className={`ui-spreadsheet__tool-btn ${activeStyle.verticalAlign === key ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+                className={`dx-spreadsheet__tool-btn ${activeStyle.verticalAlign === key ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
                 aria-pressed={activeStyle.verticalAlign === key}
                 aria-label={label}
                 title={label}
@@ -1272,7 +1272,7 @@ export function Spreadsheet({
             ))}
             <button
               type="button"
-              className={`ui-spreadsheet__tool-btn ${activeStyle.wrap ? "ui-spreadsheet__tool-btn--active" : ""}`.trim()}
+              className={`dx-spreadsheet__tool-btn ${activeStyle.wrap ? "dx-spreadsheet__tool-btn--active" : ""}`.trim()}
               aria-pressed={Boolean(activeStyle.wrap)}
               aria-label="Wrap text"
               title="Wrap text"
@@ -1282,10 +1282,10 @@ export function Spreadsheet({
             </button>
           </div>
 
-          <div className="ui-spreadsheet__toolbar-group">
+          <div className="dx-spreadsheet__toolbar-group">
             <select
               aria-label="Number format"
-              className="ui-spreadsheet__format-select"
+              className="dx-spreadsheet__format-select"
               value={activeStyle.format ?? "general"}
               onChange={(e) =>
                 applyStyleToSelection({ format: e.target.value as SpreadsheetNumberFormat })
@@ -1299,7 +1299,7 @@ export function Spreadsheet({
 
             <button
               type="button"
-              className="ui-spreadsheet__tool-btn"
+              className="dx-spreadsheet__tool-btn"
               onClick={() => adjustDecimals(-1)}
               aria-label="Decrease decimals"
               title="Decrease decimals"
@@ -1308,7 +1308,7 @@ export function Spreadsheet({
             </button>
             <button
               type="button"
-              className="ui-spreadsheet__tool-btn"
+              className="dx-spreadsheet__tool-btn"
               onClick={() => adjustDecimals(1)}
               aria-label="Increase decimals"
               title="Increase decimals"
@@ -1318,7 +1318,7 @@ export function Spreadsheet({
 
             <select
               aria-label="Borders"
-              className="ui-spreadsheet__format-select"
+              className="dx-spreadsheet__format-select"
               value={activeStyle.border ?? "none"}
               onChange={(e) =>
                 applyStyleToSelection({ border: e.target.value as SpreadsheetBorderStyle })
@@ -1333,33 +1333,33 @@ export function Spreadsheet({
 
             <select
               aria-label="Text color"
-              className="ui-spreadsheet__format-select"
+              className="dx-spreadsheet__format-select"
               value={activeStyle.color ?? ""}
               onChange={(e) => applyStyleToSelection({ color: e.target.value || undefined })}
             >
               <option value="">Text: Auto</option>
-              <option value="var(--ui-brand-text)">Text: Brand</option>
-              <option value="var(--ui-ok-text)">Text: Success</option>
-              <option value="var(--ui-warn-text)">Text: Warning</option>
-              <option value="var(--ui-err-text)">Text: Danger</option>
+              <option value="var(--dx-brand-text)">Text: Brand</option>
+              <option value="var(--dx-ok-text)">Text: Success</option>
+              <option value="var(--dx-warn-text)">Text: Warning</option>
+              <option value="var(--dx-err-text)">Text: Danger</option>
             </select>
 
             <select
               aria-label="Fill color"
-              className="ui-spreadsheet__format-select"
+              className="dx-spreadsheet__format-select"
               value={activeStyle.background ?? ""}
               onChange={(e) => applyStyleToSelection({ background: e.target.value || undefined })}
             >
               <option value="">Fill: None</option>
-              <option value="var(--ui-brand-soft)">Fill: Brand</option>
-              <option value="var(--ui-ok-bg)">Fill: Success</option>
-              <option value="var(--ui-warn-bg)">Fill: Warning</option>
-              <option value="var(--ui-err-bg)">Fill: Danger</option>
+              <option value="var(--dx-brand-soft)">Fill: Brand</option>
+              <option value="var(--dx-ok-bg)">Fill: Success</option>
+              <option value="var(--dx-warn-bg)">Fill: Warning</option>
+              <option value="var(--dx-err-bg)">Fill: Danger</option>
             </select>
 
             <button
               type="button"
-              className="ui-spreadsheet__tool-btn"
+              className="dx-spreadsheet__tool-btn"
               onClick={toggleMergeSelection}
               aria-label="Merge cells"
               title="Merge or unmerge selected range"
@@ -1371,7 +1371,7 @@ export function Spreadsheet({
               <>
                 <button
                   type="button"
-                  className="ui-spreadsheet__tool-btn"
+                  className="dx-spreadsheet__tool-btn"
                   onClick={() => handleSortColumn("asc")}
                   aria-label="Sort ascending"
                   title="Sort active column ascending"
@@ -1380,7 +1380,7 @@ export function Spreadsheet({
                 </button>
                 <button
                   type="button"
-                  className="ui-spreadsheet__tool-btn"
+                  className="dx-spreadsheet__tool-btn"
                   onClick={() => handleSortColumn("desc")}
                   aria-label="Sort descending"
                   title="Sort active column descending"
@@ -1392,10 +1392,10 @@ export function Spreadsheet({
           </div>
 
           {allowRowColOps ? (
-            <div className="ui-spreadsheet__toolbar-group">
+            <div className="dx-spreadsheet__toolbar-group">
               <button
                 type="button"
-                className="ui-spreadsheet__tool-btn"
+                className="dx-spreadsheet__tool-btn"
                 onClick={() => handleInsertRow(0)}
                 aria-label="Insert row above"
                 title="Insert row above"
@@ -1405,7 +1405,7 @@ export function Spreadsheet({
               </button>
               <button
                 type="button"
-                className="ui-spreadsheet__tool-btn"
+                className="dx-spreadsheet__tool-btn"
                 onClick={() => handleInsertRow(1)}
                 aria-label="Insert row below"
                 title="Insert row below"
@@ -1415,7 +1415,7 @@ export function Spreadsheet({
               </button>
               <button
                 type="button"
-                className="ui-spreadsheet__tool-btn"
+                className="dx-spreadsheet__tool-btn"
                 onClick={handleDeleteRow}
                 disabled={data.length <= 1}
                 aria-label="Delete row"
@@ -1426,7 +1426,7 @@ export function Spreadsheet({
               </button>
               <button
                 type="button"
-                className="ui-spreadsheet__tool-btn"
+                className="dx-spreadsheet__tool-btn"
                 onClick={() => handleInsertCol(0)}
                 aria-label="Insert column left"
                 title="Insert column left"
@@ -1436,7 +1436,7 @@ export function Spreadsheet({
               </button>
               <button
                 type="button"
-                className="ui-spreadsheet__tool-btn"
+                className="dx-spreadsheet__tool-btn"
                 onClick={() => handleInsertCol(1)}
                 aria-label="Insert column right"
                 title="Insert column right"
@@ -1446,7 +1446,7 @@ export function Spreadsheet({
               </button>
               <button
                 type="button"
-                className="ui-spreadsheet__tool-btn"
+                className="dx-spreadsheet__tool-btn"
                 onClick={handleDeleteCol}
                 disabled={colCount <= 1}
                 aria-label="Delete column"
@@ -1459,11 +1459,11 @@ export function Spreadsheet({
           ) : null}
 
           {allowCsvExport || allowCsvImport ? (
-            <div className="ui-spreadsheet__toolbar-group">
+            <div className="dx-spreadsheet__toolbar-group">
               {allowCsvExport ? (
                 <button
                   type="button"
-                  className="ui-spreadsheet__tool-btn"
+                  className="dx-spreadsheet__tool-btn"
                   onClick={handleExportCsv}
                   aria-label="Export CSV"
                   title="Export CSV"
@@ -1476,7 +1476,7 @@ export function Spreadsheet({
                 <>
                   <button
                     type="button"
-                    className="ui-spreadsheet__tool-btn"
+                    className="dx-spreadsheet__tool-btn"
                     onClick={() => fileInputRef.current?.click()}
                     aria-label="Import CSV"
                     title="Import CSV"
@@ -1499,8 +1499,8 @@ export function Spreadsheet({
       ) : null}
 
       {showFormulaBar ? (
-        <div className="ui-spreadsheet__formula-bar">
-          <span className="ui-spreadsheet__cell-ref">{activeLabel}</span>
+        <div className="dx-spreadsheet__formula-bar">
+          <span className="dx-spreadsheet__cell-ref">{activeLabel}</span>
           <input
             type="text"
             readOnly={readOnly}
@@ -1508,21 +1508,21 @@ export function Spreadsheet({
             onChange={(e) => updateCell(active.r, active.c, e.target.value)}
             aria-label={`Formula for ${activeLabel}`}
             placeholder="Value or =SUM(A1:A3), =IF(B2>10,1,0), =B2*C2"
-            className="ui-input ui-spreadsheet__formula-input"
+            className="dx-input dx-spreadsheet__formula-input"
           />
         </div>
       ) : null}
 
-      <div className="ui-table-wrap">
-        <table className="ui-spreadsheet__table" role="grid">
+      <div className="dx-table-wrap">
+        <table className="dx-spreadsheet__table" role="grid">
           {showColumnHeaders ? (
             <thead>
               <tr>
-                {showRowHeaders ? <th className="ui-spreadsheet__corner" /> : null}
+                {showRowHeaders ? <th className="dx-spreadsheet__corner" /> : null}
                 {Array.from({ length: colCount }, (_, c) => (
                   <th
                     key={c}
-                    className={`ui-spreadsheet__col-head ${c < effFrozenCols ? "ui-spreadsheet__frozen-col" : ""}`.trim()}
+                    className={`dx-spreadsheet__col-head ${c < effFrozenCols ? "dx-spreadsheet__frozen-col" : ""}`.trim()}
                     style={
                       colWidths[c]
                         ? { width: `${colWidths[c]}px`, minWidth: `${colWidths[c]}px` }
@@ -1538,7 +1538,7 @@ export function Spreadsheet({
                       aria-valuemax={400}
                       aria-valuenow={colWidths[c] ?? 110}
                       aria-label={`Resize column ${colIndexToLetter(c)}`}
-                      className="ui-spreadsheet__col-resizer"
+                      className="dx-spreadsheet__col-resizer"
                       onPointerDown={(e) => startColResize(e, c)}
                       onKeyDown={(e) => {
                         const current = colWidths[c] ?? 110;
@@ -1568,9 +1568,9 @@ export function Spreadsheet({
           ) : null}
           <tbody>
             {data.map((row, r) => (
-              <tr key={r} className={r < effFrozenRows ? "ui-spreadsheet__frozen-row" : undefined}>
+              <tr key={r} className={r < effFrozenRows ? "dx-spreadsheet__frozen-row" : undefined}>
                 {showRowHeaders ? (
-                  <th scope="row" className="ui-spreadsheet__row-head">
+                  <th scope="row" className="dx-spreadsheet__row-head">
                     {r + 1}
                   </th>
                 ) : null}
@@ -1616,10 +1616,10 @@ export function Spreadsheet({
 
                   const borderClass =
                     cellStyle?.border && cellStyle.border !== "none"
-                      ? `ui-spreadsheet__cell--border-${cellStyle.border}`
+                      ? `dx-spreadsheet__cell--border-${cellStyle.border}`
                       : "";
                   const vAlignClass = cellStyle?.verticalAlign
-                    ? `ui-spreadsheet__cell--v-${cellStyle.verticalAlign}`
+                    ? `dx-spreadsheet__cell--v-${cellStyle.verticalAlign}`
                     : "";
 
                   return (
@@ -1631,10 +1631,10 @@ export function Spreadsheet({
                       colSpan={
                         coveringMerge ? coveringMerge.endCol - coveringMerge.startCol + 1 : undefined
                       }
-                      className={`ui-spreadsheet__cell ${
-                        isActive ? "ui-spreadsheet__cell--active" : ""
-                      } ${isInSelection && !isActive ? "ui-spreadsheet__cell--selected" : ""} ${
-                        c < effFrozenCols ? "ui-spreadsheet__frozen-col" : ""
+                      className={`dx-spreadsheet__cell ${
+                        isActive ? "dx-spreadsheet__cell--active" : ""
+                      } ${isInSelection && !isActive ? "dx-spreadsheet__cell--selected" : ""} ${
+                        c < effFrozenCols ? "dx-spreadsheet__frozen-col" : ""
                       } ${borderClass} ${vAlignClass}`.trim()}
                       style={
                         colWidths[c]
@@ -1663,7 +1663,7 @@ export function Spreadsheet({
                           data-sheet={activeSheet.id}
                           data-cell={`${r}:${c}`}
                           aria-label={`Cell ${colIndexToLetter(c)}${r + 1}`}
-                          className="ui-spreadsheet__input ui-spreadsheet__input--wrap"
+                          className="dx-spreadsheet__input dx-spreadsheet__input--wrap"
                           style={inlineInputStyle}
                         />
                       ) : (
@@ -1678,7 +1678,7 @@ export function Spreadsheet({
                           data-sheet={activeSheet.id}
                           data-cell={`${r}:${c}`}
                           aria-label={`Cell ${colIndexToLetter(c)}${r + 1}`}
-                          className="ui-spreadsheet__input"
+                          className="dx-spreadsheet__input"
                           style={inlineInputStyle}
                         />
                       )}
@@ -1692,21 +1692,21 @@ export function Spreadsheet({
       </div>
 
       {renderTabs && propSheets ? (
-        <div className="ui-spreadsheet__tabs" role="tablist" aria-label="Worksheet tabs">
+        <div className="dx-spreadsheet__tabs" role="tablist" aria-label="Worksheet tabs">
           {propSheets.map((s) => {
             const isSelected = s.id === activeSheet.id;
             const isRenaming = renamingSheetId === s.id;
             return (
               <div
                 key={s.id}
-                className={`ui-spreadsheet__tab-wrap ${isSelected ? "ui-spreadsheet__tab-wrap--active" : ""}`.trim()}
+                className={`dx-spreadsheet__tab-wrap ${isSelected ? "dx-spreadsheet__tab-wrap--active" : ""}`.trim()}
               >
                 {isRenaming ? (
                   <input
                     type="text"
                     autoFocus
                     aria-label={`Rename ${s.name}`}
-                    className="ui-spreadsheet__tab-input"
+                    className="dx-spreadsheet__tab-input"
                     value={renameDraft}
                     onChange={(e) => setRenameDraft(e.target.value)}
                     onBlur={() => commitRenameSheet(s.id)}
@@ -1725,7 +1725,7 @@ export function Spreadsheet({
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    className={`ui-spreadsheet__tab ${isSelected ? "ui-spreadsheet__tab--active" : ""}`.trim()}
+                    className={`dx-spreadsheet__tab ${isSelected ? "dx-spreadsheet__tab--active" : ""}`.trim()}
                     onClick={() => {
                       if (controlledSheetId === undefined) setInternalSheetId(s.id);
                       onActiveSheetChange?.(s.id);
@@ -1745,7 +1745,7 @@ export function Spreadsheet({
                 {allowManageSheets && onSheetsChange && !readOnly && propSheets.length > 1 ? (
                   <button
                     type="button"
-                    className="ui-spreadsheet__tab-close"
+                    className="dx-spreadsheet__tab-close"
                     aria-label={`Delete ${s.name}`}
                     title={`Delete ${s.name}`}
                     onClick={() => handleDeleteSheet(s.id)}
@@ -1759,7 +1759,7 @@ export function Spreadsheet({
           {allowAddSheet && onSheetsChange ? (
             <button
               type="button"
-              className="ui-spreadsheet__tab ui-spreadsheet__tab--add"
+              className="dx-spreadsheet__tab dx-spreadsheet__tab--add"
               aria-label="Add sheet"
               onClick={() => {
                 let n = propSheets.length + 1;

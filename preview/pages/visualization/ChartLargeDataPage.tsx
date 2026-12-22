@@ -38,13 +38,13 @@ export function ChartLargeDataPage() {
         <Text as="h1" variant="h2">
           Chart — Large Data
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           <code>sampling=&quot;minmax&quot;</code> keeps the first, lowest, highest, and last point
           of each pixel bucket so peaks stay visible while SVG node count stays tiny.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={pointCount}
           onChange={setPointCount}
@@ -64,7 +64,7 @@ export function ChartLargeDataPage() {
         />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type="line"
           sampling={sampling}

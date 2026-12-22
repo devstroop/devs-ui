@@ -16,9 +16,9 @@ import { DemoSection } from "../../components/DemoSection";
 
 const ITEM_STYLE = {
   padding: "10px 14px",
-  borderRadius: "var(--ui-radius-md)",
-  background: "var(--ui-surface-subtle)",
-  border: "1px solid var(--ui-border-hairline)",
+  borderRadius: "var(--dx-radius-md)",
+  background: "var(--dx-surface-subtle)",
+  border: "1px solid var(--dx-border-hairline)",
 };
 
 export function StackPage() {
@@ -30,8 +30,8 @@ export function StackPage() {
   const [gap, setGap] = useState<number>(12);
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -143,8 +143,8 @@ export function StackPage() {
                   style={{
                     minHeight: 120,
                     padding: 12,
-                    borderRadius: "var(--ui-radius-md)",
-                    border: "1px dashed var(--ui-border-strong)",
+                    borderRadius: "var(--dx-radius-md)",
+                    border: "1px dashed var(--dx-border-strong)",
                   }}
                 >
                   <div style={ITEM_STYLE}>
@@ -191,12 +191,12 @@ export function StackPage() {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "interactive-playground", label: "Interactive Playground" },
             { id: "horizontal-stack", label: "Horizontal Stack" },

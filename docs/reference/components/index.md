@@ -1,6 +1,6 @@
 # Components Reference
 
-`@devstroop/devs-ui` exports **128** components across 10 categories from `@devstroop/devs-ui` (`src/components/index.ts`). Every component accepts `className` and `style` (plus native `HTMLAttributes` where applicable) and styles itself exclusively with `--ui-*` tokens and `.ui-*` CSS classes.
+`@devstroop/dx-ui` exports **128** components across 10 categories from `@devstroop/dx-ui` (`src/components/index.ts`). Every component accepts `className` and `style` (plus native `HTMLAttributes` where applicable) and styles itself exclusively with `--dx-*` tokens and `.dx-*` CSS classes.
 
 | Category | Page | Highlights |
 | :--- | :--- | :--- |

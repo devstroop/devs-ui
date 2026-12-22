@@ -28,12 +28,12 @@ export function ChartAiInsightsPage() {
         <Text as="h1" variant="h2">
           Chart — AI Insights Pattern
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Combines trend regression, expected baseline band, and anomaly annotations with concise takeaway cards.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <CheckBox checked={showAnomalies} onChange={setShowAnomalies} label="Highlight anomalies" />
         <CheckBox checked={showTrend} onChange={setShowTrend} label="Trend line" />
         <CheckBox checked={showBand} onChange={setShowBand} label="Expected band" />
@@ -51,15 +51,15 @@ export function ChartAiInsightsPage() {
           yAxis={{ title: "Signups" }}
           referenceBands={
             showBand
-              ? [{ from: 1180, to: 1580, label: "Expected Range", color: "var(--ui-info-dot)" }]
+              ? [{ from: 1180, to: 1580, label: "Expected Range", color: "var(--dx-info-dot)" }]
               : undefined
           }
           annotations={
             showAnomalies
               ? [
-                  { categoryIndex: 4, value: 1690, label: "Spike +28%", color: "var(--ui-ok-dot)" },
-                  { categoryIndex: 8, value: 1080, label: "Dip -19%", color: "var(--ui-err-dot)" },
-                  { categoryIndex: 11, value: 1745, label: "Peak", color: "var(--ui-series-2)" },
+                  { categoryIndex: 4, value: 1690, label: "Spike +28%", color: "var(--dx-ok-dot)" },
+                  { categoryIndex: 8, value: 1080, label: "Dip -19%", color: "var(--dx-err-dot)" },
+                  { categoryIndex: 11, value: 1745, label: "Peak", color: "var(--dx-series-2)" },
                 ]
               : undefined
           }
@@ -69,30 +69,30 @@ export function ChartAiInsightsPage() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         <Card style={{ flex: "1 1 220px" }}>
           <Stack gap={4}>
-            <Text variant="subtitle2" style={{ color: "var(--ui-ok-dot)" }}>
+            <Text variant="subtitle2" style={{ color: "var(--dx-ok-dot)" }}>
               Growth Trajectory
             </Text>
-            <Text style={{ color: "var(--ui-ink-secondary)" }}>
+            <Text style={{ color: "var(--dx-ink-secondary)" }}>
               Signups trended upward across the year, rising from 1,120 in Jan to a high of 1,745 in Dec (+55.8%).
             </Text>
           </Stack>
         </Card>
         <Card style={{ flex: "1 1 220px" }}>
           <Stack gap={4}>
-            <Text variant="subtitle2" style={{ color: "var(--ui-warn-dot)" }}>
+            <Text variant="subtitle2" style={{ color: "var(--dx-warn-dot)" }}>
               2 Detected Anomalies
             </Text>
-            <Text style={{ color: "var(--ui-ink-secondary)" }}>
+            <Text style={{ color: "var(--dx-ink-secondary)" }}>
               May spiked to 1,690 above the expected band; September dipped to 1,080 before rebounding in Q4.
             </Text>
           </Stack>
         </Card>
         <Card style={{ flex: "1 1 220px" }}>
           <Stack gap={4}>
-            <Text variant="subtitle2" style={{ color: "var(--ui-info-dot)" }}>
+            <Text variant="subtitle2" style={{ color: "var(--dx-info-dot)" }}>
               Baseline Stability
             </Text>
-            <Text style={{ color: "var(--ui-ink-secondary)" }}>
+            <Text style={{ color: "var(--dx-ink-secondary)" }}>
               10 of 12 months stayed near or inside the expected 1,180–1,580 band.
             </Text>
           </Stack>

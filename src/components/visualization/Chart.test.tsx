@@ -124,7 +124,7 @@ describe("Chart", () => {
     const { container } = render(
       <Chart categories={CATS} series={SERIES} showDataTable />,
     );
-    expect(container.querySelector(".ui-chart__table")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__table")).toBeInTheDocument();
   });
 
   it("invokes onSeriesClick when clicking a bar", () => {
@@ -132,7 +132,7 @@ describe("Chart", () => {
     const { container } = render(
       <Chart categories={CATS} series={SERIES} type="bar" onSeriesClick={onSeriesClick} />,
     );
-    const firstBar = container.querySelector(".ui-chart__bar");
+    const firstBar = container.querySelector(".dx-chart__bar");
     expect(firstBar).toBeInTheDocument();
     fireEvent.click(firstBar!);
     expect(onSeriesClick).toHaveBeenCalledTimes(1);
@@ -151,7 +151,7 @@ describe("Chart", () => {
         type="waterfall"
       />,
     );
-    expect(container.querySelectorAll(".ui-chart__waterfall-connector")).toHaveLength(3);
+    expect(container.querySelectorAll(".dx-chart__waterfall-connector")).toHaveLength(3);
   });
 
   it("renders reference bands and analytics overlays (trend, moving avg, mean, median)", () => {
@@ -168,13 +168,13 @@ describe("Chart", () => {
         showModeLine
       />,
     );
-    expect(container.querySelector(".ui-chart__ref-band")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__ref-band")).toBeInTheDocument();
     expect(container.textContent).toContain("Nominal");
-    expect(container.querySelector(".ui-chart__trend-line")).toBeInTheDocument();
-    expect(container.querySelector(".ui-chart__moving-avg")).toBeInTheDocument();
-    expect(container.querySelector(".ui-chart__mean-line")).toBeInTheDocument();
-    expect(container.querySelector(".ui-chart__median-line")).toBeInTheDocument();
-    expect(container.querySelector(".ui-chart__mode-line")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__trend-line")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__moving-avg")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__mean-line")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__median-line")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__mode-line")).toBeInTheDocument();
   });
 
   it("supports logarithmic and inverted value axes", () => {
@@ -188,7 +188,7 @@ describe("Chart", () => {
     );
     expect(container.textContent).toContain("Log Values");
     expect(container.textContent).toContain("1000");
-    expect(container.querySelector(".ui-chart__line")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__line")).toBeInTheDocument();
   });
 
   it("downsamples large datasets with sampling='minmax' and invokes onLoadData", () => {
@@ -212,7 +212,7 @@ describe("Chart", () => {
     const drawn = Number(group?.getAttribute("data-drawn-points") ?? "0");
     expect(drawn).toBeGreaterThan(0);
     expect(drawn).toBeLessThan(1500);
-    expect(container.querySelectorAll(".ui-chart__point")).toHaveLength(0);
+    expect(container.querySelectorAll(".dx-chart__point")).toHaveLength(0);
     expect(onLoadData).toHaveBeenCalledWith(expect.objectContaining({ start: 0, end: count - 1 }));
   });
 
@@ -231,11 +231,11 @@ describe("Chart", () => {
         annotations={[{ categoryIndex: 3, value: 180, label: "Peak" }]}
       />,
     );
-    expect(container.querySelectorAll(".ui-chart__y2-tick").length).toBeGreaterThanOrEqual(2);
+    expect(container.querySelectorAll(".dx-chart__y2-tick").length).toBeGreaterThanOrEqual(2);
     expect(container.textContent).toContain("Margin");
     expect(container.textContent).toContain("30%");
-    expect(container.querySelectorAll(".ui-chart__axis-crossing")).toHaveLength(2);
-    expect(container.querySelector(".ui-chart__annotation")).toBeInTheDocument();
+    expect(container.querySelectorAll(".dx-chart__axis-crossing")).toHaveLength(2);
+    expect(container.querySelector(".dx-chart__annotation")).toBeInTheDocument();
     expect(container.textContent).toContain("Peak");
   });
 
@@ -247,7 +247,7 @@ describe("Chart", () => {
         type="histogram"
       />,
     );
-    expect(container.querySelectorAll(".ui-chart__histogram-bin")).toHaveLength(4);
+    expect(container.querySelectorAll(".dx-chart__histogram-bin")).toHaveLength(4);
 
     rerender(
       <Chart
@@ -256,8 +256,8 @@ describe("Chart", () => {
         type="pareto"
       />,
     );
-    expect(container.querySelectorAll(".ui-chart__pareto-bar")).toHaveLength(4);
-    expect(container.querySelector(".ui-chart__pareto-line")).toBeInTheDocument();
+    expect(container.querySelectorAll(".dx-chart__pareto-bar")).toHaveLength(4);
+    expect(container.querySelector(".dx-chart__pareto-line")).toBeInTheDocument();
 
     rerender(
       <Chart
@@ -266,7 +266,7 @@ describe("Chart", () => {
         type="highLow"
       />,
     );
-    expect(container.querySelectorAll(".ui-chart__high-low")).toHaveLength(4);
+    expect(container.querySelectorAll(".dx-chart__high-low")).toHaveLength(4);
 
     rerender(
       <Chart
@@ -275,7 +275,7 @@ describe("Chart", () => {
         type="horizontalFullStackedBar"
       />,
     );
-    expect(container.querySelectorAll(".ui-chart__bar").length).toBeGreaterThanOrEqual(8);
+    expect(container.querySelectorAll(".dx-chart__bar").length).toBeGreaterThanOrEqual(8);
 
     rerender(
       <Chart
@@ -284,6 +284,6 @@ describe("Chart", () => {
         type="rangeStepArea"
       />,
     );
-    expect(container.querySelector(".ui-chart__range-step-area")).toBeInTheDocument();
+    expect(container.querySelector(".dx-chart__range-step-area")).toBeInTheDocument();
   });
 });

@@ -16,7 +16,7 @@ import {
 import { DemoSection } from "../../components/DemoSection";
 
 const SAMPLE_TEXT =
-  "Devs UI pairs semantic --ui-* tokens with accessible React primitives. Search terms like cafe (matching café), résumé, tokens, or React highlight inline without losing surrounding typography.";
+  "Dx UI pairs semantic --dx-* tokens with accessible React primitives. Search terms like cafe (matching café), résumé, tokens, or React highlight inline without losing surrounding typography.";
 
 interface PackageRow extends Record<string, unknown> {
   id: string;
@@ -98,8 +98,8 @@ export function HighlighterPage() {
   );
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -244,12 +244,12 @@ export function HighlighterPage() {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "interactive", label: "Interactive Match & Diacritics" },
             { id: "filter-list", label: "Filtered List & FilterOperator" },

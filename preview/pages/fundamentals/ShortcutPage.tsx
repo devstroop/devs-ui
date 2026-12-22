@@ -80,8 +80,8 @@ export function ShortcutPage({ onAction }: { onAction: (msg: string) => void }) 
 
   return (
     <ShortcutProvider>
-      <div className="ui-preview-grid">
-        <div className="ui-preview-content">
+      <div className="dx-preview-grid">
+        <div className="dx-preview-content">
           <Stack gap={16}>
             <Stack gap={4}>
               <Breadcrumb
@@ -236,7 +236,7 @@ export function ShortcutPage({ onAction }: { onAction: (msg: string) => void }) 
                     {KEYS_SYNTAX.map((row) => (
                       <tr key={row.key}>
                         <td>
-                          <code className="ui-mono">{row.key}</code>
+                          <code className="dx-mono">{row.key}</code>
                         </td>
                         <td>{row.desc}</td>
                       </tr>
@@ -247,12 +247,12 @@ export function ShortcutPage({ onAction }: { onAction: (msg: string) => void }) 
             </Stack>
           </Stack>
         </div>
-        <aside className="ui-preview-toc" aria-label="On this page">
-          <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+        <aside className="dx-preview-toc" aria-label="On this page">
+          <Text variant="overline" muted as="p" className="dx-preview-toc__title">
             On this page
           </Text>
           <Toc
-            scrollContainer=".ui-body"
+            scrollContainer=".dx-body"
             items={[
               { id: "sizes", label: "ShortcutLabel Sizes & Sequences" },
               { id: "listener", label: "Global, Sequence & Repeat" },

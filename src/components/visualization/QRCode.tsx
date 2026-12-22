@@ -9,9 +9,9 @@ export interface QRCodeProps extends HTMLAttributes<HTMLDivElement> {
   level?: QRCodeErrorCorrection;
   /** Rendered width and height in pixels. Default: `168`. */
   size?: number;
-  /** Foreground module color (CSS color or token). Default: `var(--ui-ink-primary)`. */
+  /** Foreground module color (CSS color or token). Default: `var(--dx-ink-primary)`. */
   fgColor?: string;
-  /** Background color (CSS color or token). Default: `var(--ui-surface-card)`. */
+  /** Background color (CSS color or token). Default: `var(--dx-surface-card)`. */
   bgColor?: string;
   /** Quiet zone margin in modules. Default: `4`. */
   margin?: number;
@@ -334,8 +334,8 @@ export function QRCode({
   value,
   level = "L",
   size = 168,
-  fgColor = "var(--ui-ink-primary)",
-  bgColor = "var(--ui-surface-card)",
+  fgColor = "var(--dx-ink-primary)",
+  bgColor = "var(--dx-surface-card)",
   margin = 4,
   label,
   className = "",
@@ -364,7 +364,7 @@ export function QRCode({
 
   return (
     <div
-      className={`ui-qrcode ${className}`.trim()}
+      className={`dx-qrcode ${className}`.trim()}
       style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 6, ...style }}
       {...rest}
     >
@@ -375,14 +375,14 @@ export function QRCode({
         shapeRendering="crispEdges"
         role="img"
         aria-label={ariaLabel}
-        className="ui-qrcode__svg"
+        className="dx-qrcode__svg"
       >
         <rect x={0} y={0} width={viewSize} height={viewSize} fill={bgColor} />
         {rects.map((pt, idx) => (
           <rect key={idx} x={pt.x} y={pt.y} width={1} height={1} fill={fgColor} />
         ))}
       </svg>
-      {label ? <span className="ui-qrcode__label">{label}</span> : null}
+      {label ? <span className="dx-qrcode__label">{label}</span> : null}
     </div>
   );
 }

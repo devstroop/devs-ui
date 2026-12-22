@@ -35,7 +35,7 @@ export function Image({
       tabIndex={isClickable ? (tabIndex ?? 0) : tabIndex}
       onClick={onClick}
       onKeyDown={isClickable ? handleKeyDown : onKeyDown}
-      className={`ui-image ui-image--fit-${fit} ${rounded ? "ui-image--rounded" : ""} ${isClickable ? "ui-image--clickable" : ""} ${className}`.trim()}
+      className={`dx-image dx-image--fit-${fit} ${rounded ? "dx-image--rounded" : ""} ${isClickable ? "dx-image--clickable" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     />

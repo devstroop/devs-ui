@@ -126,7 +126,7 @@ export function ToastProvider({
 
   const show = useCallback(
     (options: ToastOptions): string => {
-      const id = options.id ?? `ui-toast-${++seqRef.current}`;
+      const id = options.id ?? `dx-toast-${++seqRef.current}`;
       const nextItem: NotificationItem = {
         id,
         severity: options.severity ?? "info",

@@ -203,7 +203,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
   const open = useCallback(
     <T = void,>(options: OpenDialogOptions<T>): Promise<T | undefined> =>
       new Promise<T | undefined>((resolve) => {
-        const id = options.id ?? `ui-dialog-${++seqRef.current}`;
+        const id = options.id ?? `dx-dialog-${++seqRef.current}`;
         setEntries((prev) => [
           ...prev,
           {
@@ -220,7 +220,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
   const confirm = useCallback(
     (options: ConfirmDialogOptions): Promise<boolean> =>
       new Promise<boolean>((resolve) => {
-        const id = options.id ?? `ui-confirm-${++seqRef.current}`;
+        const id = options.id ?? `dx-confirm-${++seqRef.current}`;
         setEntries((prev) => [
           ...prev,
           {
@@ -237,7 +237,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
   const alert = useCallback(
     (options: AlertDialogOptions): Promise<void> =>
       new Promise<void>((resolve) => {
-        const id = options.id ?? `ui-alert-${++seqRef.current}`;
+        const id = options.id ?? `dx-alert-${++seqRef.current}`;
         setEntries((prev) => [
           ...prev,
           {
@@ -280,7 +280,7 @@ export function DialogProvider({ children }: DialogProviderProps) {
         if (previous) {
           previous.resolve(undefined);
         }
-        const id = options.id ?? `ui-side-dialog-${++seqRef.current}`;
+        const id = options.id ?? `dx-side-dialog-${++seqRef.current}`;
         const next: SideDialogEntry = {
           id,
           options: options as OpenSideDialogOptions<unknown>,

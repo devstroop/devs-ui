@@ -10,22 +10,22 @@ describe("Fab", () => {
     );
 
     const btn = screen.getByRole("button", { name: "Add" });
-    expect(btn.className).toContain("ui-fab");
-    expect(btn.className).toContain("ui-fab--floating");
-    expect(btn.className).toContain("ui-tone--success");
-    expect(btn.className).toContain("ui-variant--flat");
-    expect(btn.className).toContain("ui-btn--lg");
+    expect(btn.className).toContain("dx-fab");
+    expect(btn.className).toContain("dx-fab--floating");
+    expect(btn.className).toContain("dx-tone--success");
+    expect(btn.className).toContain("dx-variant--flat");
+    expect(btn.className).toContain("dx-btn--lg");
 
     rerender(<Fab icon="add" size="md" aria-label="Medium FAB" />);
     const mdBtn = screen.getByRole("button", { name: "Medium FAB" });
-    expect(mdBtn.className).toContain("ui-fab");
-    expect(mdBtn.className).not.toContain("ui-btn--lg");
+    expect(mdBtn.className).toContain("dx-fab");
+    expect(mdBtn.className).not.toContain("dx-btn--lg");
 
     rerender(<Fab icon="save" label="Save" isBusy busyText="Saving..." />);
     const busyBtn = screen.getByRole("button", { name: "Saving..." });
     expect(busyBtn).toBeDisabled();
     expect(busyBtn).toHaveAttribute("aria-busy", "true");
-    expect(busyBtn.className).toContain("ui-fab--extended");
+    expect(busyBtn.className).toContain("dx-fab--extended");
 
     rerender(<Fab icon="add" visible={false} aria-label="Hidden" />);
     expect(container.querySelector("button")).toBeNull();
@@ -103,7 +103,7 @@ describe("FabMenu", () => {
       />,
     );
 
-    expect(container.querySelector(".ui-fab-menu--start")).toBeTruthy();
+    expect(container.querySelector(".dx-fab-menu--start")).toBeTruthy();
     expect(screen.getByRole("menuitem", { name: "Edit" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "RTL Actions" }));

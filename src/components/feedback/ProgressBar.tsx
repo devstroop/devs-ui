@@ -56,8 +56,8 @@ export function ProgressBar({
     !isIndeterminate && (template !== undefined ? showValue !== false : Boolean(showValue));
 
   const classes = [
-    "ui-progress",
-    `ui-tone--${severity}`,
+    "dx-progress",
+    `dx-tone--${severity}`,
     className,
   ]
     .filter(Boolean)
@@ -74,19 +74,19 @@ export function ProgressBar({
         aria-valuemin={isIndeterminate ? undefined : min}
         aria-valuemax={isIndeterminate ? undefined : max}
         aria-valuenow={isIndeterminate ? undefined : clampedValue}
-        className="ui-progress__track"
+        className="dx-progress__track"
         style={{ height }}
       >
         {!isIndeterminate && bufferPct !== undefined ? (
-          <div className="ui-progress__buffer" style={{ width: `${bufferPct}%` }} />
+          <div className="dx-progress__buffer" style={{ width: `${bufferPct}%` }} />
         ) : null}
         <div
-          className={`ui-progress__fill ${isIndeterminate ? "ui-progress__fill--indeterminate" : ""}`.trim()}
+          className={`dx-progress__fill ${isIndeterminate ? "dx-progress__fill--indeterminate" : ""}`.trim()}
           style={isIndeterminate ? undefined : { width: `${pct}%` }}
         />
       </div>
       {shouldShowLabel ? (
-        <span className="ui-progress__value">
+        <span className="dx-progress__value">
           {template !== undefined
             ? template
             : unit === "%"

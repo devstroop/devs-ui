@@ -2,9 +2,9 @@ import { useState } from "react";
 import { ArcGauge, Breadcrumb, CheckBox, SelectBar, Slider, Stack, Text } from "../../../src";
 
 const RANGES = [
-  { from: 0, to: 50, color: "var(--ui-ok-dot)" },
-  { from: 50, to: 80, color: "var(--ui-warn-dot)" },
-  { from: 80, to: 100, color: "var(--ui-err-dot)" },
+  { from: 0, to: 50, color: "var(--dx-ok-dot)" },
+  { from: 50, to: 80, color: "var(--dx-warn-dot)" },
+  { from: 80, to: 100, color: "var(--dx-err-dot)" },
 ];
 
 export function ArcGaugePage() {
@@ -27,7 +27,7 @@ export function ArcGaugePage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={sweep}
           onChange={(v) => setSweep(v as "semi" | "wide")}
@@ -43,7 +43,7 @@ export function ArcGaugePage() {
         </div>
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "flex-start" }}>
           <ArcGauge
             value={value}
@@ -61,7 +61,7 @@ export function ArcGaugePage() {
             label="Custom Center"
             startAngle={sweep === "semi" ? -90 : -130}
             endAngle={sweep === "semi" ? 90 : 130}
-            color="var(--ui-series-2)"
+            color="var(--dx-series-2)"
             showTooltip={showTooltip}
             centerContent={
               <Stack gap={0}>

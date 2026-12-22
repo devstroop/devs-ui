@@ -53,8 +53,8 @@ export function DatePickerPage() {
   const logEvent = (msg: string) => setEvents((prev) => [msg, ...prev].slice(0, 5));
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={20}>
           <Stack gap={4}>
             <Breadcrumb
@@ -351,7 +351,7 @@ export function DatePickerPage() {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc">
+      <aside className="dx-preview-toc">
         <Toc
           title="On this page"
           items={[

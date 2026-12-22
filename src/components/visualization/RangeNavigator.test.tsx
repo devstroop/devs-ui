@@ -40,9 +40,9 @@ describe("RangeNavigator", () => {
         onRangeChange={() => {}}
       />,
     );
-    expect(container.querySelector(".ui-range-nav--compact")).toBeInTheDocument();
+    expect(container.querySelector(".dx-range-nav--compact")).toBeInTheDocument();
     expect(screen.queryByLabelText("Range start")).not.toBeInTheDocument();
-    expect(container.querySelectorAll(".ui-range-nav__line").length).toBe(2);
+    expect(container.querySelectorAll(".dx-range-nav__line").length).toBe(2);
     expect(screen.getByText("#M1")).toBeInTheDocument();
   });
 
@@ -57,7 +57,7 @@ describe("RangeNavigator", () => {
         onRangeChange={onRangeChange}
       />,
     );
-    expect(container.querySelectorAll(".ui-range-nav__line").length).toBe(1);
+    expect(container.querySelectorAll(".dx-range-nav__line").length).toBe(1);
     const startInput = screen.getByLabelText("Range start") as HTMLInputElement;
     expect(startInput).not.toBeDisabled();
     expect(startInput.max).toBe("5");

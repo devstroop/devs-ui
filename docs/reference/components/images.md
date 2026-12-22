@@ -14,7 +14,7 @@ Displays a user photo, custom content, icon, auto-derived initials, or default f
 | `initials` | `string` | Explicit fallback monogram (up to 2 uppercase characters). |
 | `icon` | `ReactNode` | Fallback icon rendered when `src` is omitted or fails to load. |
 | `colorFromName` | `string \| boolean` | Deterministic series palette color from a string seed, or `true` to derive from `name` / `initials` / `alt`. |
-| `severity` | `UiSeverity` | Semantic color role using the `.ui-tone--*` engine. |
+| `severity` | `UiSeverity` | Semantic color role using the `.dx-tone--*` engine. |
 | `variant` | `UiVariant` | Surface variant when `severity` is set (`"filled" \| "flat" \| "outlined" \| "text"`, default `"filled"`). |
 | `shade` | `UiShade` | Intensity shade when `severity` is set (default `"default"`). |
 | `status` | `"online" \| "away" \| "busy" \| "offline"` | Presence indicator dot overlaid on the avatar. |
@@ -57,5 +57,5 @@ Responsive `<img>` wrapper supporting object-fit, rounded corners, and keyboard-
 | Prop | Type | Notes |
 | :--- | :--- | :--- |
 | `fit` | `"contain" \| "cover" \| "fill" \| "none" \| "scale-down"` | Maps to `object-fit` (default `"cover"`). |
-| `rounded` | `boolean` | Applies `--ui-radius-md` rounding (default `false`). |
+| `rounded` | `boolean` | Applies `--dx-radius-md` rounding (default `false`). |
 | `onClick` | `MouseEventHandler<HTMLImageElement>` | Enables interactive mode (`role="button"`, `tabIndex={0}`, `Enter`/Space keyboard activation). |

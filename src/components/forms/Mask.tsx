@@ -118,11 +118,11 @@ export const Mask = forwardRef<HTMLInputElement, MaskProps>(function Mask(
 
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
 
   return (
@@ -147,7 +147,7 @@ export const Mask = forwardRef<HTMLInputElement, MaskProps>(function Mask(
         }
         onKeyDown?.(e);
       }}
-      className={`ui-input ui-input--mono ${sizeClass} ${className}`.trim()}
+      className={`dx-input dx-input--mono ${sizeClass} ${className}`.trim()}
       style={style}
       {...rest}
     />

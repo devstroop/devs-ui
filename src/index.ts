@@ -1,5 +1,5 @@
 /**
- * @devstroop/devs-ui — Package entrypoint
+ * @devstroop/dx-ui — Package entrypoint
  */
 export const UI_VERSION = "0.1.0";
 

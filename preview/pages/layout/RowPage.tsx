@@ -13,9 +13,9 @@ import { DemoSection } from "../../components/DemoSection";
 
 const DEMO_CELL_STYLE = {
   padding: "12px 16px",
-  borderRadius: "var(--ui-radius-md)",
-  background: "var(--ui-surface-subtle)",
-  border: "1px solid var(--ui-border-hairline)",
+  borderRadius: "var(--dx-radius-md)",
+  background: "var(--dx-surface-subtle)",
+  border: "1px solid var(--dx-border-hairline)",
   textAlign: "center" as const,
 };
 
@@ -50,8 +50,8 @@ export function RowPage() {
   const [justify, setJustify] = useState<string>("stretch");
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -282,12 +282,12 @@ export function RowPage() {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "basic-row", label: "12-Column Row" },
             { id: "gap-and-gutters", label: "Gap, RowGap & ColumnGap" },

@@ -41,7 +41,7 @@ export function Switch({
 
   return (
     <label
-      className={`ui-switch ${disabled ? "ui-switch--disabled" : ""} ${readOnly ? "ui-switch--readonly" : ""} ${className}`.trim()}
+      className={`dx-switch ${disabled ? "dx-switch--disabled" : ""} ${readOnly ? "dx-switch--readonly" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
@@ -54,11 +54,11 @@ export function Switch({
         aria-label={ariaLabel}
         disabled={disabled}
         onClick={handleToggle}
-        className={`ui-switch__track ${currentChecked ? "ui-switch__track--checked" : ""}`.trim()}
+        className={`dx-switch__track ${currentChecked ? "dx-switch__track--checked" : ""}`.trim()}
       >
-        <span className="ui-switch__thumb" />
+        <span className="dx-switch__thumb" />
       </button>
-      {label ? <span className="ui-switch__label">{label}</span> : null}
+      {label ? <span className="dx-switch__label">{label}</span> : null}
     </label>
   );
 }

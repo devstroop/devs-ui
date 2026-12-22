@@ -56,8 +56,8 @@ export function Timeline({
 
   return (
     <ol
-      className={`ui-timeline ui-timeline--${orientation} ui-timeline--align-${effectiveAlign} ${
-        hasOpposite ? "ui-timeline--has-opposite" : ""
+      className={`dx-timeline dx-timeline--${orientation} dx-timeline--align-${effectiveAlign} ${
+        hasOpposite ? "dx-timeline--has-opposite" : ""
       } ${className}`.trim()}
       style={style}
       {...rest}
@@ -71,38 +71,38 @@ export function Timeline({
         return (
           <li
             key={item.id}
-            className={`ui-timeline__item ${
-              altSide ? `ui-timeline__item--${altSide}` : ""
+            className={`dx-timeline__item ${
+              altSide ? `dx-timeline__item--${altSide}` : ""
             }`.trim()}
           >
             {hasOpposite && effectiveAlign !== "alternate" ? (
-              <div className="ui-timeline__opposite">{item.opposite}</div>
+              <div className="dx-timeline__opposite">{item.opposite}</div>
             ) : null}
 
-            <div className="ui-timeline__rail">
+            <div className="dx-timeline__rail">
               <span
-                className={`ui-timeline__dot ui-timeline__dot--${tone} ui-timeline__dot--${pointVariant} ui-timeline__dot--size-${pointSize} ${
-                  renderedIcon ? "ui-timeline__dot--icon" : ""
-                } ${pointShadow ? "ui-timeline__dot--shadow" : ""}`.trim()}
+                className={`dx-timeline__dot dx-timeline__dot--${tone} dx-timeline__dot--${pointVariant} dx-timeline__dot--size-${pointSize} ${
+                  renderedIcon ? "dx-timeline__dot--icon" : ""
+                } ${pointShadow ? "dx-timeline__dot--shadow" : ""}`.trim()}
               >
                 {renderedIcon}
               </span>
-              {!isLast ? <span aria-hidden="true" className="ui-timeline__connector" /> : null}
+              {!isLast ? <span aria-hidden="true" className="dx-timeline__connector" /> : null}
             </div>
 
             {hasOpposite && effectiveAlign === "alternate" ? (
-              <div className="ui-timeline__opposite">{item.opposite}</div>
+              <div className="dx-timeline__opposite">{item.opposite}</div>
             ) : null}
 
-            <div className="ui-timeline__body">
-              <div className="ui-timeline__header">
-                <span className="ui-timeline__title">{item.title}</span>
+            <div className="dx-timeline__body">
+              <div className="dx-timeline__header">
+                <span className="dx-timeline__title">{item.title}</span>
                 {item.timestamp ? (
-                  <span className="ui-timeline__timestamp">{item.timestamp}</span>
+                  <span className="dx-timeline__timestamp">{item.timestamp}</span>
                 ) : null}
               </div>
               {item.description ? (
-                <div className="ui-timeline__description">{item.description}</div>
+                <div className="dx-timeline__description">{item.description}</div>
               ) : null}
             </div>
           </li>

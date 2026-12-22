@@ -30,8 +30,8 @@ const NAV_ITEMS = [
 
 const FRAME_STYLE = {
   height: 320,
-  border: "1px solid var(--ui-border-hairline)",
-  borderRadius: "var(--ui-radius-md)",
+  border: "1px solid var(--dx-border-hairline)",
+  borderRadius: "var(--dx-radius-md)",
   overflow: "hidden",
 } as const;
 
@@ -60,11 +60,11 @@ function NavButton({
         gap: 8,
         width: "100%",
         padding: "6px 8px",
-        borderRadius: "var(--ui-radius-sm)",
+        borderRadius: "var(--dx-radius-sm)",
         border: 0,
         cursor: "pointer",
-        background: selected ? "var(--ui-brand-soft)" : "transparent",
-        color: selected ? "var(--ui-brand-text)" : "var(--ui-ink-primary)",
+        background: selected ? "var(--dx-brand-soft)" : "transparent",
+        color: selected ? "var(--dx-brand-text)" : "var(--dx-ink-primary)",
       }}
     >
       <Icon name={icon} size={18} />

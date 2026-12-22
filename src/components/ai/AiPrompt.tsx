@@ -173,13 +173,13 @@ export function AiPrompt({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`ui-ai-prompt ${className}`.trim()}
+      className={`dx-ai-prompt ${className}`.trim()}
       style={style}
       {...rest}
     >
       {showContext ? (
-        <div className="ui-ai-prompt__context">
-          <label htmlFor={contextId} className="ui-ai-prompt__context-label">
+        <div className="dx-ai-prompt__context">
+          <label htmlFor={contextId} className="dx-ai-prompt__context-label">
             {contextLabel}
           </label>
           <textarea
@@ -190,13 +190,13 @@ export function AiPrompt({
             readOnly={!onContextChange}
             onChange={(e) => onContextChange?.(e.target.value)}
             placeholder={contextPlaceholder}
-            className="ui-ai-prompt__context-input"
+            className="dx-ai-prompt__context-input"
           />
         </div>
       ) : null}
 
       {suggestions.length > 0 ? (
-        <div className="ui-ai-prompt__suggestions" role="group" aria-label="Suggested prompts">
+        <div className="dx-ai-prompt__suggestions" role="group" aria-label="Suggested prompts">
           {suggestions.map((s) => (
             <button
               key={s}
@@ -209,7 +209,7 @@ export function AiPrompt({
                   setValue(s);
                 }
               }}
-              className="ui-ai-prompt__chip"
+              className="dx-ai-prompt__chip"
             >
               {s}
             </button>
@@ -217,7 +217,7 @@ export function AiPrompt({
         </div>
       ) : null}
 
-      <div className="ui-ai-prompt__box">
+      <div className="dx-ai-prompt__box">
         <textarea
           rows={2}
           value={currentValue}
@@ -226,17 +226,17 @@ export function AiPrompt({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           aria-label={placeholder}
-          className="ui-ai-prompt__textarea"
+          className="dx-ai-prompt__textarea"
         />
-        <div className="ui-ai-prompt__footer">
-          <div className="ui-ai-prompt__footer-left">
+        <div className="dx-ai-prompt__footer">
+          <div className="dx-ai-prompt__footer-left">
             {models.length > 0 ? (
               <select
                 aria-label="Model"
                 value={selectedModel}
                 disabled={disabled || isGenerating}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="ui-datafilter__select ui-ai-prompt__model"
+                className="dx-datafilter__select dx-ai-prompt__model"
               >
                 {models.map((m) => (
                   <option key={m} value={m}>
@@ -277,10 +277,10 @@ export function AiPrompt({
       </div>
 
       {hasOutput ? (
-        <div className="ui-ai-prompt__output" role="region" aria-label={outputLabel}>
-          <div className="ui-ai-prompt__output-header">
-            <span className="ui-ai-prompt__output-label">{outputLabel}</span>
-            <div className="ui-ai-prompt__output-actions">
+        <div className="dx-ai-prompt__output" role="region" aria-label={outputLabel}>
+          <div className="dx-ai-prompt__output-header">
+            <span className="dx-ai-prompt__output-label">{outputLabel}</span>
+            <div className="dx-ai-prompt__output-actions">
               {outputActions}
               {showCopyButton ? (
                 <Button
@@ -309,13 +309,13 @@ export function AiPrompt({
             </div>
           </div>
 
-          <div className="ui-ai-prompt__output-body">
+          <div className="dx-ai-prompt__output-body">
             {renderOutput ? renderOutput(output) : output}
           </div>
 
           {refinements.length > 0 ? (
             <div
-              className="ui-ai-prompt__refinements"
+              className="dx-ai-prompt__refinements"
               role="group"
               aria-label="Refine response"
             >
@@ -324,7 +324,7 @@ export function AiPrompt({
                   key={ref.id}
                   type="button"
                   disabled={disabled || isGenerating}
-                  className="ui-ai-prompt__chip"
+                  className="dx-ai-prompt__chip"
                   onClick={() => {
                     if (onRefine) {
                       onRefine(ref, selectedModel || undefined);

@@ -30,12 +30,12 @@ function walk(dir, exts, out = []) {
 
 const tokensCss = readFileSync(tokensPath, "utf8");
 const definedTokens = new Set(
-  Array.from(tokensCss.matchAll(/(--ui-[a-z0-9-]+)\s*:/g), (m) => m[1]),
+  Array.from(tokensCss.matchAll(/(--dx-[a-z0-9-]+)\s*:/g), (m) => m[1]),
 );
 
 const errors = [];
 
-// 1. Check all var(--ui-*) across src and preview
+// 1. Check all var(--dx-*) across src and preview
 const scanRoots = [
   join(pkgRoot, "src"),
   join(pkgRoot, "preview"),
@@ -44,7 +44,7 @@ const allSourceFiles = scanRoots.flatMap((d) => walk(d, [".ts", ".tsx", ".css", 
 
 function findVarCalls(line) {
   const calls = [];
-  const re = /var\(\s*(--ui-[a-z0-9-]+)\s*(?=[,)])/g;
+  const re = /var\(\s*(--dx-[a-z0-9-]+)\s*(?=[,)])/g;
   let m;
   while ((m = re.exec(line)) !== null) {
     let depth = 1;
@@ -78,51 +78,51 @@ for (const file of allSourceFiles) {
   });
 }
 
-// 2. Validate --ui-* declarations (LHS) in theme stylesheets against _tokens-default.scss
+// 2. Validate --dx-* declarations (LHS) in theme stylesheets against _tokens-default.scss
 //    and enforce a required-token contract (both light & dark) on every full theme.
 const themesRoot = join(pkgRoot, "src/styles/themes");
 const themeFiles = walk(themesRoot, [".scss"]);
 
 const NON_FULL_THEMES = new Set(["wcag.scss"]);
 const REQUIRED_THEME_TOKENS = [
-  "--ui-surface-page",
-  "--ui-surface-subtle",
-  "--ui-surface-band",
-  "--ui-surface-card",
-  "--ui-ink-primary",
-  "--ui-ink-secondary",
-  "--ui-ink-muted",
-  "--ui-border-hairline",
-  "--ui-border-strong",
-  "--ui-brand",
-  "--ui-brand-hover",
-  "--ui-brand-soft",
-  "--ui-brand-text",
-  "--ui-on-brand",
-  "--ui-info-bg",
-  "--ui-info-text",
-  "--ui-info-dot",
-  "--ui-ok-bg",
-  "--ui-ok-text",
-  "--ui-ok-dot",
-  "--ui-warn-bg",
-  "--ui-warn-text",
-  "--ui-warn-dot",
-  "--ui-err-bg",
-  "--ui-err-text",
-  "--ui-err-dot",
-  "--ui-series-1",
-  "--ui-series-2",
-  "--ui-series-3",
-  "--ui-series-4",
-  "--ui-series-5",
-  "--ui-series-6",
-  "--ui-series-7",
-  "--ui-series-8",
-  "--ui-series-9",
-  "--ui-series-10",
-  "--ui-series-11",
-  "--ui-series-12",
+  "--dx-surface-page",
+  "--dx-surface-subtle",
+  "--dx-surface-band",
+  "--dx-surface-card",
+  "--dx-ink-primary",
+  "--dx-ink-secondary",
+  "--dx-ink-muted",
+  "--dx-border-hairline",
+  "--dx-border-strong",
+  "--dx-brand",
+  "--dx-brand-hover",
+  "--dx-brand-soft",
+  "--dx-brand-text",
+  "--dx-on-brand",
+  "--dx-info-bg",
+  "--dx-info-text",
+  "--dx-info-dot",
+  "--dx-ok-bg",
+  "--dx-ok-text",
+  "--dx-ok-dot",
+  "--dx-warn-bg",
+  "--dx-warn-text",
+  "--dx-warn-dot",
+  "--dx-err-bg",
+  "--dx-err-text",
+  "--dx-err-dot",
+  "--dx-series-1",
+  "--dx-series-2",
+  "--dx-series-3",
+  "--dx-series-4",
+  "--dx-series-5",
+  "--dx-series-6",
+  "--dx-series-7",
+  "--dx-series-8",
+  "--dx-series-9",
+  "--dx-series-10",
+  "--dx-series-11",
+  "--dx-series-12",
 ];
 
 function findMatchingClose(content, startIndex, openChar, closeChar) {
@@ -229,7 +229,7 @@ for (const file of themeFiles) {
   lines.forEach((line, idx) => {
     const trimmed = line.trim();
     if (trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")) return;
-    for (const m of trimmed.matchAll(/(--ui-[a-z0-9-]+)\s*:/g)) {
+    for (const m of trimmed.matchAll(/(--dx-[a-z0-9-]+)\s*:/g)) {
       const token = m[1];
       if (!definedTokens.has(token)) {
         errors.push(`${rel}:${idx + 1}: unknown theme token declaration ${token} (not in _tokens-default.scss)`);
@@ -267,17 +267,17 @@ for (const file of componentScssFiles) {
 
     const hexMatch = trimmed.match(/#[0-9a-fA-F]{3,8}\b/);
     if (hexMatch) {
-      errors.push(`${rel}:${idx + 1}: hardcoded hex color ${hexMatch[0]} in component SCSS (use --ui-* token)`);
+      errors.push(`${rel}:${idx + 1}: hardcoded hex color ${hexMatch[0]} in component SCSS (use --dx-* token)`);
     }
 
     const rgbaMatch = trimmed.match(/\brgba?\([^)]+\)/);
     if (rgbaMatch) {
-      errors.push(`${rel}:${idx + 1}: hardcoded ${rgbaMatch[0]} in component SCSS (use --ui-* token)`);
+      errors.push(`${rel}:${idx + 1}: hardcoded ${rgbaMatch[0]} in component SCSS (use --dx-* token)`);
     }
 
     const zMatch = trimmed.match(/\bz-index\s*:\s*(-?\d+)\b/);
     if (zMatch) {
-      errors.push(`${rel}:${idx + 1}: raw numeric z-index ${zMatch[1]} in component SCSS (use var(--ui-z-*))`);
+      errors.push(`${rel}:${idx + 1}: raw numeric z-index ${zMatch[1]} in component SCSS (use var(--dx-z-*))`);
     }
   });
 }
@@ -304,28 +304,28 @@ for (const file of componentFiles) {
     if (!HEX_ALLOWLIST.has(rel)) {
       const hexMatch = trimmed.match(/#[0-9a-fA-F]{3,8}\b/);
       if (hexMatch) {
-        errors.push(`${fullRel}:${idx + 1}: hardcoded hex color ${hexMatch[0]} (use --ui-* token)`);
+        errors.push(`${fullRel}:${idx + 1}: hardcoded hex color ${hexMatch[0]} (use --dx-* token)`);
       }
     }
 
     const rgbaMatch = trimmed.match(/rgba?\([^)]+\)/);
     if (rgbaMatch) {
-      errors.push(`${fullRel}:${idx + 1}: hardcoded ${rgbaMatch[0]} (use --ui-* token)`);
+      errors.push(`${fullRel}:${idx + 1}: hardcoded ${rgbaMatch[0]} (use --dx-* token)`);
     }
 
     const shadowMatch = trimmed.match(/boxShadow\s*:\s*["']([^"']+)["']/);
     if (
       shadowMatch &&
-      !/^(?:none|inherit|initial|unset|var\(--ui-shadow-[a-z0-9-]+\)(?:\s*,\s*var\(--ui-shadow-[a-z0-9-]+\))*)$/.test(
+      !/^(?:none|inherit|initial|unset|var\(--dx-shadow-[a-z0-9-]+\)(?:\s*,\s*var\(--dx-shadow-[a-z0-9-]+\))*)$/.test(
         shadowMatch[1].trim(),
       )
     ) {
-      errors.push(`${fullRel}:${idx + 1}: hardcoded boxShadow "${shadowMatch[1]}" (use --ui-shadow-*)`);
+      errors.push(`${fullRel}:${idx + 1}: hardcoded boxShadow "${shadowMatch[1]}" (use --dx-shadow-*)`);
     }
 
     const zMatch = trimmed.match(/zIndex\s*:\s*(?:["']\s*)?(-?\d+)(?:\s*["'])?/);
     if (zMatch) {
-      errors.push(`${fullRel}:${idx + 1}: raw numeric zIndex ${zMatch[1]} (use var(--ui-z-*))`);
+      errors.push(`${fullRel}:${idx + 1}: raw numeric zIndex ${zMatch[1]} (use var(--dx-z-*))`);
     }
   });
 }

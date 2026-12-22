@@ -10,7 +10,7 @@ All 8 validators share a common base (`useFormValidator` / `ValidatorMessage`) a
 | :--- | :--- | :--- | :--- |
 | `visible` | `boolean` | `true` | Controls whether the validator participates in validation and rendering. Setting `visible={false}` unregisters the validator from `TemplateForm` so it does not block submission and renders `null`. Setting `visible={true}` still respects `TemplateForm` submit state and `validateOnChange`. |
 | `validateOnChange` | `boolean` | `form?.validateOnChange ?? false` | Shows validation errors immediately as values change rather than waiting for form submission. |
-| `popup` | `boolean` | `false` | Renders the validation message as a floating callout (`.ui-validator--popup`) anchored to its positioned parent (such as `FormField`). |
+| `popup` | `boolean` | `false` | Renders the validation message as a floating callout (`.dx-validator--popup`) anchored to its positioned parent (such as `FormField`). |
 | `popupPosition` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Placement of the floating callout and directional arrow when `popup={true}`. |
 
 `TemplateForm` passes the array of failing validator messages to `onInvalidSubmit?: (errors: string[]) => void` (backward-compatible with `() => void` handlers).

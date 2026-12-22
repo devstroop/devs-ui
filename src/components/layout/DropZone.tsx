@@ -158,7 +158,7 @@ export function DropZoneContainer<TItem = unknown, TZoneValue = unknown>({
   return (
     <DropZoneContext.Provider value={ctx}>
       <div
-        className={["ui-dropzone-container", className].filter(Boolean).join(" ")}
+        className={["dx-dropzone-container", className].filter(Boolean).join(" ")}
         style={style}
       >
         {children}
@@ -315,12 +315,12 @@ export function DropZoneItem<TItem = unknown, TZoneValue = unknown>({
         : draggable;
 
   const classes = [
-    "ui-dropzone-item",
-    activeDropStatus === "can-drop" ? "ui-can-drop" : "",
-    activeDropStatus === "no-drop" ? "ui-no-drop" : "",
-    activeInsertPosition === "before" ? "ui-dropzone-item--drop-before" : "",
-    activeInsertPosition === "after" ? "ui-dropzone-item--drop-after" : "",
-    isDragging ? "ui-dragging" : "",
+    "dx-dropzone-item",
+    activeDropStatus === "can-drop" ? "dx-can-drop" : "",
+    activeDropStatus === "no-drop" ? "dx-no-drop" : "",
+    activeInsertPosition === "before" ? "dx-dropzone-item--drop-before" : "",
+    activeInsertPosition === "after" ? "dx-dropzone-item--drop-after" : "",
+    isDragging ? "dx-dragging" : "",
     className,
     typeof attrClassName === "string" ? attrClassName : "",
   ]
@@ -406,9 +406,9 @@ export function DropZone<TZoneValue = unknown>({
     return (
       <div
         className={[
-          "ui-dropzone",
-          "ui-dropzone--files",
-          fileDragging ? "ui-can-drop" : "",
+          "dx-dropzone",
+          "dx-dropzone--files",
+          fileDragging ? "dx-can-drop" : "",
           className,
         ]
           .filter(Boolean)
@@ -574,11 +574,11 @@ export function DropZone<TZoneValue = unknown>({
   };
 
   const classes = [
-    "ui-dropzone",
-    "ui-dropzone--zone",
-    tone !== "default" ? `ui-dropzone--tone-${tone}` : "",
-    activeDropStatus === "can-drop" ? "ui-can-drop" : "",
-    activeDropStatus === "no-drop" ? "ui-no-drop" : "",
+    "dx-dropzone",
+    "dx-dropzone--zone",
+    tone !== "default" ? `dx-dropzone--tone-${tone}` : "",
+    activeDropStatus === "can-drop" ? "dx-can-drop" : "",
+    activeDropStatus === "no-drop" ? "dx-no-drop" : "",
     className,
   ]
     .filter(Boolean)
@@ -598,7 +598,7 @@ export function DropZone<TZoneValue = unknown>({
       {renderedItems.length > 0
         ? renderedItems
         : emptyContent
-          ? <div className="ui-dropzone__empty">{emptyContent}</div>
+          ? <div className="dx-dropzone__empty">{emptyContent}</div>
           : null}
       {footer}
     </div>

@@ -603,32 +603,32 @@ export function ShortcutLabel({
 
   return (
     <span
-      className={`ui-shortcut ui-shortcut--${size} ${className}`.trim()}
+      className={`dx-shortcut dx-shortcut--${size} ${className}`.trim()}
       style={style}
       {...rest}
     >
       {alternatives.map((sequence, altIdx) => (
         <Fragment key={`alt-${altIdx}`}>
           {altIdx > 0 ? (
-            <span className="ui-shortcut__separator" aria-hidden="true">
+            <span className="dx-shortcut__separator" aria-hidden="true">
               {alternativeSeparator}
             </span>
           ) : null}
           {sequence.map((chordTokens, stepIdx) => (
             <Fragment key={`step-${altIdx}-${stepIdx}`}>
               {stepIdx > 0 ? (
-                <span className="ui-shortcut__then" aria-hidden="true">
+                <span className="dx-shortcut__then" aria-hidden="true">
                   {sequenceSeparator}
                 </span>
               ) : null}
               {chordTokens.map((token, tokenIdx) => (
                 <Fragment key={`tok-${altIdx}-${stepIdx}-${tokenIdx}`}>
                   {tokenIdx > 0 ? (
-                    <span className="ui-shortcut__plus" aria-hidden="true">
+                    <span className="dx-shortcut__plus" aria-hidden="true">
                       +
                     </span>
                   ) : null}
-                  <kbd className="ui-shortcut__key">{formatToken(token, apple)}</kbd>
+                  <kbd className="dx-shortcut__key">{formatToken(token, apple)}</kbd>
                 </Fragment>
               ))}
             </Fragment>
@@ -684,7 +684,7 @@ export function Shortcut({
     return (
       <div
         ref={scopeRef}
-        className={`ui-shortcut-scope ${className}`.trim()}
+        className={`dx-shortcut-scope ${className}`.trim()}
         style={style}
         {...(rest as HTMLAttributes<HTMLDivElement>)}
       >

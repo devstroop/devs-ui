@@ -35,7 +35,7 @@ function buildField(levels: number): number[][] {
 
 export function ChartContourPage() {
   const [levels, setLevels] = useState(5);
-  const [color, setColor] = useState("var(--ui-series-1)");
+  const [color, setColor] = useState("var(--dx-series-1)");
   const data = useMemo(() => buildField(levels), [levels]);
 
   return (
@@ -50,20 +50,20 @@ export function ChartContourPage() {
         <Text as="h1" variant="h2">
           Chart — Contour / Elevation Bands
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Quantized 2D scalar field rendered as contour elevation bands using `Heatmap`.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={color}
           onChange={setColor}
           options={[
-            { value: "var(--ui-series-1)", label: "Primary" },
-            { value: "var(--ui-series-4)", label: "Cool" },
-            { value: "var(--ui-ok-dot)", label: "Terrain" },
-            { value: "var(--ui-warn-dot)", label: "Thermal" },
+            { value: "var(--dx-series-1)", label: "Primary" },
+            { value: "var(--dx-series-4)", label: "Cool" },
+            { value: "var(--dx-ok-dot)", label: "Terrain" },
+            { value: "var(--dx-warn-dot)", label: "Thermal" },
           ]}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>

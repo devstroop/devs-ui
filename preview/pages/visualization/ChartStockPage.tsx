@@ -49,12 +49,12 @@ export function ChartStockPage() {
         <Text as="h1" variant="h2">
           Chart — Stock Chart
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Price chart paired with a synchronized trading volume pane via `syncGroup`.
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={ticker}
           onChange={(v) => setTicker(v as "AAPL" | "MSFT")}
@@ -103,7 +103,7 @@ export function ChartStockPage() {
             <Chart
               type="column"
               categories={DAYS}
-              series={[{ name: "Volume (M)", data: data.volume, color: "var(--ui-series-4)" }]}
+              series={[{ name: "Volume (M)", data: data.volume, color: "var(--dx-series-4)" }]}
               height={130}
               syncGroup="stock-demo"
               showLegend={false}

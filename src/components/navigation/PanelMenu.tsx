@@ -172,9 +172,9 @@ export function PanelMenu({
   );
 
   const rootClasses = [
-    "ui-panel-menu",
-    displayStyle === "icon" ? "ui-panel-menu--icon" : "",
-    displayStyle === "stacked" ? "ui-panel-menu--stacked" : "",
+    "dx-panel-menu",
+    displayStyle === "icon" ? "dx-panel-menu--icon" : "",
+    displayStyle === "stacked" ? "dx-panel-menu--stacked" : "",
     className,
   ]
     .filter(Boolean)

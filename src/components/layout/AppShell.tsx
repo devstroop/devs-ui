@@ -21,18 +21,18 @@ export function AppShell({
   ...rest
 }: AppShellProps) {
   return (
-    <div className={`ui-shell ${className}`.trim()} style={style} {...rest}>
-      <header className="ui-header">
-        <div className="ui-brand">
-          <span className="ui-brand-mark" aria-hidden="true">
+    <div className={`dx-shell ${className}`.trim()} style={style} {...rest}>
+      <header className="dx-header">
+        <div className="dx-brand">
+          <span className="dx-brand-mark" aria-hidden="true">
             {mark}
           </span>
           <span>{title}</span>
-          {subtitle ? <span className="ui-brand-subtitle">{subtitle}</span> : null}
+          {subtitle ? <span className="dx-brand-subtitle">{subtitle}</span> : null}
         </div>
         {headerRight ? <div>{headerRight}</div> : null}
       </header>
-      <main className="ui-main">{children}</main>
+      <main className="dx-main">{children}</main>
       {footer ?? null}
     </div>
   );

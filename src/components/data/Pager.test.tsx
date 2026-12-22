@@ -19,8 +19,8 @@ describe("Pager", () => {
       />,
     );
 
-    expect(container.querySelector(".ui-pager--align-center")).toBeInTheDocument();
-    expect(container.querySelector(".ui-pager--compact")).toBeInTheDocument();
+    expect(container.querySelector(".dx-pager--align-center")).toBeInTheDocument();
+    expect(container.querySelector(".dx-pager--compact")).toBeInTheDocument();
     expect(screen.getByText("Page 2/5 (50 items)")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Reload" }));
@@ -35,6 +35,6 @@ describe("Pager", () => {
         onPageChange={vi.fn()}
       />,
     );
-    expect(container.querySelector(".ui-pager")).not.toBeInTheDocument();
+    expect(container.querySelector(".dx-pager")).not.toBeInTheDocument();
   });
 });

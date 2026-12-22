@@ -517,9 +517,9 @@ export function TileLayout({
   };
 
   const rootClasses = [
-    "ui-tile-layout",
-    editMode ? "ui-tile-layout--edit" : "",
-    activeDrag ? "ui-tile-layout--interacting" : "",
+    "dx-tile-layout",
+    editMode ? "dx-tile-layout--edit" : "",
+    activeDrag ? "dx-tile-layout--interacting" : "",
     className,
   ]
     .filter(Boolean)
@@ -539,7 +539,7 @@ export function TileLayout({
     >
       {showGrid && overlayRows > 0 ? (
         <div
-          className="ui-tile-layout__grid-overlay"
+          className="dx-tile-layout__grid-overlay"
           aria-hidden="true"
           style={gridTrackStyle}
         >
@@ -549,7 +549,7 @@ export function TileLayout({
             return (
               <div
                 key={`${r}-${c}`}
-                className="ui-tile-layout__grid-cell"
+                className="dx-tile-layout__grid-cell"
                 style={{ gridColumn: c, gridRow: r }}
               />
             );
@@ -587,11 +587,11 @@ export function TileLayout({
         const iconNode = renderIcon(item.icon, { size: 16, color: item.iconColor });
 
         const tileClasses = [
-          "ui-tile-layout__tile",
-          useLegacyReorder ? "ui-tile-layout__tile--draggable" : "",
-          canMove ? "ui-tile-layout__tile--movable" : "",
-          canResize ? "ui-tile-layout__tile--resizable" : "",
-          isDraggingThis ? "ui-tile-layout__tile--active" : "",
+          "dx-tile-layout__tile",
+          useLegacyReorder ? "dx-tile-layout__tile--draggable" : "",
+          canMove ? "dx-tile-layout__tile--movable" : "",
+          canResize ? "dx-tile-layout__tile--resizable" : "",
+          isDraggingThis ? "dx-tile-layout__tile--active" : "",
         ]
           .filter(Boolean)
           .join(" ");
@@ -633,8 +633,8 @@ export function TileLayout({
           >
             {showHeader ? (
               <div
-                className={`ui-tile-layout__header ${
-                  canMove ? "ui-tile-layout__header--movable" : ""
+                className={`dx-tile-layout__header ${
+                  canMove ? "dx-tile-layout__header--movable" : ""
                 }`.trim()}
                 onPointerDown={canMove ? (e) => startPointerInteraction(item, e, false) : undefined}
                 onPointerMove={canMove ? handlePointerMove : undefined}
@@ -646,17 +646,17 @@ export function TileLayout({
                 ) : (
                   <>
                     {canMove ? (
-                      <span className="ui-tile-layout__drag-handle" aria-hidden="true">
+                      <span className="dx-tile-layout__drag-handle" aria-hidden="true">
                         <Icon name="drag_indicator" size={16} />
                       </span>
                     ) : null}
-                    {iconNode ? <span className="ui-tile-layout__icon">{iconNode}</span> : null}
-                    {item.title ? <span className="ui-tile-layout__title">{item.title}</span> : null}
+                    {iconNode ? <span className="dx-tile-layout__icon">{iconNode}</span> : null}
+                    {item.title ? <span className="dx-tile-layout__title">{item.title}</span> : null}
                   </>
                 )}
               </div>
             ) : null}
-            <div className="ui-tile-layout__body">{item.content}</div>
+            <div className="dx-tile-layout__body">{item.content}</div>
             {canResize ? (
               <div
                 role="separator"
@@ -670,7 +670,7 @@ export function TileLayout({
                     ? `${resizeAriaLabel}: ${item.title}`
                     : resizeAriaLabel
                 }
-                className="ui-tile-layout__resize-handle"
+                className="dx-tile-layout__resize-handle"
                 onPointerDown={(e) => startPointerInteraction(item, e, true)}
                 onPointerMove={handlePointerMove}
                 onPointerUp={finishPointerInteraction}

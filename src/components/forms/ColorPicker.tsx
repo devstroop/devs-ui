@@ -249,7 +249,7 @@ export function ColorPickerItem({ value, label }: ColorPickerItemProps) {
       disabled={ctx?.disabled}
       aria-label={label ?? `Select color ${bg}`}
       aria-pressed={selected}
-      className={`ui-colorpicker__item ${selected ? "ui-colorpicker__item--selected" : ""}`.trim()}
+      className={`dx-colorpicker__item ${selected ? "dx-colorpicker__item--selected" : ""}`.trim()}
       style={{ backgroundColor: bg }}
       onClick={() => ctx?.selectSwatch(value)}
       onKeyDown={onKeyDown}
@@ -561,7 +561,7 @@ export function ColorPicker({
     triggerRef.current?.focus();
   };
 
-  const sizeClass = size !== "md" ? `ui-colorpicker--${size}` : "";
+  const sizeClass = size !== "md" ? `dx-colorpicker--${size}` : "";
   const iconSize = size === "xs" || size === "sm" ? 16 : 18;
   const alphaStart = toAlphaStop(currentRgba, 0);
   const alphaEnd = toAlphaStop(currentRgba, 1);
@@ -574,7 +574,7 @@ export function ColorPicker({
       id={popupId}
       role="dialog"
       aria-label={popupAriaLabel}
-      className="ui-colorpicker__popup"
+      className="dx-colorpicker__popup"
       style={
         pos
           ? { top: pos.top, left: pos.left }
@@ -586,7 +586,7 @@ export function ColorPicker({
         <>
           <div
             ref={satRef}
-            className="ui-colorpicker__saturation"
+            className="dx-colorpicker__saturation"
             style={{ backgroundColor: `hsl(${Math.round(hsv.h)}, 100%, 50%)` }}
             tabIndex={disabled ? -1 : 0}
             role="slider"
@@ -599,10 +599,10 @@ export function ColorPicker({
             onKeyDown={onSaturationKeyDown}
             {...makePointerHandlers(updateSaturationFromPointer)}
           >
-            <div className="ui-colorpicker__saturation-white" />
-            <div className="ui-colorpicker__saturation-black" />
+            <div className="dx-colorpicker__saturation-white" />
+            <div className="dx-colorpicker__saturation-black" />
             <div
-              className="ui-colorpicker__saturation-handle"
+              className="dx-colorpicker__saturation-handle"
               style={{
                 left: `${hsv.s * 100}%`,
                 top: `${(1 - hsv.v) * 100}%`,
@@ -610,11 +610,11 @@ export function ColorPicker({
             />
           </div>
 
-          <div className="ui-colorpicker__preview-area">
-            <div className="ui-colorpicker__sliders">
+          <div className="dx-colorpicker__preview-area">
+            <div className="dx-colorpicker__sliders">
               <div
                 ref={hueRef}
-                className="ui-colorpicker__hue"
+                className="dx-colorpicker__hue"
                 tabIndex={disabled ? -1 : 0}
                 role="slider"
                 aria-orientation="horizontal"
@@ -626,14 +626,14 @@ export function ColorPicker({
                 {...makePointerHandlers((x) => updateHueFromPointer(x))}
               >
                 <div
-                  className="ui-colorpicker__slider-handle"
+                  className="dx-colorpicker__slider-handle"
                   style={{ left: `${(hsv.h / 360) * 100}%` }}
                 />
               </div>
 
               <div
                 ref={alphaRef}
-                className="ui-colorpicker__alpha"
+                className="dx-colorpicker__alpha"
                 tabIndex={disabled ? -1 : 0}
                 role="slider"
                 aria-orientation="horizontal"
@@ -645,21 +645,21 @@ export function ColorPicker({
                 {...makePointerHandlers((x) => updateAlphaFromPointer(x))}
               >
                 <div
-                  className="ui-colorpicker__alpha-track"
+                  className="dx-colorpicker__alpha-track"
                   style={{
                     backgroundImage: `linear-gradient(to right, ${alphaStart} 0%, ${alphaEnd} 100%)`,
                   }}
                 />
                 <div
-                  className="ui-colorpicker__slider-handle"
+                  className="dx-colorpicker__slider-handle"
                   style={{ left: `${hsv.a * 100}%` }}
                 />
               </div>
             </div>
 
-            <div className="ui-colorpicker__preview" aria-hidden="true">
+            <div className="dx-colorpicker__preview" aria-hidden="true">
               <span
-                className="ui-colorpicker__preview-fill"
+                className="dx-colorpicker__preview-fill"
                 style={{ backgroundColor: currentCss }}
               />
             </div>
@@ -668,66 +668,66 @@ export function ColorPicker({
       ) : null}
 
       {showRGBA ? (
-        <div className="ui-colorpicker__rgba">
-          <label className="ui-colorpicker__field">
+        <div className="dx-colorpicker__rgba">
+          <label className="dx-colorpicker__field">
             <input
               type="text"
               aria-label={hexText}
-              className="ui-colorpicker__field-input"
+              className="dx-colorpicker__field-input"
               value={hexDraft}
               onChange={(e) => handleHexChange(e.target.value)}
               onBlur={() => setHexDraft(toHex6(currentRgba))}
             />
-            <span className="ui-colorpicker__field-label">{hexText}</span>
+            <span className="dx-colorpicker__field-label">{hexText}</span>
           </label>
-          <label className="ui-colorpicker__field">
+          <label className="dx-colorpicker__field">
             <input
               type="number"
               min={0}
               max={255}
               aria-label={redText}
-              className="ui-colorpicker__field-input"
+              className="dx-colorpicker__field-input"
               value={currentRgba.r}
               onChange={(e) => handleChannelChange("r", e.target.value)}
             />
-            <span className="ui-colorpicker__field-label">{redText}</span>
+            <span className="dx-colorpicker__field-label">{redText}</span>
           </label>
-          <label className="ui-colorpicker__field">
+          <label className="dx-colorpicker__field">
             <input
               type="number"
               min={0}
               max={255}
               aria-label={greenText}
-              className="ui-colorpicker__field-input"
+              className="dx-colorpicker__field-input"
               value={currentRgba.g}
               onChange={(e) => handleChannelChange("g", e.target.value)}
             />
-            <span className="ui-colorpicker__field-label">{greenText}</span>
+            <span className="dx-colorpicker__field-label">{greenText}</span>
           </label>
-          <label className="ui-colorpicker__field">
+          <label className="dx-colorpicker__field">
             <input
               type="number"
               min={0}
               max={255}
               aria-label={blueText}
-              className="ui-colorpicker__field-input"
+              className="dx-colorpicker__field-input"
               value={currentRgba.b}
               onChange={(e) => handleChannelChange("b", e.target.value)}
             />
-            <span className="ui-colorpicker__field-label">{blueText}</span>
+            <span className="dx-colorpicker__field-label">{blueText}</span>
           </label>
-          <label className="ui-colorpicker__field">
+          <label className="dx-colorpicker__field">
             <input
               type="number"
               min={0}
               max={100}
               step={0.1}
               aria-label={alphaText}
-              className="ui-colorpicker__field-input"
+              className="dx-colorpicker__field-input"
               value={Math.round(hsv.a * 1000) / 10}
               onChange={(e) => handleAlphaInputChange(e.target.value)}
             />
-            <span className="ui-colorpicker__field-label">{alphaText}</span>
+            <span className="dx-colorpicker__field-label">{alphaText}</span>
           </label>
         </div>
       ) : null}
@@ -741,14 +741,14 @@ export function ColorPicker({
             closePopup: () => closePopup(true),
           }}
         >
-          <div className="ui-colorpicker__colors">
+          <div className="dx-colorpicker__colors">
             {children ?? swatches.map((hex) => <ColorPickerItem key={hex} value={hex} />)}
           </div>
         </ColorPickerContext.Provider>
       ) : null}
 
       {showButton ? (
-        <div className="ui-colorpicker__actions">
+        <div className="dx-colorpicker__actions">
           <Button variant="flat" severity="primary" size="sm" onClick={handleConfirm}>
             {buttonText}
           </Button>
@@ -768,25 +768,25 @@ export function ColorPicker({
         aria-controls={open ? popupId : undefined}
         aria-disabled={disabled || undefined}
         aria-label={rest["aria-label"] ?? toggleAriaLabel}
-        className={`ui-colorpicker ${sizeClass} ${disabled ? "ui-colorpicker--disabled" : ""} ${className}`.trim()}
+        className={`dx-colorpicker ${sizeClass} ${disabled ? "dx-colorpicker--disabled" : ""} ${className}`.trim()}
         style={style}
         {...rest}
         onClick={handleTriggerClick}
         onKeyDown={onTriggerKeyDown}
       >
         {icon ? (
-          <span className="ui-colorpicker__icon" style={iconColor ? { color: iconColor } : undefined}>
+          <span className="dx-colorpicker__icon" style={iconColor ? { color: iconColor } : undefined}>
             <Icon name={icon} size={iconSize} />
           </span>
         ) : null}
-        <span className="ui-colorpicker__value" aria-hidden="true">
+        <span className="dx-colorpicker__value" aria-hidden="true">
           <span
-            className="ui-colorpicker__value-fill"
+            className="dx-colorpicker__value-fill"
             style={{ backgroundColor: triggerDisplayColor }}
           />
         </span>
         {showArrow ? (
-          <span className="ui-colorpicker__trigger" aria-hidden="true">
+          <span className="dx-colorpicker__trigger" aria-hidden="true">
             <Icon name="arrow_drop_down" size={iconSize} />
           </span>
         ) : null}

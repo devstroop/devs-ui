@@ -98,7 +98,7 @@ export function DataFilterPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar">
+      <div className="dx-preview-toolbar">
         <Stack orientation="horizontal" gap={12} align="center" wrap>
           <Switch checked={autoApply} onChange={setAutoApply} label="Auto-apply" />
           <SelectBar
@@ -133,7 +133,7 @@ export function DataFilterPage() {
         paginated={false}
         density="compact"
         columns={[
-          { key: "id", header: "ID", render: (r) => <span className="ui-mono">{r.id}</span> },
+          { key: "id", header: "ID", render: (r) => <span className="dx-mono">{r.id}</span> },
           { key: "name", header: "Name", render: (r) => r.name },
           { key: "region", header: "Region", render: (r) => r.region },
           { key: "latencyMs", header: "Latency", align: "right", render: (r) => `${r.latencyMs}ms` },

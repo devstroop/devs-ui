@@ -20,10 +20,10 @@ export interface RangeNavigatorProps extends Omit<HTMLAttributes<HTMLDivElement>
 }
 
 const PALETTE = [
-  "var(--ui-series-1)",
-  "var(--ui-series-2)",
-  "var(--ui-series-3)",
-  "var(--ui-series-4)",
+  "var(--dx-series-1)",
+  "var(--dx-series-2)",
+  "var(--dx-series-3)",
+  "var(--dx-series-4)",
 ];
 
 type DragMode = "brush" | "pan" | "resize-start" | "resize-end";
@@ -53,7 +53,7 @@ export function RangeNavigator({
   const previewSeries = useMemo<RangeNavigatorSeries[]>(() => {
     if (series && series.length > 0) return series;
     if (values.length === 0) return [];
-    return [{ name: "value", color: "var(--ui-brand)", values }];
+    return [{ name: "value", color: "var(--dx-brand)", values }];
   }, [series, values]);
 
   const dataLength = values.length > 0 ? values.length : (previewSeries[0]?.values.length ?? 0);
@@ -163,13 +163,13 @@ export function RangeNavigator({
 
   return (
     <div
-      className={`ui-range-nav ${compact ? "ui-range-nav--compact" : ""} ${className}`.trim()}
+      className={`dx-range-nav ${compact ? "dx-range-nav--compact" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
       <div
         ref={chartRef}
-        className="ui-range-nav__chart"
+        className="dx-range-nav__chart"
         style={{ height: effectiveHeight }}
         onPointerDown={(e) => beginDrag("brush", e)}
         onPointerMove={handlePointerMove}
@@ -180,20 +180,20 @@ export function RangeNavigator({
         <svg
           viewBox={`0 0 400 ${effectiveHeight}`}
           preserveAspectRatio="none"
-          className="ui-range-nav__svg"
+          className="dx-range-nav__svg"
         >
-          {areaPath ? <path d={areaPath} className="ui-range-nav__area" /> : null}
+          {areaPath ? <path d={areaPath} className="dx-range-nav__area" /> : null}
           {paths.map((p, idx) => (
             <path
               key={`${p.name}-${idx}`}
               d={p.d}
-              className="ui-range-nav__line"
+              className="dx-range-nav__line"
               style={{ stroke: idx === 0 && !series ? undefined : p.color }}
             />
           ))}
         </svg>
         <div
-          className="ui-range-nav__window"
+          className="dx-range-nav__window"
           style={{
             insetInlineStart: `${startPct}%`,
             width: `${Math.max(1, endPct - startPct)}%`,
@@ -201,18 +201,18 @@ export function RangeNavigator({
           onPointerDown={(e) => beginDrag("pan", e)}
         >
           <span
-            className="ui-range-nav__handle ui-range-nav__handle--start"
+            className="dx-range-nav__handle dx-range-nav__handle--start"
             onPointerDown={(e) => beginDrag("resize-start", e)}
           />
           <span
-            className="ui-range-nav__handle ui-range-nav__handle--end"
+            className="dx-range-nav__handle dx-range-nav__handle--end"
             onPointerDown={(e) => beginDrag("resize-end", e)}
           />
         </div>
       </div>
 
       {showSliders ? (
-        <div className="ui-range-nav__sliders">
+        <div className="dx-range-nav__sliders">
           <input
             type="range"
             min={0}
@@ -225,7 +225,7 @@ export function RangeNavigator({
               const nextStart = Math.min(Number(e.target.value), end);
               onRangeChange([nextStart, end]);
             }}
-            className="ui-slider ui-range-nav__input"
+            className="dx-slider dx-range-nav__input"
           />
           <input
             type="range"
@@ -239,13 +239,13 @@ export function RangeNavigator({
               const nextEnd = Math.max(Number(e.target.value), start);
               onRangeChange([start, nextEnd]);
             }}
-            className="ui-slider ui-range-nav__input"
+            className="dx-slider dx-range-nav__input"
           />
         </div>
       ) : null}
 
       {categories && categories.length > 0 ? (
-        <div className="ui-range-nav__labels">
+        <div className="dx-range-nav__labels">
           <span>{labelFor(start)}</span>
           <span>{labelFor(end)}</span>
         </div>

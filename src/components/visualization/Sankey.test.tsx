@@ -14,7 +14,7 @@ describe("Sankey", () => {
     expect(container.textContent).toContain("Source A (42)");
     const link = screen.getByRole("button", { name: "Source A to Target B: 42" });
     fireEvent.mouseEnter(link);
-    expect(container.querySelector(".ui-sankey__status")?.textContent).toContain("42");
+    expect(container.querySelector(".dx-sankey__status")?.textContent).toContain("42");
   });
 
   it("handles link and node click callbacks and keyboard Enter", () => {
@@ -38,8 +38,8 @@ describe("Sankey", () => {
     expect(onNodeClick).toHaveBeenCalledWith(NODES[0], 42);
   });
 
-  it("applies ui-sankey--animated class when animated is true", () => {
+  it("applies dx-sankey--animated class when animated is true", () => {
     const { container } = render(<Sankey nodes={NODES} links={LINKS} animated />);
-    expect(container.querySelector(".ui-sankey--animated")).toBeInTheDocument();
+    expect(container.querySelector(".dx-sankey--animated")).toBeInTheDocument();
   });
 });

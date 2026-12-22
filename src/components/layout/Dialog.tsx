@@ -420,19 +420,19 @@ export function Dialog({
   const iconNode = renderIcon(icon, { size: 18, color: iconColor });
 
   const backdropClasses = [
-    "ui-dialog-backdrop",
-    !showMask ? "ui-dialog-backdrop--no-mask" : "",
+    "dx-dialog-backdrop",
+    !showMask ? "dx-dialog-backdrop--no-mask" : "",
     wrapperClassName,
   ]
     .filter(Boolean)
     .join(" ");
 
   const dialogClasses = [
-    "ui-dialog",
-    draggable ? "ui-dialog--draggable" : "",
-    dragging ? "ui-dialog--dragging" : "",
-    resizable ? "ui-dialog--resizable" : "",
-    resizing ? "ui-dialog--resizing" : "",
+    "dx-dialog",
+    draggable ? "dx-dialog--draggable" : "",
+    dragging ? "dx-dialog--dragging" : "",
+    resizable ? "dx-dialog--resizable" : "",
+    resizing ? "dx-dialog--resizing" : "",
     className,
   ]
     .filter(Boolean)
@@ -459,29 +459,29 @@ export function Dialog({
       >
         {renderHeader ? (
           <div
-            className="ui-dialog-head"
+            className="dx-dialog-head"
             onPointerDown={handleHeaderPointerDown}
             onPointerMove={handleHeaderPointerMove}
             onPointerUp={handleHeaderPointerUp}
             onPointerCancel={handleHeaderPointerUp}
           >
-            <div className="ui-dialog-head__main">
-              {showTitle && iconNode ? <span className="ui-dialog-icon" style={iconStyle}>{iconNode}</span> : null}
+            <div className="dx-dialog-head__main">
+              {showTitle && iconNode ? <span className="dx-dialog-icon" style={iconStyle}>{iconNode}</span> : null}
               {showTitle ? (
-                <div className="ui-dialog-head__titles">
+                <div className="dx-dialog-head__titles">
                   {hasVisibleTitle ? (
-                    <h2 id={titleId} className="ui-dialog-title">
+                    <h2 id={titleId} className="dx-dialog-title">
                       {title}
                     </h2>
                   ) : null}
-                  {subtitle ? <p className="ui-dialog-subtitle">{subtitle}</p> : null}
+                  {subtitle ? <p className="dx-dialog-subtitle">{subtitle}</p> : null}
                 </div>
               ) : null}
             </div>
             {showClose ? (
               <button
                 type="button"
-                className="ui-dialog-close"
+                className="dx-dialog-close"
                 aria-label={closeAriaLabel}
                 disabled={!allowCloseButton}
                 onClick={() => {
@@ -493,11 +493,11 @@ export function Dialog({
             ) : null}
           </div>
         ) : null}
-        <div className={`ui-dialog-body ${contentClassName}`.trim()}>{children}</div>
-        {footer ? <div className="ui-dialog-foot">{footer}</div> : null}
+        <div className={`dx-dialog-body ${contentClassName}`.trim()}>{children}</div>
+        {footer ? <div className="dx-dialog-foot">{footer}</div> : null}
         {resizable ? (
           <div
-            className="ui-dialog__resize-handle"
+            className="dx-dialog__resize-handle"
             role="separator"
             tabIndex={0}
             aria-orientation="horizontal"
@@ -597,7 +597,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="ui-confirm-dialog__description">{description}</div>
+      <div className="dx-confirm-dialog__description">{description}</div>
     </Dialog>
   );
 }
@@ -682,7 +682,7 @@ export function AlertDialog({
         </Button>
       }
     >
-      <div className="ui-confirm-dialog__description">{description}</div>
+      <div className="dx-confirm-dialog__description">{description}</div>
     </Dialog>
   );
 }

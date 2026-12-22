@@ -96,7 +96,7 @@ export function ChartPage() {
       </Stack>
 
       <Stack gap={12}>
-        <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 8 }}>
+        <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 8 }}>
           <SelectBar
             value={chartType}
             onChange={(v) => setChartType(v as ChartType)}
@@ -143,7 +143,7 @@ export function ChartPage() {
           />
         </div>
 
-        <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+        <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
           <SelectBar
             value={curve}
             onChange={(v) => setCurve(v as ChartCurve)}
@@ -181,7 +181,7 @@ export function ChartPage() {
           ) : null}
         </div>
 
-        <div className="ui-preview-stage">
+        <div className="dx-preview-stage">
           <Chart
             type={chartType}
             curve={curve}
@@ -203,12 +203,12 @@ export function ChartPage() {
             }}
             referenceLines={
               showRefLine && !isRadial && !isFunnelLike && chartType !== "fullStackedBar" && chartType !== "fullStackedArea"
-                ? [{ value: 350, label: "SLA Target", color: "var(--ui-warn-dot)" }]
+                ? [{ value: 350, label: "SLA Target", color: "var(--dx-warn-dot)" }]
                 : undefined
             }
             referenceBands={
               showRefBand && isCartesianOverlayEligible
-                ? [{ from: 250, to: 380, label: "Target Band", color: "var(--ui-info-dot)" }]
+                ? [{ from: 250, to: 380, label: "Target Band", color: "var(--dx-info-dot)" }]
                 : undefined
             }
             showTrendLine={showTrendLine && isCartesianOverlayEligible}

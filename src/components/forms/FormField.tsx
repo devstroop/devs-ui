@@ -51,12 +51,12 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function For
   if (!visible) return null;
 
   const classes = [
-    "ui-form-field",
-    `ui-form-field--${variant}`,
-    allowFloatingLabel ? "ui-form-field--floating" : "",
-    hasValue ? "ui-form-field--has-value" : "",
-    error ? "ui-form-field--error" : "",
-    disabled ? "ui-form-field--disabled" : "",
+    "dx-form-field",
+    `dx-form-field--${variant}`,
+    allowFloatingLabel ? "dx-form-field--floating" : "",
+    hasValue ? "dx-form-field--has-value" : "",
+    error ? "dx-form-field--error" : "",
+    disabled ? "dx-form-field--disabled" : "",
     className,
   ]
     .filter(Boolean)
@@ -89,24 +89,24 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function For
           {labelNode}
         </Label>
       ) : null}
-      <div className="ui-form-field__control">
-        {start ? <span className="ui-form-field__affix">{start}</span> : null}
-        <div ref={inputWrapRef} className="ui-form-field__input">
+      <div className="dx-form-field__control">
+        {start ? <span className="dx-form-field__affix">{start}</span> : null}
+        <div ref={inputWrapRef} className="dx-form-field__input">
           {children}
           {labelNode && allowFloatingLabel ? (
-            <Label htmlFor={htmlFor} required={required} className="ui-form-field__floating-label">
+            <Label htmlFor={htmlFor} required={required} className="dx-form-field__floating-label">
               {labelNode}
             </Label>
           ) : null}
         </div>
-        {end ? <span className="ui-form-field__affix">{end}</span> : null}
+        {end ? <span className="dx-form-field__affix">{end}</span> : null}
       </div>
       {error ? (
-        <span role="alert" className="ui-form-field__error">
+        <span role="alert" className="dx-form-field__error">
           {error}
         </span>
       ) : helperText ? (
-        <span className="ui-form-field__helper">{helperText}</span>
+        <span className="dx-form-field__helper">{helperText}</span>
       ) : null}
     </div>
   );

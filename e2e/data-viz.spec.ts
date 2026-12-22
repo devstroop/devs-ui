@@ -82,8 +82,8 @@ test.describe("Data & Visualization", () => {
 
     // Update payload and verify QR SVG re-renders cleanly within narrow viewport
     const payloadInput = page.getByLabel("QR payload");
-    await payloadInput.fill("DEVS-UI-E2E-PAYLOAD");
+    await payloadInput.fill("DX-UI-E2E-PAYLOAD");
     await expect(qrSvg).toBeVisible();
-    await expect(qrSvg).toHaveAttribute("aria-label", /DEVS-UI-E2E-PAYLOAD/);
+    await expect(qrSvg).toHaveAttribute("aria-label", /DX-UI-E2E-PAYLOAD/);
   });
 });

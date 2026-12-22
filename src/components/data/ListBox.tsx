@@ -299,11 +299,11 @@ function ListBoxInner<T = string>(
 
   const sizeClass =
     size === "xs"
-      ? "ui-listbox--xs"
+      ? "dx-listbox--xs"
       : size === "sm"
-        ? "ui-listbox--sm"
+        ? "dx-listbox--sm"
         : size === "lg"
-          ? "ui-listbox--lg"
+          ? "dx-listbox--lg"
           : "";
 
   const renderOptionRow = (opt: ListBoxOption<T>, idx: number) => {
@@ -335,20 +335,20 @@ function ListBoxInner<T = string>(
           extraKeyDown?.(e);
           if (!e.defaultPrevented) handleOptionKeyDown(e, idx);
         }}
-        className={`ui-option ${extraClass}`.trim()}
+        className={`dx-option ${extraClass}`.trim()}
         {...restOptionProps}
       >
         {multiple ? (
           <span
             aria-hidden="true"
-            className={`ui-listbox__checkbox ${
-              selected ? "ui-listbox__checkbox--checked" : ""
+            className={`dx-listbox__checkbox ${
+              selected ? "dx-listbox__checkbox--checked" : ""
             }`.trim()}
           >
             {selected ? <Icon name="check" size={10} /> : null}
           </span>
         ) : null}
-        <span className="ui-listbox__label">
+        <span className="dx-listbox__label">
           {renderOption ? renderOption(opt, selected) : opt.label}
         </span>
       </button>
@@ -357,10 +357,10 @@ function ListBoxInner<T = string>(
 
   const renderListContent = () => {
     if (loading) {
-      return <div className="ui-listbox__empty">{loadingTemplate ?? "Loading…"}</div>;
+      return <div className="dx-listbox__empty">{loadingTemplate ?? "Loading…"}</div>;
     }
     if (filtered.length === 0) {
-      return <div className="ui-listbox__empty">{emptyTemplate ?? emptyText}</div>;
+      return <div className="dx-listbox__empty">{emptyTemplate ?? emptyText}</div>;
     }
     if (virtualize) {
       const viewportHeight = listRef.current?.clientHeight || maxHeight;
@@ -386,10 +386,10 @@ function ListBoxInner<T = string>(
     <div
       ref={ref}
       className={[
-        "ui-listbox",
+        "dx-listbox",
         sizeClass,
-        invalid ? "ui-listbox--invalid" : "",
-        disabled ? "ui-listbox--disabled" : "",
+        invalid ? "dx-listbox--invalid" : "",
+        disabled ? "dx-listbox--disabled" : "",
         className,
       ]
         .filter(Boolean)
@@ -398,10 +398,10 @@ function ListBoxInner<T = string>(
       aria-disabled={disabled || undefined}
       {...rest}
     >
-      {headerTemplate ? <div className="ui-listbox__header">{headerTemplate}</div> : null}
+      {headerTemplate ? <div className="dx-listbox__header">{headerTemplate}</div> : null}
       {searchable ? (
-        <div className="ui-filter-bar">
-          <div className="ui-search-field">
+        <div className="dx-filter-bar">
+          <div className="dx-search-field">
             <Icon name="search" size={15} />
             <input
               type="search"
@@ -411,34 +411,34 @@ function ListBoxInner<T = string>(
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="ui-search-field__input"
+              className="dx-search-field__input"
             />
           </div>
         </div>
       ) : null}
 
       {multiple && selectAll && enabledFiltered.length > 0 && !loading ? (
-        <div className="ui-listbox__select-all">
+        <div className="dx-listbox__select-all">
           <button
             type="button"
             disabled={disabled || readOnly}
             onClick={toggleSelectAll}
-            className="ui-option ui-listbox__select-all-btn"
+            className="dx-option dx-listbox__select-all-btn"
             aria-pressed={allFilteredSelected}
           >
             <span
               aria-hidden="true"
-              className={`ui-listbox__checkbox ${
-                allFilteredSelected || someFilteredSelected ? "ui-listbox__checkbox--checked" : ""
+              className={`dx-listbox__checkbox ${
+                allFilteredSelected || someFilteredSelected ? "dx-listbox__checkbox--checked" : ""
               }`.trim()}
             >
               {allFilteredSelected ? (
                 <Icon name="check" size={10} />
               ) : someFilteredSelected ? (
-                <span className="ui-listbox__indeterminate" />
+                <span className="dx-listbox__indeterminate" />
               ) : null}
             </span>
-            <span className="ui-listbox__label">{selectAllLabel}</span>
+            <span className="dx-listbox__label">{selectAllLabel}</span>
           </button>
         </div>
       ) : null}
@@ -450,7 +450,7 @@ function ListBoxInner<T = string>(
         aria-disabled={disabled || undefined}
         aria-readonly={readOnly || undefined}
         aria-invalid={invalid || undefined}
-        className="ui-listbox__list"
+        className="dx-listbox__list"
         style={{ maxHeight }}
         onScroll={virtualize ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
       >

@@ -50,8 +50,8 @@ export function PanelMenuItem({
   const isExpanded = expandedKeys.includes(item.key);
   const isActive = activeKey === item.key;
 
-  const className = `ui-nav-item ${isActive ? "ui-nav-item--active" : ""} ${
-    item.disabled ? "ui-panel-menu__item--disabled" : ""
+  const className = `dx-nav-item ${isActive ? "dx-nav-item--active" : ""} ${
+    item.disabled ? "dx-panel-menu__item--disabled" : ""
   }`.trim();
 
   const tabIndex =
@@ -65,21 +65,21 @@ export function PanelMenuItem({
 
   const innerContent = (
     <>
-      <span className="ui-panel-menu__lead">
+      <span className="dx-panel-menu__lead">
         {renderIcon(item.icon, {
           size: stacked ? 20 : depth === 0 ? 18 : 16,
           color: item.iconColor,
         })}
-        <span className="ui-panel-menu__label">{item.label}</span>
+        <span className="dx-panel-menu__label">{item.label}</span>
       </span>
-      <span className="ui-panel-menu__trail">
+      <span className="dx-panel-menu__trail">
         {item.badge !== undefined ? (
-          <span className="ui-nav-count">{item.badge}</span>
+          <span className="dx-nav-count">{item.badge}</span>
         ) : null}
         {hasChildren && showArrow ? (
           <span
-            className={`ui-panel-menu__chevron ${
-              isExpanded ? "ui-panel-menu__chevron--expanded" : ""
+            className={`dx-panel-menu__chevron ${
+              isExpanded ? "dx-panel-menu__chevron--expanded" : ""
             }`.trim()}
           >
             <Icon name="keyboard_arrow_down" size={16} />
@@ -93,7 +93,7 @@ export function PanelMenuItem({
     hasChildren && (isExpanded || renderMode === "keepMounted");
 
   return (
-    <div className="ui-panel-menu__node">
+    <div className="dx-panel-menu__node">
       {!hasChildren && item.href && !item.disabled ? (
         <a
           ref={(el) => registerRef?.(item.key, el)}
@@ -145,7 +145,7 @@ export function PanelMenuItem({
         </button>
       )}
       {shouldRenderChildren ? (
-        <div className="ui-panel-menu__children" hidden={!isExpanded}>
+        <div className="dx-panel-menu__children" hidden={!isExpanded}>
           {item.items!.map((child) => (
             <PanelMenuItem
               key={child.key}

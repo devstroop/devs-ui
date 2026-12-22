@@ -276,7 +276,7 @@ export function Tooltip({
   }, [isVisible, closeOnDocumentClick, closeOnClick, hide]);
 
   const activeSide = posState?.resolvedSide ?? side;
-  const toneClass = tone === "default" ? "" : `ui-tooltip--${tone}`;
+  const toneClass = tone === "default" ? "" : `dx-tooltip--${tone}`;
   const describedBy = isVisible && body ? tooltipId : undefined;
   const triggerNode = isValidElement(children)
     ? (() => {
@@ -296,7 +296,7 @@ export function Tooltip({
         id={tooltipId}
         role="tooltip"
         ref={tooltipRef}
-        className={`ui-tooltip ui-tooltip--${activeSide} ${toneClass} ${className}`.trim()}
+        className={`dx-tooltip dx-tooltip--${activeSide} ${toneClass} ${className}`.trim()}
         style={
           posState
             ? { top: posState.top, left: posState.left, ...style }
@@ -310,7 +310,7 @@ export function Tooltip({
   return (
     <span
       ref={triggerRef}
-      className="ui-tooltip-wrap"
+      className="dx-tooltip-wrap"
       aria-describedby={!isValidElement(children) ? describedBy : undefined}
       onMouseEnter={() => {
         hoveredRef.current = true;
@@ -487,14 +487,14 @@ export function TooltipProvider({ children }: TooltipProviderProps) {
 
   const activeSide = posState?.resolvedSide ?? preferredSide;
   const tone = active?.options.tone ?? "default";
-  const toneClass = tone === "default" ? "" : `ui-tooltip--${tone}`;
+  const toneClass = tone === "default" ? "" : `dx-tooltip--${tone}`;
 
   const tooltipEl = active ? (
     <span
       id={tooltipId}
       role="tooltip"
       ref={tooltipRef}
-      className={`ui-tooltip ui-tooltip--${activeSide} ${toneClass} ${active.options.className ?? ""}`.trim()}
+      className={`dx-tooltip dx-tooltip--${activeSide} ${toneClass} ${active.options.className ?? ""}`.trim()}
       style={
         posState
           ? { top: posState.top, left: posState.left, ...active.options.style }

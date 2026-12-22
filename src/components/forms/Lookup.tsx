@@ -89,7 +89,7 @@ function LookupInner<T>(
   };
 
   return (
-    <div ref={ref} className={`ui-lookup ${className}`.trim()} style={style} {...rest}>
+    <div ref={ref} className={`dx-lookup ${className}`.trim()} style={style} {...rest}>
       <input
         type="text"
         readOnly
@@ -97,12 +97,12 @@ function LookupInner<T>(
         value={value ? getItemLabel(value) : ""}
         placeholder={placeholder}
         onClick={openModal}
-        className="ui-input ui-lookup__input"
+        className="dx-input dx-lookup__input"
       />
       {clearable && value && !disabled && !readOnly ? (
         <button
           type="button"
-          className="ui-lookup__clear"
+          className="dx-lookup__clear"
           aria-label="Clear selection"
           onClick={() => onChange(null)}
         >
@@ -114,7 +114,7 @@ function LookupInner<T>(
         disabled={disabled || readOnly}
         onClick={openModal}
         aria-label={title}
-        className="ui-lookup__trigger"
+        className="dx-lookup__trigger"
       >
         <Icon name="search" size={14} />
       </Button>
@@ -140,8 +140,8 @@ function LookupInner<T>(
           </>
         }
       >
-        <div className="ui-lookup__dialog-body">
-          <div className="ui-search-field">
+        <div className="dx-lookup__dialog-body">
+          <div className="dx-search-field">
             <Icon name="search" size={15} />
             <input
               type="search"
@@ -155,12 +155,12 @@ function LookupInner<T>(
               }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="ui-search-field__input"
+              className="dx-search-field__input"
             />
           </div>
-          <div className="ui-lookup__list" role="listbox" aria-label={title}>
+          <div className="dx-lookup__list" role="listbox" aria-label={title}>
             {filtered.length === 0 ? (
-              <div className="ui-lookup__empty">{emptyLabel}</div>
+              <div className="dx-lookup__empty">{emptyLabel}</div>
             ) : (
               filtered.map((item) => {
                 const key = getItemKey(item);
@@ -183,7 +183,7 @@ function LookupInner<T>(
                         setOpen(false);
                       }
                     }}
-                    className={`ui-option ${isSelected ? "ui-lookup__option--selected" : ""}`.trim()}
+                    className={`dx-option ${isSelected ? "dx-lookup__option--selected" : ""}`.trim()}
                   >
                     {renderItem ? renderItem(item, isSelected) : getItemLabel(item)}
                   </button>

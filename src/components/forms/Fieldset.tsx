@@ -65,7 +65,7 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
   const legendContent = (
     <>
       {icon ? (
-        <span className="ui-fieldset__icon" aria-hidden="true">
+        <span className="dx-fieldset__icon" aria-hidden="true">
           {renderIcon(icon, { size: 15, color: iconColor })}
         </span>
       ) : null}
@@ -76,12 +76,12 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
   return (
     <fieldset
       ref={ref}
-      className={`ui-fieldset ${collapsed ? "ui-fieldset--collapsed" : ""} ${className}`.trim()}
+      className={`dx-fieldset ${collapsed ? "dx-fieldset--collapsed" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
       {hasLegend ? (
-        <legend className="ui-fieldset__legend">
+        <legend className="dx-fieldset__legend">
           {collapsible ? (
             <button
               type="button"
@@ -93,23 +93,23 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
               }
               title={collapsed ? expandTitle : collapseTitle}
               onClick={toggle}
-              className="ui-fieldset__toggle"
+              className="dx-fieldset__toggle"
             >
               <span
-                className={`ui-fieldset__chevron ${collapsed ? "ui-fieldset__chevron--collapsed" : ""}`.trim()}
+                className={`dx-fieldset__chevron ${collapsed ? "dx-fieldset__chevron--collapsed" : ""}`.trim()}
               >
                 <Icon name="keyboard_arrow_down" size={13} />
               </span>
               {legendContent}
             </button>
           ) : (
-            <span className="ui-fieldset__header">{legendContent}</span>
+            <span className="dx-fieldset__header">{legendContent}</span>
           )}
         </legend>
       ) : null}
       {collapsed ? (
         summaryTemplate ? (
-          <div className="ui-fieldset__summary">{summaryTemplate}</div>
+          <div className="dx-fieldset__summary">{summaryTemplate}</div>
         ) : null
       ) : (
         children

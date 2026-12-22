@@ -1,11 +1,11 @@
-/* @devstroop/devs-ui — Tabs & SelectBar Segmented Controls */
+/* @devstroop/dx-ui — Tabs & SelectBar Segmented Controls */
 @use "../mixins" as mx;
 
-@layer ui.components {
-  .ui-tabs-container {
+@layer dx.components {
+  .dx-tabs-container {
     display: flex;
     flex-direction: column;
-    gap: var(--ui-space-3);
+    gap: var(--dx-space-3);
     min-width: 0;
 
     &--bottom,
@@ -24,10 +24,10 @@
     }
   }
 
-  .ui-tabs__header {
+  .dx-tabs__header {
     display: flex;
     align-items: center;
-    gap: var(--ui-space-1);
+    gap: var(--dx-space-1);
     min-width: 0;
     max-width: 100%;
 
@@ -42,10 +42,10 @@
     }
   }
 
-  .ui-tabs__scroll-wrapper {
+  .dx-tabs__scroll-wrapper {
     display: inline-flex;
     align-items: center;
-    gap: var(--ui-space-1);
+    gap: var(--dx-space-1);
     max-width: 100%;
     min-width: 0;
 
@@ -55,24 +55,24 @@
     }
   }
 
-  .ui-tabs__scroll-btn {
+  .dx-tabs__scroll-btn {
     appearance: none;
-    border: 1px solid var(--ui-border-hairline);
-    background: var(--ui-surface-card);
-    color: var(--ui-ink-secondary);
+    border: 1px solid var(--dx-border-hairline);
+    background: var(--dx-surface-card);
+    color: var(--dx-ink-secondary);
     width: 28px;
     height: 28px;
-    border-radius: var(--ui-radius-sm);
+    border-radius: var(--dx-radius-sm);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     cursor: pointer;
-    transition: var(--ui-transition-colors);
+    transition: var(--dx-transition-colors);
 
     &:hover:not(:disabled) {
-      background: var(--ui-surface-hover);
-      color: var(--ui-ink-primary);
+      background: var(--dx-surface-hover);
+      color: var(--dx-ink-primary);
     }
 
     &:disabled {
@@ -82,72 +82,72 @@
     @include mx.focus-ring;
   }
 
-  .ui-tabs__more {
+  .dx-tabs__more {
     position: relative;
     flex-shrink: 0;
   }
 
-  .ui-tabs__more-btn {
+  .dx-tabs__more-btn {
     appearance: none;
-    border: 1px solid var(--ui-border-hairline);
-    background: var(--ui-surface-band);
-    color: var(--ui-ink-secondary);
+    border: 1px solid var(--dx-border-hairline);
+    background: var(--dx-surface-band);
+    color: var(--dx-ink-secondary);
     height: 34px;
     min-width: 34px;
-    padding: 0 var(--ui-space-2);
-    border-radius: var(--ui-tabs-radius);
+    padding: 0 var(--dx-space-2);
+    border-radius: var(--dx-tabs-radius);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: var(--ui-transition-colors);
+    transition: var(--dx-transition-colors);
 
     &:hover:not(:disabled) {
-      background: var(--ui-surface-hover);
-      color: var(--ui-ink-primary);
+      background: var(--dx-surface-hover);
+      color: var(--dx-ink-primary);
     }
 
     @include mx.focus-ring;
   }
 
-  .ui-tabs__more-menu {
-    @include mx.popover-surface(var(--ui-z-dropdown), var(--ui-radius-md));
+  .dx-tabs__more-menu {
+    @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-radius-md));
     position: absolute;
     top: calc(100% + 4px);
     inset-inline-end: 0;
     min-width: 180px;
-    padding: var(--ui-space-1);
+    padding: var(--dx-space-1);
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .ui-tabs__more-item {
+  .dx-tabs__more-item {
     appearance: none;
     border: 0;
     background: transparent;
-    color: var(--ui-ink-primary);
+    color: var(--dx-ink-primary);
     padding: 6px 10px;
     min-height: 28px;
-    border-radius: var(--ui-radius-sm);
-    font-family: var(--ui-font);
-    font-size: var(--ui-text-base);
-    font-weight: var(--ui-weight-medium);
+    border-radius: var(--dx-radius-sm);
+    font-family: var(--dx-font);
+    font-size: var(--dx-text-base);
+    font-weight: var(--dx-weight-medium);
     display: inline-flex;
     align-items: center;
     gap: 6px;
     width: 100%;
     text-align: start;
     cursor: pointer;
-    transition: var(--ui-transition-colors);
+    transition: var(--dx-transition-colors);
 
     &:hover:not(:disabled) {
-      background: var(--ui-surface-hover);
+      background: var(--dx-surface-hover);
     }
 
     &--active {
-      background: var(--ui-brand-soft);
-      color: var(--ui-brand-text);
+      background: var(--dx-brand-soft);
+      color: var(--dx-brand-text);
     }
 
     &:disabled {
@@ -157,29 +157,29 @@
     @include mx.focus-ring;
   }
 
-  .ui-tabs__panels {
+  .dx-tabs__panels {
     flex: 1;
     min-width: 0;
   }
 
-  .ui-tabs__panel {
-    padding: var(--ui-space-4);
-    border-radius: var(--ui-radius-md);
-    border: 1px solid var(--ui-border-hairline);
-    background: var(--ui-surface-card);
-    color: var(--ui-ink-primary);
+  .dx-tabs__panel {
+    padding: var(--dx-space-4);
+    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-border-hairline);
+    background: var(--dx-surface-card);
+    color: var(--dx-ink-primary);
 
     @include mx.focus-ring;
   }
 
-  .ui-tabs {
+  .dx-tabs {
     display: inline-flex;
     align-items: center;
     gap: 2px;
     padding: 3px;
-    border-radius: var(--ui-tabs-radius);
-    background: var(--ui-surface-band);
-    border: 1px solid var(--ui-border-hairline);
+    border-radius: var(--dx-tabs-radius);
+    background: var(--dx-surface-band);
+    border: 1px solid var(--dx-border-hairline);
 
     &--scrollable {
       max-width: 100%;
@@ -213,40 +213,40 @@
       overflow-x: visible;
       overflow-y: auto;
 
-      .ui-tab {
+      .dx-tab {
         text-align: start;
         justify-content: flex-start;
       }
     }
   }
 
-  .ui-tab-item {
+  .dx-tab-item {
     display: inline-flex;
     align-items: center;
-    border-radius: var(--ui-tab-radius);
+    border-radius: var(--dx-tab-radius);
     flex-shrink: 0;
 
     &--active {
-      background: var(--ui-tab-active-bg);
-      box-shadow: var(--ui-shadow-card);
+      background: var(--dx-tab-active-bg);
+      box-shadow: var(--dx-shadow-card);
 
-      .ui-tab {
+      .dx-tab {
         background: transparent;
         box-shadow: none;
       }
     }
   }
 
-  .ui-tab {
+  .dx-tab {
     appearance: none;
     border: 0;
     background: transparent;
     padding: 6px 14px;
-    border-radius: var(--ui-tab-radius);
-    font-family: var(--ui-font);
-    font-size: var(--ui-text-base);
+    border-radius: var(--dx-tab-radius);
+    font-family: var(--dx-font);
+    font-size: var(--dx-text-base);
     font-weight: 500;
-    color: var(--ui-ink-secondary);
+    color: var(--dx-ink-secondary);
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
@@ -254,7 +254,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: var(--ui-transition-colors);
+    transition: var(--dx-transition-colors);
 
     &__icon {
       display: inline-flex;
@@ -272,9 +272,9 @@
       align-items: center;
     }
 
-    &:hover:not(:disabled):not(.ui-tab--active) {
-      background: var(--ui-surface-hover);
-      color: var(--ui-ink-primary);
+    &:hover:not(:disabled):not(.dx-tab--active) {
+      background: var(--dx-surface-hover);
+      color: var(--dx-ink-primary);
     }
 
     @include mx.focus-ring;
@@ -284,13 +284,13 @@
     }
 
     &--active {
-      background: var(--ui-tab-active-bg);
-      color: var(--ui-tab-active-color);
-      box-shadow: var(--ui-shadow-card);
+      background: var(--dx-tab-active-bg);
+      color: var(--dx-tab-active-color);
+      box-shadow: var(--dx-shadow-card);
     }
 
     &--drag-over {
-      outline: 2px dashed var(--ui-brand);
+      outline: 2px dashed var(--dx-brand);
       outline-offset: -2px;
     }
 
@@ -298,21 +298,21 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: var(--ui-ink-muted);
+      color: var(--dx-ink-muted);
       padding: 6px;
       margin-inline-end: 4px;
       min-width: 28px;
       min-height: 28px;
-      border-radius: var(--ui-radius-sm);
+      border-radius: var(--dx-radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: var(--ui-transition-colors);
+      transition: var(--dx-transition-colors);
 
       &:hover:not(:disabled) {
-        background: var(--ui-surface-hover);
-        color: var(--ui-ink-primary);
+        background: var(--dx-surface-hover);
+        color: var(--dx-ink-primary);
       }
 
       &:disabled {

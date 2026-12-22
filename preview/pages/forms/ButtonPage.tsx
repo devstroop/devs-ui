@@ -95,8 +95,8 @@ export function ButtonPage({ onAction }: { onAction: (msg: string) => void }) {
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -169,7 +169,7 @@ export function ButtonPage({ onAction }: { onAction: (msg: string) => void }) {
                           ? {
                               display: "inline-flex",
                               padding: 8,
-                              borderRadius: "var(--ui-radius-sm)",
+                              borderRadius: "var(--dx-radius-sm)",
                               background: "#18181b",
                             }
                           : undefined
@@ -189,7 +189,7 @@ export function ButtonPage({ onAction }: { onAction: (msg: string) => void }) {
                           ? {
                               display: "inline-flex",
                               padding: 8,
-                              borderRadius: "var(--ui-radius-sm)",
+                              borderRadius: "var(--dx-radius-sm)",
                               background: "#ffffff",
                             }
                           : undefined
@@ -366,7 +366,7 @@ export function ButtonPage({ onAction }: { onAction: (msg: string) => void }) {
                 {
                   key: "key",
                   header: "Key",
-                  render: (r) => <kbd className="ui-kbd">{r.key}</kbd>,
+                  render: (r) => <kbd className="dx-kbd">{r.key}</kbd>,
                 },
                 {
                   key: "action",
@@ -378,12 +378,12 @@ export function ButtonPage({ onAction }: { onAction: (msg: string) => void }) {
           </DemoSection>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "filled", label: "Filled Buttons" },
             { id: "flat", label: "Flat Buttons" },

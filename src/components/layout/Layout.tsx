@@ -6,7 +6,7 @@ export interface LayoutProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Layout({ className = "", style, children, ...rest }: LayoutProps) {
   return (
-    <div className={`ui-layout ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-layout ${className}`.trim()} style={style} {...rest}>
       {children}
     </div>
   );

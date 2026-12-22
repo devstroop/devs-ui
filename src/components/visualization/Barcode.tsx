@@ -25,9 +25,9 @@ export interface BarcodeProps extends HTMLAttributes<HTMLDivElement> {
   height?: number;
   /** Width of a narrow module bar in pixels. Default: `2`. */
   moduleWidth?: number;
-  /** Bar fill color (CSS color or token). Default: `var(--ui-ink-primary)`. */
+  /** Bar fill color (CSS color or token). Default: `var(--dx-ink-primary)`. */
   barColor?: string;
-  /** Background color (CSS color or token). Default: `var(--ui-surface-card)`. */
+  /** Background color (CSS color or token). Default: `var(--dx-surface-card)`. */
   background?: string;
   /** Quiet zone padding on left and right edges in modules. Default: `8`. */
   quietZone?: number;
@@ -485,8 +485,8 @@ export function Barcode({
   format = "CODE128B",
   height = 64,
   moduleWidth = 2,
-  barColor = "var(--ui-ink-primary)",
-  background = "var(--ui-surface-card)",
+  barColor = "var(--dx-ink-primary)",
+  background = "var(--dx-surface-card)",
   quietZone = 8,
   showValue = true,
   label,
@@ -548,7 +548,7 @@ export function Barcode({
 
   return (
     <div
-      className={`ui-barcode ${className}`.trim()}
+      className={`dx-barcode ${className}`.trim()}
       style={{
         display: "inline-flex",
         flexDirection: "column",
@@ -565,7 +565,7 @@ export function Barcode({
         style={{ maxWidth: "100%", height: "auto" }}
         role="img"
         aria-label={label ?? `Barcode ${format} ${encoded.display}`}
-        className="ui-barcode__svg"
+        className="dx-barcode__svg"
       >
         <rect x={0} y={0} width={totalWidth} height={totalHeight} fill={background} />
         {encoded.bars.map((bar, idx) => {
@@ -594,7 +594,7 @@ export function Barcode({
             textAnchor="middle"
             fill={barColor}
             fontSize={12}
-            fontFamily="var(--ui-mono)"
+            fontFamily="var(--dx-mono)"
           >
             {encoded.display}
           </text>

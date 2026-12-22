@@ -199,9 +199,9 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
   };
 
   return (
-    <div className={`ui-html-editor ${className}`.trim()} style={style} {...rest}>
+    <div className={`dx-html-editor ${className}`.trim()} style={style} {...rest}>
       {showToolbar ? (
-        <div role="toolbar" aria-label="Formatting" className="ui-html-editor__toolbar">
+        <div role="toolbar" aria-label="Formatting" className="dx-html-editor__toolbar">
           <select
             aria-label="Block format"
             disabled={locked || sourceMode}
@@ -211,7 +211,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
             onChange={(e) => {
               exec("formatBlock", e.target.value);
             }}
-            className="ui-input ui-html-editor__select"
+            className="dx-input dx-html-editor__select"
           >
             <option value="P">Paragraph</option>
             <option value="H1">Heading 1</option>
@@ -239,8 +239,8 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
               {c.label}
             </Button>
           ))}
-          <label className="ui-html-editor__color" title="Text color">
-            <span className="ui-html-editor__color-label">A</span>
+          <label className="dx-html-editor__color" title="Text color">
+            <span className="dx-html-editor__color-label">A</span>
             <input
               type="color"
               aria-label="Text color"
@@ -248,11 +248,11 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
               onMouseDown={saveSelection}
               onFocus={saveSelection}
               onChange={(e) => exec("foreColor", e.target.value)}
-              className="ui-html-editor__color-input"
+              className="dx-html-editor__color-input"
             />
           </label>
-          <label className="ui-html-editor__color" title="Highlight color">
-            <span className="ui-html-editor__color-label">H</span>
+          <label className="dx-html-editor__color" title="Highlight color">
+            <span className="dx-html-editor__color-label">H</span>
             <input
               type="color"
               aria-label="Highlight color"
@@ -260,7 +260,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
               onMouseDown={saveSelection}
               onFocus={saveSelection}
               onChange={(e) => exec("hiliteColor", e.target.value)}
-              className="ui-html-editor__color-input"
+              className="dx-html-editor__color-input"
             />
           </label>
           <Button
@@ -314,7 +314,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
       ) : null}
 
       {showToolbar && promptKind && !sourceMode ? (
-        <div className="ui-html-editor__dialog-bar" role="region" aria-label={`Insert ${promptKind}`}>
+        <div className="dx-html-editor__dialog-bar" role="region" aria-label={`Insert ${promptKind}`}>
           <input
             type="url"
             value={promptUrl}
@@ -333,7 +333,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
                 : "Enter image URL (https://)…"
             }
             aria-label={promptKind === "link" ? "Link URL" : "Image URL"}
-            className="ui-input ui-input--sm ui-html-editor__dialog-input"
+            className="dx-input dx-input--sm dx-html-editor__dialog-input"
           />
           <Button size="sm" variant="filled" severity="primary" onClick={commitPrompt}>
             Insert
@@ -344,7 +344,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                className="ui-file-input__native"
+                className="dx-file-input__native"
                 onChange={(e) => {
                   void handleImageFile(e.target.files?.[0] ?? null);
                   e.target.value = "";
@@ -375,7 +375,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
           onChange={(e) => {
             if (!readOnly) onChange(e.target.value);
           }}
-          className="ui-textarea ui-input--mono ui-html-editor__source"
+          className="dx-textarea dx-input--mono dx-html-editor__source"
           style={{ minHeight }}
         />
       ) : (
@@ -392,7 +392,7 @@ export const HtmlEditor = forwardRef<HtmlEditorHandle, HtmlEditorProps>(function
           onInput={() => {
             if (!locked) onChange(editorRef.current?.innerHTML ?? "");
           }}
-          className="ui-html-editor__content"
+          className="dx-html-editor__content"
           style={{ minHeight }}
         />
       )}

@@ -290,14 +290,14 @@ export function Chat({
 
   return (
     <div
-      className={`ui-chat ${compact ? "ui-chat--compact" : ""} ${className}`.trim()}
+      className={`dx-chat ${compact ? "dx-chat--compact" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
       {showHeader ? (
-        <div className="ui-chat__header">
-          <div className="ui-chat__header-main">
-            {title ? <div className="ui-chat__title">{title}</div> : null}
+        <div className="dx-chat__header">
+          <div className="dx-chat__header-main">
+            {title ? <div className="dx-chat__title">{title}</div> : null}
             {header}
           </div>
           {showClearButton && onClear ? (
@@ -316,10 +316,10 @@ export function Chat({
         </div>
       ) : null}
 
-      <div className="ui-chat__body">
+      <div className="dx-chat__body">
         <div
           ref={messagesRef}
-          className="ui-chat__messages"
+          className="dx-chat__messages"
           style={{ maxHeight }}
           role="log"
           aria-live="polite"
@@ -329,7 +329,7 @@ export function Chat({
           onScroll={handleScroll}
         >
           {messages.length === 0 ? (
-            <div className="ui-chat__empty">{emptyLabel}</div>
+            <div className="dx-chat__empty">{emptyLabel}</div>
           ) : (
             messages.map((msg) => {
               const kind = msg.kind ?? "message";
@@ -341,53 +341,53 @@ export function Chat({
               const footerNode = renderMessageFooter?.(msg);
 
               return (
-                <div key={msg.id} className="ui-chat__entry">
+                <div key={msg.id} className="dx-chat__entry">
                   {shouldRenderDate ? (
-                    <div className="ui-chat__date-sep" role="separator">
+                    <div className="dx-chat__date-sep" role="separator">
                       <span>{dateLabel}</span>
                     </div>
                   ) : null}
 
                   <div
-                    className={`ui-chat__msg ui-chat__msg--${msg.role} ${
-                      kind !== "message" ? `ui-chat__msg--${kind}` : ""
+                    className={`dx-chat__msg dx-chat__msg--${msg.role} ${
+                      kind !== "message" ? `dx-chat__msg--${kind}` : ""
                     }`.trim()}
                   >
                     {showAvatars && msg.avatar ? (
-                      <div className="ui-chat__avatar">{msg.avatar}</div>
+                      <div className="dx-chat__avatar">{msg.avatar}</div>
                     ) : null}
-                    <div className="ui-chat__bubble">
+                    <div className="dx-chat__bubble">
                       {msg.author || msg.timestamp ? (
-                        <div className="ui-chat__meta">
+                        <div className="dx-chat__meta">
                           {msg.author ? (
-                            <span className="ui-chat__author">{msg.author}</span>
+                            <span className="dx-chat__author">{msg.author}</span>
                           ) : null}
                           {msg.timestamp ? (
-                            <span className="ui-chat__time">{msg.timestamp}</span>
+                            <span className="dx-chat__time">{msg.timestamp}</span>
                           ) : null}
                         </div>
                       ) : null}
 
                       {msg.reasoning ? (
-                        <details className="ui-chat__reasoning">
-                          <summary className="ui-chat__reasoning-summary">
+                        <details className="dx-chat__reasoning">
+                          <summary className="dx-chat__reasoning-summary">
                             <Icon name="psychology" size={14} />
                             <span>{msg.reasoningLabel ?? "Reasoning"}</span>
                           </summary>
-                          <div className="ui-chat__reasoning-body">{msg.reasoning}</div>
+                          <div className="dx-chat__reasoning-body">{msg.reasoning}</div>
                         </details>
                       ) : null}
 
-                      <div className="ui-chat__content">{msg.content}</div>
+                      <div className="dx-chat__content">{msg.content}</div>
 
                       {msg.attachments && msg.attachments.length > 0 ? (
-                        <div className="ui-chat__msg-attachments">
+                        <div className="dx-chat__msg-attachments">
                           {msg.attachments.map((att) => (
-                            <span key={att.id} className="ui-chat__attachment-chip">
+                            <span key={att.id} className="dx-chat__attachment-chip">
                               <Icon name="attach_file" size={13} />
-                              <span className="ui-chat__attachment-name">{att.name}</span>
+                              <span className="dx-chat__attachment-name">{att.name}</span>
                               {att.size !== undefined ? (
-                                <span className="ui-chat__attachment-size">
+                                <span className="dx-chat__attachment-size">
                                   {formatBytes(att.size)}
                                 </span>
                               ) : null}
@@ -397,31 +397,31 @@ export function Chat({
                       ) : null}
 
                       {msg.toolCalls && msg.toolCalls.length > 0 ? (
-                        <div className="ui-chat__tools">
+                        <div className="dx-chat__tools">
                           {msg.toolCalls.map((tc) =>
                             renderToolCall ? (
-                              <div key={tc.id} className="ui-chat__tool-custom">
+                              <div key={tc.id} className="dx-chat__tool-custom">
                                 {renderToolCall(tc, msg)}
                               </div>
                             ) : (
                               <div
                                 key={tc.id}
-                                className={`ui-chat__tool ui-chat__tool--${tc.status ?? "success"}`}
+                                className={`dx-chat__tool dx-chat__tool--${tc.status ?? "success"}`}
                               >
-                                <div className="ui-chat__tool-head">
+                                <div className="dx-chat__tool-head">
                                   <Icon name="build" size={13} />
-                                  <code className="ui-chat__tool-name">{tc.name}</code>
+                                  <code className="dx-chat__tool-name">{tc.name}</code>
                                   {tc.status ? (
-                                    <span className="ui-chat__tool-status">{tc.status}</span>
+                                    <span className="dx-chat__tool-status">{tc.status}</span>
                                   ) : null}
                                 </div>
                                 {tc.args !== undefined ? (
-                                  <code className="ui-chat__tool-args">
+                                  <code className="dx-chat__tool-args">
                                     {formatToolArgs(tc.args)}
                                   </code>
                                 ) : null}
                                 {tc.result !== undefined ? (
-                                  <div className="ui-chat__tool-result">{tc.result}</div>
+                                  <div className="dx-chat__tool-result">{tc.result}</div>
                                 ) : null}
                               </div>
                             ),
@@ -430,12 +430,12 @@ export function Chat({
                       ) : null}
 
                       {msg.approval ? (
-                        <div className="ui-chat__approval">
+                        <div className="dx-chat__approval">
                           {msg.approval.label ? (
-                            <div className="ui-chat__approval-label">{msg.approval.label}</div>
+                            <div className="dx-chat__approval-label">{msg.approval.label}</div>
                           ) : null}
                           {!msg.approval.status || msg.approval.status === "pending" ? (
-                            <div className="ui-chat__approval-actions">
+                            <div className="dx-chat__approval-actions">
                               <Button
                                 type="button"
                                 size="sm"
@@ -459,7 +459,7 @@ export function Chat({
                             </div>
                           ) : (
                             <span
-                              className={`ui-chat__approval-status ui-chat__approval-status--${msg.approval.status}`}
+                              className={`dx-chat__approval-status dx-chat__approval-status--${msg.approval.status}`}
                             >
                               {msg.approval.status === "approved" ? "Approved" : "Rejected"}
                             </span>
@@ -468,9 +468,9 @@ export function Chat({
                       ) : null}
 
                       {msg.citations && msg.citations.length > 0 ? (
-                        <ol className="ui-chat__citations" aria-label="Sources">
+                        <ol className="dx-chat__citations" aria-label="Sources">
                           {msg.citations.map((c, idx) => (
-                            <li key={c.id ?? `${c.title}-${idx}`} className="ui-chat__citation">
+                            <li key={c.id ?? `${c.title}-${idx}`} className="dx-chat__citation">
                               {c.url ? (
                                 <a href={c.url} target="_blank" rel="noopener noreferrer">
                                   {c.title}
@@ -479,7 +479,7 @@ export function Chat({
                                 <span>{c.title}</span>
                               )}
                               {c.snippet ? (
-                                <span className="ui-chat__citation-snippet"> — {c.snippet}</span>
+                                <span className="dx-chat__citation-snippet"> — {c.snippet}</span>
                               ) : null}
                             </li>
                           ))}
@@ -487,7 +487,7 @@ export function Chat({
                       ) : null}
 
                       {footerNode ? (
-                        <div className="ui-chat__msg-footer">{footerNode}</div>
+                        <div className="dx-chat__msg-footer">{footerNode}</div>
                       ) : null}
                     </div>
                   </div>
@@ -496,8 +496,8 @@ export function Chat({
             })
           )}
           {loading ? (
-            <div className="ui-chat__msg ui-chat__msg--assistant">
-              <div className="ui-chat__bubble ui-chat__typing" role="status" aria-label="Typing">
+            <div className="dx-chat__msg dx-chat__msg--assistant">
+              <div className="dx-chat__bubble dx-chat__typing" role="status" aria-label="Typing">
                 <span />
                 <span />
                 <span />
@@ -510,7 +510,7 @@ export function Chat({
         {showScrollToBottom && showJump ? (
           <button
             type="button"
-            className="ui-chat__jump"
+            className="dx-chat__jump"
             aria-label="Scroll to bottom"
             onClick={scrollToBottom}
           >
@@ -519,21 +519,21 @@ export function Chat({
         ) : null}
       </div>
 
-      {usage ? <div className="ui-chat__usage">{usage}</div> : null}
+      {usage ? <div className="dx-chat__usage">{usage}</div> : null}
 
       {onSend && !readOnly ? (
-        <div className="ui-chat__composer-wrap">
-          {inputHeader ? <div className="ui-chat__input-header">{inputHeader}</div> : null}
+        <div className="dx-chat__composer-wrap">
+          {inputHeader ? <div className="dx-chat__input-header">{inputHeader}</div> : null}
 
           {queued.length > 0 ? (
-            <div className="ui-chat__queue" aria-label="Queued messages">
-              <span className="ui-chat__queue-label">Queued ({queued.length}):</span>
+            <div className="dx-chat__queue" aria-label="Queued messages">
+              <span className="dx-chat__queue-label">Queued ({queued.length}):</span>
               {queued.map((q) => (
-                <span key={q.id} className="ui-chat__attachment-chip">
-                  <span className="ui-chat__attachment-name">{q.text || "(attachment)"}</span>
+                <span key={q.id} className="dx-chat__attachment-chip">
+                  <span className="dx-chat__attachment-name">{q.text || "(attachment)"}</span>
                   <button
                     type="button"
-                    className="ui-chat__chip-remove"
+                    className="dx-chat__chip-remove"
                     aria-label={`Remove queued message: ${q.text || "(attachment)"}`}
                     onClick={() => setQueued((prev) => prev.filter((item) => item.id !== q.id))}
                   >
@@ -545,17 +545,17 @@ export function Chat({
           ) : null}
 
           {attachments.length > 0 ? (
-            <div className="ui-chat__composer-attachments">
+            <div className="dx-chat__composer-attachments">
               {attachments.map((att) => (
-                <span key={att.id} className="ui-chat__attachment-chip">
+                <span key={att.id} className="dx-chat__attachment-chip">
                   <Icon name="attach_file" size={13} />
-                  <span className="ui-chat__attachment-name">{att.name}</span>
+                  <span className="dx-chat__attachment-name">{att.name}</span>
                   {att.size !== undefined ? (
-                    <span className="ui-chat__attachment-size">{formatBytes(att.size)}</span>
+                    <span className="dx-chat__attachment-size">{formatBytes(att.size)}</span>
                   ) : null}
                   <button
                     type="button"
-                    className="ui-chat__chip-remove"
+                    className="dx-chat__chip-remove"
                     aria-label={`Remove ${att.name}`}
                     onClick={() => removeAttachment(att.id)}
                   >
@@ -566,7 +566,7 @@ export function Chat({
             </div>
           ) : null}
 
-          <form onSubmit={handleSubmit} className="ui-chat__composer">
+          <form onSubmit={handleSubmit} className="dx-chat__composer">
             {allowAttachments ? (
               <>
                 <input
@@ -597,7 +597,7 @@ export function Chat({
               onChange={(e) => setDraft(e.target.value)}
               placeholder={canSubmitWhileLoading ? "Queue a follow-up…" : placeholder}
               aria-label={placeholder}
-              className="ui-input ui-chat__input"
+              className="dx-input dx-chat__input"
             />
 
             {allowVoice ? (
@@ -636,7 +636,7 @@ export function Chat({
             ) : null}
           </form>
 
-          {inputFooter ? <div className="ui-chat__input-footer">{inputFooter}</div> : null}
+          {inputFooter ? <div className="dx-chat__input-footer">{inputFooter}</div> : null}
         </div>
       ) : null}
     </div>

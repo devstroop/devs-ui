@@ -27,8 +27,8 @@ export function SkeletonPage() {
   const [tableLoading, setTableLoading] = useState(true);
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -64,7 +64,7 @@ export function SkeletonPage() {
                   <Column span={6}>
                     <Stack gap={4}>
                       <Text variant="caption" muted>
-                        rounded (--ui-radius-md)
+                        rounded (--dx-radius-md)
                       </Text>
                       <Skeleton variant="rounded" height={64} />
                     </Stack>
@@ -206,7 +206,7 @@ export function SkeletonPage() {
                     : SAMPLE_NODES.map((node) => (
                         <tr key={node.id}>
                           <td>
-                            <code className="ui-mono">{node.id}</code>
+                            <code className="dx-mono">{node.id}</code>
                           </td>
                           <td>{node.region}</td>
                           <td>{node.latency}</td>
@@ -227,12 +227,12 @@ export function SkeletonPage() {
           </Stack>
         </Stack>
       </div>
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "shapes", label: "Basic Shapes" },
             { id: "animations", label: "Animations (Pulse, Wave, None)" },

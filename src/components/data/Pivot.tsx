@@ -425,7 +425,7 @@ export function Pivot<T extends Record<string, unknown>>({
   if (data.length === 0 && !loading) {
     if (emptyTemplate) {
       return (
-        <div className={`ui-pivot ${className}`.trim()} style={style} {...rest}>
+        <div className={`dx-pivot ${className}`.trim()} style={style} {...rest}>
           {emptyTemplate}
         </div>
       );
@@ -438,34 +438,34 @@ export function Pivot<T extends Record<string, unknown>>({
   const headerRowCount = colHeaderLevels.length + (showMultiMeasureHeader ? 1 : 0);
 
   const tableClasses = [
-    "ui-table",
-    "ui-pivot__table",
-    gridLines !== "default" ? `ui-pivot__table--grid-${gridLines}` : "",
-    striped ? "ui-pivot__table--striped" : "",
+    "dx-table",
+    "dx-pivot__table",
+    gridLines !== "default" ? `dx-pivot__table--grid-${gridLines}` : "",
+    striped ? "dx-pivot__table--striped" : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div
-      className={`ui-pivot ${loading ? "ui-pivot--loading" : ""} ${className}`.trim()}
+      className={`dx-pivot ${loading ? "dx-pivot--loading" : ""} ${className}`.trim()}
       style={style}
       aria-busy={loading || undefined}
       {...rest}
     >
       {showToolbar ? (
-        <div className="ui-pivot__toolbar">
-          <span className="ui-pivot__meta">
+        <div className="dx-pivot__toolbar">
+          <span className="dx-pivot__meta">
             {activeRowFields.join(" / ") || "All"} × {activeColFields.join(" / ") || "All"}
             {effectiveAggregates.length > 0
               ? ` (${effectiveAggregates.map((a) => a.label ?? `${a.aggregate}(${a.field})`).join(", ")})`
               : ""}
           </span>
-          <div className="ui-pivot__toolbar-controls">
+          <div className="dx-pivot__toolbar-controls">
             {allowFiltering ? (
               <input
                 type="search"
-                className="ui-pivot__filter-input"
+                className="dx-pivot__filter-input"
                 placeholder="Filter rows/cols..."
                 aria-label="Filter pivot rows and columns"
                 value={filterText}
@@ -487,7 +487,7 @@ export function Pivot<T extends Record<string, unknown>>({
                     updateFields(activeRowFields, activeColFields, updated);
                   }
                 }}
-                className="ui-datafilter__select"
+                className="dx-datafilter__select"
               >
                 <option value="sum">Sum</option>
                 <option value="avg">Average</option>
@@ -500,7 +500,7 @@ export function Pivot<T extends Record<string, unknown>>({
             {allowFieldsPicking ? (
               <button
                 type="button"
-                className={`ui-gantt__tool-btn ${pickerOpen ? "ui-gantt__tool-btn--active" : ""}`.trim()}
+                className={`dx-gantt__tool-btn ${pickerOpen ? "dx-gantt__tool-btn--active" : ""}`.trim()}
                 aria-expanded={pickerOpen}
                 onClick={() => setPickerOpen((o) => !o)}
               >
@@ -513,17 +513,17 @@ export function Pivot<T extends Record<string, unknown>>({
       ) : null}
 
       {allowFieldsPicking && pickerOpen ? (
-        <div className="ui-pivot__picker" role="region" aria-label="Pivot fields picker">
-          <div className="ui-pivot__picker-group">
-            <span className="ui-pivot__picker-title">Rows</span>
-            <div className="ui-pivot__picker-chips">
+        <div className="dx-pivot__picker" role="region" aria-label="Pivot fields picker">
+          <div className="dx-pivot__picker-group">
+            <span className="dx-pivot__picker-title">Rows</span>
+            <div className="dx-pivot__picker-chips">
               {allFields.map((f) => {
                 const active = activeRowFields.includes(f);
                 return (
                   <button
                     key={`r-${f}`}
                     type="button"
-                    className={`ui-pivot__chip ${active ? "ui-pivot__chip--active" : ""}`.trim()}
+                    className={`dx-pivot__chip ${active ? "dx-pivot__chip--active" : ""}`.trim()}
                     aria-pressed={active}
                     onClick={() => toggleFieldRole(f, "row")}
                   >
@@ -534,16 +534,16 @@ export function Pivot<T extends Record<string, unknown>>({
             </div>
           </div>
 
-          <div className="ui-pivot__picker-group">
-            <span className="ui-pivot__picker-title">Columns</span>
-            <div className="ui-pivot__picker-chips">
+          <div className="dx-pivot__picker-group">
+            <span className="dx-pivot__picker-title">Columns</span>
+            <div className="dx-pivot__picker-chips">
               {allFields.map((f) => {
                 const active = activeColFields.includes(f);
                 return (
                   <button
                     key={`c-${f}`}
                     type="button"
-                    className={`ui-pivot__chip ${active ? "ui-pivot__chip--active" : ""}`.trim()}
+                    className={`dx-pivot__chip ${active ? "dx-pivot__chip--active" : ""}`.trim()}
                     aria-pressed={active}
                     onClick={() => toggleFieldRole(f, "col")}
                   >
@@ -554,16 +554,16 @@ export function Pivot<T extends Record<string, unknown>>({
             </div>
           </div>
 
-          <div className="ui-pivot__picker-group">
-            <span className="ui-pivot__picker-title">Values</span>
-            <div className="ui-pivot__picker-chips">
+          <div className="dx-pivot__picker-group">
+            <span className="dx-pivot__picker-title">Values</span>
+            <div className="dx-pivot__picker-chips">
               {allFields.map((f) => {
                 const active = activeAggregates.some((a) => a.field === f);
                 return (
                   <button
                     key={`v-${f}`}
                     type="button"
-                    className={`ui-pivot__chip ${active ? "ui-pivot__chip--active" : ""}`.trim()}
+                    className={`dx-pivot__chip ${active ? "dx-pivot__chip--active" : ""}`.trim()}
                     aria-pressed={active}
                     onClick={() => toggleFieldRole(f, "value")}
                   >
@@ -576,17 +576,17 @@ export function Pivot<T extends Record<string, unknown>>({
         </div>
       ) : null}
 
-      <div className="ui-table-wrap">
+      <div className="dx-table-wrap">
         <table className={tableClasses}>
           <thead>
             {colHeaderLevels.map((level, lvlIdx) => (
               <tr key={`hdr-${lvlIdx}`}>
                 {lvlIdx === 0 ? (
-                  <th rowSpan={headerRowCount} className="ui-pivot__corner-head">
+                  <th rowSpan={headerRowCount} className="dx-pivot__corner-head">
                     {allowSorting ? (
                       <button
                         type="button"
-                        className="ui-pivot__sort-btn"
+                        className="dx-pivot__sort-btn"
                         onClick={() => cycleSort(false)}
                       >
                         <span>{rowHeaderLabel ?? (activeRowFields.join(" / ") || "Row")}</span>
@@ -604,7 +604,7 @@ export function Pivot<T extends Record<string, unknown>>({
                   <th
                     key={cell.key}
                     colSpan={cell.span}
-                    className="ui-pivot__num"
+                    className="dx-pivot__num"
                   >
                     {cell.label}
                   </th>
@@ -614,12 +614,12 @@ export function Pivot<T extends Record<string, unknown>>({
                   <th
                     rowSpan={showMultiMeasureHeader ? colHeaderLevels.length : headerRowCount}
                     colSpan={effectiveAggregates.length}
-                    className="ui-pivot__num ui-pivot__total-head"
+                    className="dx-pivot__num dx-pivot__total-head"
                   >
                     {allowSorting ? (
                       <button
                         type="button"
-                        className="ui-pivot__sort-btn ui-pivot__sort-btn--end"
+                        className="dx-pivot__sort-btn dx-pivot__sort-btn--end"
                         onClick={() => cycleSort(true)}
                       >
                         <span>Total</span>
@@ -639,7 +639,7 @@ export function Pivot<T extends Record<string, unknown>>({
               <tr>
                 {colTuples.map((t) =>
                   effectiveAggregates.map((aggCfg, aIdx) => (
-                    <th key={`${t.key}-m-${aIdx}`} className="ui-pivot__num ui-pivot__measure-head">
+                    <th key={`${t.key}-m-${aIdx}`} className="dx-pivot__num dx-pivot__measure-head">
                       {aggCfg.label ?? `${aggCfg.aggregate}(${aggCfg.field})`}
                     </th>
                   )),
@@ -648,7 +648,7 @@ export function Pivot<T extends Record<string, unknown>>({
                   ? effectiveAggregates.map((aggCfg, aIdx) => (
                       <th
                         key={`tot-m-${aIdx}`}
-                        className="ui-pivot__num ui-pivot__total-head ui-pivot__measure-head"
+                        className="dx-pivot__num dx-pivot__total-head dx-pivot__measure-head"
                       >
                         {aggCfg.label ?? `${aggCfg.aggregate}(${aggCfg.field})`}
                       </th>
@@ -665,18 +665,18 @@ export function Pivot<T extends Record<string, unknown>>({
               return (
                 <tr
                   key={row.key}
-                  className={hasChildren ? "ui-pivot__group-row" : undefined}
+                  className={hasChildren ? "dx-pivot__group-row" : undefined}
                 >
                   <th
                     scope="row"
-                    className="ui-pivot__row-head"
+                    className="dx-pivot__row-head"
                     style={{ paddingInlineStart: `${12 + row.depth * 18}px` }}
                   >
-                    <span className="ui-pivot__row-label">
+                    <span className="dx-pivot__row-label">
                       {hasChildren ? (
                         <button
                           type="button"
-                          className="ui-gantt__expand-btn"
+                          className="dx-gantt__expand-btn"
                           onClick={() => toggleRowCollapse(row.key)}
                           aria-label={isCollapsed ? `Expand ${row.label}` : `Collapse ${row.label}`}
                           aria-expanded={!isCollapsed}
@@ -693,7 +693,7 @@ export function Pivot<T extends Record<string, unknown>>({
                       const val = computeCellValue(row.items, t, aggCfg);
                       const fmt = aggCfg.formatValue ?? formatValue;
                       return (
-                        <td key={`${t.key}-${aIdx}`} className="ui-pivot__num">
+                        <td key={`${t.key}-${aIdx}`} className="dx-pivot__num">
                           {val === null ? "—" : fmt(val)}
                         </td>
                       );
@@ -705,7 +705,7 @@ export function Pivot<T extends Record<string, unknown>>({
                         const val = computeCellValue(row.items, null, aggCfg);
                         const fmt = aggCfg.formatValue ?? formatValue;
                         return (
-                          <td key={`rt-${aIdx}`} className="ui-pivot__num ui-pivot__total">
+                          <td key={`rt-${aIdx}`} className="dx-pivot__num dx-pivot__total">
                             {val === null ? "—" : fmt(val)}
                           </td>
                         );
@@ -719,7 +719,7 @@ export function Pivot<T extends Record<string, unknown>>({
           {showColumnTotals ? (
             <tfoot>
               <tr>
-                <th scope="row" className="ui-pivot__row-head">
+                <th scope="row" className="dx-pivot__row-head">
                   Total
                 </th>
                 {colTuples.map((t) =>
@@ -727,7 +727,7 @@ export function Pivot<T extends Record<string, unknown>>({
                     const val = computeCellValue(filteredData, t, aggCfg);
                     const fmt = aggCfg.formatValue ?? formatValue;
                     return (
-                      <td key={`ct-${t.key}-${aIdx}`} className="ui-pivot__num ui-pivot__total">
+                      <td key={`ct-${t.key}-${aIdx}`} className="dx-pivot__num dx-pivot__total">
                         {val === null ? "—" : fmt(val)}
                       </td>
                     );
@@ -738,7 +738,7 @@ export function Pivot<T extends Record<string, unknown>>({
                       const val = computeCellValue(filteredData, null, aggCfg);
                       const fmt = aggCfg.formatValue ?? formatValue;
                       return (
-                        <td key={`gt-${aIdx}`} className="ui-pivot__num ui-pivot__grand-total">
+                        <td key={`gt-${aIdx}`} className="dx-pivot__num dx-pivot__grand-total">
                           {val === null ? "—" : fmt(val)}
                         </td>
                       );

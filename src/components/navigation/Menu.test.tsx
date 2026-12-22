@@ -67,7 +67,7 @@ describe("Menu", () => {
     render(<Menu items={items} flyout isContextMenu aria-label="Flyout" />);
 
     const nav = screen.getByRole("menu", { name: "Flyout" });
-    expect(nav.className).toContain("ui-menu--flyout");
+    expect(nav.className).toContain("dx-menu--flyout");
     expect(screen.getByTestId("tpl-beta")).toBeInTheDocument();
 
     const alpha = screen.getByRole("menuitem", { name: "Alpha" });

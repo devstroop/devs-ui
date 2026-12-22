@@ -40,7 +40,7 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
    * Pass a string seed, or `true` to derive from `name` / `initials` / `alt`.
    */
   colorFromName?: string | boolean;
-  /** Semantic color role (uses the orthogonal `.ui-tone--*` engine). */
+  /** Semantic color role (uses the orthogonal `.dx-tone--*` engine). */
   severity?: UiSeverity;
   /** Surface variant when `severity` is provided (`filled` | `flat` | `outlined` | `text`). Defaults to `"filled"`. */
   variant?: UiVariant;
@@ -133,21 +133,21 @@ export function Avatar({
   const unshaded = severity === "light" || severity === "dark";
   const toneClasses = severity
     ? [
-        `ui-variant--${variant}`,
-        `ui-tone--${severity}`,
-        !unshaded && shade !== "default" ? `ui-shade--${shade}` : "",
+        `dx-variant--${variant}`,
+        `dx-tone--${severity}`,
+        !unshaded && shade !== "default" ? `dx-shade--${shade}` : "",
       ]
     : [];
 
-  const seriesCls = !severity && colorSeed ? `ui-avatar--series-${seriesIndexFromName(colorSeed)}` : "";
+  const seriesCls = !severity && colorSeed ? `dx-avatar--series-${seriesIndexFromName(colorSeed)}` : "";
 
   const isClickable = Boolean(onClick);
   const baseClasses = [
-    "ui-avatar",
-    `ui-avatar--${resolvedSize}`,
-    resolvedShape === "square" ? "ui-avatar--square" : "",
-    resolvedShape === "rounded" ? "ui-avatar--rounded" : "",
-    isClickable ? "ui-avatar--clickable" : "",
+    "dx-avatar",
+    `dx-avatar--${resolvedSize}`,
+    resolvedShape === "square" ? "dx-avatar--square" : "",
+    resolvedShape === "rounded" ? "dx-avatar--rounded" : "",
+    isClickable ? "dx-avatar--clickable" : "",
     ...toneClasses,
     seriesCls,
   ]
@@ -190,7 +190,7 @@ export function Avatar({
       };
 
   const fallbackContent =
-    children ?? icon ?? resolvedInitials ?? <Icon name="person" className="ui-avatar__fallback-icon" />;
+    children ?? icon ?? resolvedInitials ?? <Icon name="person" className="dx-avatar__fallback-icon" />;
 
   const content =
     src && !imgError ? (
@@ -198,7 +198,7 @@ export function Avatar({
         key={src}
         src={src}
         alt={hasStaticLabel ? "" : (alt ?? name ?? "")}
-        className="ui-avatar__img"
+        className="dx-avatar__img"
         onError={() => {
           setFailedSrc(src);
           onImageError?.();
@@ -226,7 +226,7 @@ export function Avatar({
 
   return (
     <div
-      className={`ui-avatar-wrap ${isClickable ? "ui-avatar-wrap--clickable" : ""} ${className}`.trim()}
+      className={`dx-avatar-wrap ${isClickable ? "dx-avatar-wrap--clickable" : ""} ${className}`.trim()}
       style={style}
       aria-label={wrapHasSeparateChildren ? undefined : resolvedAriaLabel}
       {...interactiveProps}
@@ -241,14 +241,14 @@ export function Avatar({
       </div>
       {status ? (
         <span
-          className={`ui-avatar__status ui-avatar__status--${status}`}
+          className={`dx-avatar__status dx-avatar__status--${status}`}
           role={wrapperAnnouncesStatus ? undefined : "img"}
           aria-hidden={wrapperAnnouncesStatus ? true : undefined}
           aria-label={wrapperAnnouncesStatus ? undefined : (statusLabels[status] ?? status)}
           title={statusLabels[status] ?? status}
         />
       ) : null}
-      {badge ? <span className="ui-avatar__badge">{badge}</span> : null}
+      {badge ? <span className="dx-avatar__badge">{badge}</span> : null}
     </div>
   );
 }
@@ -365,9 +365,9 @@ export function AvatarGroup({
 
   const shapeCls =
     shape === "square"
-      ? "ui-avatar--square"
+      ? "dx-avatar--square"
       : shape === "rounded"
-        ? "ui-avatar--rounded"
+        ? "dx-avatar--rounded"
         : "";
 
   const popupEl =
@@ -379,7 +379,7 @@ export function AvatarGroup({
               role="dialog"
               tabIndex={-1}
               aria-label="More avatars"
-              className="ui-avatar-group__popup"
+              className="dx-avatar-group__popup"
               style={
                 popupStyle ?? {
                   position: "fixed",
@@ -401,7 +401,7 @@ export function AvatarGroup({
       <div
         ref={groupRef}
         role="group"
-        className={`ui-avatar-group ${className}`.trim()}
+        className={`dx-avatar-group ${className}`.trim()}
         style={style}
         {...rest}
       >
@@ -410,11 +410,11 @@ export function AvatarGroup({
           surplusRender ? (
             surplusRender(overflow, hidden)
           ) : surplusPopup ? (
-            <div className="ui-avatar-group__overflow-wrap">
+            <div className="dx-avatar-group__overflow-wrap">
               <button
                 ref={triggerRef}
                 type="button"
-                className={`ui-avatar ui-avatar--${size} ${shapeCls} ui-avatar-group__overflow ui-avatar--clickable`.trim()}
+                className={`dx-avatar dx-avatar--${size} ${shapeCls} dx-avatar-group__overflow dx-avatar--clickable`.trim()}
                 aria-expanded={popupOpen}
                 aria-haspopup="dialog"
                 aria-label={`${overflow} more avatars`}
@@ -431,7 +431,7 @@ export function AvatarGroup({
             </div>
           ) : (
             <div
-              className={`ui-avatar ui-avatar--${size} ${shapeCls} ui-avatar-group__overflow`.trim()}
+              className={`dx-avatar dx-avatar--${size} ${shapeCls} dx-avatar-group__overflow`.trim()}
             >
               +{overflow}
             </div>

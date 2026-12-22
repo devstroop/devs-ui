@@ -34,7 +34,7 @@ export function ChartHeatmapSeriesPage() {
         <Text as="h1" variant="h2">
           Chart — Heatmap Series Drilldown
         </Text>
-        <Text style={{ color: "var(--ui-ink-muted)" }}>
+        <Text style={{ color: "var(--dx-ink-muted)" }}>
           Click any cell in the matrix to inspect that day's distribution in the companion column chart.
         </Text>
       </Stack>
@@ -51,7 +51,7 @@ export function ChartHeatmapSeriesPage() {
               max={100}
               width={480}
               height={240}
-              color="var(--ui-series-1)"
+              color="var(--dx-series-1)"
               showValues
               formatValue={(v) => `${v}%`}
               onCellClick={({ colIndex }) => setSelectedDay(colIndex)}
@@ -65,7 +65,7 @@ export function ChartHeatmapSeriesPage() {
             <Chart
               type="column"
               categories={SLOTS}
-              series={[{ name: `${DAYS[selectedDay]} Load (%)`, data: daySeries, color: "var(--ui-series-2)" }]}
+              series={[{ name: `${DAYS[selectedDay]} Load (%)`, data: daySeries, color: "var(--dx-series-2)" }]}
               width={360}
               height={240}
               showLegend={false}

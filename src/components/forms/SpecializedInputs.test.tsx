@@ -154,7 +154,7 @@ describe("Pass 3 — Specialized Inputs", () => {
     );
 
     const kb = screen.getByRole("group", { name: "Num pad" });
-    expect(kb).toHaveClass("ui-virtual-keyboard--popup", "ui-virtual-keyboard--top");
+    expect(kb).toHaveClass("dx-virtual-keyboard--popup", "dx-virtual-keyboard--top");
     const commaBtn = screen.getByRole("button", { name: "," });
     expect(commaBtn).toHaveAttribute("tabindex", "-1");
     fireEvent.click(commaBtn);
@@ -185,7 +185,7 @@ describe("Pass 3 — Specialized Inputs", () => {
 
     rerender(<VirtualKeyboard layout="all" ariaLabel="Combined pad" onKey={onKey} />);
     expect(
-      screen.getByRole("group", { name: "Combined pad" }).querySelectorAll(".ui-virtual-keyboard__section"),
+      screen.getByRole("group", { name: "Combined pad" }).querySelectorAll(".dx-virtual-keyboard__section"),
     ).toHaveLength(2);
 
     const onEnter = vi.fn();
@@ -223,14 +223,14 @@ describe("Pass 3 — Specialized Inputs", () => {
     const input = screen.getByLabelText("Operator") as HTMLInputElement;
     fireEvent.focus(input);
     const pad = screen.getByRole("group", { name: "Popup pad" });
-    expect(pad).toHaveClass("ui-virtual-keyboard--popup", "ui-virtual-keyboard--auto");
+    expect(pad).toHaveClass("dx-virtual-keyboard--popup", "dx-virtual-keyboard--auto");
     fireEvent.click(within(pad).getByRole("button", { name: "7" }));
     expect(input.value).toBe("7");
     fireEvent.click(within(pad).getByRole("button", { name: "Backspace" }));
     expect(input.value).toBe("");
     fireEvent.click(within(pad).getByRole("button", { name: "Close keyboard" }));
     expect(screen.queryByRole("group", { name: "Popup pad" })).not.toBeInTheDocument();
-    expect(container.querySelector(".ui-virtual-keyboard-host")).toBeInTheDocument();
+    expect(container.querySelector(".dx-virtual-keyboard-host")).toBeInTheDocument();
 
     render(
       <VirtualKeyboard type="inline" layout="qwerty" ariaLabel="Inline alpha">
@@ -238,7 +238,7 @@ describe("Pass 3 — Specialized Inputs", () => {
       </VirtualKeyboard>,
     );
     const alpha = screen.getByRole("group", { name: "Inline alpha" });
-    expect(alpha.querySelectorAll(".ui-virtual-keyboard__cap-shift").length).toBeGreaterThan(0);
+    expect(alpha.querySelectorAll(".dx-virtual-keyboard__cap-shift").length).toBeGreaterThan(0);
     fireEvent.click(within(alpha).getByRole("button", { name: "q" }));
     expect((screen.getByLabelText("PIN") as HTMLInputElement).value).toBe("q");
   });

@@ -18,7 +18,7 @@ import {
 } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
-const BOUNDS_STORAGE_KEY = "devs-ui.dialog-demo.bounds";
+const BOUNDS_STORAGE_KEY = "dx-ui.dialog-demo.bounds";
 
 interface SavedDialogBounds {
   width: number;
@@ -207,7 +207,7 @@ function ImperativeDialogDemo({ onAction }: { onAction: (msg: string) => void })
           await dialog.alert({
             title: "Deployment Complete",
             icon: "check_circle",
-            iconStyle: { color: "var(--ui-ok-dot)" },
+            iconStyle: { color: "var(--dx-ok-dot)" },
             description: "All edge nodes are now serving release v2.4.0.",
             okLabel: "Got it",
           });
@@ -223,7 +223,7 @@ function ImperativeDialogDemo({ onAction }: { onAction: (msg: string) => void })
           const ok = await dialog.confirm({
             title: "Rotate API key?",
             icon: "warning",
-            iconStyle: { color: "var(--ui-err-dot)" },
+            iconStyle: { color: "var(--dx-err-dot)" },
             description: "Existing clients using the current key will need to reconnect.",
             confirmLabel: "Rotate",
           });
@@ -435,13 +435,13 @@ function CustomClassesDemo({ onAction }: { onAction: (msg: string) => void }) {
           backdrop-filter: blur(4px);
         }
         .demo-dialog-surface {
-          border: 2px solid var(--ui-brand);
-          box-shadow: 0 20px 50px color-mix(in srgb, var(--ui-brand) 22%, transparent);
+          border: 2px solid var(--dx-brand);
+          box-shadow: 0 20px 50px color-mix(in srgb, var(--dx-brand) 22%, transparent);
         }
         .demo-dialog-content {
-          background: var(--ui-surface-band);
-          border-top: 1px dashed var(--ui-border-hairline);
-          border-bottom: 1px dashed var(--ui-border-hairline);
+          background: var(--dx-surface-band);
+          border-top: 1px dashed var(--dx-border-hairline);
+          border-bottom: 1px dashed var(--dx-border-hairline);
         }
       `}</style>
       <Button
@@ -450,7 +450,7 @@ function CustomClassesDemo({ onAction }: { onAction: (msg: string) => void }) {
           await dialog.open({
             title: "Custom Styled Dialog",
             icon: "palette",
-            iconStyle: { color: "var(--ui-brand)" },
+            iconStyle: { color: "var(--dx-brand)" },
             wrapperClassName: "demo-dialog-wrapper",
             className: "demo-dialog-surface",
             contentClassName: "demo-dialog-content",
@@ -599,8 +599,8 @@ export function DialogPage({ onAction }: { onAction: (msg: string) => void }) {
 
   return (
     <DialogProvider>
-      <div className="ui-preview-grid">
-        <div className="ui-preview-content">
+      <div className="dx-preview-grid">
+        <div className="dx-preview-content">
           <Stack gap={16}>
             <Stack gap={4}>
               <Breadcrumb
@@ -771,12 +771,12 @@ export function DialogPage({ onAction }: { onAction: (msg: string) => void }) {
             </Stack>
           </Stack>
         </div>
-        <aside className="ui-preview-toc" aria-label="On this page">
-          <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+        <aside className="dx-preview-toc" aria-label="On this page">
+          <Text variant="overline" muted as="p" className="dx-preview-toc__title">
             On this page
           </Text>
           <Toc
-            scrollContainer=".ui-body"
+            scrollContainer=".dx-body"
             items={[
               { id: "dialog", label: "Dialog" },
               { id: "persisted", label: "Persisted Position & Size" },

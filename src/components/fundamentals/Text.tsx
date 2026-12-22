@@ -114,13 +114,13 @@ export function Text({
   const showAnchor = Boolean(anchor && resolvedId);
 
   const classes = [
-    "ui-text",
-    `ui-text--${variant}`,
-    align ? `ui-text--align-${align}` : "",
-    muted ? "ui-text--muted" : "",
-    mono ? "ui-text--mono" : "",
-    truncate ? "ui-text--truncate" : "",
-    nowrap ? "ui-text--nowrap" : "",
+    "dx-text",
+    `dx-text--${variant}`,
+    align ? `dx-text--align-${align}` : "",
+    muted ? "dx-text--muted" : "",
+    mono ? "dx-text--mono" : "",
+    truncate ? "dx-text--truncate" : "",
+    nowrap ? "dx-text--nowrap" : "",
     className,
   ]
     .filter(Boolean)
@@ -132,7 +132,7 @@ export function Text({
       {showAnchor ? (
         <a
           href={`#${resolvedId}`}
-          className="ui-text__anchor"
+          className="dx-text__anchor"
           aria-label={
             anchorAriaLabel ?? `Link to ${typeof children === "string" ? children : resolvedId}`
           }

@@ -200,16 +200,16 @@ export function PickList<T = string>({
 
   return (
     <div
-      className={`ui-picklist ${disabled ? "ui-picklist--disabled" : ""} ${
-        allowReorder ? "ui-picklist--reorderable" : ""
-      } ${isVertical ? "ui-picklist--vertical" : ""} ${className}`.trim()}
+      className={`dx-picklist ${disabled ? "dx-picklist--disabled" : ""} ${
+        allowReorder ? "dx-picklist--reorderable" : ""
+      } ${isVertical ? "dx-picklist--vertical" : ""} ${className}`.trim()}
       style={style}
       aria-disabled={disabled || undefined}
       {...rest}
     >
-      <div className="ui-picklist__column">
+      <div className="dx-picklist__column">
         {showHeader ? (
-          <div className="ui-picklist__header">
+          <div className="dx-picklist__header">
             {sourceHeader} ({source.length})
           </div>
         ) : null}
@@ -228,7 +228,7 @@ export function PickList<T = string>({
         />
       </div>
 
-      <div className="ui-picklist__controls">
+      <div className="dx-picklist__controls">
         <Button
           size={buttonSize}
           variant={buttonVariant}
@@ -299,9 +299,9 @@ export function PickList<T = string>({
         ) : null}
       </div>
 
-      <div className="ui-picklist__column">
+      <div className="dx-picklist__column">
         {showHeader ? (
-          <div className="ui-picklist__header">
+          <div className="dx-picklist__header">
             {targetHeader} ({target.length})
           </div>
         ) : null}
@@ -321,7 +321,7 @@ export function PickList<T = string>({
       </div>
 
       {allowReorder ? (
-        <div className="ui-picklist__controls">
+        <div className="dx-picklist__controls">
           <Button
             size={buttonSize}
             variant={buttonVariant}

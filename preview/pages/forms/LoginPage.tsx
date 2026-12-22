@@ -24,8 +24,8 @@ export function LoginPage({ onAction }: { onAction: (msg: string) => void }) {
   };
 
   return (
-    <div className="ui-preview-grid">
-      <div className="ui-preview-content">
+    <div className="dx-preview-grid">
+      <div className="dx-preview-content">
         <Stack gap={16}>
           <Stack gap={4}>
             <Breadcrumb
@@ -184,12 +184,12 @@ export function LoginPage({ onAction }: { onAction: (msg: string) => void }) {
         </Stack>
       </div>
 
-      <aside className="ui-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="ui-preview-toc__title">
+      <aside className="dx-preview-toc" aria-label="On this page">
+        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
           On this page
         </Text>
         <Toc
-          scrollContainer=".ui-body"
+          scrollContainer=".dx-body"
           items={[
             { id: "events-and-validation", label: "Events & Validation" },
             { id: "simple-and-options", label: "Simple & Toggles" },

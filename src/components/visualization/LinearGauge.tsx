@@ -37,7 +37,7 @@ export function LinearGauge({
   orientation = "horizontal",
   thickness = 12,
   length = 260,
-  color = "var(--ui-brand)",
+  color = "var(--dx-brand)",
   ranges,
   pointers,
   showTicks = false,
@@ -127,20 +127,20 @@ export function LinearGauge({
 
   return (
     <div
-      className={`ui-linear-gauge ui-linear-gauge--${orientation} ${draggable ? "ui-linear-gauge--draggable" : ""} ${className}`.trim()}
+      className={`dx-linear-gauge dx-linear-gauge--${orientation} ${draggable ? "dx-linear-gauge--draggable" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
       {label || unit || formatValue ? (
-        <div className="ui-linear-gauge__header">
-          {label ? <span className="ui-linear-gauge__label">{label}</span> : <span />}
-          <span className="ui-linear-gauge__value">{formatted}</span>
+        <div className="dx-linear-gauge__header">
+          {label ? <span className="dx-linear-gauge__label">{label}</span> : <span />}
+          <span className="dx-linear-gauge__value">{formatted}</span>
         </div>
       ) : null}
 
       <div
         ref={trackRef}
-        className="ui-linear-gauge__track"
+        className="dx-linear-gauge__track"
         style={trackStyle}
         role={draggable ? "slider" : "meter"}
         aria-valuemin={min}
@@ -188,7 +188,7 @@ export function LinearGauge({
             return (
               <div
                 key={idx}
-                className="ui-linear-gauge__range"
+                className="dx-linear-gauge__range"
                 style={
                   isHorizontal
                     ? {
@@ -207,7 +207,7 @@ export function LinearGauge({
           })
         ) : (
           <div
-            className="ui-linear-gauge__fill"
+            className="dx-linear-gauge__fill"
             style={
               isHorizontal
                 ? { width: `${pctFor(clamped)}%`, background: color }
@@ -221,7 +221,7 @@ export function LinearGauge({
           return (
             <span
               key={idx}
-              className="ui-linear-gauge__pointer"
+              className="dx-linear-gauge__pointer"
               style={
                 isHorizontal
                   ? { insetInlineStart: `${p}%`, background: ptr.color ?? color }
@@ -234,7 +234,7 @@ export function LinearGauge({
 
       {showTicks ? (
         <div
-          className="ui-linear-gauge__ticks"
+          className="dx-linear-gauge__ticks"
           style={isHorizontal ? { width: length } : { height: length }}
         >
           {ticks.map((tv) => {
@@ -242,7 +242,7 @@ export function LinearGauge({
             return (
               <span
                 key={tv}
-                className="ui-linear-gauge__tick"
+                className="dx-linear-gauge__tick"
                 style={isHorizontal ? { insetInlineStart: `${p}%` } : { bottom: `${p}%` }}
               >
                 {formatValue ? formatValue(tv) : tv}

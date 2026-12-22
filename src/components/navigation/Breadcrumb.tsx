@@ -82,21 +82,21 @@ export function Breadcrumb({
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`ui-breadcrumb ${className}`.trim()}
+      className={`dx-breadcrumb ${className}`.trim()}
       style={style}
       {...rest}
     >
-      <ol className="ui-breadcrumb__list">
+      <ol className="dx-breadcrumb__list">
         {entries.map((entry, displayIdx) => {
           const isLastEntry = displayIdx === entries.length - 1;
 
           if (entry.kind === "ellipsis") {
             return (
-              <li key="__ellipsis__" className="ui-breadcrumb__item">
+              <li key="__ellipsis__" className="dx-breadcrumb__item">
                 <button
                   type="button"
                   aria-label="Show all breadcrumb items"
-                  className="ui-breadcrumb__btn ui-breadcrumb__btn--interactive ui-breadcrumb__ellipsis"
+                  className="dx-breadcrumb__btn dx-breadcrumb__btn--interactive dx-breadcrumb__ellipsis"
                   onClick={() => {
                     pendingFocusRef.current = 1;
                     setExpanded(true);
@@ -104,7 +104,7 @@ export function Breadcrumb({
                 >
                   …
                 </button>
-                <span aria-hidden="true" className="ui-breadcrumb__sep">
+                <span aria-hidden="true" className="dx-breadcrumb__sep">
                   {separator ?? <Icon name="chevron_right" size={16} />}
                 </span>
               </li>
@@ -114,7 +114,7 @@ export function Breadcrumb({
           const { item, index } = entry;
           const isLast = index === items.length - 1;
           const defaultContent = (
-            <span className="ui-breadcrumb__content">
+            <span className="dx-breadcrumb__content">
               {renderIcon(item.icon, { size: 16, color: item.iconColor })}
               <span>{item.label}</span>
             </span>
@@ -129,16 +129,16 @@ export function Breadcrumb({
           return (
             <li
               key={`${item.label}-${index}`}
-              className={`ui-breadcrumb__item ${
-                item.disabled ? "ui-breadcrumb__item--disabled" : ""
+              className={`dx-breadcrumb__item ${
+                item.disabled ? "dx-breadcrumb__item--disabled" : ""
               }`.trim()}
             >
               {isLast ? (
-                <span aria-current="page" className="ui-breadcrumb__current">
+                <span aria-current="page" className="dx-breadcrumb__current">
                   {content}
                 </span>
               ) : item.disabled ? (
-                <span aria-disabled="true" className="ui-breadcrumb__disabled">
+                <span aria-disabled="true" className="dx-breadcrumb__disabled">
                   {content}
                 </span>
               ) : item.href ? (
@@ -147,7 +147,7 @@ export function Breadcrumb({
                     itemRefs.current[index] = el;
                   }}
                   href={item.href}
-                  className="ui-breadcrumb__link"
+                  className="dx-breadcrumb__link"
                   onClick={(e) => {
                     if (item.onClick) {
                       e.preventDefault();
@@ -164,15 +164,15 @@ export function Breadcrumb({
                   }}
                   type="button"
                   onClick={item.onClick}
-                  className={`ui-breadcrumb__btn ${
-                    item.onClick ? "ui-breadcrumb__btn--interactive" : ""
+                  className={`dx-breadcrumb__btn ${
+                    item.onClick ? "dx-breadcrumb__btn--interactive" : ""
                   }`.trim()}
                 >
                   {content}
                 </button>
               )}
               {!isLastEntry ? (
-                <span aria-hidden="true" className="ui-breadcrumb__sep">
+                <span aria-hidden="true" className="dx-breadcrumb__sep">
                   {separator ?? <Icon name="chevron_right" size={16} />}
                 </span>
               ) : null}

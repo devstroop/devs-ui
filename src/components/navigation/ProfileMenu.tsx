@@ -245,7 +245,7 @@ export function ProfileMenu({
     <div
       ref={panelRef}
       role="menu"
-      className="ui-profile-menu__panel"
+      className="dx-profile-menu__panel"
       style={
         pos
           ? { top: pos.top, right: pos.right }
@@ -258,13 +258,13 @@ export function ProfileMenu({
             <div
               key={item.key}
               role="separator"
-              className="ui-profile-menu__divider"
+              className="dx-profile-menu__divider"
             />
           );
         }
 
-        const itemClass = `ui-profile-menu__item ${
-          item.danger ? "ui-profile-menu__item--danger" : ""
+        const itemClass = `dx-profile-menu__item ${
+          item.danger ? "dx-profile-menu__item--danger" : ""
         }`.trim();
 
         const inner = (
@@ -328,7 +328,7 @@ export function ProfileMenu({
   return (
     <div
       ref={rootRef}
-      className={`ui-profile-menu ${className}`.trim()}
+      className={`dx-profile-menu ${className}`.trim()}
       style={style}
       {...rest}
     >
@@ -340,17 +340,17 @@ export function ProfileMenu({
         aria-label={toggleAriaLabel}
         onKeyDown={handleTriggerKeyDown}
         onClick={() => setOpen((v) => !v)}
-        className="ui-btn ui-profile-menu__trigger"
+        className="dx-btn dx-profile-menu__trigger"
       >
         {template !== undefined ? (
           template
         ) : (
           <>
             <Avatar src={avatarSrc} initials={fallbackInitials} size="sm" />
-            <span className="ui-profile-menu__meta">
-              <span className="ui-profile-menu__name">{name}</span>
+            <span className="dx-profile-menu__meta">
+              <span className="dx-profile-menu__name">{name}</span>
               {subtitle ? (
-                <span className="ui-profile-menu__subtitle">{subtitle}</span>
+                <span className="dx-profile-menu__subtitle">{subtitle}</span>
               ) : null}
             </span>
           </>

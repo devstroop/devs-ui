@@ -1,15 +1,15 @@
-# @devstroop/devs-ui
+# @devstroop/dx-ui
 
-A token-driven, theme-agnostic React 19 UI component library (`--ui-*` CSS custom properties, `.ui-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **183** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
+A token-driven, theme-agnostic React 19 UI component library (`--dx-*` CSS custom properties, `.dx-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **183** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
 
 ## Quick start
 
-Import `@devstroop/devs-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own plain CSS theme—no Sass required). Optionally layer `@devstroop/devs-ui/themes/wcag.css` on top of any theme for composable WCAG AAA high-contrast support:
+Import `@devstroop/dx-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own plain CSS theme—no Sass required). Optionally layer `@devstroop/dx-ui/themes/wcag.css` on top of any theme for composable WCAG AAA high-contrast support:
 
 ```tsx
-import "@devstroop/devs-ui/base.css";
-import "@devstroop/devs-ui/themes/devstroop.css";
-import { Body, Button, Card, Header, Layout, Stack, Text } from "@devstroop/devs-ui";
+import "@devstroop/dx-ui/base.css";
+import "@devstroop/dx-ui/themes/devstroop.css";
+import { Body, Button, Card, Header, Layout, Stack, Text } from "@devstroop/dx-ui";
 
 export function App() {
   return (
@@ -22,7 +22,7 @@ export function App() {
           <Stack gap={12}>
             <Text as="h1" variant="h4">Welcome</Text>
             <Text variant="body2" muted>
-              Swap themes by changing a single stylesheet import, scope subtrees with data-ui-theme, or toggle dark mode via data-theme="dark".
+              Swap themes by changing a single stylesheet import, scope subtrees with data-dx-theme, or toggle dark mode via data-theme="dark".
             </Text>
             <Button variant="filled" severity="primary">Get started</Button>
           </Stack>
@@ -35,10 +35,10 @@ export function App() {
 
 ### Runtime theming, contrast & RTL helpers
 
-`@devstroop/devs-ui` exports zero-dependency runtime helpers for color mode (`"light" | "dark" | "system"`), WCAG contrast (`"normal" | "high"`), and text direction (`"ltr" | "rtl"`):
+`@devstroop/dx-ui` exports zero-dependency runtime helpers for color mode (`"light" | "dark" | "system"`), WCAG contrast (`"normal" | "high"`), and text direction (`"ltr" | "rtl"`):
 
 ```tsx
-import { setContrast, setDirection, useColorMode } from "@devstroop/devs-ui";
+import { setContrast, setDirection, useColorMode } from "@devstroop/dx-ui";
 
 const [mode, setMode] = useColorMode(); // syncs data-theme & prefers-color-scheme
 setContrast("high");                    // activates wcag.css AAA overlay
@@ -58,7 +58,7 @@ setDirection("rtl");                    // switches document dir for logical CSS
 | `pnpm typecheck` | Run `tsc --noEmit` across `src/` and `preview/` |
 | `pnpm test` | Run Vitest unit and component test suites |
 | `pnpm test:coverage` | Run Vitest test suites with V8 coverage (`coverage/lcov.info`) |
-| `pnpm lint:tokens` | Audit all `--ui-*` tokens, theme contracts, and component files for styling violations |
+| `pnpm lint:tokens` | Audit all `--dx-*` tokens, theme contracts, and component files for styling violations |
 
 ## Documentation
 
@@ -72,7 +72,7 @@ Full documentation follows the [Diátaxis](https://diataxis.fr/) framework and l
 
 ## Browser support
 
-`@devstroop/devs-ui` targets modern evergreen browsers supporting CSS Cascade Layers (`@layer`), `:has()`, container queries (`@container`), `100dvh` (with `100vh` fallback), and `color-mix()` (with solid/RGBA fallbacks):
+`@devstroop/dx-ui` targets modern evergreen browsers supporting CSS Cascade Layers (`@layer`), `:has()`, container queries (`@container`), `100dvh` (with `100vh` fallback), and `color-mix()` (with solid/RGBA fallbacks):
 
 - **Chrome / Edge**: 111+
 - **Firefox**: 121+

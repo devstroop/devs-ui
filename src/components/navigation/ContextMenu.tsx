@@ -330,7 +330,7 @@ function ContextMenuPopup({
           <div
             key={item.key}
             role="separator"
-            className="ui-context-menu__divider"
+            className="dx-context-menu__divider"
           />
         );
       }
@@ -369,16 +369,16 @@ function ContextMenuPopup({
             item.onClick?.();
             onSelect?.(item);
           }}
-          className={`ui-context-menu__item ${
-            item.danger ? "ui-context-menu__item--danger" : ""
+          className={`dx-context-menu__item ${
+            item.danger ? "dx-context-menu__item--danger" : ""
           }`.trim()}
         >
-          <span className="ui-context-menu__label">
+          <span className="dx-context-menu__label">
             {item.image ? (
               <img
                 src={item.image}
                 alt={item.imageAlt ?? ""}
-                className="ui-context-menu__image"
+                className="dx-context-menu__image"
               />
             ) : (
               renderIcon(item.icon, { size: 16, color: item.iconColor })
@@ -388,7 +388,7 @@ function ContextMenuPopup({
           {hasChildren ? (
             <Icon name="chevron_right" size={14} />
           ) : item.shortcut ? (
-            <span className="ui-context-menu__shortcut">{item.shortcut}</span>
+            <span className="dx-context-menu__shortcut">{item.shortcut}</span>
           ) : null}
         </button>
       );
@@ -396,10 +396,10 @@ function ContextMenuPopup({
       if (!hasChildren) return button;
 
       return (
-        <div key={item.key} className="ui-context-menu__submenu-host">
+        <div key={item.key} className="dx-context-menu__submenu-host">
           {button}
           {isSubOpen ? (
-            <div role="menu" className="ui-context-menu ui-context-menu__submenu">
+            <div role="menu" className="dx-context-menu dx-context-menu__submenu">
               {renderItems(item.items!, itemPath)}
             </div>
           ) : null}
@@ -416,8 +416,8 @@ function ContextMenuPopup({
       role={content !== undefined ? "dialog" : "menu"}
       aria-label={ariaLabel ?? (content !== undefined ? "Context menu" : undefined)}
       tabIndex={content !== undefined ? -1 : undefined}
-      className={`ui-context-menu ${
-        content !== undefined ? "ui-context-menu--custom" : ""
+      className={`dx-context-menu ${
+        content !== undefined ? "dx-context-menu--custom" : ""
       } ${className}`.trim()}
       style={{ top: coords.y, left: coords.x, ...style }}
       {...extraProps}
@@ -553,7 +553,7 @@ export function ContextMenu({
 
   return (
     <>
-      <div onContextMenu={handleContextMenu} className="ui-context-menu__trigger">
+      <div onContextMenu={handleContextMenu} className="dx-context-menu__trigger">
         {children}
       </div>
       {pos ? (

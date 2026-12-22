@@ -1,9 +1,9 @@
-/* @devstroop/devs-ui — Base Reset & Document Defaults */
+/* @devstroop/dx-ui — Base Reset & Document Defaults */
 
-@layer ui.base {
+@layer dx.base {
   ::selection {
-    background: var(--ui-selection-bg);
-    color: var(--ui-selection-text);
+    background: var(--dx-selection-bg);
+    color: var(--dx-selection-text);
   }
 
   *,
@@ -14,11 +14,11 @@
 
   body {
     margin: 0;
-    background: var(--ui-surface-subtle);
-    color: var(--ui-ink-primary);
-    font-family: var(--ui-font);
-    font-size: var(--ui-text-md);
-    line-height: var(--ui-leading-normal);
+    background: var(--dx-surface-subtle);
+    color: var(--dx-ink-primary);
+    font-family: var(--dx-font);
+    font-size: var(--dx-text-md);
+    line-height: var(--dx-leading-normal);
     -webkit-font-smoothing: antialiased;
   }
 }

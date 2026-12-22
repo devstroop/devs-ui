@@ -113,13 +113,13 @@ describe("ToastProvider & useToast", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Timed" }));
-    expect(container.querySelectorAll(".ui-notification__progress")).toHaveLength(1);
+    expect(container.querySelectorAll(".dx-notification__progress")).toHaveLength(1);
     expect(
-      container.querySelector(".ui-notification__progress")?.className,
-    ).toContain("ui-tone--success");
+      container.querySelector(".dx-notification__progress")?.className,
+    ).toContain("dx-tone--success");
 
     fireEvent.click(screen.getByRole("button", { name: "Persistent" }));
-    expect(container.querySelectorAll(".ui-notification__progress")).toHaveLength(1);
+    expect(container.querySelectorAll(".dx-notification__progress")).toHaveLength(1);
   });
 
   it("supports interactive toasts (onClick, closeOnClick, payload, keyboard, onClose) and rich overrides", () => {
@@ -177,9 +177,9 @@ describe("ToastProvider & useToast", () => {
       expect(screen.getByTestId("rich-detail")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Dismiss deploy" })).toBeInTheDocument();
 
-      const toastWrapper = container.querySelector(".ui-notification.custom-toast") as HTMLElement;
+      const toastWrapper = container.querySelector(".dx-notification.custom-toast") as HTMLElement;
       expect(toastWrapper).not.toBeNull();
-      const interactiveBody = toastWrapper.querySelector(".ui-notification__body") as HTMLElement;
+      const interactiveBody = toastWrapper.querySelector(".dx-notification__body") as HTMLElement;
       expect(interactiveBody).not.toBeNull();
       expect(interactiveBody.getAttribute("role")).toBe("button");
       expect(interactiveBody.getAttribute("tabindex")).toBe("0");
@@ -188,9 +188,9 @@ describe("ToastProvider & useToast", () => {
       const closeBtn = screen.getByRole("button", { name: "Dismiss deploy" });
       expect(interactiveBody.contains(closeBtn)).toBe(false);
 
-      const alertEl = toastWrapper.querySelector(".ui-alert");
-      expect(alertEl?.className).toContain("ui-variant--outlined");
-      expect(alertEl?.className).toContain("ui-shade--dark");
+      const alertEl = toastWrapper.querySelector(".dx-alert");
+      expect(alertEl?.className).toContain("dx-variant--outlined");
+      expect(alertEl?.className).toContain("dx-shade--dark");
 
       fireEvent.keyDown(interactiveBody, { key: "Enter" });
       expect(onClick).toHaveBeenCalledTimes(1);

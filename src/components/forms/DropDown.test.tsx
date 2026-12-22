@@ -142,7 +142,7 @@ describe("DropDown", () => {
       />,
     );
 
-    expect(screen.getByRole("combobox")).toHaveClass("ui-input--xs");
+    expect(screen.getByRole("combobox")).toHaveClass("dx-input--xs");
     act(() => {
       ref.current?.open();
     });
@@ -272,7 +272,7 @@ describe("AutoComplete", () => {
     );
 
     const input = screen.getByRole("combobox");
-    expect(input).toHaveClass("ui-input--xs");
+    expect(input).toHaveClass("dx-input--xs");
     expect(input).toHaveAttribute("autocomplete", "off");
     expect(input).toHaveAttribute("aria-haspopup", "listbox");
     expect(input).toHaveAttribute("maxlength", "20");
@@ -380,7 +380,7 @@ describe("DropDownDataGrid", () => {
     );
 
     const trigger = screen.getByRole("combobox", { name: "Beta" });
-    expect(trigger).toHaveClass("ui-input--xs");
+    expect(trigger).toHaveClass("dx-input--xs");
 
     // Inline chip removal
     fireEvent.click(screen.getByRole("button", { name: "Remove Beta" }));

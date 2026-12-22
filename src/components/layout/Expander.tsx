@@ -38,8 +38,8 @@ export function Expander({
 
   return (
     <div
-      className={`ui-expander ${isExpanded ? "ui-expander--open" : ""} ${
-        disabled ? "ui-expander--disabled" : ""
+      className={`dx-expander ${isExpanded ? "dx-expander--open" : ""} ${
+        disabled ? "dx-expander--disabled" : ""
       } ${className}`.trim()}
       style={style}
       {...rest}
@@ -51,20 +51,20 @@ export function Expander({
         aria-expanded={isExpanded}
         aria-controls={panelId}
         onClick={toggle}
-        className="ui-expander__trigger"
+        className="dx-expander__trigger"
       >
-        <span className="ui-expander__chevron" aria-hidden="true">
+        <span className="dx-expander__chevron" aria-hidden="true">
           {isExpanded ? <Icon name="keyboard_arrow_down" size={14} /> : <Icon name="chevron_right" size={14} />}
         </span>
-        {icon ? <span className="ui-expander__icon">{icon}</span> : null}
-        <span className="ui-expander__header">{header}</span>
+        {icon ? <span className="dx-expander__icon">{icon}</span> : null}
+        <span className="dx-expander__header">{header}</span>
       </button>
       {isExpanded ? (
         <div
           id={panelId}
           role="region"
           aria-labelledby={triggerId}
-          className="ui-expander__content"
+          className="dx-expander__content"
         >
           {children}
         </div>

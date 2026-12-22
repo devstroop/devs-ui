@@ -35,7 +35,7 @@ export function ChartAxesPage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 12 }}>
         <SelectBar
           value={scale}
           onChange={(v) => setScale(v as "linear" | "log")}
@@ -50,7 +50,7 @@ export function ChartAxesPage() {
         <CheckBox checked={showBand} onChange={setShowBand} label="Reference band" />
       </div>
 
-      <div className="ui-preview-stage">
+      <div className="dx-preview-stage">
         <Chart
           type="line"
           curve="smooth"
@@ -66,7 +66,7 @@ export function ChartAxesPage() {
           }}
           referenceBands={
             showBand
-              ? [{ from: 1000, to: 10000, label: "Growth Zone", color: "var(--ui-info-dot)" }]
+              ? [{ from: 1000, to: 10000, label: "Growth Zone", color: "var(--dx-info-dot)" }]
               : undefined
           }
         />

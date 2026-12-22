@@ -345,11 +345,11 @@ function AutoCompleteInner<T = string>(
 
   const sizeClass =
     size === "xs"
-      ? "ui-input--xs"
+      ? "dx-input--xs"
       : size === "sm"
-        ? "ui-input--sm"
+        ? "dx-input--sm"
         : size === "md"
-          ? "ui-input--md"
+          ? "dx-input--md"
           : "";
   const showClear = Boolean(clearable && value && !disabled && !readOnly);
 
@@ -358,7 +358,7 @@ function AutoCompleteInner<T = string>(
       ref={panelRef}
       id={listId}
       role="listbox"
-      className="ui-dropdown-panel ui-dropdown-panel--portal"
+      className="dx-dropdown-panel dx-dropdown-panel--portal"
       style={{
         ...(pos
           ? { top: pos.top, left: pos.left, width: pos.width }
@@ -366,12 +366,12 @@ function AutoCompleteInner<T = string>(
         ...popupStyle,
       }}
     >
-      {headerTemplate ? <div className="ui-dropdown__header">{headerTemplate}</div> : null}
-      <div className="ui-dropdown__list">
+      {headerTemplate ? <div className="dx-dropdown__header">{headerTemplate}</div> : null}
+      <div className="dx-dropdown__list">
         {loading ? (
-          <div className="ui-dropdown__empty">{loadingTemplate ?? "Loading…"}</div>
+          <div className="dx-dropdown__empty">{loadingTemplate ?? "Loading…"}</div>
         ) : matches.length === 0 ? (
-          <div className="ui-dropdown__empty">{emptyTemplate ?? "No matches"}</div>
+          <div className="dx-dropdown__empty">{emptyTemplate ?? "No matches"}</div>
         ) : (
           matches.map((item, idx) => {
             const text = labelOf(item);
@@ -388,7 +388,7 @@ function AutoCompleteInner<T = string>(
                 aria-selected={isSelected}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onClick={() => choose(item)}
-                className="ui-option"
+                className="dx-option"
               >
                 {renderOption ? renderOption(item) : text}
               </button>
@@ -396,7 +396,7 @@ function AutoCompleteInner<T = string>(
           })
         )}
       </div>
-      {footerTemplate ? <div className="ui-dropdown__footer">{footerTemplate}</div> : null}
+      {footerTemplate ? <div className="dx-dropdown__footer">{footerTemplate}</div> : null}
     </div>
   );
 
@@ -420,8 +420,8 @@ function AutoCompleteInner<T = string>(
   };
 
   return (
-    <div ref={rootRef} className={`ui-dropdown ${className}`.trim()} style={style} {...rest}>
-      <div className="ui-dropdown__control">
+    <div ref={rootRef} className={`dx-dropdown ${className}`.trim()} style={style} {...rest}>
+      <div className="dx-dropdown__control">
         {multiline ? (
           <textarea
             ref={inputRef as Ref<HTMLTextAreaElement>}
@@ -433,7 +433,7 @@ function AutoCompleteInner<T = string>(
               onSelectedItemChange?.(null);
               setOpen(true);
             }}
-            className={`ui-input ui-textarea ${sizeClass} ${showClear ? "ui-autocomplete__input--clearable" : ""}`.trim()}
+            className={`dx-input dx-textarea ${sizeClass} ${showClear ? "dx-autocomplete__input--clearable" : ""}`.trim()}
           />
         ) : (
           <input
@@ -446,7 +446,7 @@ function AutoCompleteInner<T = string>(
               onSelectedItemChange?.(null);
               setOpen(true);
             }}
-            className={`ui-input ${sizeClass} ${showClear ? "ui-autocomplete__input--clearable" : ""}`.trim()}
+            className={`dx-input ${sizeClass} ${showClear ? "dx-autocomplete__input--clearable" : ""}`.trim()}
           />
         )}
         {showClear ? (
@@ -458,7 +458,7 @@ function AutoCompleteInner<T = string>(
               onSelectedItemChange?.(null);
               setOpen(false);
             }}
-            className="ui-autocomplete__clear"
+            className="dx-autocomplete__clear"
           >
             <Icon name="close" size={13} />
           </button>

@@ -496,13 +496,13 @@ export function DataFilter({
         const canAddToGroup = !uniqueFilters || (groupUsed?.size ?? 0) < fields.length;
 
         return (
-          <div key={rule.id} className="ui-datafilter__group">
-            <div className="ui-datafilter__group-header">
-              <div className="ui-datafilter__logic">
-                <span className="ui-datafilter__label">{groupLabel}</span>
+          <div key={rule.id} className="dx-datafilter__group">
+            <div className="dx-datafilter__group-header">
+              <div className="dx-datafilter__logic">
+                <span className="dx-datafilter__label">{groupLabel}</span>
                 <select
                   aria-label="Group match logic"
-                  className="ui-datafilter__select"
+                  className="dx-datafilter__select"
                   value={rule.logic}
                   onChange={(e) =>
                     updateItem(rule.id, { logic: e.target.value as LogicalOperator })
@@ -512,7 +512,7 @@ export function DataFilter({
                   <option value="or">{orOperatorText}</option>
                 </select>
               </div>
-              <div className="ui-datafilter__actions">
+              <div className="dx-datafilter__actions">
                 <Button
                   size="sm"
                   disabled={!canAddToGroup}
@@ -555,10 +555,10 @@ export function DataFilter({
         : fields;
 
       return (
-        <div key={rule.id} className="ui-datafilter__row">
+        <div key={rule.id} className="dx-datafilter__row">
           <select
             aria-label="Filter field"
-            className="ui-datafilter__select"
+            className="dx-datafilter__select"
             value={rule.field}
             onChange={(e) => updateItem(rule.id, { field: e.target.value })}
           >
@@ -570,7 +570,7 @@ export function DataFilter({
           </select>
           <select
             aria-label="Filter operator"
-            className="ui-datafilter__select"
+            className="dx-datafilter__select"
             value={rule.operator}
             onChange={(e) => updateItem(rule.id, { operator: e.target.value as FilterOperator })}
           >
@@ -583,12 +583,12 @@ export function DataFilter({
           {!unary ? (
             fieldDef?.options && fieldDef.options.length > 0 ? (
               multiVal ? (
-                <div className="ui-datafilter__multi-options ui-datafilter__value" role="group" aria-label="Filter values">
+                <div className="dx-datafilter__multi-options dx-datafilter__value" role="group" aria-label="Filter values">
                   {fieldDef.options.map((opt) => {
                     const selectedVals = splitMultiValues(rule.value);
                     const checked = selectedVals.includes(opt.value);
                     return (
-                      <label key={opt.value} className="ui-datafilter__option-chip">
+                      <label key={opt.value} className="dx-datafilter__option-chip">
                         <input
                           type="checkbox"
                           checked={checked}
@@ -607,7 +607,7 @@ export function DataFilter({
               ) : (
                 <select
                   aria-label="Filter value"
-                  className="ui-datafilter__select ui-datafilter__value"
+                  className="dx-datafilter__select dx-datafilter__value"
                   value={rule.value || fieldDef.options[0].value}
                   onChange={(e) => updateItem(rule.id, { value: e.target.value })}
                 >
@@ -621,7 +621,7 @@ export function DataFilter({
             ) : fieldType === "boolean" ? (
               <select
                 aria-label="Filter value"
-                className="ui-datafilter__select ui-datafilter__value"
+                className="dx-datafilter__select dx-datafilter__value"
                 value={rule.value || "true"}
                 onChange={(e) => updateItem(rule.id, { value: e.target.value })}
               >
@@ -649,11 +649,11 @@ export function DataFilter({
                       ? filterDateFormat
                       : filterValuePlaceholder
                 }
-                className="ui-input ui-datafilter__value"
+                className="dx-input dx-datafilter__value"
               />
             )
           ) : (
-            <span className="ui-datafilter__value" />
+            <span className="dx-datafilter__value" />
           )}
           <Button
             size="sm"
@@ -674,17 +674,17 @@ export function DataFilter({
 
   return (
     <div
-      className={`ui-datafilter ${className}`.trim()}
+      className={`dx-datafilter ${className}`.trim()}
       data-case-sensitivity={filterCaseSensitivity}
       style={style}
       {...rest}
     >
-      <div className="ui-datafilter__header">
-        <div className="ui-datafilter__logic">
-          <span className="ui-datafilter__label">{matchLabel}</span>
+      <div className="dx-datafilter__header">
+        <div className="dx-datafilter__logic">
+          <span className="dx-datafilter__label">{matchLabel}</span>
           <select
             aria-label="Match logic"
-            className="ui-datafilter__select"
+            className="dx-datafilter__select"
             value={activeLogic}
             onChange={(e) => commitLogic(e.target.value as LogicalOperator)}
           >
@@ -692,7 +692,7 @@ export function DataFilter({
             <option value="or">{orOperatorText}</option>
           </select>
         </div>
-        <div className="ui-datafilter__actions">
+        <div className="dx-datafilter__actions">
           <Button
             size="sm"
             disabled={!canAddRootFilter}
@@ -719,7 +719,7 @@ export function DataFilter({
       {renderRuleList(activeRules, commitRules)}
 
       {!autoApply ? (
-        <div className="ui-datafilter__footer">
+        <div className="dx-datafilter__footer">
           <Button
             size="sm"
             onClick={() => {

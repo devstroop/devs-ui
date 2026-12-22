@@ -69,12 +69,12 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
       <div
         role={ariaLabel ? "group" : undefined}
         aria-label={ariaLabel}
-        className={`ui-slider ui-slider--range ${isVertical ? "ui-slider--vertical" : ""} ${className}`.trim()}
+        className={`dx-slider dx-slider--range ${isVertical ? "dx-slider--vertical" : ""} ${className}`.trim()}
         style={style}
       >
-        <div className="ui-slider__range-track">
+        <div className="dx-slider__range-track">
           <div
-            className="ui-slider__range-fill"
+            className="dx-slider__range-fill"
             style={
               isVertical
                 ? { bottom: `${lowPct}%`, height: `${Math.max(0, highPct - lowPct)}%` }
@@ -97,7 +97,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
               const nextLow = Math.min(Number(e.target.value), high);
               onRangeChange?.([nextLow, high]);
             }}
-            className="ui-slider__input ui-slider__input--thumb"
+            className="dx-slider__input dx-slider__input--thumb"
           />
           <input
             type="range"
@@ -114,11 +114,11 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
               const nextHigh = Math.max(Number(e.target.value), low);
               onRangeChange?.([low, nextHigh]);
             }}
-            className="ui-slider__input ui-slider__input--thumb"
+            className="dx-slider__input dx-slider__input--thumb"
           />
         </div>
         {showValue ? (
-          <span className="ui-slider__value">
+          <span className="dx-slider__value">
             {low}–{high}
           </span>
         ) : null}
@@ -128,7 +128,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
 
   return (
     <div
-      className={`ui-slider ${isVertical ? "ui-slider--vertical" : ""} ${className}`.trim()}
+      className={`dx-slider ${isVertical ? "dx-slider--vertical" : ""} ${className}`.trim()}
       style={style}
     >
       <input
@@ -146,10 +146,10 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
           if (readOnly) return;
           onChange?.(Number(e.target.value));
         }}
-        className="ui-slider__input"
+        className="dx-slider__input"
         {...rest}
       />
-      {showValue ? <span className="ui-slider__value">{value}</span> : null}
+      {showValue ? <span className="dx-slider__value">{value}</span> : null}
     </div>
   );
 });

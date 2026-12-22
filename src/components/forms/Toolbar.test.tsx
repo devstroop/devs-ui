@@ -20,7 +20,7 @@ describe("Toolbar", () => {
     );
 
     const toolbar = screen.getByRole("toolbar", { name: "Actions" });
-    expect(toolbar.className).toContain("ui-toolbar--outlined");
+    expect(toolbar.className).toContain("dx-toolbar--outlined");
     expect(toolbar).toHaveAttribute("aria-orientation", "horizontal");
     expect(screen.getByRole("separator")).toHaveAttribute(
       "aria-orientation",
@@ -36,8 +36,8 @@ describe("Toolbar", () => {
     );
 
     const vertical = screen.getByRole("toolbar", { name: "Vertical" });
-    expect(vertical.className).toContain("ui-toolbar--vertical");
-    expect(vertical.className).toContain("ui-toolbar--flat");
+    expect(vertical.className).toContain("dx-toolbar--vertical");
+    expect(vertical.className).toContain("dx-toolbar--flat");
     expect(vertical).toHaveAttribute("aria-orientation", "vertical");
     expect(screen.getByRole("separator")).toHaveAttribute(
       "aria-orientation",

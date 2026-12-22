@@ -4,7 +4,7 @@ The interactive preview app (`pnpm dev`) lives under `preview/` and exercises ev
 
 ## 1. Create the preview page
 
-Add a page file under `preview/pages/<category>/<ComponentName>Page.tsx`. Compose only `@devstroop/devs-ui` components and `--ui-*` tokens—do not add component overrides to `preview/preview.css`.
+Add a page file under `preview/pages/<category>/<ComponentName>Page.tsx`. Compose only `@devstroop/dx-ui` components and `--dx-*` tokens—do not add component overrides to `preview/preview.css`.
 
 ```tsx
 // preview/pages/feedback/MyWidgetPage.tsx
@@ -27,7 +27,7 @@ export function MyWidgetPage({ onAction }: { onAction?: (msg: string) => void })
 }
 ```
 
-If your page has multiple sections, include a sticky `Toc` pointing at `scrollContainer=".ui-body"` so readers can jump between examples.
+If your page has multiple sections, include a sticky `Toc` pointing at `scrollContainer=".dx-body"` so readers can jump between examples.
 
 ## 2. Register the menu item and route in `preview/routes.tsx`
 

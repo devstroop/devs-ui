@@ -151,7 +151,7 @@ describe("Breadcrumb", () => {
         maxItems={3}
         itemRender={(item) => <span data-testid={`bc-${item.label}`}>{item.label}</span>}
         items={[
-          { label: "Home", href: "/", icon: "home", iconColor: "var(--ui-brand)" },
+          { label: "Home", href: "/", icon: "home", iconColor: "var(--dx-brand)" },
           { label: "Section", href: "/sec", disabled: true },
           { label: "Sub", href: "/sec/sub" },
           { label: "Leaf" },
@@ -179,7 +179,7 @@ describe("Link", () => {
 
     const link = screen.getByRole("link", { name: /Documentation/ });
     expect(link).toHaveAttribute("aria-current", "page");
-    expect(link.className).toContain("ui-link--active");
+    expect(link.className).toContain("dx-link--active");
     expect(screen.getByText("menu_book")).toBeInTheDocument();
 
     rerender(
@@ -207,7 +207,7 @@ describe("Toc", () => {
     );
 
     const nav = screen.getByRole("navigation", { name: "On this page" });
-    expect(nav.className).toContain("ui-toc--sticky");
+    expect(nav.className).toContain("dx-toc--sticky");
     expect(screen.getByRole("link", { name: "Introduction" })).toHaveAttribute(
       "href",
       "#introduction",

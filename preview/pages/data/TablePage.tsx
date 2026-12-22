@@ -52,7 +52,7 @@ export function TablePage() {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar">
+      <div className="dx-preview-toolbar">
         <Stack orientation="horizontal" gap={12} align="center" wrap>
           <Switch checked={striped} onChange={setStriped} label="Striped" />
           <Switch checked={stickyHeader} onChange={setStickyHeader} label="Sticky header" />
@@ -99,7 +99,7 @@ export function TablePage() {
           {ROWS.map((r) => (
             <TableRow key={r.id}>
               <TableCell>
-                <span className="ui-mono">{r.id}</span>
+                <span className="dx-mono">{r.id}</span>
               </TableCell>
               <TableCell>{r.name}</TableCell>
               <TableCell>{r.region}</TableCell>

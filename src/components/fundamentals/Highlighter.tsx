@@ -159,7 +159,7 @@ export function Highlighter({
   ]);
 
   return (
-    <span className={`ui-highlighter ${className}`.trim()} style={style} {...rest}>
+    <span className={`dx-highlighter ${className}`.trim()} style={style} {...rest}>
       {parts.map((part, idx) =>
         part.match ? (
           matchRender ? (
@@ -167,7 +167,7 @@ export function Highlighter({
           ) : (
             <mark
               key={idx}
-              className={`ui-highlighter__mark ${highlightClassName}`.trim()}
+              className={`dx-highlighter__mark ${highlightClassName}`.trim()}
               style={matchStyle}
             >
               {part.text}

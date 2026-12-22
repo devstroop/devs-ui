@@ -86,7 +86,7 @@ export function TreePage({ onAction }: { onAction?: (msg: string) => void }) {
         </Text>
       </Stack>
 
-      <div className="ui-preview-toolbar">
+      <div className="dx-preview-toolbar">
         <Stack orientation="horizontal" gap={16} align="center" wrap>
           <Switch checked={cascade} onChange={setCascade} label="Tri-state cascade check" />
           <Switch checked={singleExpand} onChange={setSingleExpand} label="Single expand" />

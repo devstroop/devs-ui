@@ -40,28 +40,28 @@ export interface SankeyProps extends HTMLAttributes<HTMLDivElement> {
 
 const SCHEMES: Record<SankeyColorScheme, string[]> = {
   default: [
-    "var(--ui-series-1)",
-    "var(--ui-series-2)",
-    "var(--ui-series-3)",
-    "var(--ui-series-4)",
-    "var(--ui-series-5)",
-    "var(--ui-series-6)",
-    "var(--ui-series-7)",
-    "var(--ui-series-8)",
+    "var(--dx-series-1)",
+    "var(--dx-series-2)",
+    "var(--dx-series-3)",
+    "var(--dx-series-4)",
+    "var(--dx-series-5)",
+    "var(--dx-series-6)",
+    "var(--dx-series-7)",
+    "var(--dx-series-8)",
   ],
   cool: [
-    "var(--ui-series-2)",
-    "var(--ui-series-4)",
-    "var(--ui-series-6)",
-    "var(--ui-series-8)",
-    "var(--ui-series-10)",
-    "var(--ui-series-12)",
+    "var(--dx-series-2)",
+    "var(--dx-series-4)",
+    "var(--dx-series-6)",
+    "var(--dx-series-8)",
+    "var(--dx-series-10)",
+    "var(--dx-series-12)",
   ],
   monochrome: [
-    "var(--ui-ink-primary)",
-    "var(--ui-ink-secondary)",
-    "var(--ui-ink-muted)",
-    "var(--ui-brand)",
+    "var(--dx-ink-primary)",
+    "var(--dx-ink-secondary)",
+    "var(--dx-ink-muted)",
+    "var(--dx-brand)",
   ],
 };
 
@@ -223,13 +223,13 @@ export function Sankey({
 
   return (
     <div
-      className={`ui-sankey ${animated ? "ui-sankey--animated" : ""} ${className}`.trim()}
+      className={`dx-sankey ${animated ? "dx-sankey--animated" : ""} ${className}`.trim()}
       style={style}
       {...rest}
     >
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="ui-sankey__svg"
+        className="dx-sankey__svg"
         style={{ height }}
         role="img"
         aria-label="Sankey flow diagram"
@@ -253,7 +253,7 @@ export function Sankey({
                   ? 0.62
                   : 0.1
             }
-            className="ui-sankey__link"
+            className="dx-sankey__link"
             role="button"
             tabIndex={0}
             aria-label={`${l.sourceLabel} to ${l.targetLabel}: ${l.value}`}
@@ -277,7 +277,7 @@ export function Sankey({
           return (
             <g
               key={id}
-              className={onNodeClick ? "ui-sankey__node--interactive" : undefined}
+              className={onNodeClick ? "dx-sankey__node--interactive" : undefined}
               role={onNodeClick ? "button" : undefined}
               tabIndex={onNodeClick ? 0 : undefined}
               aria-label={onNodeClick ? `${n.label}: ${n.value}` : undefined}
@@ -298,9 +298,9 @@ export function Sankey({
                 x={isRightSide ? n.x - 6 : n.x + nodeWidth + 6}
                 y={n.y + n.h / 2 + 4}
                 textAnchor={isRightSide ? "end" : "start"}
-                fill="var(--ui-ink-primary)"
+                fill="var(--dx-ink-primary)"
                 fontSize={11}
-                fontFamily="var(--ui-font)"
+                fontFamily="var(--dx-font)"
               >
                 {showNodeValues ? `${n.label} (${n.value})` : n.label}
               </text>
@@ -309,7 +309,7 @@ export function Sankey({
         })}
       </svg>
       {activeLink ? (
-        <div className="ui-sankey__status">
+        <div className="dx-sankey__status">
           {renderTooltip ? (
             renderTooltip({
               kind: "link",
@@ -324,7 +324,7 @@ export function Sankey({
           )}
         </div>
       ) : activeNode ? (
-        <div className="ui-sankey__status">
+        <div className="dx-sankey__status">
           {renderTooltip ? (
             renderTooltip({
               kind: "node",
