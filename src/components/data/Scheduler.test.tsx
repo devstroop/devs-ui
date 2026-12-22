@@ -128,4 +128,35 @@ describe("Scheduler year view", () => {
     expect(screen.getByText("Security Ops")).toBeInTheDocument();
     expect(screen.getByText("Cert Rotation")).toBeInTheDocument();
   });
+
+  it("renders accessible timeline slot buttons only when a slot handler is provided", () => {
+    const onSlotSelect = vi.fn();
+    const resources = [{ id: "edge", label: "Edge Fleet" }];
+    const { rerender, container } = render(
+      <Scheduler
+        defaultView="timeline"
+        initialDate={new Date(2026, 5, 10)}
+        events={[]}
+        resources={resources}
+      />,
+    );
+
+    expect(container.querySelectorAll(".dx-scheduler__slot-trigger")).toHaveLength(0);
+
+    rerender(
+      <Scheduler
+        defaultView="timeline"
+        initialDate={new Date(2026, 5, 10)}
+        events={[]}
+        resources={resources}
+        onSlotSelect={onSlotSelect}
+      />,
+    );
+
+    const slotButtons = container.querySelectorAll(".dx-scheduler__slot-trigger");
+    expect(slotButtons).toHaveLength(7);
+    expect(slotButtons[0]).toHaveAttribute("aria-label", expect.stringContaining("Edge Fleet"));
+    fireEvent.click(slotButtons[0]);
+    expect(onSlotSelect).toHaveBeenCalledTimes(1);
+  });
 });

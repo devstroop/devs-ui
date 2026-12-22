@@ -939,6 +939,7 @@ export function Scheduler({
                   </div>
                   {weekDays.map((day) => {
                     const k = dateKey(day);
+                    const hasSlotHandler = Boolean(onSelectDate || onSlotSelect);
                     const cellEvents = (eventsByDay.get(k) ?? []).filter((ev) =>
                       resources.length > 0 ? ev.resourceId === res.id : true,
                     );
@@ -947,11 +948,20 @@ export function Scheduler({
                         key={`${res.id}-${k}`}
                         data-drop-date={allowMove ? day.toISOString() : undefined}
                         data-drop-keep-time={allowMove ? "true" : undefined}
-                        className="dx-scheduler__slot"
+                        className={`dx-scheduler__slot ${
+                          hasSlotHandler ? "dx-scheduler__cell--clickable" : ""
+                        }`.trim()}
                         onDragOver={allowMove ? (e) => e.preventDefault() : undefined}
                         onDrop={allowMove ? () => handleDropOnTarget(day, true) : undefined}
-                        onClick={() => triggerSlotClick(day, 60)}
                       >
+                        {hasSlotHandler ? (
+                          <button
+                            type="button"
+                            className="dx-scheduler__slot-trigger"
+                            aria-label={`${res.label} ${day.toLocaleDateString()}`}
+                            onClick={() => triggerSlotClick(day, 60)}
+                          />
+                        ) : null}
                         {cellEvents.map((ev) => renderEventButton(ev, false))}
                       </div>
                     );
