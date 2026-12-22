@@ -1,16 +1,15 @@
-/* @devstroop/dx-ui — Devstroop Theme (Light & Night-Shift Dark)
- * Signature Devstroop visual identity (also baked into base.css as the default
- * token baseline): crisp neutral surfaces, WCAG AA slate inks, cobalt brand
- * (#0051c3 / #3b82f6), Inter + JetBrains Mono, and sharp 4/8/12px radii.
+/* @devstroop/dx-ui — Default Theme Tokens (Light & Night-Shift Dark)
+ * Crisp neutral surfaces, WCAG AA slate inks, cobalt brand (#0051c3 / #3b82f6),
+ * Inter + JetBrains Mono, and sharp 4/8/12px radii.
  */
 
 @use "../layers";
 @use "../mixins/theme" as theme;
 
 @layer dx.theme {
-  @include theme.light("devstroop") {
+  @include theme.light("default") {
 
-    /* Semantic surfaces (Devstroop Light) */
+    /* Semantic surfaces (Default Light) */
     --dx-surface-page: #ffffff;
     --dx-surface-subtle: #f9fafb;
     --dx-surface-band: #f7f7f8;
@@ -28,7 +27,7 @@
     --dx-border-hairline: #e5e7eb;
     --dx-border-strong: #d1d5db;
 
-    /* Devstroop Cobalt Brand */
+    /* Default Cobalt Brand */
     --dx-brand: #0051c3;
     --dx-brand-hover: #003d99;
     --dx-brand-soft: #eff6ff;
@@ -42,11 +41,12 @@
 
     --dx-ok-bg: #ecfdf5;
     --dx-ok-text: #047857;
-    --dx-ok-dot: #059669;
+    --dx-ok-dot: #047857;
 
     --dx-warn-bg: #fffbeb;
     --dx-warn-text: #b45309;
     --dx-warn-dot: #d97706;
+    --dx-on-warn: #1d1f20;
 
     --dx-err-bg: #fef2f2;
     --dx-err-text: #b91c1c;
@@ -107,7 +107,7 @@
     --dx-scrollbar-thumb: rgba(75, 85, 99, 0.65);
     --dx-scrollbar-thumb-hover: rgba(75, 85, 99, 0.8);
 
-    /* Tier 2 — Devstroop Component Tokens */
+    /* Tier 2 — Default Component Tokens */
     --dx-btn-radius: var(--dx-radius-sm);
     --dx-btn-padding-x: 12px;
     --dx-btn-padding-y: 6px;
@@ -148,8 +148,8 @@
     --dx-option-radius: var(--dx-radius-sm);
   }
 
-  /* Night-Shift Dark Mode (Devstroop Dark) */
-  @include theme.dark("devstroop") {
+  /* Night-Shift Dark Mode (Default Dark) */
+  @include theme.dark("default") {
 
     --dx-surface-page: #0f1115;
     --dx-surface-subtle: #14171d;
@@ -183,6 +183,7 @@
     --dx-warn-bg: rgba(245, 158, 11, 0.14);
     --dx-warn-text: #fbbf24;
     --dx-warn-dot: #f59e0b;
+    --dx-on-warn: #0b1120;
 
     --dx-err-bg: rgba(239, 68, 68, 0.14);
     --dx-err-text: #f87171;

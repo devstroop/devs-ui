@@ -1,0 +1,162 @@
+/* @devstroop/dx-ui — Theme-Agnostic Scale & Structural Invariants (Tier 1 Base) */
+
+@layer dx.tokens {
+  :root {
+    color-scheme: light;
+
+    /* Interaction & Opacity */
+    --dx-disabled-opacity: 0.5;
+
+    /* Overlay & Z-Index Stack */
+    --dx-backdrop: rgba(15, 17, 21, 0.56);
+    --dx-z-sticky: 20;
+    --dx-z-dropdown: 60;
+    --dx-z-drawer: 80;
+    --dx-z-modal: 100;
+    --dx-z-popover: 120;
+    --dx-z-toast: 200;
+    --dx-z-tooltip: 250;
+
+    /* Spacing scale (4px grid) */
+    --dx-space-1: 4px;
+    --dx-space-2: 8px;
+    --dx-space-3: 12px;
+    --dx-space-4: 16px;
+    --dx-space-5: 20px;
+    --dx-space-6: 24px;
+    --dx-space-8: 32px;
+
+    /* Control sizing */
+    --dx-control-xs: 24px;
+    --dx-control-sm: 28px;
+    --dx-control-md: 32px;
+    --dx-control-lg: 38px;
+    --dx-control-xl: 44px;
+    --dx-button-group-gap: 1px;
+    --dx-sidebar-width: 240px;
+
+    /* Layout chrome defaults (overridable per theme) */
+    --dx-header-min-height: 52px;
+    --dx-header-padding-x: var(--dx-space-4);
+    --dx-header-border: 1px solid var(--dx-border-hairline);
+    --dx-body-padding: var(--dx-space-6);
+    --dx-footer-padding-y: var(--dx-space-3);
+    --dx-footer-padding-x: var(--dx-space-4);
+    --dx-sidebar-border: 1px solid var(--dx-border-hairline);
+    --dx-sidebar-header-border: 1px solid var(--dx-border-hairline);
+    --dx-sidebar-footer-border: 1px solid var(--dx-border-hairline);
+
+    /* Radius scale defaults (overridable per theme) */
+    --dx-radius-xs: 4px;
+    --dx-radius-sm: 4px;
+    --dx-radius-md: 8px;
+    --dx-radius-lg: 12px;
+    --dx-radius-xl: 16px;
+    --dx-radius-pill: 9999px;
+
+    /* Elevation defaults (overridable per theme) */
+    --dx-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --dx-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+    --dx-shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --dx-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+
+    /* Motion */
+    --dx-duration-fast: 120ms;
+    --dx-duration-base: 160ms;
+    --dx-duration-slow: 220ms;
+    --dx-ease: cubic-bezier(0.2, 0, 0, 1);
+    --dx-transition-colors: background-color var(--dx-duration-fast) var(--dx-ease), border-color var(--dx-duration-fast) var(--dx-ease), color var(--dx-duration-fast) var(--dx-ease);
+    --dx-transition-transform: transform var(--dx-duration-base) var(--dx-ease);
+
+    /* Typography base stacks (overridable per theme) */
+    --dx-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --dx-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Font size scale (rem, 16px root) */
+    --dx-text-xs: 0.6875rem;
+    --dx-text-sm: 0.75rem;
+    --dx-text-base: 0.8125rem;
+    --dx-text-md: 0.875rem;
+    --dx-text-lg: 1rem;
+    --dx-text-xl: 1.125rem;
+    --dx-text-2xl: 1.5rem;
+    --dx-text-3xl: 1.75rem;
+    --dx-text-display-6: 1.25rem;
+    --dx-text-display-5: 1.5rem;
+    --dx-text-display-4: 1.75rem;
+    --dx-text-display-3: 2rem;
+    --dx-text-display-2: 2.25rem;
+    --dx-text-display-1: 2.75rem;
+
+    /* Font weights */
+    --dx-weight-normal: 400;
+    --dx-weight-medium: 500;
+    --dx-weight-semibold: 600;
+    --dx-weight-bold: 700;
+
+    /* Line heights */
+    --dx-leading-display-1: 1.1;
+    --dx-leading-display-2: 1.15;
+    --dx-leading-tight: 1.25;
+    --dx-leading-snug: 1.35;
+    --dx-leading-normal: 1.5;
+    --dx-leading-relaxed: 1.6;
+
+    /* Letter spacing */
+    --dx-tracking-tighter: -0.03em;
+    --dx-tracking-tight: -0.02em;
+    --dx-tracking-normal: 0;
+    --dx-tracking-wide: 0.04em;
+    --dx-tracking-wider: 0.08em;
+
+    /* Scrollbars */
+    --dx-scrollbar-size: 10px;
+    --dx-scrollbar-track: transparent;
+    --dx-scrollbar-thumb: rgba(75, 85, 99, 0.65);
+    --dx-scrollbar-thumb-hover: rgba(75, 85, 99, 0.8);
+    --dx-scrollbar-radius: var(--dx-radius-pill);
+
+    /* Icons (Material Symbols Outlined) */
+    --dx-icon-font: "Material Symbols Outlined";
+    --dx-icon-size: 1.125rem;
+    --dx-icon-size-sm: 1rem;
+    --dx-icon-size-md: 1.125rem;
+    --dx-icon-size-lg: 1.25rem;
+    --dx-icon-fill: 0;
+    --dx-icon-weight: 400;
+    --dx-icon-grade: 0;
+    --dx-icon-opsz: 24;
+
+    /* ColorPicker invariants */
+    --dx-colorpicker-panel-padding: 8px;
+    --dx-colorpicker-panel-max-width: 288px;
+    --dx-colorpicker-saturation-height: 176px;
+    --dx-colorpicker-saturation-white: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+    --dx-colorpicker-saturation-black: linear-gradient(to top, #000000, rgba(0, 0, 0, 0));
+    --dx-colorpicker-hue-gradient: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+    --dx-colorpicker-checkerboard: linear-gradient(45deg, rgba(128, 128, 128, 0.25) 25%, transparent 25%), linear-gradient(-45deg, rgba(128, 128, 128, 0.25) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.25) 75%), linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.25) 75%);
+    --dx-colorpicker-inset-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    --dx-colorpicker-handle-size: 12px;
+    --dx-colorpicker-handle-border: 2px solid #ffffff;
+    --dx-colorpicker-handle-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 0 1px 1px rgba(0, 0, 0, 0.25);
+    --dx-colorpicker-item-size: 20px;
+    --dx-colorpicker-item-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15), inset 0 0 4px rgba(0, 0, 0, 0.2);
+
+    /* Terminal / LogViewer surface */
+    --dx-logs-bg: #0f1115;
+    --dx-logs-color: #e5e7eb;
+    --dx-logs-scrollbar-thumb: rgba(156, 163, 175, 0.6);
+    --dx-logs-scrollbar-thumb-hover: rgba(156, 163, 175, 0.75);
+
+    /* Neutral light text constant */
+    --dx-light-text: #f3f4f6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dx-duration-fast: 0ms;
+      --dx-duration-base: 0ms;
+      --dx-duration-slow: 0ms;
+    }
+  }
+}
