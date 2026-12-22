@@ -68,7 +68,9 @@
     --dx-space-2: 8px;
     --dx-space-3: 12px;
     --dx-space-4: 16px;
+    --dx-space-5: 20px;
     --dx-space-6: 24px;
+    --dx-space-8: 32px;
 
     /* Semantic severity bases & contrast foregrounds */
     --dx-secondary: var(--dx-ink-secondary);
@@ -95,15 +97,20 @@
     /* Layout chrome (Tier 2) */
     --dx-header-min-height: 52px;
     --dx-header-padding-x: var(--dx-space-4);
+    --dx-header-border: 1px solid var(--dx-border-hairline);
     --dx-body-padding: var(--dx-space-6);
     --dx-footer-padding-y: var(--dx-space-3);
     --dx-footer-padding-x: var(--dx-space-4);
+    --dx-sidebar-border: 1px solid var(--dx-border-hairline);
+    --dx-sidebar-header-border: 1px solid var(--dx-border-hairline);
     --dx-sidebar-footer-border: 1px solid var(--dx-border-hairline);
 
     /* Radius scale (unified Foundations + Edge Tokens) */
+    --dx-radius-xs: 4px;
     --dx-radius-sm: 4px;
     --dx-radius-md: 8px;
     --dx-radius-lg: 12px;
+    --dx-radius-xl: 16px;
     --dx-radius-pill: 9999px;
 
     /* Elevation */
@@ -241,7 +248,7 @@
     --dx-datagrid-bg: var(--dx-surface-card);
     --dx-datagrid-border: var(--dx-border-hairline);
     --dx-datagrid-header-bg: var(--dx-table-head-bg);
-    --dx-datagrid-header-color: var(--dx-ink-muted);
+    --dx-datagrid-header-color: var(--dx-ink-secondary);
     --dx-datagrid-row-hover-bg: var(--dx-surface-hover);
     --dx-datagrid-row-selected-bg: var(--dx-brand-soft);
     --dx-datagrid-row-stripe-bg: var(--dx-surface-subtle);

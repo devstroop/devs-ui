@@ -233,7 +233,7 @@
       background: var(--dx-surface-subtle);
       color: var(--dx-ink-muted);
       text-transform: uppercase;
-      font-size: 10px;
+      font-size: var(--dx-text-xs);
       font-weight: var(--dx-weight-semibold);
     }
 

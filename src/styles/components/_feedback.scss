@@ -459,7 +459,7 @@
 
     &__text {
       font-size: var(--dx-text-base);
-      font-weight: 500;
+      font-weight: var(--dx-weight-medium);
       color: var(--dx-ink-primary);
     }
   }
@@ -545,7 +545,7 @@
     &__label {
       position: absolute;
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
     }
 
     &--xs &__label {

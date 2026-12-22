@@ -62,9 +62,11 @@
     --dx-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
     /* Radius scale */
+    --dx-radius-xs: 4px;
     --dx-radius-sm: 6px;
     --dx-radius-md: 6px;
     --dx-radius-lg: 12px;
+    --dx-radius-xl: 16px;
     --dx-radius-pill: 9999px;
 
     /* Primer Shadows */
@@ -99,7 +101,7 @@
     --dx-series-12: #0550ae;
 
     /* Tier 2 — GitHub Primer Component Tokens */
-    --dx-btn-radius: 6px;
+    --dx-btn-radius: var(--dx-radius-sm);
     --dx-btn-padding-x: 12px;
     --dx-btn-padding-y: 5px;
     --dx-btn-font-weight: var(--dx-weight-semibold);
@@ -113,32 +115,32 @@
     --dx-btn-primary-hover-border: rgba(31, 35, 40, 0.15);
     --dx-btn-primary-color: #ffffff;
 
-    --dx-input-radius: 6px;
+    --dx-input-radius: var(--dx-radius-sm);
     --dx-input-bg: var(--dx-surface-subtle);
     --dx-input-border: var(--dx-border-strong);
 
-    --dx-card-radius: 6px;
+    --dx-card-radius: var(--dx-radius-md);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: none;
 
-    --dx-dialog-radius: 12px;
+    --dx-dialog-radius: var(--dx-radius-lg);
     --dx-dialog-shadow: 0 12px 32px rgba(31, 35, 40, 0.2);
     --dx-dialog-foot-bg: var(--dx-surface-subtle);
 
-    --dx-tabs-radius: 6px;
-    --dx-tab-radius: 6px;
+    --dx-tabs-radius: var(--dx-radius-md);
+    --dx-tab-radius: var(--dx-radius-sm);
     --dx-tab-active-bg: var(--dx-surface-page);
     --dx-tab-active-color: var(--dx-ink-primary);
 
     --dx-badge-radius: var(--dx-radius-pill);
     --dx-chip-radius: var(--dx-radius-pill);
-    --dx-nav-item-radius: 6px;
+    --dx-nav-item-radius: var(--dx-radius-sm);
 
     --dx-table-head-bg: var(--dx-surface-subtle);
     --dx-table-head-transform: none;
 
-    --dx-menu-radius: 6px;
-    --dx-option-radius: 6px;
+    --dx-menu-radius: var(--dx-radius-md);
+    --dx-option-radius: var(--dx-radius-sm);
   }
 
   @include theme.dark("github") {

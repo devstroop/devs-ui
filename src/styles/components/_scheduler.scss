@@ -46,7 +46,7 @@
     &__weekday {
       padding: 6px 8px;
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       text-transform: uppercase;
       color: var(--dx-ink-muted);
     }
@@ -90,7 +90,7 @@
       background: transparent;
       color: var(--dx-brand-text);
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       text-align: start;
       padding: 1px 4px;
       cursor: pointer;
@@ -248,13 +248,13 @@
 
     &__agenda-title {
       font-size: var(--dx-text-sm);
-      font-weight: 500;
+      font-weight: var(--dx-weight-medium);
       color: var(--dx-ink-primary);
     }
 
     &__day {
       font-size: var(--dx-text-xs);
-      font-weight: 500;
+      font-weight: var(--dx-weight-medium);
       color: var(--dx-ink-primary);
       background: transparent;
       width: 20px;
@@ -280,7 +280,7 @@
       }
 
       &--today {
-        font-weight: 700;
+        font-weight: var(--dx-weight-bold);
         color: var(--dx-scheduler-today-color);
         background: var(--dx-scheduler-today-bg);
 
@@ -299,7 +299,7 @@
       background: var(--dx-scheduler-event-bg);
       color: var(--dx-scheduler-event-color);
       font-size: var(--dx-text-xs);
-      font-weight: 500;
+      font-weight: var(--dx-weight-medium);
       text-align: start;
       white-space: nowrap;
       overflow: hidden;
@@ -427,7 +427,7 @@
       background: transparent;
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-sm);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       cursor: pointer;
 
       &:hover {
@@ -442,8 +442,8 @@
       background: var(--dx-scheduler-event-bg);
       color: var(--dx-scheduler-event-color);
       font-size: var(--dx-text-xs);
-      font-weight: 600;
-      line-height: 1.4;
+      font-weight: var(--dx-weight-semibold);
+      line-height: var(--dx-leading-snug);
     }
 
     &__year-weekdays,
@@ -456,7 +456,7 @@
     &__year-weekday {
       text-align: center;
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-muted);
       padding-block: 2px;
     }
@@ -469,7 +469,7 @@
       background: transparent;
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);
-      font-weight: 500;
+      font-weight: var(--dx-weight-medium);
       height: 26px;
       padding: 0;
       display: inline-flex;
@@ -489,13 +489,13 @@
       }
 
       &--has-events {
-        font-weight: 700;
+        font-weight: var(--dx-weight-bold);
         background: var(--dx-scheduler-event-bg);
         color: var(--dx-scheduler-event-color);
       }
 
       &--today {
-        font-weight: 700;
+        font-weight: var(--dx-weight-bold);
         color: var(--dx-scheduler-today-color);
         background: var(--dx-scheduler-today-bg);
 
@@ -529,7 +529,7 @@
     &__timeline-res-head {
       padding: 6px 10px;
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-muted);
       text-transform: uppercase;
     }
@@ -546,7 +546,7 @@
     &__timeline-res-cell {
       padding: 8px 10px;
       font-size: var(--dx-text-sm);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
       background: var(--dx-surface-subtle);
       display: flex;

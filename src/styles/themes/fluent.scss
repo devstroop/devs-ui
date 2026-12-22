@@ -65,9 +65,11 @@
     --dx-font: "Segoe UI Variable", "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
     /* Radius scale */
+    --dx-radius-xs: 2px;
     --dx-radius-sm: 4px;
     --dx-radius-md: 6px;
     --dx-radius-lg: 8px;
+    --dx-radius-xl: 12px;
     --dx-radius-pill: 9999px;
 
     /* Fluent Depth Shadows */
@@ -102,7 +104,7 @@
     --dx-series-12: #0078d4;
 
     /* Tier 2 — Fluent 2 Component Tokens */
-    --dx-btn-radius: 4px;
+    --dx-btn-radius: var(--dx-radius-sm);
     --dx-btn-padding-x: 12px;
     --dx-btn-padding-y: 5px;
     --dx-btn-font-weight: var(--dx-weight-semibold);
@@ -111,34 +113,34 @@
     --dx-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.18);
     --dx-btn-filled-active-shadow: none;
 
-    --dx-input-radius: 4px;
+    --dx-input-radius: var(--dx-radius-sm);
     --dx-input-bg: var(--dx-surface-page);
     --dx-input-border: var(--dx-border-strong);
 
-    --dx-card-radius: 8px;
+    --dx-card-radius: var(--dx-radius-lg);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: var(--dx-shadow-card);
     --dx-alert-filled-shadow: var(--dx-shadow-card);
     --dx-toolbar-filled-shadow: var(--dx-shadow-card);
 
-    --dx-dialog-radius: 8px;
+    --dx-dialog-radius: var(--dx-radius-lg);
     --dx-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.2), 0 14px 28px rgba(0, 0, 0, 0.24);
     --dx-dialog-foot-bg: var(--dx-surface-page);
 
-    --dx-tabs-radius: 4px;
-    --dx-tab-radius: 4px;
+    --dx-tabs-radius: var(--dx-radius-sm);
+    --dx-tab-radius: var(--dx-radius-sm);
     --dx-tab-active-bg: var(--dx-surface-page);
     --dx-tab-active-color: var(--dx-ink-primary);
 
-    --dx-badge-radius: 4px;
+    --dx-badge-radius: var(--dx-radius-sm);
     --dx-chip-radius: var(--dx-radius-pill);
-    --dx-nav-item-radius: 4px;
+    --dx-nav-item-radius: var(--dx-radius-sm);
 
     --dx-table-head-bg: var(--dx-surface-subtle);
     --dx-table-head-transform: none;
 
-    --dx-menu-radius: 4px;
-    --dx-option-radius: 4px;
+    --dx-menu-radius: var(--dx-radius-sm);
+    --dx-option-radius: var(--dx-radius-sm);
   }
 
   @include theme.dark("fluent") {

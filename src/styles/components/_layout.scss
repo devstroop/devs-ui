@@ -456,7 +456,7 @@
     gap: var(--dx-space-4);
     padding: 0 var(--dx-header-padding-x);
     min-height: var(--dx-header-min-height);
-    border-bottom: 1px solid var(--dx-border-hairline);
+    border-bottom: var(--dx-header-border);
     background: var(--dx-surface-card);
   }
 
@@ -524,7 +524,7 @@
     display: flex;
     flex-direction: column;
     padding: 0;
-    border-inline-end: 1px solid var(--dx-border-hairline);
+    border-inline-end: var(--dx-sidebar-border);
     background: var(--dx-surface-card);
     overflow: hidden;
     opacity: 1;
@@ -538,7 +538,7 @@
       flex-shrink: 0;
       padding: var(--dx-space-3);
       background: var(--dx-surface-card);
-      border-bottom: 1px solid var(--dx-border-hairline);
+      border-bottom: var(--dx-sidebar-header-border);
     }
 
     &__body {
@@ -564,19 +564,19 @@
     &--left {
       border-inline-end: 0;
       border-inline-start: 0;
-      border-right: 1px solid var(--dx-border-hairline);
+      border-right: var(--dx-sidebar-border);
     }
 
     &--end {
       grid-area: dx-sidebar-end;
       border-inline-end: 0;
-      border-inline-start: 1px solid var(--dx-border-hairline);
+      border-inline-start: var(--dx-sidebar-border);
     }
 
     &--right {
       border-inline-start: 0;
       border-inline-end: 0;
-      border-left: 1px solid var(--dx-border-hairline);
+      border-left: var(--dx-sidebar-border);
     }
 
     &--collapsed {
@@ -897,7 +897,7 @@
     width: 100%;
     height: 100%;
     border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-sm);
+    border-radius: var(--dx-radius-md);
     overflow: hidden;
 
     &--horizontal {
@@ -1014,7 +1014,7 @@
 
     &__grip {
       display: block;
-      border-radius: 2px;
+      border-radius: var(--dx-radius-pill);
       background: var(--dx-border-strong);
       transition: var(--dx-transition-colors);
     }
@@ -1320,7 +1320,7 @@
   .dx-carousel {
     position: relative;
     border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-sm);
+    border-radius: var(--dx-radius-md);
     overflow: hidden;
 
     &--scrollable {

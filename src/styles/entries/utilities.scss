@@ -44,7 +44,9 @@
   .dx-gap-2 { gap: var(--dx-space-2); }
   .dx-gap-3 { gap: var(--dx-space-3); }
   .dx-gap-4 { gap: var(--dx-space-4); }
+  .dx-gap-5 { gap: var(--dx-space-5); }
   .dx-gap-6 { gap: var(--dx-space-6); }
+  .dx-gap-8 { gap: var(--dx-space-8); }
 
   /* Text align */
   .dx-text-start { text-align: start; }
@@ -66,9 +68,11 @@
 
   /* Border radius */
   .dx-rounded-0 { border-radius: 0; }
+  .dx-rounded-xs { border-radius: var(--dx-radius-xs); }
   .dx-rounded-sm { border-radius: var(--dx-radius-sm); }
   .dx-rounded-md { border-radius: var(--dx-radius-md); }
   .dx-rounded-lg { border-radius: var(--dx-radius-lg); }
+  .dx-rounded-xl { border-radius: var(--dx-radius-xl); }
   .dx-rounded-pill { border-radius: var(--dx-radius-pill); }
 
   /* Shadows */
@@ -141,7 +145,9 @@
     2: var(--dx-space-2),
     3: var(--dx-space-3),
     4: var(--dx-space-4),
+    5: var(--dx-space-5),
     6: var(--dx-space-6),
+    8: var(--dx-space-8),
   );
 
   @each $name, $val in $dx-spaces {

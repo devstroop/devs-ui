@@ -629,7 +629,7 @@
         position: absolute;
         inset-block: 4px;
         width: 3px;
-        border-radius: 2px;
+        border-radius: var(--dx-radius-pill);
         background: transparent;
         transition: var(--dx-transition-colors);
       }
@@ -889,7 +889,7 @@
         resize: vertical;
         white-space: pre-wrap;
         word-break: break-word;
-        line-height: 1.35;
+        line-height: var(--dx-leading-snug);
         min-height: 44px;
       }
     }

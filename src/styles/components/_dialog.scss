@@ -118,7 +118,7 @@
   .dx-dialog-title {
     margin: 0;
     font-size: var(--dx-text-lg);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     color: var(--dx-ink-primary);
   }
 
@@ -179,7 +179,7 @@
   .dx-confirm-dialog {
     &__description {
       color: var(--dx-ink-secondary);
-      line-height: 1.55;
+      line-height: var(--dx-leading-normal);
     }
   }
 }

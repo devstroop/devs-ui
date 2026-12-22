@@ -245,7 +245,7 @@
     border-radius: var(--dx-tab-radius);
     font-family: var(--dx-font);
     font-size: var(--dx-text-base);
-    font-weight: 500;
+    font-weight: var(--dx-weight-medium);
     color: var(--dx-ink-secondary);
     white-space: nowrap;
     flex-shrink: 0;

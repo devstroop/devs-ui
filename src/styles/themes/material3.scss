@@ -71,11 +71,19 @@
     /* Typography */
     --dx-font: "Roboto", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-    /* Radius scale */
+    /* Radius scale (M3 Shape Scale: 4 / 8 / 12 / 16 / 28 / full) */
+    --dx-radius-xs: 4px;
     --dx-radius-sm: 8px;
     --dx-radius-md: 12px;
     --dx-radius-lg: 16px;
+    --dx-radius-xl: 28px;
     --dx-radius-pill: 9999px;
+
+    /* Layout chrome (M3 tonal separation, no borders on header/sidebar) */
+    --dx-header-border: 0;
+    --dx-sidebar-border: 0;
+    --dx-sidebar-header-border: 0;
+    --dx-sidebar-footer-border: 0;
 
     /* M3 Elevation */
     --dx-shadow-card: 0 1px 2px rgba(29, 27, 32, 0.08), 0 1px 3px 1px rgba(29, 27, 32, 0.06);
@@ -118,15 +126,15 @@
     --dx-btn-filled-hover-shadow: 0 1px 2px rgba(29, 27, 32, 0.28), 0 2px 6px 2px rgba(29, 27, 32, 0.16);
     --dx-btn-filled-active-shadow: 0 1px 2px rgba(29, 27, 32, 0.2), 0 1px 3px 1px rgba(29, 27, 32, 0.12);
 
-    --dx-input-radius: 8px;
+    --dx-input-radius: var(--dx-radius-sm);
     --dx-input-bg: var(--dx-surface-card);
     --dx-input-border: var(--dx-border-strong);
 
-    --dx-card-radius: 16px;
+    --dx-card-radius: var(--dx-radius-md);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: var(--dx-shadow-card);
 
-    --dx-dialog-radius: 28px;
+    --dx-dialog-radius: var(--dx-radius-xl);
     --dx-dialog-shadow: 0 8px 24px 4px rgba(29, 27, 32, 0.16), 0 4px 8px rgba(29, 27, 32, 0.14);
     --dx-dialog-foot-bg: transparent;
 
@@ -136,7 +144,7 @@
     --dx-tab-active-color: var(--dx-brand-text);
 
     --dx-badge-radius: var(--dx-radius-pill);
-    --dx-chip-radius: 8px;
+    --dx-chip-radius: var(--dx-radius-sm);
     --dx-nav-item-radius: var(--dx-radius-pill);
 
     --dx-table-head-bg: var(--dx-surface-band);
@@ -144,11 +152,11 @@
     --dx-alert-radius: var(--dx-radius-md);
     --dx-alert-filled-shadow: var(--dx-shadow-elevated);
     --dx-toolbar-filled-shadow: var(--dx-shadow-card);
-    --dx-tooltip-radius: var(--dx-radius-sm);
+    --dx-tooltip-radius: var(--dx-radius-xs);
     --dx-progress-track-bg: var(--dx-brand-soft);
 
-    --dx-menu-radius: 12px;
-    --dx-option-radius: 8px;
+    --dx-menu-radius: var(--dx-radius-md);
+    --dx-option-radius: var(--dx-radius-sm);
   }
 
   @include theme.dark("material3") {

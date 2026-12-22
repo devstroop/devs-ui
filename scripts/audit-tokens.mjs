@@ -279,6 +279,25 @@ for (const file of componentScssFiles) {
     if (zMatch) {
       errors.push(`${rel}:${idx + 1}: raw numeric z-index ${zMatch[1]} in component SCSS (use var(--dx-z-*))`);
     }
+
+    const fwMatch = trimmed.match(/\bfont-weight\s*:\s*(\d+)\b/);
+    if (fwMatch) {
+      errors.push(`${rel}:${idx + 1}: raw numeric font-weight ${fwMatch[1]} in component SCSS (use var(--dx-weight-*))`);
+    }
+
+    const lhMatch = trimmed.match(/\bline-height\s*:\s*([0-9]+\.[0-9]+)\s*;/);
+    if (lhMatch) {
+      errors.push(`${rel}:${idx + 1}: hardcoded decimal line-height ${lhMatch[1]} in component SCSS (use var(--dx-leading-*))`);
+    }
+
+    const brMatch = trimmed.match(/\bborder-radius\s*:\s*([^;]+);/);
+    if (brMatch) {
+      const brVal = brMatch[1].trim();
+      const allowedBr = /^(?:0|inherit|initial|unset|50%|var\(--dx-[a-z0-9-]+\)|calc\([^;]*var\(--dx-[a-z0-9-]+\)[^;]*\))(?:\s+(?:0|inherit|50%|var\(--dx-[a-z0-9-]+\)|calc\([^;]*var\(--dx-[a-z0-9-]+\)[^;]*\)))*$/;
+      if (!allowedBr.test(brVal)) {
+        errors.push(`${rel}:${idx + 1}: hardcoded border-radius "${brVal}" in component SCSS (use var(--dx-radius-*) or component token)`);
+      }
+    }
   });
 }
 

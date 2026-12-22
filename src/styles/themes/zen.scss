@@ -61,9 +61,11 @@
     --dx-font: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
     /* Calm radius scale */
-    --dx-radius-sm: 6px;
+    --dx-radius-xs: 6px;
+    --dx-radius-sm: 8px;
     --dx-radius-md: 10px;
-    --dx-radius-lg: 14px;
+    --dx-radius-lg: 12px;
+    --dx-radius-xl: 16px;
     --dx-radius-pill: 9999px;
 
     /* Flat, low-noise elevation */
@@ -98,7 +100,7 @@
     --dx-series-12: #47789e;
 
     /* Tier 2 — Zen Component Tokens */
-    --dx-btn-radius: 8px;
+    --dx-btn-radius: var(--dx-radius-sm);
     --dx-btn-padding-x: 14px;
     --dx-btn-padding-y: 6px;
     --dx-btn-font-weight: var(--dx-weight-medium);
@@ -107,32 +109,32 @@
     --dx-btn-filled-hover-shadow: none;
     --dx-btn-filled-active-shadow: none;
 
-    --dx-input-radius: 8px;
+    --dx-input-radius: var(--dx-radius-sm);
     --dx-input-bg: var(--dx-surface-card);
     --dx-input-border: var(--dx-border-strong);
 
-    --dx-card-radius: 12px;
+    --dx-card-radius: var(--dx-radius-lg);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: none;
 
-    --dx-dialog-radius: 16px;
+    --dx-dialog-radius: var(--dx-radius-xl);
     --dx-dialog-shadow: 0 16px 40px rgba(38, 36, 32, 0.14);
     --dx-dialog-foot-bg: var(--dx-surface-subtle);
 
-    --dx-tabs-radius: 10px;
-    --dx-tab-radius: 8px;
+    --dx-tabs-radius: var(--dx-radius-md);
+    --dx-tab-radius: var(--dx-radius-sm);
     --dx-tab-active-bg: var(--dx-surface-card);
     --dx-tab-active-color: var(--dx-ink-primary);
 
     --dx-badge-radius: var(--dx-radius-pill);
     --dx-chip-radius: var(--dx-radius-pill);
-    --dx-nav-item-radius: 8px;
+    --dx-nav-item-radius: var(--dx-radius-sm);
 
     --dx-table-head-bg: var(--dx-surface-subtle);
     --dx-table-head-transform: none;
 
-    --dx-menu-radius: 10px;
-    --dx-option-radius: 6px;
+    --dx-menu-radius: var(--dx-radius-md);
+    --dx-option-radius: var(--dx-radius-xs);
   }
 
   @include theme.dark("zen") {
