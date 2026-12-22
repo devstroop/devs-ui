@@ -319,8 +319,11 @@
     &__panel {
       padding: var(--dx-space-4);
       border-radius: var(--dx-radius-md);
-      border: 1px solid var(--dx-border-hairline);
-      background: var(--dx-surface-card);
+
+      &--bordered {
+        border: 1px solid var(--dx-border-hairline);
+        background: var(--dx-surface-card);
+      }
 
       &--fade {
         animation: dx-steps-fade 200ms ease both;

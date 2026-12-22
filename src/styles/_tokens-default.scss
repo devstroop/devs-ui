@@ -92,6 +92,14 @@
     --dx-button-group-gap: 1px;
     --dx-sidebar-width: 240px;
 
+    /* Layout chrome (Tier 2) */
+    --dx-header-min-height: 52px;
+    --dx-header-padding-x: var(--dx-space-4);
+    --dx-body-padding: var(--dx-space-6);
+    --dx-footer-padding-y: var(--dx-space-3);
+    --dx-footer-padding-x: var(--dx-space-4);
+    --dx-sidebar-footer-border: 1px solid var(--dx-border-hairline);
+
     /* Radius scale (unified Foundations + Edge Tokens) */
     --dx-radius-sm: 4px;
     --dx-radius-md: 8px;
