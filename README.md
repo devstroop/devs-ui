@@ -1,6 +1,16 @@
 # @devstroop/dx-ui
 
-A token-driven, theme-agnostic React 19 UI component library (`--dx-*` CSS custom properties, `.dx-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **183** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
+[![CI](https://github.com/devstroop/ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devstroop/ui/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/devstroop/ui/graph/badge.svg?branch=main)](https://codecov.io/gh/devstroop/ui)
+[![npm version](https://img.shields.io/npm/v/@devstroop/dx-ui)](https://www.npmjs.com/package/@devstroop/dx-ui)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![react ^19.0.0](https://img.shields.io/badge/react-%5E19.0.0-61dafb?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
+
+
+
+A token-driven, theme-agnostic React 19 UI component library (`--dx-*` CSS custom properties, `.dx-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **245** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
 
 ## Quick start
 
