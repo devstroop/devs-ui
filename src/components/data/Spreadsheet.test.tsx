@@ -217,4 +217,39 @@ describe("Spreadsheet", () => {
       clickSpy.mockRestore();
     }
   });
+
+  it("renders merged cells with rowSpan/colSpan and preserves first-match precedence for overlaps", () => {
+    const { container } = render(
+      <Spreadsheet
+        data={[
+          ["A1", "B1", "C1"],
+          ["A2", "B2", "C2"],
+        ]}
+        sheets={[
+          {
+            id: "m1",
+            name: "Merged",
+            data: [
+              ["A1", "B1", "C1"],
+              ["A2", "B2", "C2"],
+            ],
+            merges: [
+              { startRow: 0, startCol: 0, endRow: 1, endCol: 1 },
+              { startRow: 0, startCol: 1, endRow: 0, endCol: 2 },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    const anchorCell = screen.getByLabelText("Cell A1").closest("td")!;
+    expect(anchorCell).toHaveAttribute("rowspan", "2");
+    expect(anchorCell).toHaveAttribute("colspan", "2");
+    expect(screen.queryByLabelText("Cell B1")).toBeNull();
+    expect(screen.queryByLabelText("Cell A2")).toBeNull();
+    expect(screen.queryByLabelText("Cell B2")).toBeNull();
+    expect(screen.queryByLabelText("Cell C1")).toBeNull();
+    expect(screen.getByLabelText("Cell C2")).toBeInTheDocument();
+    expect(container.querySelectorAll("tbody td")).toHaveLength(2);
+  });
 });

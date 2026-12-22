@@ -688,6 +688,18 @@ export function Spreadsheet({
   const data = activeSheet.data;
   const styles = activeSheet.styles ?? internalStyles;
   const merges = activeSheet.merges ?? internalMerges;
+  const mergeLookup = useMemo(() => {
+    const map = new Map<string, SpreadsheetMerge>();
+    for (const m of merges) {
+      for (let mr = m.startRow; mr <= m.endRow; mr += 1) {
+        for (let mc = m.startCol; mc <= m.endCol; mc += 1) {
+          const cellKey = `${mr}:${mc}`;
+          if (!map.has(cellKey)) map.set(cellKey, m);
+        }
+      }
+    }
+    return map;
+  }, [merges]);
   const colWidths = activeSheet.colWidths ?? internalColWidths;
   const effFrozenRows = activeSheet.frozenRows ?? internalFrozenRows;
   const effFrozenCols = activeSheet.frozenCols ?? internalFrozenCols;
@@ -1575,9 +1587,7 @@ export function Spreadsheet({
                   </th>
                 ) : null}
                 {Array.from({ length: colCount }, (_, c) => {
-                  const coveringMerge = merges.find(
-                    (m) => r >= m.startRow && r <= m.endRow && c >= m.startCol && c <= m.endCol,
-                  );
+                  const coveringMerge = mergeLookup.get(`${r}:${c}`);
                   if (
                     coveringMerge &&
                     (coveringMerge.startRow !== r || coveringMerge.startCol !== c)
