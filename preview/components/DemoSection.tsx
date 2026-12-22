@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Text } from "../../src";
+import { Card, Stack, Text } from "../../src";
 
 export interface DemoSectionProps {
   id?: string;
@@ -28,8 +28,15 @@ export function DemoSection({
   return (
     <section id={id} className={`dx-preview-section ${className}`.trim()}>
       {title || action || description ? (
-        <div className="dx-preview-section__head">
-          <div className="dx-preview-section__titles">
+        <Stack
+          orientation="horizontal"
+          align="center"
+          justify="space-between"
+          wrap
+          gap={12}
+          className="dx-preview-section__head"
+        >
+          <Stack gap={2} className="dx-preview-section__titles">
             {title ? (
               <Text as="h2" variant="h4">
                 {title}
@@ -40,16 +47,30 @@ export function DemoSection({
                 {description}
               </Text>
             ) : null}
-          </div>
-          {action ? <div className="dx-preview-section__action">{action}</div> : null}
-        </div>
+          </Stack>
+          {action ? (
+            <Stack
+              orientation="horizontal"
+              align="center"
+              wrap
+              gap={8}
+              className="dx-preview-section__action"
+            >
+              {action}
+            </Stack>
+          ) : null}
+        </Stack>
       ) : null}
       {bare ? (
         children
       ) : (
-        <div className={`dx-preview-stage ${stageClassName}`.trim()} style={stageStyle}>
+        <Card
+          variant="outlined"
+          className={`dx-preview-stage ${stageClassName}`.trim()}
+          style={stageStyle}
+        >
           {children}
-        </div>
+        </Card>
       )}
     </section>
   );
