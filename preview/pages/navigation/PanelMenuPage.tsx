@@ -3,6 +3,7 @@ import {
   Breadcrumb,
   Button,
   PanelMenu,
+  PanelMenuItem,
   Stack,
   Text,
   type PanelMenuDisplayStyle,
@@ -110,6 +111,30 @@ export function PanelMenuPage({ onAction }: { onAction: (msg: string) => void })
             />
           </div>
         </Stack>
+      </DemoSection>
+
+      <DemoSection title="Declarative PanelMenuItem Children">
+        <div style={{ width: 260 }}>
+          <PanelMenu
+            ariaLabel="Declarative sidebar"
+            activeKey={panelActive}
+            defaultExpandedKeys={["masters"]}
+            onSelectItem={(item) => {
+              setPanelActive(item.key);
+              onAction(`Declarative: ${item.label}`);
+            }}
+          >
+            <PanelMenuItem itemKey="masters" label="Masters" icon="dataset">
+              <PanelMenuItem itemKey="accounts" label="Accounts" badge={12} />
+              <PanelMenuItem itemKey="items" label="Items" badge={48} />
+            </PanelMenuItem>
+            <PanelMenuItem itemKey="reports" label="Reports" icon="analytics">
+              <PanelMenuItem itemKey="ledger" label="Ledger" />
+              <PanelMenuItem itemKey="trial-balance" label="Trial Balance" />
+            </PanelMenuItem>
+            <PanelMenuItem itemKey="preferences" label="Preferences" icon="tune" />
+          </PanelMenu>
+        </div>
       </DemoSection>
     </Stack>
   );
