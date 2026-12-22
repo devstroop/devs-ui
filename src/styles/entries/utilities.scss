@@ -71,9 +71,68 @@
   .dx-rounded-lg { border-radius: var(--dx-radius-lg); }
   .dx-rounded-pill { border-radius: var(--dx-radius-pill); }
 
+  /* Shadows */
+  .dx-shadow-none { box-shadow: none; }
+  .dx-shadow-sm { box-shadow: var(--dx-shadow-sm); }
+  .dx-shadow-card { box-shadow: var(--dx-shadow-card); }
+  .dx-shadow-elevated { box-shadow: var(--dx-shadow-elevated); }
+  .dx-shadow-lg { box-shadow: var(--dx-shadow-lg); }
+
   /* Border */
   .dx-border-0 { border: 0; }
   .dx-border { border: 1px solid var(--dx-border-hairline); }
+  .dx-border-top { border-top: 1px solid var(--dx-border-hairline); }
+  .dx-border-right { border-right: 1px solid var(--dx-border-hairline); }
+  .dx-border-bottom { border-bottom: 1px solid var(--dx-border-hairline); }
+  .dx-border-left { border-left: 1px solid var(--dx-border-hairline); }
+  .dx-border-start { border-inline-start: 1px solid var(--dx-border-hairline); }
+  .dx-border-end { border-inline-end: 1px solid var(--dx-border-hairline); }
+  .dx-border-top-0 { border-top-width: 0; }
+  .dx-border-right-0 { border-right-width: 0; }
+  .dx-border-bottom-0 { border-bottom-width: 0; }
+  .dx-border-left-0 { border-left-width: 0; }
+  .dx-border-start-0 { border-inline-start-width: 0; }
+  .dx-border-end-0 { border-inline-end-width: 0; }
+
+  /* Color, Background & Border-Color Utilities (Radzen parity) */
+  $dx-color-tokens: (
+    /* Neutrals: surfaces, borders & inks */
+    surface-page, surface-subtle, surface-band, surface-card, surface-hover, surface-active,
+    border-hairline, border-strong,
+    ink-primary, ink-heading, ink-secondary, ink-muted,
+    /* Semantic palettes + shades + on-* contrast foregrounds */
+    primary, primary-lighter, primary-light, primary-dark, primary-darker,
+    on-primary, on-primary-lighter, on-primary-light, on-primary-dark, on-primary-darker,
+    secondary, secondary-lighter, secondary-light, secondary-dark, secondary-darker,
+    on-secondary, on-secondary-lighter, on-secondary-light, on-secondary-dark, on-secondary-darker,
+    base, base-lighter, base-light, base-dark, base-darker,
+    on-base, on-base-lighter, on-base-light, on-base-dark, on-base-darker,
+    info, info-lighter, info-light, info-dark, info-darker,
+    on-info, on-info-lighter, on-info-light, on-info-dark, on-info-darker,
+    success, success-lighter, success-light, success-dark, success-darker,
+    on-success, on-success-lighter, on-success-light, on-success-dark, on-success-darker,
+    warning, warning-lighter, warning-light, warning-dark, warning-darker,
+    on-warning, on-warning-lighter, on-warning-light, on-warning-dark, on-warning-darker,
+    danger, danger-lighter, danger-light, danger-dark, danger-darker,
+    on-danger, on-danger-lighter, on-danger-light, on-danger-dark, on-danger-darker,
+    light, on-light, dark, on-dark,
+    /* Data visualization series */
+    series-1, series-2, series-3, series-4, series-5, series-6,
+    series-7, series-8, series-9, series-10, series-11, series-12
+  );
+
+  @each $token in $dx-color-tokens {
+    .dx-color-#{$token} { color: var(--dx-#{$token}); }
+    .dx-bg-#{$token} { background-color: var(--dx-#{$token}); }
+    .dx-border-color-#{$token} { border-color: var(--dx-#{$token}); }
+  }
+
+  $dx-border-tones: (primary, secondary, base, info, success, warning, danger, light, dark);
+  @each $tone in $dx-border-tones {
+    .dx-border-#{$tone} {
+      border: 1px solid var(--dx-#{$tone});
+    }
+  }
 
   /* Spacing (margin & padding) */
   $dx-spaces: (
