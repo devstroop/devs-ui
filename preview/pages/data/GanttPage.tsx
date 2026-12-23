@@ -116,8 +116,8 @@ const COLUMNS: GanttColumn[] = [
   {
     id: "progress",
     title: "%",
-    width: 52,
-    render: (task) => <span>{task.progress ?? 0}%</span>,
+    width: 64,
+    render: (task) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{task.progress ?? 0}%</span>,
   },
 ];
 
@@ -198,7 +198,7 @@ export function GanttPage({ onAction }: { onAction: (msg: string) => void }) {
             dependencies={DEPENDENCIES}
             markers={MARKERS}
             columns={COLUMNS}
-            leftPaneWidth={320}
+            leftPaneWidth={336}
             todayDate={new Date(2026, 11, 12)}
             showCriticalPath={showCriticalPath}
             showBaselines={showBaselines}

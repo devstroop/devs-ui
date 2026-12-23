@@ -89,7 +89,7 @@ export function TimelinePage() {
       <Stack gap={4}>
         <Breadcrumb
           items={[
-            { label: "Data", icon: "table_chart" },
+            { label: "Visualization", icon: "monitoring" },
             { label: "Timeline", icon: "timeline" },
           ]}
         />

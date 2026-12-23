@@ -330,7 +330,7 @@ export function ListBoxPage({ onAction }: { onAction: (msg: string) => void }) {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Keyboard shortcuts matching Radzen Blazor ListBox."
+              description="Keyboard navigation and multi-selection shortcuts."
             >
               <Table>
                 <TableHeader>

@@ -42,7 +42,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
             </Text>
           </Stack>
 
-          <Row minColumnWidth={180} gap={12}>
+          <Row minColumnWidth={150} gap={12}>
             <Card variant="outlined">
               <Stack gap={4}>
                 <Text variant="overline" muted>
@@ -132,7 +132,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
                         <Text as="h3" variant="subtitle1">
                           {group.label}
                         </Text>
-                        <Badge severity="info" shade="lighter" pill>{items.length}</Badge>
+                        <Badge severity="primary" shade="lighter" pill>{items.length}</Badge>
                       </Stack>
                       <Stack orientation="horizontal" wrap gap={6} className="dx-preview-overview-chips">
                         {items.map((item) => (

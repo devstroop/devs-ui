@@ -81,27 +81,44 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
       {
         key: "id",
         header: "ID",
+        width: 82,
         sortable: true,
         footer: `${INITIAL_ROWS.length} POPs`,
-        render: (r) => <span className="dx-mono">{r.id}</span>,
+        render: (r) => <span className="dx-mono" style={{ whiteSpace: "nowrap" }}>{r.id}</span>,
       },
-      { key: "name", header: "Name", sortable: true, filterable: true, render: (r) => r.name },
-      { key: "region", header: "Region", sortable: true, filterable: true, render: (r) => r.region },
+      {
+        key: "name",
+        header: "Name",
+        width: 112,
+        sortable: true,
+        filterable: true,
+        render: (r) => <span style={{ whiteSpace: "nowrap" }}>{r.name}</span>,
+      },
+      {
+        key: "region",
+        header: "Region",
+        width: 108,
+        sortable: true,
+        filterable: true,
+        render: (r) => <span style={{ whiteSpace: "nowrap" }}>{r.region}</span>,
+      },
       {
         key: "latencyMs",
         header: "Latency",
+        width: 88,
         sortable: true,
         align: "right",
         footer: `Avg ${avgLatency}ms`,
-        render: (r) => <span className="dx-mono">{r.latencyMs}ms</span>,
+        render: (r) => <span className="dx-mono" style={{ whiteSpace: "nowrap" }}>{r.latencyMs}ms</span>,
       },
       {
         key: "rps",
         header: "Req/s",
+        width: 104,
         sortable: true,
         align: "right",
         footer: `${totalRps.toLocaleString()} rps`,
-        render: (r) => <span className="dx-mono">{r.rps.toLocaleString()}</span>,
+        render: (r) => <span className="dx-mono" style={{ whiteSpace: "nowrap" }}>{r.rps.toLocaleString()}</span>,
       },
       {
         key: "status",
@@ -213,6 +230,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
       <Tabs
         activeId={activeTab}
         onChange={setActiveTab}
+        overflow="wrap"
         tabs={[
           { id: "overview", label: "Overview" },
           { id: "grouping", label: "Grouping & Expand" },
@@ -351,7 +369,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
       {activeTab === "advanced" ? (
         <Stack gap={12}>
           <Text as="p" variant="caption" muted>
-            Wide Radzen-style grid with single header row, inline advanced filter popovers, frozen left/right columns with scroll-edge shadows, and striped parity.
+            Wide data grid with a single header row, inline advanced filter popovers, frozen left/right columns with scroll-edge shadows, and striped rows.
           </Text>
           <DataGrid
             rows={INITIAL_ROWS}
