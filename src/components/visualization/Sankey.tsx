@@ -299,6 +299,10 @@ export function Sankey({
                 y={n.y + n.h / 2 + 4}
                 textAnchor={isRightSide ? "end" : "start"}
                 fill="var(--dx-ink-primary)"
+                stroke="var(--dx-surface-card)"
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
                 fontSize={11}
                 fontFamily="var(--dx-font)"
               >
