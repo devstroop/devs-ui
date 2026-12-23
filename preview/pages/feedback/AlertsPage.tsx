@@ -209,7 +209,7 @@ export function AlertsPage({ onAction }: { onAction: (msg: string) => void }) {
               <Alert severity="info" variant="outlined" title="Outlined">
                 Transparent surface with semantic border and text.
               </Alert>
-              <Alert severity="info" variant="text" title="Text:">
+              <Alert severity="info" variant="text" title="Text">
                 Minimal inline alert without box padding or background.
               </Alert>
             </Stack>

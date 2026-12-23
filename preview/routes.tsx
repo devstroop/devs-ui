@@ -231,7 +231,7 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     label: "Feedback",
     icon: "notifications",
     items: [
-      { key: "feedback/alerts", label: "Alerts", icon: "warning" },
+      { key: "feedback/alerts", label: "Alert", icon: "warning" },
       { key: "feedback/badges", label: "Badges", icon: "sell" },
       { key: "feedback/empty", label: "EmptyState", icon: "inbox" },
       { key: "feedback/progress-bar", label: "ProgressBar", icon: "linear_scale" },
@@ -582,7 +582,7 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
   },
   "feedback/alerts": {
     key: "feedback/alerts",
-    title: "Alerts",
+    title: "Alert",
     render: ({ onAction }) => <AlertsPage onAction={onAction} />,
   },
   "feedback/badges": {
