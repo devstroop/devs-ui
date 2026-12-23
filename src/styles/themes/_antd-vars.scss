@@ -141,7 +141,7 @@
     --dx-tabs-radius: 0;
     --dx-tab-radius: var(--dx-radius-sm);
     --dx-tab-active-bg: transparent;
-    --dx-tab-active-color: var(--dx-brand);
+    --dx-tab-active-color: var(--dx-brand-text);
 
     --dx-badge-radius: var(--dx-radius-sm);
     --dx-chip-radius: var(--dx-radius-sm);
@@ -264,7 +264,7 @@
   .dx-tab--active {
     position: relative;
     background: transparent;
-    color: var(--dx-brand);
+    color: var(--dx-brand-text);
     font-weight: var(--dx-weight-medium);
     box-shadow: none;
 
