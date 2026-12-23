@@ -421,7 +421,7 @@
     }
 
     &__panel {
-      @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-radius-md));
+      @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-menu-radius));
       position: fixed;
       min-width: 190px;
       padding: var(--dx-space-1);
@@ -451,7 +451,7 @@
       width: 100%;
       padding: 6px 10px;
       min-height: 28px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-option-radius);
       transition: var(--dx-transition-colors);
 
       &:hover:not(:disabled) {
@@ -468,7 +468,7 @@
 
   /* ContextMenu */
   .dx-context-menu {
-    @include mx.popover-surface(var(--dx-z-popover), var(--dx-radius-md));
+    @include mx.popover-surface(var(--dx-z-popover), var(--dx-menu-radius));
     position: fixed;
     min-width: 180px;
     padding: var(--dx-space-1);
@@ -494,7 +494,7 @@
       width: 100%;
       padding: 6px 10px;
       min-height: 28px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-option-radius);
       transition: var(--dx-transition-colors);
 
       &:hover:not(:disabled) {
@@ -552,7 +552,7 @@
     padding: var(--dx-space-1);
     background: var(--dx-surface-page);
     border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-menu-radius);
 
     &__toggle {
       display: none;
@@ -638,7 +638,7 @@
       background: transparent;
       color: var(--dx-ink-primary);
       padding: 6px 10px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-option-radius);
       font-family: var(--dx-font);
       font-size: var(--dx-text-base);
       font-weight: var(--dx-weight-medium);
@@ -673,10 +673,10 @@
     }
 
     &__submenu {
-      @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-radius-md));
+      @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-menu-radius));
       position: absolute;
       top: calc(100% + 4px);
-      left: 0;
+      inset-inline-start: 0;
       min-width: 180px;
       padding: var(--dx-space-1);
       display: flex;
@@ -685,7 +685,6 @@
 
       &--nested {
         top: -4px;
-        left: auto;
         inset-inline-start: calc(100% + 4px);
       }
     }
@@ -696,7 +695,7 @@
       background: transparent;
       color: var(--dx-ink-primary);
       padding: 6px 10px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-option-radius);
       font-family: var(--dx-font);
       font-size: var(--dx-text-base);
       font-weight: var(--dx-weight-medium);
