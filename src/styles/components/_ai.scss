@@ -513,9 +513,10 @@
       resize: vertical;
 
       &:focus {
-        outline: none;
         border-color: var(--dx-brand);
       }
+
+      @include mx.focus-ring;
     }
 
     &__suggestions,
@@ -555,12 +556,15 @@
 
     &__box {
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-card-radius);
       background: var(--dx-surface-page);
       overflow: hidden;
 
       &:focus-within {
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
         border-color: var(--dx-brand);
+        box-shadow: var(--dx-input-focus-shadow);
       }
     }
 
