@@ -5,7 +5,7 @@
   .dx-datagrid {
     position: relative;
     border: 1px solid var(--dx-datagrid-border);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-datagrid-bg);
     overflow: hidden;
 
@@ -718,8 +718,8 @@
     flex-direction: column;
     gap: 10px;
     padding: 12px;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
 
     &__header,
@@ -833,7 +833,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-card-radius);
       background: var(--dx-surface-card);
       background: color-mix(in srgb, var(--dx-surface-card) 72%, transparent);
     }
