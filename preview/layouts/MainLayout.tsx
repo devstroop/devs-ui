@@ -100,7 +100,7 @@ export function MainLayout({
   const bodyRef = useRef<HTMLElement | null>(null);
 
   const themeOptions = useMemo(
-    () => PREVIEW_THEMES.map((theme) => ({ value: theme.id, label: `Theme: ${theme.label}` })),
+    () => PREVIEW_THEMES.map((theme) => ({ value: theme.id, label: theme.label })),
     [],
   );
 
@@ -144,7 +144,7 @@ export function MainLayout({
   return (
     <Layout>
       <Header>
-        <Stack orientation="horizontal" align="center" gap={12} className="dx-preview-header-left">
+        <Stack orientation="horizontal" align="center" className="dx-preview-header-left">
           <SidebarToggle
             expanded={sidebarExpanded}
             onClick={() => setSidebarExpanded((prev) => !prev)}
@@ -175,7 +175,7 @@ export function MainLayout({
             </Stack>
           </Link>
         </Stack>
-        <Stack orientation="horizontal" align="center" gap={8} className="dx-preview-header-controls">
+        <Stack orientation="horizontal" align="center" className="dx-preview-header-controls">
           <DropDown
             className="dx-preview-theme-picker"
             options={themeOptions}
@@ -183,6 +183,7 @@ export function MainLayout({
             onChange={(next) => {
               if (next) onChangeThemeStyle(next);
             }}
+            aria-label="Theme stylesheet"
             title="Theme stylesheet"
           />
           <AppearanceToggle
