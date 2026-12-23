@@ -374,6 +374,7 @@
       font-size: var(--dx-text-base);
       font-weight: var(--dx-btn-font-weight);
       line-height: var(--dx-leading-tight);
+      white-space: nowrap;
       cursor: pointer;
       position: relative;
       transition: var(--dx-transition-colors);
