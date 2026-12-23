@@ -1,6 +1,6 @@
 {
   "name": "@devstroop/dx-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Token-driven, theme-agnostic React 19 UI component library with decoupled CSS themes, composable WCAG AAA contrast, and native RTL support.",
   "license": "MIT",
   "keywords": [
