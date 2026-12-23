@@ -83,7 +83,6 @@
   .dx-shadow-lg { box-shadow: var(--dx-shadow-lg); }
 
   /* Border */
-  .dx-border-0 { border: 0; }
   .dx-border { border: 1px solid var(--dx-border-hairline); }
   .dx-border-top { border-top: 1px solid var(--dx-border-hairline); }
   .dx-border-right { border-right: 1px solid var(--dx-border-hairline); }
@@ -98,6 +97,8 @@
       border: 1px solid var(--dx-#{$tone});
     }
   }
+
+  .dx-border-0 { border: 0; }
 
   .dx-border-top-0 { border-top-width: 0; }
   .dx-border-right-0 { border-right-width: 0; }
