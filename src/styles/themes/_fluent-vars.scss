@@ -157,10 +157,10 @@
   @include theme.dark("fluent") {
 
     /* Neutral surfaces (Fluent 2 Dark) */
-    --dx-surface-page: #1f1f1f;
-    --dx-surface-subtle: #141414;
-    --dx-surface-band: #292929;
-    --dx-surface-card: #242424;
+    --dx-surface-page: #292929;
+    --dx-surface-subtle: #1f1f1f;
+    --dx-surface-band: #141414;
+    --dx-surface-card: #333333;
     --dx-surface-hover: #2e2e2e;
     --dx-surface-active: #383838;
 
@@ -171,15 +171,15 @@
     --dx-ink-muted: #adadad;
 
     /* Strokes */
-    --dx-border-hairline: #383838;
-    --dx-border-strong: #525252;
+    --dx-border-hairline: #525252;
+    --dx-border-strong: #666666;
 
     /* Brand (Fluent Dark Blue) */
-    --dx-brand: #479ef5;
-    --dx-brand-hover: #62abf5;
-    --dx-brand-soft: rgba(71, 158, 245, 0.18);
-    --dx-brand-text: #77b7f7;
-    --dx-on-brand: #141414;
+    --dx-brand: #115ea3;
+    --dx-brand-hover: #0f6cbd;
+    --dx-brand-soft: #082338;
+    --dx-brand-text: #479ef5;
+    --dx-on-brand: #ffffff;
 
     /* Status tokens */
     --dx-info-bg: rgba(71, 158, 245, 0.18);
