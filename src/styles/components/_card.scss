@@ -65,6 +65,11 @@
     flex-wrap: nowrap;
     gap: 0;
 
+    &:has(> .dx-card--filled) {
+      border-radius: var(--dx-card-radius);
+      box-shadow: var(--dx-card-shadow);
+    }
+
     > .dx-card {
       flex: 1 1 0;
       min-width: 0;
@@ -79,6 +84,10 @@
         border-start-end-radius: var(--dx-card-radius);
         border-end-end-radius: var(--dx-card-radius);
       }
+    }
+
+    > .dx-card--filled {
+      box-shadow: none;
     }
 
     > .dx-card--filled + .dx-card--filled,
