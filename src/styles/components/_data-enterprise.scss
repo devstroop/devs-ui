@@ -5,7 +5,7 @@
   /* Pivot */
   .dx-pivot {
     border: 1px solid var(--dx-datagrid-border);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-datagrid-bg);
     overflow-x: auto;
     overflow-y: hidden;
@@ -198,8 +198,8 @@
 
   /* Gantt */
   .dx-gantt {
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
@@ -661,8 +661,8 @@
 
   /* Spreadsheet */
   .dx-spreadsheet {
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
