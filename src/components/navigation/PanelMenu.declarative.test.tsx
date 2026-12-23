@@ -19,6 +19,22 @@ describe("PanelMenu declarative children", () => {
     expect(screen.getByRole("button", { name: "Child 1" })).toBeInTheDocument();
   });
 
+  it("falls back to React element key when itemKey is omitted", () => {
+    render(
+      <PanelMenu ariaLabel="Nav" activeKey="settings" defaultExpandedKeys={["group"]}>
+        <PanelMenuItem key="group" label="Group">
+          <PanelMenuItem key="child" label="Child" />
+        </PanelMenuItem>
+        <PanelMenuItem key="settings" label="Settings" />
+      </PanelMenu>,
+    );
+    expect(screen.getByRole("button", { name: "Child" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Settings" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
   it("typechecks declarative usage without expandedKeys/onToggle", () => {
     const el = <PanelMenuItem label="Masters" />;
     expect(el).toBeTruthy();
