@@ -401,21 +401,28 @@ function SideDialogDemo({ onAction }: { onAction: (msg: string) => void }) {
           onChange={setSide}
         />
       </Stack>
-      <Stack orientation="horizontal" gap={16} wrap align="center">
-        <Switch checked={showMask} onChange={setShowMask} label="showMask" />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: "10px 20px",
+          maxWidth: 480,
+        }}
+      >
+        <Switch checked={showMask} onChange={setShowMask} label="Show mask" />
         <Switch
           checked={showMask && closeOnOverlayClick}
           disabled={!showMask}
           onChange={setCloseOnOverlayClick}
-          label="closeOnOverlayClick"
+          label="Close on overlay click"
         />
-        <Switch checked={resizable} onChange={setResizable} label="resizable" />
+        <Switch checked={resizable} onChange={setResizable} label="Resizable" />
         <Switch
           checked={requireConfirmClose}
           onChange={setRequireConfirmClose}
-          label="Guard close (canClose)"
+          label="Confirm before closing"
         />
-      </Stack>
+      </div>
       <Stack orientation="horizontal" gap={8} wrap>
         <Button variant="filled" severity="primary" onClick={() => void openConfiguredSideDialog()}>
           Open Side Dialog
