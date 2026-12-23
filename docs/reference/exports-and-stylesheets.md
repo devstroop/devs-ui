@@ -10,9 +10,10 @@ Declared in `package.json`:
 | :--- | :--- | :--- |
 | `@devstroop/dx-ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
 | `@devstroop/dx-ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
-| `@devstroop/dx-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer dx.tokens, dx.base, dx.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/dx-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/dx-ui/structure.css` | `./dist/structure.css` | Component layout and structural rules without theme colors or bundled fonts (`@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities`) |
 | `@devstroop/dx-ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
-| `@devstroop/dx-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer dx.theme` |
+| `@devstroop/dx-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`default.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer dx.theme` |
 | `@devstroop/dx-ui/utilities.css` | `./dist/utilities.css` | Optional opt-in utility classes (`dx-*` spacing, flex, display) in `@layer dx.utilities` |
 
 ## Loading styles in an application

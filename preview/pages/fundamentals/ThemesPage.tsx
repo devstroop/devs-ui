@@ -200,7 +200,7 @@ export function ThemesPage({
                       <button
                         type="button"
                         className="dx-border-0 dx-bg-surface-subtle dx-color-ink-primary dx-mono dx-px-2 dx-py-1 dx-rounded-sm"
-                        onClick={() => handleCopy('import "@devstroop/dx-ui/dist/structure.css";')}
+                        onClick={() => handleCopy('import "@devstroop/dx-ui/structure.css";')}
                         style={{ cursor: "pointer", fontSize: "var(--dx-text-xs)" }}
                       >
                         structure.css
@@ -214,7 +214,7 @@ export function ThemesPage({
                       <button
                         type="button"
                         className="dx-border-0 dx-bg-surface-subtle dx-color-ink-primary dx-mono dx-px-2 dx-py-1 dx-rounded-sm"
-                        onClick={() => handleCopy('import "@devstroop/dx-ui/dist/utilities.css";')}
+                        onClick={() => handleCopy('import "@devstroop/dx-ui/utilities.css";')}
                         style={{ cursor: "pointer", fontSize: "var(--dx-text-xs)" }}
                       >
                         utilities.css
@@ -246,7 +246,7 @@ export function ThemesPage({
                       <button
                         type="button"
                         className="dx-border-0 dx-bg-surface-subtle dx-color-ink-primary dx-mono dx-px-2 dx-py-1 dx-rounded-sm"
-                        onClick={() => handleCopy('import "@devstroop/dx-ui/dist/themes/wcag.css";')}
+                        onClick={() => handleCopy('import "@devstroop/dx-ui/themes/wcag.css";')}
                         style={{ cursor: "pointer", fontSize: "var(--dx-text-xs)" }}
                       >
                         wcag.css

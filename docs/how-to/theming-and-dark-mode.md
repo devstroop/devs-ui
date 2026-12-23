@@ -31,14 +31,15 @@ import "@devstroop/dx-ui/themes/material3.css";
 `@devstroop/dx-ui` declares a fixed CSS `@layer` order at the top of both `base.css` and every theme file:
 
 ```css
-@layer dx.tokens, dx.base, dx.components, dx.theme;
+@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities;
 ```
 
 - **`dx.tokens`**: Baseline `--dx-*` defaults from `base.css`.
 - **`dx.base`**: Reset, scrollbars, icon font, typography utilities.
 - **`dx.components`**: Structural `.dx-*` component rules.
 - **`dx.theme`**: Theme overrides (both token overrides and targeted structural polish).
-- **Unlayered CSS**: Any CSS written in your app outside `@layer` automatically beats all four library layers without needing `!important`.
+- **`dx.utilities`**: Optional utility classes from `utilities.css`.
+- **Unlayered CSS**: Any CSS written in your app outside `@layer` automatically beats all five library layers without needing `!important`.
 
 ## Zero-FOUC system dark mode & runtime helpers
 
