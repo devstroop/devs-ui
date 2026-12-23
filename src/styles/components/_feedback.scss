@@ -409,9 +409,12 @@
   .dx-overlay-container {
     position: relative;
 
-    &:has(> .dx-overlay-content > .dx-card:only-child),
-    &:has(> .dx-overlay-content > .dx-datagrid:only-child) {
+    &:has(> .dx-overlay-content > .dx-card:only-child) {
       border-radius: var(--dx-card-radius);
+    }
+
+    &:has(> .dx-overlay-content > .dx-datagrid:only-child) {
+      border-radius: var(--dx-radius-md);
     }
   }
 
