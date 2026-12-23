@@ -6,8 +6,8 @@
   .dx-chat {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
@@ -144,7 +144,7 @@
       flex-direction: column;
       gap: 6px;
       padding: 8px 12px;
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-card-radius);
       font-size: var(--dx-text-base);
       line-height: var(--dx-leading-normal);
       min-width: 0;
@@ -603,8 +603,8 @@
       flex-direction: column;
       gap: 8px;
       padding: var(--dx-space-3);
-      border: 1px solid var(--dx-border-hairline);
-      border-radius: var(--dx-radius-md);
+      border: 1px solid var(--dx-card-border);
+      border-radius: var(--dx-card-radius);
       background: var(--dx-surface-card);
     }
 
