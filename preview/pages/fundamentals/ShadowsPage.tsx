@@ -130,7 +130,7 @@ export function ShadowsPage({ onAction }: { onAction: (msg: string) => void }) {
             <DemoSection
               id="shadow-reference"
               title="Shadow utility reference"
-              description="Default light-mode values from _tokens-default.scss. Individual themes override these tokens to match their elevation style."
+              description="Default light-mode values from _default-vars.scss. Individual themes override these tokens to match their elevation style."
             >
               <Table striped density="compact">
                 <TableHeader>

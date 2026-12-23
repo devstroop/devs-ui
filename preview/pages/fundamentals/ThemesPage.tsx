@@ -26,35 +26,35 @@ interface ThemeMeta {
 }
 
 const THEME_META: Record<string, ThemeMeta> = {
-  devstroop: {
-    id: "devstroop",
+  default: {
+    id: "default",
     description: "Default crisp neutral theme tuned for developer tools and dashboards.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/devstroop.css",
+    stylesheet: "@devstroop/dx-ui/themes/default.css",
   },
   material3: {
     id: "material3",
     description: "Material 3 inspired rounded surfaces, tonal elevation, and outline grammar.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/material3.css",
+    stylesheet: "@devstroop/dx-ui/themes/material3.css",
   },
   fluent: {
     id: "fluent",
     description: "Fluent 2 inspired subtle depth, cool neutrals, and crisp control geometry.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/fluent.css",
+    stylesheet: "@devstroop/dx-ui/themes/fluent.css",
   },
   zen: {
     id: "zen",
     description: "Calm, minimal surface contrast with restrained borders and gentle spacing.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/zen.css",
+    stylesheet: "@devstroop/dx-ui/themes/zen.css",
   },
   github: {
     id: "github",
     description: "Compact documentation-friendly palette inspired by GitHub Primer.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/github.css",
+    stylesheet: "@devstroop/dx-ui/themes/github.css",
   },
   "high-contrast": {
     id: "high-contrast",
     description: "Strong foreground/background separation and crisp borders for readability.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/high-contrast.css",
+    stylesheet: "@devstroop/dx-ui/themes/high-contrast.css",
   },
   antd: {
     id: "antd",
@@ -210,7 +210,7 @@ export function ThemesPage({
                       <button
                         type="button"
                         className="dx-border-0 dx-bg-surface-subtle dx-color-ink-primary dx-mono dx-px-2 dx-py-1 dx-rounded-sm"
-                        onClick={() => handleCopy('import "@devstroop/dx-ui/dist/structure.css";')}
+                        onClick={() => handleCopy('import "@devstroop/dx-ui/structure.css";')}
                         style={{ cursor: "pointer", fontSize: "var(--dx-text-xs)" }}
                       >
                         structure.css
@@ -224,7 +224,7 @@ export function ThemesPage({
                       <button
                         type="button"
                         className="dx-border-0 dx-bg-surface-subtle dx-color-ink-primary dx-mono dx-px-2 dx-py-1 dx-rounded-sm"
-                        onClick={() => handleCopy('import "@devstroop/dx-ui/dist/utilities.css";')}
+                        onClick={() => handleCopy('import "@devstroop/dx-ui/utilities.css";')}
                         style={{ cursor: "pointer", fontSize: "var(--dx-text-xs)" }}
                       >
                         utilities.css
@@ -256,7 +256,7 @@ export function ThemesPage({
                       <button
                         type="button"
                         className="dx-border-0 dx-bg-surface-subtle dx-color-ink-primary dx-mono dx-px-2 dx-py-1 dx-rounded-sm"
-                        onClick={() => handleCopy('import "@devstroop/dx-ui/dist/themes/wcag.css";')}
+                        onClick={() => handleCopy('import "@devstroop/dx-ui/themes/wcag.css";')}
                         style={{ cursor: "pointer", fontSize: "var(--dx-text-xs)" }}
                       >
                         wcag.css

@@ -18,20 +18,18 @@ Defined in `package.json` (`pnpm@10.24.0`):
 | `pnpm test:coverage` | `vitest run --coverage` | Run Vitest with V8 code coverage reporting |
 | `pnpm build` | `pnpm build:css && pnpm build:js && tsc --noEmit` | Compile CSS and JS, then verify library TypeScript compilation |
 | `pnpm lint:tokens` | `node scripts/audit-tokens.mjs` | Run the design-system token, theme contract, and guardrail audit |
-| `pnpm docs:build` | `mdbook build` | Build the Diátaxis documentation book into `book/` |
-| `pnpm docs:serve` | `mdbook serve --open` | Serve the documentation book locally with live reload |
 
 ## Token audit (`scripts/audit-tokens.mjs`)
 
-`pnpm lint:tokens` scans every `.ts`, `.tsx`, `.css`, and `.scss` file under `src/` and `preview/`, checking against all `--dx-*` tokens defined in `src/styles/_tokens-default.scss`. It exits with status `1` if any violation is found.
+`pnpm lint:tokens` scans every `.ts`, `.tsx`, `.css`, and `.scss` file under `src/` and `preview/`, checking against all `--dx-*` tokens defined in `src/styles/_tokens-scale.scss`, `src/styles/_tokens-semantic.scss`, and `src/styles/themes/_default-vars.scss`. It exits with status `1` if any violation is found.
 
 ### Enforced rules
 
 | Rule | Scope | Requirement |
 | :--- | :--- | :--- |
-| **Undefined tokens** | `src/` and `preview/` (`.ts`, `.tsx`, `.css`, `.scss`) | Every `var(--dx-*)` reference must exist in `src/styles/_tokens-default.scss`. |
-| **Unknown theme token declarations** | `src/styles/themes/*.scss` | Every `--dx-*:` declaration in a theme stylesheet must exist in `src/styles/_tokens-default.scss`. |
-| **Required theme token contract** | Full themes in `src/styles/themes/*.scss` (excluding `wcag.scss`) | Every full theme must define all 38 required surface, ink, border, brand, status (`info`/`ok`/`warn`/`err`), and 12-color series tokens in both light and dark blocks. |
+| **Undefined tokens** | `src/` and `preview/` (`.ts`, `.tsx`, `.css`, `.scss`) | Every `var(--dx-*)` reference must exist in the token contract (`_tokens-scale.scss`, `_tokens-semantic.scss`, `_default-vars.scss`). |
+| **Unknown theme token declarations** | `src/styles/themes/*.scss` | Every `--dx-*:` declaration in a theme stylesheet must exist in the token contract. |
+| **Required theme token contract** | Theme partials `src/styles/themes/_*-vars.scss` | Every theme must define all 46 required surface, ink, border, brand, status (`info`/`ok`/`warn`/`err`, `--dx-on-warn`), shadow, and 12-color series tokens in both light and dark blocks. |
 | **No `var()` fallbacks in components** | `src/components/` | `var(--dx-token, fallback)` is disallowed inside component files because `dist/base.css` provides baseline tokens in `@layer dx.tokens`. |
 | **No mixed border shorthands** | `src/components/**/*.tsx` | Do not mix `border:` and `borderLeft`/`borderRight`/`borderTop`/`borderBottom` in the same inline style object. |
 | **No hardcoded hex colors** | `src/components/**/*.tsx`, `src/styles/components/**/*.scss` | Hex literals (`#rgb`–`#rrggbbaa`) are forbidden outside the allowlist (`forms/ColorPicker.tsx`). |
