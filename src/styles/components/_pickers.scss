@@ -99,7 +99,7 @@
     }
 
     &__popup {
-      @include mx.popover-surface(var(--dx-z-popover), var(--dx-radius-md));
+      @include mx.popover-surface(var(--dx-z-popover), var(--dx-menu-radius));
       position: fixed;
       width: var(--dx-colorpicker-panel-max-width);
       max-width: calc(100vw - 16px);
@@ -418,7 +418,7 @@
     }
 
     &__popup {
-      @include mx.popover-surface(var(--dx-z-popover), var(--dx-radius-md));
+      @include mx.popover-surface(var(--dx-z-popover), var(--dx-menu-radius));
       position: fixed;
       width: 280px;
       max-width: calc(100vw - 16px);
