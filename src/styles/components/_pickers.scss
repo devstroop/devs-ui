@@ -435,8 +435,8 @@
       width: 280px;
       max-width: 100%;
       padding: var(--dx-space-2);
-      border: 1px solid var(--dx-border-hairline);
-      border-radius: var(--dx-radius-md);
+      border: 1px solid var(--dx-card-border);
+      border-radius: var(--dx-card-radius);
       background: var(--dx-surface-card);
     }
 
@@ -787,8 +787,8 @@
       display: inline-flex;
       width: auto;
       padding: var(--dx-space-2);
-      border: 1px solid var(--dx-border-hairline);
-      border-radius: var(--dx-radius-md);
+      border: 1px solid var(--dx-card-border);
+      border-radius: var(--dx-card-radius);
       background: var(--dx-surface-card);
     }
 
@@ -836,8 +836,8 @@
 
   /* Upload */
   .dx-upload {
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
     transition: var(--dx-transition-colors);
