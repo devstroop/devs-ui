@@ -523,6 +523,14 @@
       background: var(--dx-ink-secondary);
     }
 
+    &.dx-tone--light &__track {
+      border: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tone--light &__fill {
+      background: var(--dx-border-strong);
+    }
+
     &__value {
       font-size: var(--dx-text-sm);
       color: var(--dx-ink-secondary);
@@ -555,6 +563,10 @@
 
     &.dx-tone--base &__fill {
       stroke: var(--dx-ink-secondary);
+    }
+
+    &.dx-tone--light &__fill {
+      stroke: var(--dx-border-strong);
     }
 
     &__label {
