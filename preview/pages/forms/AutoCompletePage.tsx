@@ -403,7 +403,7 @@ export function AutoCompletePage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Keyboard shortcuts matching Radzen Blazor AutoComplete behavior."
+              description="Keyboard navigation, filtering, and suggestion selection shortcuts."
             >
               <Table>
                 <TableHeader>

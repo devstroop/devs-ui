@@ -167,7 +167,7 @@ export function FileInputPage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Keyboard support matching Radzen Blazor FileInput, including Enter/Space on clickable preview images."
+              description="Full keyboard support, including Enter and Space on clickable preview images."
             >
               <Table>
                 <TableHeader>

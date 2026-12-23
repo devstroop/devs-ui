@@ -140,7 +140,7 @@ export function RatingPage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Roving-tabindex keyboard support matching Radzen Blazor Rating, plus Home and End shortcuts."
+              description="Roving-tabindex keyboard support, including arrow keys and Home/End shortcuts."
             >
               <Table>
                 <TableHeader>

@@ -313,7 +313,7 @@ export function NumericPage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Keyboard shortcuts matching Radzen Blazor Numeric behavior."
+              description="Keyboard shortcuts for stepping, clamping, and editing numeric values."
             >
               <Table>
                 <TableHeader>

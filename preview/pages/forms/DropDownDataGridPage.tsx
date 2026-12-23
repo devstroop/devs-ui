@@ -466,7 +466,7 @@ export function DropDownDataGridPage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Keyboard shortcuts matching Radzen Blazor DropDownDataGrid behavior."
+              description="Keyboard navigation and selection shortcuts for the grid popup."
             >
               <Table>
                 <TableHeader>

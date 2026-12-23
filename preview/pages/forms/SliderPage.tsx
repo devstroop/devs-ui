@@ -218,7 +218,7 @@ export function SliderPage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Native range keyboard support matching Radzen Blazor Slider behavior."
+              description="Native range keyboard support for stepping and boundary jumps."
             >
               <Table>
                 <TableHeader>

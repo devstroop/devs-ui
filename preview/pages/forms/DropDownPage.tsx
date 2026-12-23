@@ -578,7 +578,7 @@ export function DropDownPage() {
             <DemoSection
               id="keyboard-navigation"
               title="Keyboard Navigation"
-              description="Full keyboard support matching Radzen Blazor DropDown interactions."
+              description="Full keyboard navigation, typeahead, and selection support."
             >
               <Table>
                 <TableHeader>
