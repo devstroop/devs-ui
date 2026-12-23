@@ -125,6 +125,8 @@
     --dx-input-bg: var(--dx-surface-page);
     --dx-input-border: var(--dx-border-strong);
 
+    --dx-sidebar-bg: var(--dx-surface-subtle);
+
     --dx-card-radius: var(--dx-radius-lg);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: var(--dx-shadow-card);
@@ -222,14 +224,10 @@
 
     --dx-scrollbar-thumb: rgba(173, 173, 173, 0.28);
     --dx-scrollbar-thumb-hover: rgba(173, 173, 173, 0.48);
+
+    --dx-sidebar-bg: var(--dx-surface-subtle);
   }
 
-  /* Fluent 2 signature layered neutral sidebar chrome */
-  .dx-layout-sidebar,
-  .dx-layout-sidebar__header,
-  .dx-layout-sidebar__footer {
-    background: var(--dx-surface-subtle);
-  }
 
   /* Fluent 2 signature bottom-border emphasis on inputs */
   .dx-input,

@@ -134,6 +134,8 @@
     --dx-input-bg: var(--dx-surface-subtle);
     --dx-input-border: var(--dx-border-strong);
 
+    --dx-header-bg: var(--dx-surface-subtle);
+
     --dx-card-radius: var(--dx-radius-md);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: none;
@@ -226,6 +228,7 @@
     --dx-dialog-shadow: 0 16px 40px rgba(1, 4, 9, 0.75);
 
     --dx-input-bg: var(--dx-surface-page);
+    --dx-header-bg: var(--dx-surface-subtle);
 
     --dx-series-1: #58a6ff;
     --dx-series-2: #3fb950;
@@ -244,11 +247,6 @@
     --dx-scrollbar-thumb-hover: rgba(125, 133, 144, 0.5);
   }
 
-  /* Primer signature top header bar (#f6f8fa light / #010409 dark) */
-  .dx-layout-header,
-  .dx-header {
-    background: var(--dx-surface-subtle);
-  }
 
   /* Primer subtle surface default button (#f6f8fa light / #21262d dark) */
   .dx-btn.dx-variant--outlined.dx-tone--base:not(.dx-btn--active) {

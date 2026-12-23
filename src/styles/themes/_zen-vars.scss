@@ -124,6 +124,9 @@
     --dx-input-bg: var(--dx-surface-card);
     --dx-input-border: var(--dx-border-hairline);
 
+    --dx-header-bg: var(--dx-surface-page);
+    --dx-sidebar-bg: var(--dx-surface-subtle);
+
     --dx-card-radius: var(--dx-radius-lg);
     --dx-card-border: var(--dx-border-hairline);
     --dx-card-shadow: none;
@@ -221,19 +224,12 @@
 
     --dx-scrollbar-thumb: rgba(150, 144, 134, 0.28);
     --dx-scrollbar-thumb-hover: rgba(150, 144, 134, 0.48);
+
+    --dx-header-bg: var(--dx-surface-page);
+    --dx-sidebar-bg: var(--dx-surface-subtle);
   }
 
-  /* Zen calm paper-stone chrome & quiet editorial active nav */
-  .dx-layout-header,
-  .dx-header {
-    background: var(--dx-surface-page);
-  }
-
-  .dx-layout-sidebar,
-  .dx-layout-sidebar__header,
-  .dx-layout-sidebar__footer {
-    background: var(--dx-surface-subtle);
-  }
+  /* Zen quiet editorial active nav */
 
   .dx-nav-item--active,
   .dx-nav-item--active:hover:not(:disabled):not(.dx-panel-menu__item--disabled),
