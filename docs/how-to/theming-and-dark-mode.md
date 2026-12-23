@@ -11,7 +11,7 @@ Consumers never need to install Sass—all stylesheets are pre-compiled plain CS
 
 | Theme | Import path | Visual language |
 | :--- | :--- | :--- |
-| **Devstroop** | `@devstroop/dx-ui/themes/devstroop.css` | Signature Devstroop identity: neutral surfaces, cobalt brand (`#0051c3`), Night-Shift Dark, 4/8/12px radii |
+| **Default** | `@devstroop/dx-ui/themes/default.css` | Signature default identity: neutral surfaces, cobalt brand (`#0051c3`), Night-Shift Dark, 4/8/12px radii |
 | **Material 3** | `@devstroop/dx-ui/themes/material3.css` | M3 tonal surface ladder, pill buttons/tabs/nav, 16px cards, 28px dialogs |
 | **Fluent 2** | `@devstroop/dx-ui/themes/fluent.css` | Crisp 4px controls, layered neutral depth shadows, Communication Blue, bottom-accent inputs |
 | **Zen** | `@devstroop/dx-ui/themes/zen.css` | Warm paper/stone palette, muted sage-pine brand, flat zero-noise elevation |

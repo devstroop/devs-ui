@@ -26,35 +26,35 @@ interface ThemeMeta {
 }
 
 const THEME_META: Record<string, ThemeMeta> = {
-  devstroop: {
-    id: "devstroop",
+  default: {
+    id: "default",
     description: "Default crisp neutral theme tuned for developer tools and dashboards.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/devstroop.css",
+    stylesheet: "@devstroop/dx-ui/themes/default.css",
   },
   material3: {
     id: "material3",
     description: "Material 3 inspired rounded surfaces, tonal elevation, and outline grammar.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/material3.css",
+    stylesheet: "@devstroop/dx-ui/themes/material3.css",
   },
   fluent: {
     id: "fluent",
     description: "Fluent 2 inspired subtle depth, cool neutrals, and crisp control geometry.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/fluent.css",
+    stylesheet: "@devstroop/dx-ui/themes/fluent.css",
   },
   zen: {
     id: "zen",
     description: "Calm, minimal surface contrast with restrained borders and gentle spacing.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/zen.css",
+    stylesheet: "@devstroop/dx-ui/themes/zen.css",
   },
   github: {
     id: "github",
     description: "Compact documentation-friendly palette inspired by GitHub Primer.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/github.css",
+    stylesheet: "@devstroop/dx-ui/themes/github.css",
   },
   "high-contrast": {
     id: "high-contrast",
     description: "Strong foreground/background separation and crisp borders for readability.",
-    stylesheet: "@devstroop/dx-ui/dist/themes/high-contrast.css",
+    stylesheet: "@devstroop/dx-ui/themes/high-contrast.css",
   },
 };
 

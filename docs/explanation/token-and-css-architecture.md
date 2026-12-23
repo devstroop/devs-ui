@@ -4,9 +4,9 @@
 
 ## Why CSS custom properties + `@layer` over CSS-in-JS
 
-1. **Zero-cost theme and dark-mode switching**: Switching between light (`:root`) and dark (`[data-theme="dark"]`) requires setting a single `data-theme` attribute on `<html>` (or any scoped subtree). Switching design systems (e.g. `devstroop`, `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`) simply swaps one thin `<link>` or CSS import (`dist/themes/*.css`).
+1. **Zero-cost theme and dark-mode switching**: Switching between light (`:root`) and dark (`[data-theme="dark"]`) requires setting a single `data-theme` attribute on `<html>` (or any scoped subtree). Switching design systems (e.g. `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`) simply swaps one thin `<link>` or CSS import (`dist/themes/*.css`).
 2. **Decoupled base and theme stylesheets**: Dart Sass compiles `src/styles/base.scss` into `dist/base.css` (theme-agnostic component structure + baseline tokens) and `src/styles/themes/*.scss` into `dist/themes/*.css`. Consumers import compiled plain CSS and never need `sass` installed.
-3. **Predictable cascade without `!important`**: Both `base.css` and every theme declare `@layer dx.tokens, dx.base, dx.components, dx.theme;`. Unlayered CSS written in a consuming app always takes precedence over all four library layers.
+3. **Predictable cascade without `!important`**: Both `base.css` and every theme declare `@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities;`. Unlayered CSS written in a consuming app always takes precedence over all five library layers.
 
 ## Static SCSS vs. dynamic inline `style`
 

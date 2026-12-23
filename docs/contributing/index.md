@@ -6,15 +6,15 @@ This guide covers the component contract, styling conventions, and verification 
 
 | Path | Contents |
 | :--- | :--- |
-| `src/styles/_tokens-default.scss` | Single source of truth for all 183 `--dx-*` CSS custom properties (Tier 1 semantic + Tier 2 component tokens, light & dark) |
-| `src/styles/_layers.scss` | Fixed CSS cascade layer declaration (`@layer dx.tokens, dx.base, dx.components, dx.theme;`) |
+| `src/styles/_tokens-scale.scss`, `src/styles/_tokens-semantic.scss`, `src/styles/themes/_default-vars.scss` | Single source of truth for all 330 `--dx-*` CSS custom properties (Tier 1 semantic + Tier 2 component tokens, light & dark) |
+| `src/styles/_layers.scss` | Fixed CSS cascade layer declaration (`@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities;`) |
 | `src/styles/mixins/` | Shared Sass mixins (`focus-ring`, `disabled`, `icon-action`, `popover-surface`, `theme`) |
 | `src/styles/components/_*.scss` | Modular component stylesheets (27 partials, forwarded via `_index.scss` into `base.scss`) |
-| `src/styles/themes/*.scss` | Swappable theme stylesheets (`devstroop`, `default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`) plus composable `wcag` AAA overlay in `@layer dx.theme` |
+| `src/styles/themes/*.scss` | Swappable theme stylesheets (`default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`) plus composable `wcag` AAA overlay in `@layer dx.theme` |
 | `src/components/<category>/` | React 19 TypeScript components (`fundamentals`, `layout`, `navigation`, `forms`, `data`, `feedback`, `validators`, `images`, `visualization`, `ai`) |
-| `preview/` | Interactive Vite catalog showcasing all components and live theme switching |
+| `preview/` | Interactive Vite catalog showcasing all components, embedded docs, and live theme switching |
 | `scripts/audit-tokens.mjs` | Automated CSS token and inline-style hygiene audit |
-| `docs/` | Diátaxis documentation built with mdBook (`book.toml`) |
+| `docs/` | Diátaxis documentation rendered directly inside `preview/` |
 
 ## Component contract
 

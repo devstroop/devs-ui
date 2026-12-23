@@ -21,7 +21,7 @@ Because `@devstroop/dx-ui` does not auto-import CSS from its JS entrypoint, impo
 
 ```ts
 import "@devstroop/dx-ui/base.css";
-import "@devstroop/dx-ui/themes/devstroop.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
+import "@devstroop/dx-ui/themes/default.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
 ```
 
 ### Cascade layer order
