@@ -2,8 +2,10 @@ import { useRef, useState } from "react";
 import {
   Breadcrumb,
   Button,
+  Card,
   Stack,
   Steps,
+  Switch,
   Text,
   type StepsRef,
   type StepsTransition,
@@ -16,6 +18,7 @@ export function StepsPage({ onAction }: { onAction: (msg: string) => void }) {
   const customRef = useRef<StepsRef>(null);
   const [transition, setTransition] = useState<StepsTransition>("slide");
   const [stepValid, setStepValid] = useState(false);
+  const [bordered, setBordered] = useState(false);
 
   return (
     <Stack gap={16}>
@@ -133,6 +136,27 @@ export function StepsPage({ onAction }: { onAction: (msg: string) => void }) {
               Custom Next
             </Button>
           </Stack>
+        </Stack>
+      </DemoSection>
+
+      <DemoSection title="Frameless in Card vs Bordered">
+        <Stack gap={12}>
+          <Stack orientation="horizontal" gap={12} align="center">
+            <Switch checked={bordered} onChange={setBordered} label="Bordered panel" />
+            <Text variant="body2" muted>
+              Steps panels are frameless by default so they compose cleanly inside Card.
+            </Text>
+          </Stack>
+          <Card>
+            <Steps
+              bordered={bordered}
+              steps={[
+                { id: "b1", label: "Company", content: "Select company and financial year." },
+                { id: "b2", label: "Voucher", content: "Choose voucher series and tax mode." },
+                { id: "b3", label: "Finish", content: "Confirm configuration and save." },
+              ]}
+            />
+          </Card>
         </Stack>
       </DemoSection>
     </Stack>

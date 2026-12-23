@@ -5,7 +5,7 @@
   /* ListBox */
   .dx-listbox {
     border: 1px solid var(--dx-border-strong);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-input-radius);
     background: var(--dx-surface-page);
     overflow: hidden;
 
@@ -131,7 +131,7 @@
 
     &__header {
       font-size: var(--dx-text-sm);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-muted);
     }
 
@@ -148,8 +148,8 @@
     flex-direction: column;
     gap: 2px;
     padding: 6px;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
 
     [role="treeitem"] button {
@@ -166,8 +166,9 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 8px 4px 6px;
-      border-radius: var(--dx-radius-sm);
+      padding-block: 4px;
+      padding-inline: 6px 8px;
+      border-radius: var(--dx-nav-item-radius);
       background: transparent;
       color: var(--dx-ink-primary);
       transition: var(--dx-transition-colors);
@@ -177,7 +178,7 @@
         color: var(--dx-brand-text);
 
         .dx-tree__label {
-          font-weight: 600;
+          font-weight: var(--dx-weight-semibold);
         }
       }
 
@@ -254,7 +255,7 @@
       color: inherit;
       font-family: var(--dx-font);
       font-size: var(--dx-text-base);
-      font-weight: 400;
+      font-weight: var(--dx-weight-normal);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -315,10 +316,10 @@
       }
 
       &--default { background: var(--dx-ink-muted); }
-      &--info { background: var(--dx-brand); }
-      &--ok { background: var(--dx-ok-dot); }
-      &--warn { background: var(--dx-warn-dot); }
-      &--err { background: var(--dx-err-dot); }
+      &--info { background: var(--dx-info); color: var(--dx-on-info); }
+      &--ok { background: var(--dx-success); color: var(--dx-on-success); }
+      &--warn { background: var(--dx-warning); color: var(--dx-on-warning); }
+      &--err { background: var(--dx-danger); color: var(--dx-on-danger); }
     }
 
     &__connector {
@@ -345,7 +346,7 @@
 
     &__title {
       font-size: var(--dx-text-base);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
     }
 
@@ -445,7 +446,7 @@
     flex-direction: column;
     gap: 8px;
     font-size: var(--dx-text-base);
-    line-height: 1.6;
+    line-height: var(--dx-leading-relaxed);
     color: var(--dx-ink-primary);
 
     a {

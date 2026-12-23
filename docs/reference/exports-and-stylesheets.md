@@ -10,9 +10,11 @@ Declared in `package.json`:
 | :--- | :--- | :--- |
 | `@devstroop/dx-ui` | `./dist/index.js` (`./dist/index.d.ts`) | React components, theme helpers, API helpers, and routing helpers (no CSS side-effect imports) |
 | `@devstroop/dx-ui/api` | `./dist/api.js` (`./dist/api.d.ts`) | Standalone entrypoint for `fetchJson` and `wsUrlForPath` without pulling in React components |
-| `@devstroop/dx-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer dx.tokens, dx.base, dx.components`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/dx-ui/base.css` | `./dist/base.css` | Compiled theme-agnostic base stylesheet (`@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities`) + self-hosted `InterVariable.woff2` UI font and `MaterialSymbolsOutlined.woff2` icon font |
+| `@devstroop/dx-ui/structure.css` | `./dist/structure.css` | Component layout and structural rules without theme colors or bundled fonts (`@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities`) |
 | `@devstroop/dx-ui/fonts/*` | `./dist/fonts/*` | Self-hosted variable `.woff2` font files (`InterVariable.woff2`, `RobotoFlex.woff2`, `MaterialSymbolsOutlined.woff2`) |
-| `@devstroop/dx-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`devstroop.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer dx.theme` |
+| `@devstroop/dx-ui/themes/*` | `./dist/themes/*` | Swappable compiled theme stylesheets (`default.css`, `material3.css` with theme-scoped `RobotoFlex.woff2`, `fluent.css`, `zen.css`, `github.css`, `high-contrast.css`) plus composable `wcag.css` AAA overlay in `@layer dx.theme` |
+| `@devstroop/dx-ui/utilities.css` | `./dist/utilities.css` | Optional opt-in utility classes (`dx-*` spacing, flex, display) in `@layer dx.utilities` |
 
 ## Loading styles in an application
 
@@ -20,7 +22,7 @@ Because `@devstroop/dx-ui` does not auto-import CSS from its JS entrypoint, impo
 
 ```ts
 import "@devstroop/dx-ui/base.css";
-import "@devstroop/dx-ui/themes/devstroop.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
+import "@devstroop/dx-ui/themes/default.css"; // or material3.css, fluent.css, zen.css, github.css, high-contrast.css, or your own CSS
 ```
 
 ### Cascade layer order
@@ -28,10 +30,10 @@ import "@devstroop/dx-ui/themes/devstroop.css"; // or material3.css, fluent.css,
 Every compiled stylesheet declares:
 
 ```css
-@layer dx.tokens, dx.base, dx.components, dx.theme;
+@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities;
 ```
 
-Unlayered styles in consuming applications always take precedence over all four library layers.
+Unlayered styles in consuming applications always take precedence over all five library layers.
 
 ## Aliased component exports
 
@@ -59,13 +61,13 @@ Re-exported from `@devstroop/dx-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |
-| `UI_THEMES` | `readonly ThemeMeta[]` | Metadata list for all 6 built-in themes (`id`, `label`, `description`, `stylesheet`). |
-| `getThemeMeta` | `(id: ThemeId) => ThemeMeta` | Looks up a theme's metadata entry by ID. |
+| `UI_THEMES` | `readonly UiThemeMeta[]` | Metadata list for all 6 built-in themes (`id`, `label`, `stylesheet`, `baseStylesheet`, `tokensStylesheet`, `brand`, `brandDark`, `surface`, `surfaceDark`, `radius`). |
+| `getThemeMeta` | `(id: string \| null \| undefined) => UiThemeMeta \| undefined` | Looks up a theme's metadata entry by ID. |
 | `resolveColorMode` | `(mode: ColorMode) => "light" \| "dark"` | Resolves `"system"` against `matchMedia("(prefers-color-scheme: dark)")`. |
-| `setColorMode` | `(mode: ColorMode, target?: HTMLElement) => void` | Sets `data-theme="light" \| "dark"` (or removes `data-theme` for `"system"` zero-FOUC media query mode). |
-| `setContrast` | `(contrast: ContrastMode, target?: HTMLElement) => void` | Sets `data-contrast="high"` (for `wcag.css`) or removes it for `"normal"`. |
+| `setColorMode` | `(mode: ColorMode, target?: HTMLElement, attribute?: string) => void` | Writes raw `data-theme` and resolved `data-resolved-theme` (plus any custom attribute) on the target element. |
+| `setContrast` | `(contrast: ContrastMode, target?: HTMLElement) => void` | Sets `data-contrast="high"` (for `wcag.css`) or `data-contrast="normal"`. |
 | `setDirection` | `(dir: TextDirection, target?: HTMLElement) => void` | Sets `dir="ltr" \| "rtl"` on the target element (`document.documentElement` by default). |
-| `useColorMode` | `(initial?: ColorMode) => [ColorMode, (next: ColorMode) => void, "light" \| "dark"]` | React hook managing color mode, syncing `data-theme`, and reacting to OS `prefers-color-scheme` changes. |
+| `useColorMode` | `(options?: UseColorModeOptions) => UseColorModeResult` | React hook returning `{ mode, resolvedMode, setMode, toggle }`, syncing `data-theme` and reacting to OS `prefers-color-scheme` changes. |
 
 ## Routing helpers (`src/routing.ts`)
 

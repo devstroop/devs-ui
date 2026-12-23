@@ -15,38 +15,38 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--dx-space-4);
-    min-height: 60px;
+    min-height: var(--dx-shell-header-min-height);
     padding: 0 var(--dx-space-6);
-    border-bottom: 1px solid var(--dx-border-hairline);
-    background: var(--dx-surface-page);
+    border-bottom: var(--dx-header-border);
+    background: var(--dx-header-bg);
   }
 
   .dx-brand {
     display: flex;
     align-items: center;
     gap: var(--dx-space-3);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     letter-spacing: -0.01em;
   }
 
   .dx-brand-mark {
     width: 28px;
     height: 28px;
-    border-radius: 6px;
+    border-radius: var(--dx-radius-sm);
     background: var(--dx-brand);
     color: var(--dx-on-brand);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: var(--dx-text-sm);
-    font-weight: 700;
+    font-weight: var(--dx-weight-bold);
     letter-spacing: 0.02em;
     flex-shrink: 0;
   }
 
   .dx-brand-subtitle {
     color: var(--dx-ink-muted);
-    font-weight: 500;
+    font-weight: var(--dx-weight-medium);
     font-size: var(--dx-text-sm);
   }
 
@@ -73,8 +73,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: var(--dx-surface-page);
-    border-inline-end: 1px solid var(--dx-border-hairline);
+    background: var(--dx-sidebar-bg);
+    border-inline-end: var(--dx-sidebar-border);
     padding: var(--dx-space-4);
     gap: var(--dx-space-4);
   }
@@ -93,7 +93,7 @@
 
   .dx-nav-label {
     font-size: var(--dx-text-sm);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--dx-ink-muted);
@@ -114,23 +114,29 @@
     color: var(--dx-ink-secondary);
     font-family: var(--dx-font);
     font-size: var(--dx-text-base);
-    font-weight: 500;
+    font-weight: var(--dx-weight-medium);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
     transition: var(--dx-transition-colors);
 
-    &:hover {
-      background: var(--dx-surface-band);
+    &:hover:not(:disabled):not(.dx-panel-menu__item--disabled) {
+      background: var(--dx-surface-hover);
       color: var(--dx-ink-primary);
+    }
+
+    &:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
+      background: var(--dx-surface-active);
     }
 
     @include mx.focus-ring;
 
-    &--active {
+    &--active,
+    &--active:hover:not(:disabled):not(.dx-panel-menu__item--disabled),
+    &--active:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
       background: var(--dx-brand-soft);
       color: var(--dx-brand);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
 
       .dx-nav-count {
         background: var(--dx-surface-page);
@@ -149,7 +155,7 @@
   }
 
   .dx-sidebar-footer {
-    border-top: 1px solid var(--dx-border-hairline);
+    border-top: var(--dx-sidebar-footer-border);
     padding-top: var(--dx-space-3);
     font-size: var(--dx-text-sm);
     color: var(--dx-ink-muted);
@@ -165,20 +171,20 @@
   }
 
   .dx-topbar {
-    min-height: 60px;
+    min-height: var(--dx-shell-header-min-height);
     padding: 0 var(--dx-space-6);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--dx-space-4);
-    background: var(--dx-surface-page);
-    border-bottom: 1px solid var(--dx-border-hairline);
+    background: var(--dx-header-bg);
+    border-bottom: var(--dx-header-border);
   }
 
   .dx-topbar-title {
     margin: 0;
     font-size: var(--dx-text-lg);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     color: var(--dx-ink-primary);
   }
 
@@ -195,12 +201,12 @@
     &__brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: var(--dx-leading-tight);
     }
 
     &__brand-title {
       font-size: var(--dx-text-md);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
     }
 
     &__nav {
@@ -220,8 +226,8 @@
   .dx-trace-footer {
     min-height: 48px;
     padding: 0 var(--dx-space-6);
-    border-top: 1px solid var(--dx-border-hairline);
-    background: var(--dx-surface-band);
+    border-top: var(--dx-footer-border);
+    background: var(--dx-footer-bg);
     color: var(--dx-ink-muted);
     font-size: var(--dx-text-sm);
     display: flex;
@@ -246,7 +252,7 @@
 
     .dx-sidebar {
       border-inline-end: 0;
-      border-bottom: 1px solid var(--dx-border-hairline);
+      border-bottom: var(--dx-sidebar-border);
     }
 
     .dx-header,

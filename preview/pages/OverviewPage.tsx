@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Icon, Row, Stack, Text, Toc, type PanelMenuItemData } from "../../src";
+import { Badge, Button, Card, Icon, Row, Stack, Text, type PanelMenuItemData } from "../../src";
 
 export interface OverviewPageProps {
   menuItems: PanelMenuItemData[];
@@ -31,9 +31,7 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
   );
 
   return (
-    <div className="dx-preview-grid">
-      <div className="dx-preview-content">
-        <Stack gap={24}>
+    <Stack gap={24}>
           <Stack gap={6}>
             <Text as="h1" variant="h2">
               Overview
@@ -196,21 +194,6 @@ export function OverviewPage({ menuItems, onNavigate }: OverviewPageProps) {
               </Card>
             </Row>
           </Stack>
-        </Stack>
-      </div>
-      <aside className="dx-preview-toc" aria-label="On this page">
-        <Text variant="overline" muted as="p" className="dx-preview-toc__title">
-          On this page
-        </Text>
-        <Toc
-          scrollContainer=".dx-body"
-          items={[
-            { id: "popular", label: "Popular Components" },
-            { id: "categories", label: "Browse by Category" },
-            { id: "highlights", label: "Design System Highlights" },
-          ]}
-        />
-      </aside>
-    </div>
+    </Stack>
   );
 }

@@ -1,4 +1,4 @@
 /* @devstroop/dx-ui — Cascade Layer Order
- * Unlayered consumer CSS always wins over all four layers.
+ * Unlayered consumer CSS always wins over all five layers.
  */
-@layer dx.tokens, dx.base, dx.components, dx.theme;
+@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities;

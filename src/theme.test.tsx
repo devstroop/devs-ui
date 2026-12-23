@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
+  DEFAULT_THEME_ID,
   UI_THEMES,
   getThemeMeta,
   resolveColorMode,
@@ -39,10 +40,15 @@ describe("theme helpers", () => {
   });
 
   it("exposes UI_THEMES metadata and getThemeMeta lookup", () => {
-    expect(UI_THEMES.length).toBe(6);
-    expect(getThemeMeta("devstroop")?.stylesheet).toBe("@devstroop/dx-ui/themes/devstroop.css");
+    expect(DEFAULT_THEME_ID).toBe("default");
+    expect(UI_THEMES.length).toBe(8);
+    expect(getThemeMeta("default")?.stylesheet).toBe("@devstroop/dx-ui/themes/default.css");
+    expect(getThemeMeta("default")?.baseStylesheet).toBe("@devstroop/dx-ui/themes/default-base.css");
+    expect(getThemeMeta("default")?.tokensStylesheet).toBe("@devstroop/dx-ui/themes/default-tokens.css");
     expect(getThemeMeta("material3")?.label).toBe("Material 3");
-    expect(getThemeMeta("default")).toBeUndefined();
+    expect(getThemeMeta("antd")?.label).toBe("Ant Design");
+    expect(getThemeMeta("geist")?.label).toBe("Geist");
+    expect(getThemeMeta("devstroop")).toBeUndefined();
     expect(getThemeMeta("unknown")).toBeUndefined();
     expect(getThemeMeta(null)).toBeUndefined();
   });

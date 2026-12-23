@@ -1,0 +1,29 @@
+/* @devstroop/dx-ui — Standalone Theme Bundle Partial (Radzen-style $base switch)
+ * Set $base: true to omit global reset, scrollbar, and typography defaults when
+ * integrating into apps with their own reset (Tailwind, Bootstrap, etc.).
+ */
+
+@use "sass:meta";
+
+$base: false !default;
+$font-path: "./fonts" !default;
+$include-inter: false !default;
+$include-roboto: false !default;
+
+@use "layers";
+@use "tokens-scale";
+@use "tokens-semantic";
+@use "fonts" with (
+  $font-path: $font-path,
+  $include-inter: $include-inter,
+  $include-roboto: $include-roboto
+);
+@use "icons" with ($font-path: $font-path);
+@use "variants";
+@use "components";
+
+@if $base == false {
+  @include meta.load-css("reset");
+  @include meta.load-css("scrollbar");
+  @include meta.load-css("typography");
+}

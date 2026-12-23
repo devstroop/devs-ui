@@ -5,7 +5,7 @@
   /* Pivot */
   .dx-pivot {
     border: 1px solid var(--dx-datagrid-border);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-datagrid-bg);
     overflow-x: auto;
     overflow-y: hidden;
@@ -37,7 +37,7 @@
       min-height: var(--dx-control-sm);
       padding: 4px 8px;
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-sm);
@@ -198,8 +198,8 @@
 
   /* Gantt */
   .dx-gantt {
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
@@ -375,12 +375,13 @@
       width: 100%;
       padding: 2px 6px;
       border: 1px solid var(--dx-brand);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-sm);
       font-family: var(--dx-font);
-      outline: none;
+
+      @include mx.focus-ring;
     }
 
     &__task-title {
@@ -471,8 +472,8 @@
       inset-inline-start: 4px;
       font-size: var(--dx-text-xs);
       font-weight: var(--dx-weight-semibold);
-      background: var(--dx-err-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-danger);
+      color: var(--dx-on-danger);
       padding: 1px 5px;
       border-radius: var(--dx-radius-sm);
       white-space: nowrap;
@@ -482,7 +483,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      border-inline-start: 2px dashed var(--dx-warn-dot);
+      border-inline-start: 2px dashed var(--dx-warning);
       pointer-events: none;
       z-index: var(--dx-z-sticky);
     }
@@ -493,8 +494,8 @@
       inset-inline-start: 4px;
       font-size: var(--dx-text-xs);
       font-weight: var(--dx-weight-semibold);
-      background: var(--dx-warn-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-warning);
+      color: var(--dx-on-warning);
       padding: 1px 5px;
       border-radius: var(--dx-radius-sm);
       white-space: nowrap;
@@ -586,11 +587,13 @@
       &--summary {
         height: 16px;
         top: 11px;
-        background: var(--dx-ink-secondary);
+        background: var(--dx-secondary);
+        color: var(--dx-on-secondary);
       }
 
       &--critical {
-        background: var(--dx-err-dot);
+        background: var(--dx-danger);
+        color: var(--dx-on-danger);
       }
 
       @include mx.focus-ring;
@@ -629,7 +632,7 @@
         position: absolute;
         inset-block: 4px;
         width: 3px;
-        border-radius: 2px;
+        border-radius: var(--dx-radius-pill);
         background: transparent;
         transition: var(--dx-transition-colors);
       }
@@ -661,8 +664,8 @@
 
   /* Spreadsheet */
   .dx-spreadsheet {
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
@@ -727,7 +730,7 @@
       height: 28px;
       padding: 0 6px;
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);
@@ -837,7 +840,7 @@
       min-width: 96px;
 
       &--active {
-        outline: 2px solid var(--dx-brand);
+        outline: var(--dx-focus-ring);
         outline-offset: -2px;
       }
 
@@ -889,7 +892,7 @@
         resize: vertical;
         white-space: pre-wrap;
         word-break: break-word;
-        line-height: 1.35;
+        line-height: var(--dx-leading-snug);
         min-height: 44px;
       }
     }
@@ -951,12 +954,13 @@
       width: 112px;
       padding: 4px 8px;
       border: 1px solid var(--dx-brand);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);
       font-family: var(--dx-font);
-      outline: none;
+
+      @include mx.focus-ring;
     }
 
     &__tab-close {

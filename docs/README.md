@@ -1,6 +1,6 @@
 # @devstroop/dx-ui Documentation
 
-`@devstroop/dx-ui` is a React 19 UI component library built on pure CSS custom properties (`--dx-*`) and semantic `.dx-*` stylesheets. It ships 128 components across 10 categories, 183 design tokens, 6 light/dark themes plus a composable WCAG AAA contrast overlay, and an interactive preview catalog.
+`@devstroop/dx-ui` is a React 19 UI component library built on pure CSS custom properties (`--dx-*`) and semantic `.dx-*` stylesheets. It ships 128 components across 10 categories, 330 design tokens, 6 light/dark themes plus a composable WCAG AAA contrast overlay, and an interactive preview catalog.
 
 This documentation is organized using the [Diátaxis](https://diataxis.fr/) framework so you can jump directly to what you need:
 

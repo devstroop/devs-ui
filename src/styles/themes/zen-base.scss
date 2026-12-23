@@ -1,0 +1,8 @@
+/* @devstroop/dx-ui — Zen Base Theme Bundle (No Reset/Scrollbar/Typography) */
+
+@use "../bundle" with (
+  $base: true,
+  $font-path: "../fonts",
+  $include-inter: true
+);
+@use "zen-vars";

@@ -10,15 +10,15 @@
 
 
 
-A token-driven, theme-agnostic React 19 UI component library (`--dx-*` CSS custom properties, `.dx-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **245** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
+A token-driven, theme-agnostic React 19 UI component library (`--dx-*` CSS custom properties, `.dx-*` component classes) with zero runtime CSS-in-JS dependencies, **128** components across 10 categories, **330** design tokens, **6** built-in light/dark themes plus a composable WCAG AAA contrast overlay, native RTL via CSS logical properties, and an interactive Vite preview catalog.
 
 ## Quick start
 
-Import `@devstroop/dx-ui/base.css` and a theme stylesheet once in your app entry point (`devstroop`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own plain CSS theme—no Sass required). Optionally layer `@devstroop/dx-ui/themes/wcag.css` on top of any theme for composable WCAG AAA high-contrast support:
+Import `@devstroop/dx-ui/base.css` and a theme stylesheet once in your app entry point (`default`, `material3`, `fluent`, `zen`, `github`, `high-contrast`, or your own plain CSS theme—no Sass required). Optionally layer `@devstroop/dx-ui/themes/wcag.css` on top of any theme for composable WCAG AAA high-contrast support:
 
 ```tsx
 import "@devstroop/dx-ui/base.css";
-import "@devstroop/dx-ui/themes/devstroop.css";
+import "@devstroop/dx-ui/themes/default.css";
 import { Body, Button, Card, Header, Layout, Stack, Text } from "@devstroop/dx-ui";
 
 export function App() {
@@ -48,11 +48,19 @@ export function App() {
 `@devstroop/dx-ui` exports zero-dependency runtime helpers for color mode (`"light" | "dark" | "system"`), WCAG contrast (`"normal" | "high"`), and text direction (`"ltr" | "rtl"`):
 
 ```tsx
+import { useEffect } from "react";
 import { setContrast, setDirection, useColorMode } from "@devstroop/dx-ui";
 
-const [mode, setMode] = useColorMode(); // syncs data-theme & prefers-color-scheme
-setContrast("high");                    // activates wcag.css AAA overlay
-setDirection("rtl");                    // switches document dir for logical CSS
+function ThemeControls() {
+  const { mode, resolvedMode, setMode, toggle } = useColorMode(); // syncs data-theme & prefers-color-scheme
+
+  useEffect(() => {
+    setContrast("high");   // activates wcag.css AAA overlay
+    setDirection("rtl");    // switches document dir for logical CSS
+  }, []);
+
+  return (/* ... */);
+}
 ```
 
 ## Scripts

@@ -75,6 +75,7 @@ export function LayoutPage() {
   const [position, setPosition] = useState<SidebarPosition>("start");
   const [fullHeight, setFullHeight] = useState(false);
   const [showBackdrop, setShowBackdrop] = useState(true);
+  const [footerBorder, setFooterBorder] = useState(true);
   const [activeNav, setActiveNav] = useState("dashboard");
 
   // 2. Overlay vs Full-Height Overlay
@@ -135,6 +136,7 @@ export function LayoutPage() {
               ]}
             />
             <Switch checked={fullHeight} onChange={setFullHeight} label="Full Height" />
+            <Switch checked={footerBorder} onChange={setFooterBorder} label="Footer Border" />
             {mode === "overlay" ? (
               <Switch checked={showBackdrop} onChange={setShowBackdrop} label="Backdrop" />
             ) : null}
@@ -168,6 +170,7 @@ export function LayoutPage() {
                 position={position}
                 fullHeight={fullHeight}
                 showBackdrop={showBackdrop}
+                footerBorder={footerBorder}
                 width={210}
                 collapsedWidth={56}
                 header={
@@ -561,8 +564,9 @@ export function LayoutPage() {
             </Sidebar>
 
             <Body
+              contentClassName="dx-p-4"
               footer={
-                <Footer>
+                <Footer className="dx-px-4 dx-py-2">
                   <span>Body inner footer scrolls with content</span>
                   <span>Section: {railActive}</span>
                 </Footer>
@@ -574,7 +578,9 @@ export function LayoutPage() {
                 </Text>
                 <Text variant="body2" muted>
                   In icon-rail mode, collapsing the sidebar shrinks it to collapsedWidth (56px)
-                  while keeping every icon button interactive and focusable (never inert).
+                  while keeping every icon button interactive and focusable (never inert). Uses
+                  contentClassName=&quot;dx-p-4&quot; and Footer className=&quot;dx-px-4 dx-py-2&quot;
+                  from @devstroop/dx-ui/utilities.css.
                 </Text>
               </Stack>
             </Body>

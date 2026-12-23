@@ -9,6 +9,8 @@ export interface UiThemeMeta {
   readonly id: string;
   readonly label: string;
   readonly stylesheet: string;
+  readonly baseStylesheet: string;
+  readonly tokensStylesheet: string;
   readonly brand: string;
   readonly brandDark: string;
   readonly surface: string;
@@ -16,11 +18,15 @@ export interface UiThemeMeta {
   readonly radius: string;
 }
 
+export const DEFAULT_THEME_ID = "default";
+
 export const UI_THEMES: readonly UiThemeMeta[] = [
   {
-    id: "devstroop",
-    label: "Devstroop",
-    stylesheet: "@devstroop/dx-ui/themes/devstroop.css",
+    id: "default",
+    label: "Default",
+    stylesheet: "@devstroop/dx-ui/themes/default.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/default-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/default-tokens.css",
     brand: "#0051c3",
     brandDark: "#3b82f6",
     surface: "#ffffff",
@@ -31,6 +37,8 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     id: "material3",
     label: "Material 3",
     stylesheet: "@devstroop/dx-ui/themes/material3.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/material3-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/material3-tokens.css",
     brand: "#6750a4",
     brandDark: "#d0bcff",
     surface: "#fef7ff",
@@ -41,6 +49,8 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     id: "fluent",
     label: "Fluent 2",
     stylesheet: "@devstroop/dx-ui/themes/fluent.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/fluent-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/fluent-tokens.css",
     brand: "#0f6cbd",
     brandDark: "#479ef5",
     surface: "#ffffff",
@@ -51,6 +61,8 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     id: "zen",
     label: "Zen",
     stylesheet: "@devstroop/dx-ui/themes/zen.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/zen-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/zen-tokens.css",
     brand: "#2f6f5e",
     brandDark: "#68b59e",
     surface: "#fbfaf8",
@@ -61,6 +73,8 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     id: "github",
     label: "GitHub",
     stylesheet: "@devstroop/dx-ui/themes/github.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/github-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/github-tokens.css",
     brand: "#0969da",
     brandDark: "#4493f8",
     surface: "#ffffff",
@@ -71,11 +85,37 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     id: "high-contrast",
     label: "High Contrast",
     stylesheet: "@devstroop/dx-ui/themes/high-contrast.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/high-contrast-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/high-contrast-tokens.css",
     brand: "#0038a8",
     brandDark: "#70b8ff",
     surface: "#ffffff",
     surfaceDark: "#000000",
     radius: "4px",
+  },
+  {
+    id: "antd",
+    label: "Ant Design",
+    stylesheet: "@devstroop/dx-ui/themes/antd.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/antd-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/antd-tokens.css",
+    brand: "#0958d9",
+    brandDark: "#1668dc",
+    surface: "#ffffff",
+    surfaceDark: "#141414",
+    radius: "6px",
+  },
+  {
+    id: "geist",
+    label: "Geist",
+    stylesheet: "@devstroop/dx-ui/themes/geist.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/geist-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/geist-tokens.css",
+    brand: "#171717",
+    brandDark: "#ededed",
+    surface: "#ffffff",
+    surfaceDark: "#000000",
+    radius: "6px",
   },
 ] as const;
 

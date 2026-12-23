@@ -217,6 +217,7 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
           { id: "overview", label: "Overview" },
           { id: "grouping", label: "Grouping & Expand" },
           { id: "editing", label: "Inline & In-Cell Edit" },
+          { id: "advanced", label: "Advanced Filter" },
           { id: "columns", label: "Frozen, Banded & CheckBoxList" },
           { id: "virtual", label: "Virtualization (1,000 rows)" },
           { id: "reorder-settings", label: "Reorder, Export & Settings" },
@@ -254,7 +255,6 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
           <DataGrid
             rows={INITIAL_ROWS}
             getRowKey={(r) => r.id}
-            searchable
             allowMultiColumnSorting
             showMultiColumnSortingIndex
             density={density}
@@ -348,6 +348,105 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
         </Stack>
       ) : null}
 
+      {activeTab === "advanced" ? (
+        <Stack gap={12}>
+          <Text as="p" variant="caption" muted>
+            Wide Radzen-style grid with single header row, inline advanced filter popovers, frozen left/right columns with scroll-edge shadows, and striped parity.
+          </Text>
+          <DataGrid
+            rows={INITIAL_ROWS}
+            getRowKey={(r) => r.id}
+            filterMode="advanced"
+            allowColumnResize
+            allowColumnPicking
+            striped
+            gridLines="horizontal"
+            selectionMode="multiple"
+            allowRowSelectOnClick
+            maxHeight={360}
+            pageSize={5}
+            ariaLabel="Edge POPs (Wide Advanced Filter)"
+            columns={[
+              {
+                key: "id",
+                header: "ID",
+                frozen: "left",
+                width: 96,
+                sortable: true,
+                render: (r) => <span className="dx-mono">{r.id}</span>,
+              },
+              {
+                key: "name",
+                header: "Name",
+                frozen: "left",
+                width: 150,
+                sortable: true,
+                filterable: true,
+                render: (r) => r.name,
+              },
+              {
+                key: "region",
+                header: "Region",
+                width: 140,
+                sortable: true,
+                filterable: true,
+                render: (r) => r.region,
+              },
+              {
+                key: "tier",
+                header: "Tier",
+                width: 120,
+                sortable: true,
+                filterable: true,
+                render: (r) => r.tier,
+              },
+              {
+                key: "latencyMs",
+                header: "Latency",
+                width: 130,
+                sortable: true,
+                filterable: true,
+                align: "right",
+                render: (r) => <span className="dx-mono">{r.latencyMs}ms</span>,
+              },
+              {
+                key: "rps",
+                header: "Req/s",
+                width: 140,
+                sortable: true,
+                filterable: true,
+                align: "right",
+                render: (r) => <span className="dx-mono">{r.rps.toLocaleString()}</span>,
+              },
+              {
+                key: "notes",
+                header: "Notes",
+                width: 240,
+                filterable: true,
+                render: (r) => r.notes,
+              },
+              {
+                key: "status",
+                header: "Status",
+                frozen: "right",
+                width: 130,
+                sortable: true,
+                filterable: true,
+                render: (r) => (
+                  <StatusPill
+                    severity={r.status === "online" ? "success" : r.status === "degraded" ? "warning" : "danger"}
+                    shade="lighter"
+                    pill
+                  >
+                    {r.status}
+                  </StatusPill>
+                ),
+              },
+            ]}
+          />
+        </Stack>
+      ) : null}
+
       {activeTab === "columns" ? (
         <Stack gap={12}>
           <Text as="p" variant="caption" muted>
@@ -372,13 +471,12 @@ export function DataGridPage({ onAction }: { onAction: (msg: string) => void }) 
               {LARGE_ROWS.length.toLocaleString()} rows
             </Badge>
             <Text as="span" variant="caption" muted>
-              Windowed DOM rendering with sticky header and instant sorting/search.
+              Windowed DOM rendering with sticky header and instant sorting &amp; column filtering.
             </Text>
           </Stack>
           <DataGrid
             rows={LARGE_ROWS}
             getRowKey={(r) => r.id}
-            searchable
             virtualize
             maxHeight={380}
             rowHeight={38}

@@ -1,12 +1,31 @@
-/* @devstroop/dx-ui — Self-hosted static variable UI font (Inter) */
+/* @devstroop/dx-ui — Self-hosted static variable UI fonts (Radzen-style conditional loading) */
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src:
-    url("./fonts/InterVariable.woff2") format("woff2 supports variations"),
-    url("./fonts/InterVariable.woff2") format("woff2-variations"),
-    url("./fonts/InterVariable.woff2") format("woff2");
+$font-path: "./fonts" !default;
+$include-inter: true !default;
+$include-roboto: false !default;
+
+@if $include-inter {
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src:
+      url("#{$font-path}/InterVariable.woff2") format("woff2 supports variations"),
+      url("#{$font-path}/InterVariable.woff2") format("woff2-variations"),
+      url("#{$font-path}/InterVariable.woff2") format("woff2");
+  }
+}
+
+@if $include-roboto {
+  @font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    src:
+      url("#{$font-path}/RobotoFlex.woff2") format("woff2 supports variations"),
+      url("#{$font-path}/RobotoFlex.woff2") format("woff2-variations"),
+      url("#{$font-path}/RobotoFlex.woff2") format("woff2");
+  }
 }

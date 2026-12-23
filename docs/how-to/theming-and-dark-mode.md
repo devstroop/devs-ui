@@ -11,7 +11,7 @@ Consumers never need to install Sass—all stylesheets are pre-compiled plain CS
 
 | Theme | Import path | Visual language |
 | :--- | :--- | :--- |
-| **Devstroop** | `@devstroop/dx-ui/themes/devstroop.css` | Signature Devstroop identity: neutral surfaces, cobalt brand (`#0051c3`), Night-Shift Dark, 4/8/12px radii |
+| **Default** | `@devstroop/dx-ui/themes/default.css` | Signature default identity: neutral surfaces, cobalt brand (`#0051c3`), Night-Shift Dark, 4/8/12px radii |
 | **Material 3** | `@devstroop/dx-ui/themes/material3.css` | M3 tonal surface ladder, pill buttons/tabs/nav, 16px cards, 28px dialogs |
 | **Fluent 2** | `@devstroop/dx-ui/themes/fluent.css` | Crisp 4px controls, layered neutral depth shadows, Communication Blue, bottom-accent inputs |
 | **Zen** | `@devstroop/dx-ui/themes/zen.css` | Warm paper/stone palette, muted sage-pine brand, flat zero-noise elevation |
@@ -31,14 +31,15 @@ import "@devstroop/dx-ui/themes/material3.css";
 `@devstroop/dx-ui` declares a fixed CSS `@layer` order at the top of both `base.css` and every theme file:
 
 ```css
-@layer dx.tokens, dx.base, dx.components, dx.theme;
+@layer dx.tokens, dx.base, dx.components, dx.theme, dx.utilities;
 ```
 
 - **`dx.tokens`**: Baseline `--dx-*` defaults from `base.css`.
 - **`dx.base`**: Reset, scrollbars, icon font, typography utilities.
 - **`dx.components`**: Structural `.dx-*` component rules.
 - **`dx.theme`**: Theme overrides (both token overrides and targeted structural polish).
-- **Unlayered CSS**: Any CSS written in your app outside `@layer` automatically beats all four library layers without needing `!important`.
+- **`dx.utilities`**: Optional utility classes from `utilities.css`.
+- **Unlayered CSS**: Any CSS written in your app outside `@layer` automatically beats all five library layers without needing `!important`.
 
 ## Zero-FOUC system dark mode & runtime helpers
 
@@ -50,8 +51,8 @@ Use the built-in zero-dependency helpers exported from `@devstroop/dx-ui` (`useC
 import { Icon, ToggleButton, setContrast, setDirection, useColorMode } from "@devstroop/dx-ui";
 
 export function ThemeToggle() {
-  const [mode, setMode, resolved] = useColorMode();
-  const isDark = resolved === "dark";
+  const { resolvedMode, setMode } = useColorMode();
+  const isDark = resolvedMode === "dark";
 
   return (
     <ToggleButton
@@ -64,7 +65,7 @@ export function ThemeToggle() {
   );
 }
 
-// Optional WCAG AAA overlay & RTL switching:
+// Optional WCAG AAA overlay & RTL switching (run inside an effect or event handler):
 setContrast("high"); // sets data-contrast="high" (pairs with @devstroop/dx-ui/themes/wcag.css)
 setDirection("rtl"); // sets dir="rtl" on documentElement
 ```

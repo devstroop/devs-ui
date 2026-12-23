@@ -236,12 +236,12 @@
     align-items: center;
     gap: 4px;
     font-size: var(--dx-text-sm);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     color: var(--dx-ink-secondary);
 
     &--muted {
       color: var(--dx-ink-muted);
-      font-weight: 400;
+      font-weight: var(--dx-weight-normal);
     }
 
     &__required {
@@ -252,14 +252,14 @@
   .dx-fieldset {
     margin: 0;
     padding: 16px;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
 
     &__legend {
       padding: 0 8px;
       font-size: var(--dx-text-base);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
     }
 
@@ -421,8 +421,8 @@
       flex-direction: column;
       gap: 2px;
       padding: 4px;
-      border: 1px solid var(--dx-border-hairline);
-      border-radius: var(--dx-radius-sm);
+      border: 1px solid var(--dx-border-strong);
+      border-radius: var(--dx-menu-radius);
       background: var(--dx-surface-page);
     }
 

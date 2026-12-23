@@ -111,7 +111,7 @@
   }
 
   .dx-tabs__more-menu {
-    @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-radius-md));
+    @include mx.popover-surface(var(--dx-z-dropdown), var(--dx-menu-radius));
     position: absolute;
     top: calc(100% + 4px);
     inset-inline-end: 0;
@@ -129,7 +129,7 @@
     color: var(--dx-ink-primary);
     padding: 6px 10px;
     min-height: 28px;
-    border-radius: var(--dx-radius-sm);
+    border-radius: var(--dx-option-radius);
     font-family: var(--dx-font);
     font-size: var(--dx-text-base);
     font-weight: var(--dx-weight-medium);
@@ -164,8 +164,8 @@
 
   .dx-tabs__panel {
     padding: var(--dx-space-4);
-    border-radius: var(--dx-radius-md);
-    border: 1px solid var(--dx-border-hairline);
+    border-radius: var(--dx-card-radius);
+    border: 1px solid var(--dx-card-border);
     background: var(--dx-surface-card);
     color: var(--dx-ink-primary);
 
@@ -245,7 +245,7 @@
     border-radius: var(--dx-tab-radius);
     font-family: var(--dx-font);
     font-size: var(--dx-text-base);
-    font-weight: 500;
+    font-weight: var(--dx-weight-medium);
     color: var(--dx-ink-secondary);
     white-space: nowrap;
     flex-shrink: 0;

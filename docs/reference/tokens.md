@@ -1,6 +1,6 @@
 # Design Tokens (`--dx-*`)
 
-`@devstroop/dx-ui` defines **183** CSS custom properties in `src/styles/_tokens-default.scss` (compiled into `dist/base.css` inside `@layer dx.tokens`). Built-in and custom theme stylesheets define light (`:root`) and dark (`[data-theme="dark"]` / system dark) palettes inside `@layer dx.theme`.
+`@devstroop/dx-ui` defines **330** CSS custom properties across `src/styles/_tokens-scale.scss`, `src/styles/_tokens-semantic.scss`, and `src/styles/themes/_default-vars.scss` (compiled into `dist/base.css` inside `@layer dx.tokens`). Built-in and custom theme stylesheets define light (`:root`) and dark (`[data-theme="dark"]` / system dark) palettes inside `@layer dx.theme`.
 
 ## Semantic surfaces
 

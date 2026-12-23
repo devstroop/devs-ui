@@ -4,15 +4,14 @@ Tables, grids, filters, lists, trees, schedulers, Gantt charts, pivot tables, sp
 
 ## `DataGrid<T>`
 
-Enterprise data grid with sorting, multi-column sort indices, filtering (`simple` & `checkboxList`), search, pagination, density, striped rows, gridlines, selection, column resize/reorder/picker, frozen/pinned columns, composite banded column headers, row drag-reorder, expandable detail rows, grouping, inline/in-cell editing, virtualization, CSV export, settings persistence, and keyboard cell navigation.
+Enterprise data grid with sorting, multi-column sort indices, header-popover column filtering (`advanced`, `simple`, & `checkboxList`), pagination, density, striped rows, gridlines, selection, column resize/reorder/picker, frozen/pinned columns, composite banded column headers, row drag-reorder, expandable detail rows, grouping, inline/in-cell editing, virtualization, CSV export, settings persistence, remote data binding (`totalCount` / `onLoadData`), and keyboard cell navigation.
 
 | Prop | Type | Notes |
 | :--- | :--- | :--- |
 | `rows` | `T[]` | **Required.** Data records. |
-| `columns` | `DataGridColumn<T>[]` | **Required.** Column definitions (`key`, `header`, `children?` for banded headers, `frozen?` / `pinned?`, `filterMode?: "simple" \| "checkboxList"`, `sortable?`, `filterable?`, `exportable?`, `editable?`, `width?`, `align?`, `footer?`, `render`). |
+| `columns` | `DataGridColumn<T>[]` | **Required.** Column definitions (`key`, `header`, `children?` for banded headers, `frozen?` / `pinned?`, `filterMode?: "advanced" \| "simple" \| "checkboxList"`, `sortable?`, `filterable?`, `exportable?`, `editable?`, `width?`, `align?`, `footer?`, `render`). |
 | `getRowKey` | `(row: T, index: number) => string` | **Required.** Stable unique row key. |
-| `header` | `ReactNode` | Optional toolbar header above the grid. |
-| `searchable` | `boolean` | Enables built-in search input (`searchPlaceholder?`, `searchFilter?`). |
+| `header` | `ReactNode` | Optional toolbar header above the grid (e.g. external search or actions). |
 | `paginated` | `boolean` | Enables built-in `Pager` (`pageSize?`, `pageSizeOptions?`). |
 | `density` | `"default" \| "compact"` | Row padding preset. |
 | `striped` | `boolean` | Alternating row shading. |

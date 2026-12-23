@@ -27,6 +27,15 @@
     }
   }
 
+  @keyframes dx-progress-indeterminate-rtl {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-250%);
+    }
+  }
+
   @keyframes dx-toast-countdown {
     from {
       width: 100%;
@@ -240,24 +249,23 @@
     }
 
     &--info {
-      background: var(--dx-brand);
-      color: var(--dx-on-brand);
+      background: var(--dx-info);
+      color: var(--dx-on-info);
     }
 
     &--ok {
-      background: var(--dx-ok-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-success);
+      color: var(--dx-on-success);
     }
 
     &--warn {
-      background: var(--dx-warn-bg);
-      color: var(--dx-warn-text);
-      border: 1px solid var(--dx-warn-dot);
+      background: var(--dx-warning);
+      color: var(--dx-on-warning);
     }
 
     &--err {
-      background: var(--dx-err-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-danger);
+      color: var(--dx-on-danger);
     }
   }
 
@@ -279,8 +287,8 @@
     padding: var(--dx-space-3);
     background: var(--dx-surface-card);
     color: var(--dx-ink-primary);
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-menu-radius);
     box-shadow: var(--dx-shadow-elevated);
     animation: dx-overlay-show var(--dx-duration-fast) var(--dx-ease) both;
   }
@@ -401,7 +409,10 @@
   .dx-overlay-container {
     position: relative;
 
-    &:has(> .dx-overlay-content > .dx-card:only-child),
+    &:has(> .dx-overlay-content > .dx-card:only-child) {
+      border-radius: var(--dx-card-radius);
+    }
+
     &:has(> .dx-overlay-content > .dx-datagrid:only-child) {
       border-radius: var(--dx-radius-md);
     }
@@ -459,7 +470,7 @@
 
     &__text {
       font-size: var(--dx-text-base);
-      font-weight: 500;
+      font-weight: var(--dx-weight-medium);
       color: var(--dx-ink-primary);
     }
   }
@@ -501,6 +512,10 @@
       &--indeterminate {
         width: 40%;
         animation: dx-progress-indeterminate 1.4s var(--dx-ease) infinite;
+
+        [dir="rtl"] & {
+          animation-name: dx-progress-indeterminate-rtl;
+        }
       }
     }
 
@@ -545,7 +560,7 @@
     &__label {
       position: absolute;
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
     }
 
     &--xs &__label {
@@ -586,7 +601,7 @@
     min-width: 240px;
     max-width: min(32rem, calc(100vw - 16px));
     border: 1px solid var(--dx-border-strong);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     color: var(--dx-ink-primary);
     box-shadow: var(--dx-shadow-elevated);

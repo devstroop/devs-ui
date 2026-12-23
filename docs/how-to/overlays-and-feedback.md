@@ -1,6 +1,6 @@
 # Overlays and Feedback
 
-`@devstroop/dx-ui` ships a layered set of overlay and feedback primitives (`Dialog`, `ConfirmDialog`, `Drawer`, `Popup`, `Tooltip`, `Overlay`, and `Notification`) aligned to a shared z-index scale in `src/styles/_tokens-default.scss`.
+`@devstroop/dx-ui` ships a layered set of overlay and feedback primitives (`Dialog`, `ConfirmDialog`, `Drawer`, `Popup`, `Tooltip`, `Overlay`, and `Notification`) aligned to a shared z-index scale in `src/styles/_tokens-scale.scss`.
 
 ## Choose the right layer
 

@@ -152,7 +152,7 @@
       color: inherit;
       font-family: inherit;
       font-size: inherit;
-      line-height: 1.4;
+      line-height: var(--dx-leading-snug);
 
       &:focus {
         outline: none;
@@ -206,7 +206,7 @@
       color: var(--dx-ink-primary);
       font-family: var(--dx-font);
       font-size: var(--dx-text-sm);
-      line-height: 1.4;
+      line-height: var(--dx-leading-snug);
 
       &:focus {
         outline: none;
@@ -227,7 +227,7 @@
     &__toggle {
       @include mx.icon-action(4px, null);
       position: absolute;
-      right: 6px;
+      inset-inline-end: 6px;
     }
   }
 
@@ -294,7 +294,7 @@
       padding: 0;
       text-align: center;
       font-size: var(--dx-text-lg);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
     }
   }
 }

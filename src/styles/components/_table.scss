@@ -25,7 +25,7 @@
 
     th {
       font-size: var(--dx-text-sm);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       text-transform: var(--dx-table-head-transform);
       letter-spacing: 0.03em;
       color: var(--dx-ink-muted);
@@ -37,7 +37,7 @@
       background: var(--dx-datagrid-footer-bg);
       border-top: 1px solid var(--dx-border-strong);
       border-bottom: 0;
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
     }
 
@@ -99,8 +99,8 @@
     line-height: var(--dx-leading-relaxed);
     background: var(--dx-logs-bg);
     color: var(--dx-logs-color);
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     padding: var(--dx-space-3) var(--dx-space-4);
     max-height: 400px;
     overflow-y: auto;
@@ -118,7 +118,7 @@
     gap: var(--dx-space-2);
 
     &__title {
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-secondary);
     }
 

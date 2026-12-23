@@ -51,7 +51,7 @@
       color: var(--dx-ink-primary);
       font-family: inherit;
       font-size: var(--dx-text-xs);
-      line-height: 1.4;
+      line-height: var(--dx-leading-snug);
       font-weight: var(--dx-weight-medium);
     }
 
@@ -196,19 +196,19 @@
     &--md {
       width: 32px;
       height: 32px;
-      font-size: 13px;
+      font-size: var(--dx-text-base);
     }
 
     &--lg {
       width: 44px;
       height: 44px;
-      font-size: 18px;
+      font-size: var(--dx-text-xl);
     }
 
     &--xl {
       width: 64px;
       height: 64px;
-      font-size: 24px;
+      font-size: var(--dx-text-2xl);
     }
 
     &--square {

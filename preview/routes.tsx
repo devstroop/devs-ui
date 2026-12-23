@@ -72,6 +72,14 @@ const ToolbarPage = lazy(() => import("./pages/forms/ToolbarPage").then((m) => (
 const VirtualKeyboardPage = lazy(() => import("./pages/forms/VirtualKeyboardPage").then((m) => ({ default: m.VirtualKeyboardPage })));
 const AppearanceTogglePage = lazy(() => import("./pages/fundamentals/AppearanceTogglePage").then((m) => ({ default: m.AppearanceTogglePage })));
 const AvatarPage = lazy(() => import("./pages/fundamentals/AvatarPage").then((m) => ({ default: m.AvatarPage })));
+const BordersPage = lazy(() => import("./pages/fundamentals/BordersPage").then((m) => ({ default: m.BordersPage })));
+const BreakpointsPage = lazy(() => import("./pages/fundamentals/BreakpointsPage").then((m) => ({ default: m.BreakpointsPage })));
+const DisplayPage = lazy(() => import("./pages/fundamentals/DisplayPage").then((m) => ({ default: m.DisplayPage })));
+const OverflowPage = lazy(() => import("./pages/fundamentals/OverflowPage").then((m) => ({ default: m.OverflowPage })));
+const SizingPage = lazy(() => import("./pages/fundamentals/SizingPage").then((m) => ({ default: m.SizingPage })));
+const ShadowsPage = lazy(() => import("./pages/fundamentals/ShadowsPage").then((m) => ({ default: m.ShadowsPage })));
+const SpacingPage = lazy(() => import("./pages/fundamentals/SpacingPage").then((m) => ({ default: m.SpacingPage })));
+const ThemesPage = lazy(() => import("./pages/fundamentals/ThemesPage").then((m) => ({ default: m.ThemesPage })));
 const ColorsPage = lazy(() => import("./pages/fundamentals/ColorsPage").then((m) => ({ default: m.ColorsPage })));
 const GravatarPage = lazy(() => import("./pages/fundamentals/GravatarPage").then((m) => ({ default: m.GravatarPage })));
 const HighlighterPage = lazy(() => import("./pages/fundamentals/HighlighterPage").then((m) => ({ default: m.HighlighterPage })));
@@ -147,6 +155,10 @@ const TreemapPage = lazy(() => import("./pages/visualization/TreemapPage").then(
 export interface PreviewRouteContext {
   onAction: (msg: string) => void;
   onNavigate: (key: string) => void;
+  themeStyle: string;
+  onChangeThemeStyle: (styleId: string) => void;
+  dark: boolean;
+  onToggleTheme: () => void;
 }
 
 export interface PreviewRoute {
@@ -173,6 +185,14 @@ const RAW_PREVIEW_MENU: PanelMenuItemData[] = [
     items: [
       { key: "fundamentals/typography", label: "Typography", icon: "title" },
       { key: "fundamentals/colors", label: "Colors", icon: "palette" },
+      { key: "fundamentals/borders", label: "Borders", icon: "border_style" },
+      { key: "fundamentals/breakpoints", label: "Breakpoints", icon: "devices_other" },
+      { key: "fundamentals/display", label: "Display", icon: "visibility" },
+      { key: "fundamentals/overflow", label: "Overflow", icon: "fit_screen" },
+      { key: "fundamentals/sizing", label: "Sizing", icon: "open_in_full" },
+      { key: "fundamentals/shadows", label: "Shadows", icon: "layers" },
+      { key: "fundamentals/spacing", label: "Spacing", icon: "space_bar" },
+      { key: "fundamentals/themes", label: "Themes", icon: "style" },
       { key: "fundamentals/skeleton", label: "Skeleton", icon: "view_agenda" },
       { key: "fundamentals/icons", label: "Icons", icon: "interests" },
       { key: "fundamentals/image", label: "Image", icon: "image" },
@@ -391,6 +411,54 @@ export const PREVIEW_ROUTES: Record<string, PreviewRoute> = {
     key: "fundamentals/colors",
     title: "Colors",
     render: ({ onAction }) => <ColorsPage onAction={onAction} />,
+  },
+  "fundamentals/borders": {
+    key: "fundamentals/borders",
+    title: "Borders",
+    render: ({ onAction }) => <BordersPage onAction={onAction} />,
+  },
+  "fundamentals/breakpoints": {
+    key: "fundamentals/breakpoints",
+    title: "Breakpoints",
+    render: ({ onAction }) => <BreakpointsPage onAction={onAction} />,
+  },
+  "fundamentals/display": {
+    key: "fundamentals/display",
+    title: "Display",
+    render: ({ onAction }) => <DisplayPage onAction={onAction} />,
+  },
+  "fundamentals/overflow": {
+    key: "fundamentals/overflow",
+    title: "Overflow",
+    render: ({ onAction }) => <OverflowPage onAction={onAction} />,
+  },
+  "fundamentals/sizing": {
+    key: "fundamentals/sizing",
+    title: "Sizing",
+    render: ({ onAction }) => <SizingPage onAction={onAction} />,
+  },
+  "fundamentals/shadows": {
+    key: "fundamentals/shadows",
+    title: "Shadows",
+    render: ({ onAction }) => <ShadowsPage onAction={onAction} />,
+  },
+  "fundamentals/spacing": {
+    key: "fundamentals/spacing",
+    title: "Spacing",
+    render: ({ onAction }) => <SpacingPage onAction={onAction} />,
+  },
+  "fundamentals/themes": {
+    key: "fundamentals/themes",
+    title: "Themes",
+    render: ({ onAction, themeStyle, onChangeThemeStyle, dark, onToggleTheme }) => (
+      <ThemesPage
+        onAction={onAction}
+        themeStyle={themeStyle}
+        onChangeThemeStyle={onChangeThemeStyle}
+        dark={dark}
+        onToggleTheme={onToggleTheme}
+      />
+    ),
   },
   "fundamentals/skeleton": {
     key: "fundamentals/skeleton",

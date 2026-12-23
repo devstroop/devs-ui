@@ -83,16 +83,16 @@
       top: 8px;
       inset-inline-end: 12px;
       padding: 6px 10px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-tooltip-radius);
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       font-size: var(--dx-text-sm);
-      box-shadow: var(--dx-shadow-elevated);
+      box-shadow: var(--dx-tooltip-shadow);
       pointer-events: none;
     }
 
     &__tooltip-title {
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       margin-bottom: 4px;
     }
 
