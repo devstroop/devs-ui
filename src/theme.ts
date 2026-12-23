@@ -93,6 +93,18 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     surfaceDark: "#000000",
     radius: "4px",
   },
+  {
+    id: "geist",
+    label: "Geist",
+    stylesheet: "@devstroop/dx-ui/themes/geist.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/geist-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/geist-tokens.css",
+    brand: "#171717",
+    brandDark: "#ededed",
+    surface: "#ffffff",
+    surfaceDark: "#000000",
+    radius: "6px",
+  },
 ] as const;
 
 export function getThemeMeta(id: string | null | undefined): UiThemeMeta | undefined {

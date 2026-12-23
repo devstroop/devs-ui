@@ -41,11 +41,12 @@ describe("theme helpers", () => {
 
   it("exposes UI_THEMES metadata and getThemeMeta lookup", () => {
     expect(DEFAULT_THEME_ID).toBe("default");
-    expect(UI_THEMES.length).toBe(6);
+    expect(UI_THEMES.length).toBe(7);
     expect(getThemeMeta("default")?.stylesheet).toBe("@devstroop/dx-ui/themes/default.css");
     expect(getThemeMeta("default")?.baseStylesheet).toBe("@devstroop/dx-ui/themes/default-base.css");
     expect(getThemeMeta("default")?.tokensStylesheet).toBe("@devstroop/dx-ui/themes/default-tokens.css");
     expect(getThemeMeta("material3")?.label).toBe("Material 3");
+    expect(getThemeMeta("geist")?.label).toBe("Geist");
     expect(getThemeMeta("devstroop")).toBeUndefined();
     expect(getThemeMeta("unknown")).toBeUndefined();
     expect(getThemeMeta(null)).toBeUndefined();

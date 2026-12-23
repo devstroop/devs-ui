@@ -1,0 +1,8 @@
+/* @devstroop/dx-ui — Geist Standalone Theme Bundle (Light & Dark) */
+
+@use "../bundle" with (
+  $base: false,
+  $font-path: "../fonts",
+  $include-inter: true
+);
+@use "geist-vars";
