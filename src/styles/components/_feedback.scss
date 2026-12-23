@@ -278,8 +278,8 @@
     padding: var(--dx-space-3);
     background: var(--dx-surface-card);
     color: var(--dx-ink-primary);
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-menu-radius);
     box-shadow: var(--dx-shadow-elevated);
     animation: dx-overlay-show var(--dx-duration-fast) var(--dx-ease) both;
   }
@@ -402,7 +402,7 @@
 
     &:has(> .dx-overlay-content > .dx-card:only-child),
     &:has(> .dx-overlay-content > .dx-datagrid:only-child) {
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-card-radius);
     }
   }
 
@@ -585,7 +585,7 @@
     min-width: 240px;
     max-width: min(32rem, calc(100vw - 16px));
     border: 1px solid var(--dx-border-strong);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     color: var(--dx-ink-primary);
     box-shadow: var(--dx-shadow-elevated);
