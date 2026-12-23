@@ -356,12 +356,6 @@
   }
 }
 
-@media (max-width: 480px) {
-  .dx-preview-brand .dx-brand-name {
-    display: none;
-  }
-}
-
 /* Colors preview page */
 .dx-preview-swatch-group {
   display: flex;
