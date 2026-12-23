@@ -1,5 +1,6 @@
 // Requires the library CSS build (pnpm build:css) to have run first.
 import { DEFAULT_THEME_ID } from "../src/theme";
+import antdThemeCss from "../dist/themes/antd-tokens.css?inline";
 import defaultThemeCss from "../dist/themes/default-tokens.css?inline";
 import fluentThemeCss from "../dist/themes/fluent-tokens.css?inline";
 import geistThemeCss from "../dist/themes/geist-tokens.css?inline";
@@ -23,6 +24,7 @@ export const PREVIEW_THEMES: PreviewTheme[] = [
   { id: "zen", label: "Zen", css: zenThemeCss },
   { id: "github", label: "GitHub", css: githubThemeCss },
   { id: "high-contrast", label: "High Contrast", css: highContrastThemeCss },
+  { id: "antd", label: "Ant Design", css: antdThemeCss },
   { id: "geist", label: "Geist", css: geistThemeCss },
 ];
 

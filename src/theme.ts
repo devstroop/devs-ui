@@ -94,6 +94,18 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     radius: "4px",
   },
   {
+    id: "antd",
+    label: "Ant Design",
+    stylesheet: "@devstroop/dx-ui/themes/antd.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/antd-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/antd-tokens.css",
+    brand: "#0958d9",
+    brandDark: "#1668dc",
+    surface: "#ffffff",
+    surfaceDark: "#141414",
+    radius: "6px",
+  },
+  {
     id: "geist",
     label: "Geist",
     stylesheet: "@devstroop/dx-ui/themes/geist.css",

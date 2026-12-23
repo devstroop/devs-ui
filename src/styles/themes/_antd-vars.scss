@@ -1,0 +1,306 @@
+/* @devstroop/dx-ui — Ant Design v5 Theme (Light & Dark)
+ * Enterprise data-dense aesthetic: signature #1677ff primary blue, crisp hairline
+ * dividers, subtle layered shadows, blue focus halos, and compact 6px/8px rhythm.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@layer dx.theme {
+  @include theme.light("antd") {
+
+    /* Ant Design v5 Light surfaces */
+    --dx-surface-page: #ffffff;
+    --dx-surface-subtle: #fafafa;
+    --dx-surface-band: #f5f5f5;
+    --dx-surface-card: #ffffff;
+    --dx-surface-hover: #f5f5f5;
+    --dx-surface-active: #f0f0f0;
+
+    /* Typography inks */
+    --dx-ink-primary: #1f1f1f;
+    --dx-ink-heading: #141414;
+    --dx-ink-secondary: #595959;
+    --dx-ink-muted: #737373;
+
+    /* Crisp hairline & control borders */
+    --dx-border-hairline: #f0f0f0;
+    --dx-border-strong: #d9d9d9;
+
+    /* Ant Design Daybreak Blue brand */
+    --dx-brand: #0958d9;
+    --dx-brand-hover: #003eb3;
+    --dx-brand-soft: #e6f4ff;
+    --dx-brand-text: #0050b3;
+    --dx-on-brand: #ffffff;
+
+    /* Status tokens (Ant Design v5 semantic colors) */
+    --dx-info-bg: #e6f4ff;
+    --dx-info-text: #0958d9;
+    --dx-info-dot: #1677ff;
+
+    --dx-ok-bg: #f6ffed;
+    --dx-ok-text: #237804;
+    --dx-ok-dot: #52c41a;
+
+    --dx-warn-bg: #fffbe6;
+    --dx-warn-text: #ad6800;
+    --dx-warn-dot: #faad14;
+    --dx-on-warn: #1f1f1f;
+
+    --dx-err-bg: #fff2f0;
+    --dx-err-text: #cf1322;
+    --dx-err-dot: #ff4d4f;
+
+    /* Focus & selection */
+    --dx-focus-ring: 2px solid var(--dx-brand);
+    --dx-focus-offset: 2px;
+    --dx-input-focus-outline: 2px solid transparent;
+    --dx-input-focus-offset: 0px;
+    --dx-input-focus-shadow: 0 0 0 2px rgba(5, 145, 255, 0.18);
+    --dx-input-focus-shadow-error: 0 0 0 2px rgba(255, 38, 5, 0.12);
+    --dx-selection-bg: #bae0ff;
+    --dx-selection-text: #141414;
+
+    /* Typography */
+    --dx-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --dx-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+
+    /* Radius scale (Ant v5 compact geometry) */
+    --dx-radius-xs: 2px;
+    --dx-radius-sm: 6px;
+    --dx-radius-md: 8px;
+    --dx-radius-lg: 8px;
+    --dx-radius-xl: 12px;
+    --dx-radius-pill: 9999px;
+
+    /* Layered Ant Design shadows */
+    --dx-shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.02);
+    --dx-shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+    --dx-shadow-elevated: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+    --dx-shadow-lg: 0 12px 32px 0 rgba(0, 0, 0, 0.1), 0 6px 12px -4px rgba(0, 0, 0, 0.14);
+
+    /* Motion */
+    --dx-duration-fast: 100ms;
+    --dx-duration-base: 200ms;
+    --dx-duration-slow: 300ms;
+    --dx-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --dx-duration-fast: 0ms;
+        --dx-duration-base: 0ms;
+        --dx-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series (AntV G2 / Ant Design palette) */
+    --dx-series-1: #1677ff;
+    --dx-series-2: #52c41a;
+    --dx-series-3: #faad14;
+    --dx-series-4: #ff4d4f;
+    --dx-series-5: #722ed1;
+    --dx-series-6: #13c2c2;
+    --dx-series-7: #eb2f96;
+    --dx-series-8: #fa8c16;
+    --dx-series-9: #2f54eb;
+    --dx-series-10: #a0d911;
+    --dx-series-11: #fa541c;
+    --dx-series-12: #595959;
+
+    /* Scrollbars */
+    --dx-scrollbar-thumb: rgba(0, 0, 0, 0.18);
+    --dx-scrollbar-thumb-hover: rgba(0, 0, 0, 0.32);
+
+    /* Tier 2 — Ant Design Component Tokens */
+    --dx-btn-radius: var(--dx-radius-sm);
+    --dx-btn-padding-x: 15px;
+    --dx-btn-padding-y: 5px;
+    --dx-btn-font-weight: var(--dx-weight-normal);
+    --dx-btn-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+    --dx-btn-filled-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+    --dx-btn-filled-hover-shadow: 0 2px 0 rgba(5, 145, 255, 0.14);
+    --dx-btn-filled-active-shadow: none;
+
+    --dx-input-radius: var(--dx-radius-sm);
+    --dx-input-bg: var(--dx-surface-page);
+    --dx-input-border: var(--dx-border-strong);
+
+    --dx-header-bg: var(--dx-surface-page);
+    --dx-sidebar-bg: var(--dx-surface-page);
+
+    --dx-card-radius: var(--dx-radius-md);
+    --dx-card-border: var(--dx-border-hairline);
+    --dx-card-shadow: var(--dx-shadow-card);
+    --dx-alert-filled-shadow: none;
+    --dx-toolbar-filled-shadow: none;
+
+    --dx-dialog-radius: var(--dx-radius-md);
+    --dx-dialog-shadow: var(--dx-shadow-elevated);
+    --dx-dialog-foot-bg: var(--dx-surface-page);
+
+    --dx-tabs-radius: 0;
+    --dx-tab-radius: var(--dx-radius-sm);
+    --dx-tab-active-bg: transparent;
+    --dx-tab-active-color: var(--dx-brand-text);
+
+    --dx-badge-radius: var(--dx-radius-sm);
+    --dx-chip-radius: var(--dx-radius-sm);
+    --dx-nav-item-radius: var(--dx-radius-md);
+    --dx-panel-menu-children-border: none;
+
+    --dx-table-head-bg: var(--dx-surface-subtle);
+    --dx-table-head-transform: none;
+
+    --dx-menu-radius: var(--dx-radius-md);
+    --dx-option-radius: var(--dx-radius-xs);
+  }
+
+  @include theme.dark("antd") {
+
+    /* Ant Design v5 Dark surfaces */
+    --dx-surface-page: #141414;
+    --dx-surface-subtle: #1d1d1d;
+    --dx-surface-band: #1f1f1f;
+    --dx-surface-card: #1f1f1f;
+    --dx-surface-hover: #262626;
+    --dx-surface-active: #303030;
+
+    /* Typography inks */
+    --dx-ink-primary: #ededed;
+    --dx-ink-heading: #ffffff;
+    --dx-ink-secondary: #a6a6a6;
+    --dx-ink-muted: #8c8c8c;
+
+    /* Hairline & control borders */
+    --dx-border-hairline: #303030;
+    --dx-border-strong: #424242;
+
+    /* Ant Design Dark Blue brand */
+    --dx-brand: #1668dc;
+    --dx-brand-hover: #3c89e8;
+    --dx-brand-soft: #111a2c;
+    --dx-brand-text: #3c89e8;
+    --dx-on-brand: #ffffff;
+
+    /* Status tokens */
+    --dx-info-bg: #111a2c;
+    --dx-info-text: #3c89e8;
+    --dx-info-dot: #1668dc;
+
+    --dx-ok-bg: #162312;
+    --dx-ok-text: #6abe39;
+    --dx-ok-dot: #49aa19;
+
+    --dx-warn-bg: #2b2111;
+    --dx-warn-text: #e8b339;
+    --dx-warn-dot: #d89614;
+    --dx-on-warn: #141414;
+
+    --dx-err-bg: #2a1215;
+    --dx-err-text: #e84749;
+    --dx-err-dot: #dc4446;
+
+    --dx-input-focus-shadow: 0 0 0 2px rgba(22, 104, 220, 0.28);
+    --dx-input-focus-shadow-error: 0 0 0 2px rgba(220, 68, 70, 0.28);
+    --dx-selection-bg: #15417e;
+    --dx-selection-text: #ffffff;
+
+    --dx-backdrop: rgba(0, 0, 0, 0.65);
+    --dx-shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.28);
+    --dx-shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.28), 0 1px 6px -1px rgba(0, 0, 0, 0.22), 0 2px 4px 0 rgba(0, 0, 0, 0.22);
+    --dx-shadow-elevated: 0 6px 16px 0 rgba(0, 0, 0, 0.36), 0 3px 6px -4px rgba(0, 0, 0, 0.48), 0 9px 28px 8px rgba(0, 0, 0, 0.24);
+    --dx-shadow-lg: 0 12px 32px 0 rgba(0, 0, 0, 0.45), 0 6px 12px -4px rgba(0, 0, 0, 0.52);
+    --dx-btn-filled-shadow: 0 2px 0 rgba(0, 60, 180, 0.25);
+    --dx-btn-filled-hover-shadow: 0 2px 0 rgba(0, 60, 180, 0.32);
+    --dx-btn-filled-active-shadow: none;
+    --dx-dialog-shadow: var(--dx-shadow-elevated);
+
+    --dx-header-bg: var(--dx-surface-page);
+    --dx-sidebar-bg: var(--dx-surface-page);
+
+    --dx-series-1: #3c89e8;
+    --dx-series-2: #6abe39;
+    --dx-series-3: #e8b339;
+    --dx-series-4: #e84749;
+    --dx-series-5: #854eca;
+    --dx-series-6: #33bcb7;
+    --dx-series-7: #e0529c;
+    --dx-series-8: #e89a3c;
+    --dx-series-9: #5273e0;
+    --dx-series-10: #a9d134;
+    --dx-series-11: #e87040;
+    --dx-series-12: #a6a6a6;
+
+    --dx-scrollbar-thumb: rgba(255, 255, 255, 0.18);
+    --dx-scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
+  }
+
+  /* Ant Design open bottom-bar tabs */
+  .dx-tabs {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: var(--dx-space-4);
+
+    &:not(.dx-tabs--left):not(.dx-tabs--right) {
+      border-bottom: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tabs--left {
+      border-inline-end: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tabs--right {
+      border-inline-start: 1px solid var(--dx-border-hairline);
+    }
+  }
+
+  .dx-tab-item--active {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .dx-tab--active {
+    position: relative;
+    background: transparent;
+    color: var(--dx-brand-text);
+    font-weight: var(--dx-weight-medium);
+    box-shadow: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--dx-brand);
+    }
+  }
+
+  .dx-tabs--left .dx-tab--active::after,
+  .dx-tabs--right .dx-tab--active::after {
+    inset-inline: auto;
+    inset-block: var(--dx-space-1);
+    width: 2px;
+    height: auto;
+    bottom: auto;
+  }
+
+  .dx-tabs--left .dx-tab--active::after {
+    inset-inline-end: 0;
+  }
+
+  .dx-tabs--right .dx-tab--active::after {
+    inset-inline-start: 0;
+  }
+
+  /* Ant Design soft-blue active menu item */
+  .dx-nav-item--active,
+  .dx-nav-item--active:hover:not(:disabled):not(.dx-panel-menu__item--disabled),
+  .dx-nav-item--active:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
+    background: var(--dx-brand-soft);
+    color: var(--dx-brand-text);
+    font-weight: var(--dx-weight-medium);
+  }
+}

@@ -1,0 +1,7 @@
+/* @devstroop/dx-ui — Ant Design Standalone Theme Bundle (Light & Dark) */
+
+@use "../bundle" with (
+  $base: false,
+  $font-path: "../fonts"
+);
+@use "antd-vars";
