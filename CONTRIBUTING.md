@@ -18,17 +18,18 @@ pnpm dev
 ## Engineering standards
 
 - **TypeScript strict mode**: Zero `any` types, unused locals, or `@ts-ignore` suppressions.
-- **Token-first styling**: Use `--dx-*` CSS custom properties from `src/styles/_tokens-default.scss` and modular SCSS partials under `src/styles/components/` wrapped in `@layer dx.components`. Never hardcode hex/rgba colors or raw numeric `z-index` values in components.
+- **Token-first styling**: Use `--dx-*` CSS custom properties from the token contract (`src/styles/_tokens-scale.scss`, `src/styles/_tokens-semantic.scss`, `src/styles/themes/_default-vars.scss`) and modular SCSS partials under `src/styles/components/` wrapped in `@layer dx.components`. Never hardcode hex/rgba colors or raw numeric `z-index` values in components.
 - **Accessibility**: Interactive controls must use semantic HTML elements, proper ARIA attributes, and keyboard navigation.
 - **Conventional commits**: Use clear commit prefixes (`feat`, `fix`, `chore`, `docs`, `refactor`).
 
 ## Verification before opening a PR
 
 ```bash
-pnpm build
 pnpm lint:tokens
+pnpm build
+pnpm typecheck
+pnpm test
 pnpm build:preview
-pnpm docs:build
 ```
 
 For full component conventions and architecture details, see `docs/contributing/index.md`.

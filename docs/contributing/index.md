@@ -22,7 +22,7 @@ Every component in `src/components/` should follow these rules:
 
 1. **Root passthrough**: Accept `className`, `style`, and standard `HTMLAttributes` (or appropriate element attributes) and forward them to the root element.
 2. **Stylesheet-first SCSS**: Place all static layout, colors, spacing, borders, hover, and focus-visible rules in the matching `src/styles/components/_<group>.scss` partial inside `@layer dx.components` using `.dx-<component>` BEM classes and modern `@use` / `@forward` (never `@import` or cross-component `@extend`). Reserve inline `style={{}}` strictly for runtime-dynamic values (such as `width`, `height`, `maxHeight`, `paddingLeft`, or chart series colors).
-3. **Token discipline**: Use `--dx-*` tokens from `src/styles/_tokens-default.scss` everywhere. Never introduce:
+3. **Token discipline**: Use `--dx-*` tokens from the token contract (`src/styles/_tokens-scale.scss`, `src/styles/_tokens-semantic.scss`, `src/styles/themes/_default-vars.scss`) everywhere. Never introduce:
    - Undefined `--dx-*` tokens
    - `var(--dx-..., fallback)` fallbacks inside `src/components/`
    - Raw hex colors (`#...`), `rgb()`, or `rgba()` values

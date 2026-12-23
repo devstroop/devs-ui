@@ -22,7 +22,7 @@ Keeping static styles out of JSX prevents accidental style-object recreation on 
 
 Design systems decay slowly when one-off `#hex` values, raw `rgba()` colors, or `var(--dx-token, #fallback)` shortcuts creep into component files. `pnpm lint:tokens` (`scripts/audit-tokens.mjs`) makes drift impossible to merge by verifying:
 
-- Every `var(--dx-*)` reference across `src/` and `preview/` (`.ts`, `.tsx`, `.css`, `.scss`) exists in `src/styles/_tokens-default.scss`.
+- Every `var(--dx-*)` reference across `src/` and `preview/` (`.ts`, `.tsx`, `.css`, `.scss`) exists in the token contract (`src/styles/_tokens-scale.scss`, `src/styles/_tokens-semantic.scss`, `src/styles/themes/_default-vars.scss`).
 - Components never hardcode hex colors (except `forms/ColorPicker.tsx`), `rgb()`/`rgba()`, raw `boxShadow` strings, or numeric `zIndex` values.
 - Components omit redundant `var()` fallbacks because `dist/base.css` always declares the baseline token contract in `@layer dx.tokens`.
 - Mixed `border` + `borderLeft`/`Right`/`Top`/`Bottom` shorthands are caught before React warns about conflicting style keys.

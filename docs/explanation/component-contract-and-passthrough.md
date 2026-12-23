@@ -14,7 +14,7 @@ This guarantees that host apps can attach layout helpers, `data-*` test attribut
 
 ## Zero component overrides in `preview/preview.css`
 
-The preview catalog (`preview/`) is treated as a real consumer of `@devstroop/dx-ui`. `preview/preview.css` contains only preview-shell layout styles (such as the catalog header layout and sticky ToC rail)—never `.dx-*` component overrides. If a component looks wrong in the preview, the fix belongs in `src/styles/components/_*.scss` or `src/styles/_tokens-default.scss`, not in a preview workaround.
+The preview catalog (`preview/`) is treated as a real consumer of `@devstroop/dx-ui`. `preview/preview.css` contains only preview-shell layout styles (such as the catalog header layout and sticky ToC rail)—never `.dx-*` component overrides. If a component looks wrong in the preview, the fix belongs in `src/styles/components/_*.scss` or the token contract (`_tokens-scale.scss`, `_tokens-semantic.scss`, `_default-vars.scss`), not in a preview workaround.
 
 ## Coordinated form validation via `TemplateFormContext`
 
