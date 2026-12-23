@@ -27,6 +27,15 @@
     }
   }
 
+  @keyframes dx-progress-indeterminate-rtl {
+    0% {
+      transform: translateX(250%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
   @keyframes dx-toast-countdown {
     from {
       width: 100%;
@@ -500,6 +509,10 @@
       &--indeterminate {
         width: 40%;
         animation: dx-progress-indeterminate 1.4s var(--dx-ease) infinite;
+
+        [dir="rtl"] & {
+          animation-name: dx-progress-indeterminate-rtl;
+        }
       }
     }
 
