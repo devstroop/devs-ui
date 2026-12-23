@@ -475,7 +475,7 @@ function DropDownInner<T = string>(
   };
 
   const handleTriggerKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (disabled || readOnly) return;
+    if (disabled || readOnly || e.target !== e.currentTarget) return;
     if (e.altKey && e.key === "ArrowDown") {
       e.preventDefault();
       setOpen(true);
@@ -783,6 +783,7 @@ function DropDownInner<T = string>(
               aria-expanded={open}
               aria-controls={open ? listId : undefined}
               placeholder={placeholder}
+              aria-label={rest["aria-label"] ?? placeholder}
               value={selected ? selected.label : value !== null ? String(value) : ""}
               onFocus={() => {
                 if (openOnFocus && !disabled && !readOnly) setOpen(true);
@@ -794,7 +795,10 @@ function DropDownInner<T = string>(
                 setOpen(true);
               }}
               onKeyDown={(e) => {
-                if (e.key === "ArrowDown" && !disabled && !readOnly) {
+                if (e.key === "Escape" && open) {
+                  e.preventDefault();
+                  setOpen(false);
+                } else if (e.key === "ArrowDown" && !disabled && !readOnly) {
                   e.preventDefault();
                   if (!open) setOpen(true);
                   else {
@@ -830,8 +834,8 @@ function DropDownInner<T = string>(
             aria-haspopup="listbox"
             aria-expanded={open}
             aria-controls={open ? listId : undefined}
-            onFocus={() => {
-              if (openOnFocus && !disabled && !readOnly) setOpen(true);
+            onFocus={(e) => {
+              if (e.target === e.currentTarget && openOnFocus && !disabled && !readOnly) setOpen(true);
             }}
             onClick={() => {
               if (!disabled && !readOnly) setOpen((v) => !v);
@@ -841,17 +845,41 @@ function DropDownInner<T = string>(
               "dx-input",
               sizeClass,
               "dx-dropdown__trigger",
+              showInlineChips ? "dx-dropdown__trigger--chips" : "",
               showClear ? "dx-dropdown__trigger--clearable" : "",
               disabled ? "dx-dropdown__trigger--disabled" : "",
             ]
               .filter(Boolean)
               .join(" ")}
           >
-            <span
-              className={`dx-dropdown__value ${hasSelection || showValueTemplateOnEmpty ? "" : "dx-dropdown__value--placeholder"}`.trim()}
-            >
-              {multiple ? formatMultiSummary() : formatSingleSummary()}
-            </span>
+            {showInlineChips ? (
+              <div className="dx-dropdown__chips-inline">
+                {selectedList.map((opt) => (
+                  <span key={String(opt.value)} className="dx-chip dx-chip--xs">
+                    <span>{renderValue ? renderValue(opt) : opt.label}</span>
+                    {!disabled && !readOnly ? (
+                      <button
+                        type="button"
+                        aria-label={`Remove ${opt.label}`}
+                        className="dx-chip__remove"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleMulti(opt.value);
+                        }}
+                      >
+                        <Icon name="close" size={11} />
+                      </button>
+                    ) : null}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <span
+                className={`dx-dropdown__value ${hasSelection || showValueTemplateOnEmpty ? "" : "dx-dropdown__value--placeholder"}`.trim()}
+              >
+                {multiple ? formatMultiSummary() : formatSingleSummary()}
+              </span>
+            )}
             <span className="dx-dropdown__actions">
               <Icon name="keyboard_arrow_down" size={14} />
             </span>
@@ -871,29 +899,6 @@ function DropDownInner<T = string>(
           </button>
         ) : null}
       </div>
-
-      {showInlineChips ? (
-        <div className="dx-dropdown__chips-inline">
-          {selectedList.map((opt) => (
-            <span key={String(opt.value)} className="dx-chip dx-chip--xs">
-              <span>{renderValue ? renderValue(opt) : opt.label}</span>
-              {!disabled && !readOnly ? (
-                <button
-                  type="button"
-                  aria-label={`Remove ${opt.label}`}
-                  className="dx-chip__remove"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleMulti(opt.value);
-                  }}
-                >
-                  <Icon name="close" size={11} />
-                </button>
-              ) : null}
-            </span>
-          ))}
-        </div>
-      ) : null}
 
       {open && !disabled && !readOnly && typeof document !== "undefined" && document.body
         ? createPortal(panel, document.body)
