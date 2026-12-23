@@ -166,8 +166,9 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 8px 4px 6px;
-      border-radius: var(--dx-radius-sm);
+      padding-block: 4px;
+      padding-inline: 6px 8px;
+      border-radius: var(--dx-nav-item-radius);
       background: transparent;
       color: var(--dx-ink-primary);
       transition: var(--dx-transition-colors);
