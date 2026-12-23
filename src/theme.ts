@@ -93,6 +93,18 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
     surfaceDark: "#000000",
     radius: "4px",
   },
+  {
+    id: "antd",
+    label: "Ant Design",
+    stylesheet: "@devstroop/dx-ui/themes/antd.css",
+    baseStylesheet: "@devstroop/dx-ui/themes/antd-base.css",
+    tokensStylesheet: "@devstroop/dx-ui/themes/antd-tokens.css",
+    brand: "#1677ff",
+    brandDark: "#1668dc",
+    surface: "#ffffff",
+    surfaceDark: "#141414",
+    radius: "6px",
+  },
 ] as const;
 
 export function getThemeMeta(id: string | null | undefined): UiThemeMeta | undefined {

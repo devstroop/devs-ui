@@ -56,6 +56,11 @@ const THEME_META: Record<string, ThemeMeta> = {
     description: "Strong foreground/background separation and crisp borders for readability.",
     stylesheet: "@devstroop/dx-ui/dist/themes/high-contrast.css",
   },
+  antd: {
+    id: "antd",
+    description: "Enterprise data-dense palette inspired by Ant Design v5 with crisp hairlines and blue focus halos.",
+    stylesheet: "@devstroop/dx-ui/dist/themes/antd.css",
+  },
 };
 
 function copyToken(value: string, onAction: (msg: string) => void) {
