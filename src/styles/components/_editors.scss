@@ -99,6 +99,11 @@
       font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
       cursor: pointer;
+
+      &:has(:disabled) {
+        opacity: var(--dx-disabled-opacity);
+        cursor: not-allowed;
+      }
     }
 
     &__color-input {
@@ -108,6 +113,10 @@
       border: 0;
       background: transparent;
       cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
     }
 
     &__dialog-bar {
