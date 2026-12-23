@@ -472,8 +472,8 @@
       inset-inline-start: 4px;
       font-size: var(--dx-text-xs);
       font-weight: var(--dx-weight-semibold);
-      background: var(--dx-err-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-danger);
+      color: var(--dx-on-danger);
       padding: 1px 5px;
       border-radius: var(--dx-radius-sm);
       white-space: nowrap;
@@ -483,7 +483,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      border-inline-start: 2px dashed var(--dx-warn-dot);
+      border-inline-start: 2px dashed var(--dx-warning);
       pointer-events: none;
       z-index: var(--dx-z-sticky);
     }
@@ -494,8 +494,8 @@
       inset-inline-start: 4px;
       font-size: var(--dx-text-xs);
       font-weight: var(--dx-weight-semibold);
-      background: var(--dx-warn-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-warning);
+      color: var(--dx-on-warning);
       padding: 1px 5px;
       border-radius: var(--dx-radius-sm);
       white-space: nowrap;
@@ -587,11 +587,13 @@
       &--summary {
         height: 16px;
         top: 11px;
-        background: var(--dx-ink-secondary);
+        background: var(--dx-secondary);
+        color: var(--dx-on-secondary);
       }
 
       &--critical {
-        background: var(--dx-err-dot);
+        background: var(--dx-danger);
+        color: var(--dx-on-danger);
       }
 
       @include mx.focus-ring;
