@@ -578,7 +578,7 @@
       font-family: var(--dx-font);
       font-size: var(--dx-text-sm);
       padding: 6px 0;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-option-radius);
       cursor: pointer;
       transition: var(--dx-transition-colors);
 
@@ -617,7 +617,7 @@
       }
 
       &--range-start.dx-datepicker__day--range-end {
-        border-radius: var(--dx-radius-sm);
+        border-radius: var(--dx-option-radius);
       }
 
       &:disabled {
@@ -643,7 +643,7 @@
       font-family: var(--dx-font);
       font-size: var(--dx-text-sm);
       padding: 10px 4px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-option-radius);
       cursor: pointer;
       transition: var(--dx-transition-colors);
 
