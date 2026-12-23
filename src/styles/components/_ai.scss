@@ -6,8 +6,8 @@
   .dx-chat {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
@@ -254,7 +254,7 @@
       flex-direction: column;
       gap: 6px;
       padding: 8px;
-      border: 1px solid var(--dx-warn-dot);
+      border: 1px solid var(--dx-warning);
       border-radius: var(--dx-radius-sm);
       background: var(--dx-warn-bg);
       color: var(--dx-ink-primary);
@@ -503,7 +503,7 @@
     &__context-input {
       width: 100%;
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-input-radius);
       padding: 8px 10px;
       background: var(--dx-surface-subtle);
       color: var(--dx-ink-primary);
@@ -513,8 +513,10 @@
       resize: vertical;
 
       &:focus {
-        outline: none;
         border-color: var(--dx-brand);
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
+        box-shadow: var(--dx-input-focus-shadow);
       }
     }
 
@@ -555,12 +557,15 @@
 
     &__box {
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-page);
       overflow: hidden;
 
       &:focus-within {
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
         border-color: var(--dx-brand);
+        box-shadow: var(--dx-input-focus-shadow);
       }
     }
 
@@ -603,8 +608,8 @@
       flex-direction: column;
       gap: 8px;
       padding: var(--dx-space-3);
-      border: 1px solid var(--dx-border-hairline);
-      border-radius: var(--dx-radius-md);
+      border: 1px solid var(--dx-card-border);
+      border-radius: var(--dx-card-radius);
       background: var(--dx-surface-card);
     }
 
