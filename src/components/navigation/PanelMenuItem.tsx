@@ -1,4 +1,4 @@
-import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
+import type { Key, KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { Children, isValidElement, useState } from "react";
 import { Icon, renderIcon } from "../fundamentals/Icon.js";
 
@@ -65,6 +65,7 @@ type DeclarativeItemFields = Pick<
 
 function resolvePanelMenuItemData(
   props: DeclarativeItemFields,
+  elementKey?: Key | null,
 ): PanelMenuItemData | null {
   const base = props.item;
   const label = props.label ?? props.text ?? base?.label ?? "";
@@ -72,7 +73,8 @@ function resolvePanelMenuItemData(
   const nested = props.children
     ? panelMenuItemDataListFromChildren(props.children)
     : [];
-  const key = props.itemKey ?? base?.key ?? label;
+  const fallbackKey = elementKey != null ? String(elementKey) : undefined;
+  const key = props.itemKey ?? base?.key ?? fallbackKey ?? label;
   return {
     key,
     label,
@@ -273,7 +275,10 @@ export function PanelMenuItem({
 export function panelMenuItemDataFromNode(node: unknown): PanelMenuItemData | null {
   if (!isValidElement(node)) return null;
   if (node.type !== PanelMenuItem) return null;
-  return resolvePanelMenuItemData((node.props ?? {}) as DeclarativeItemFields);
+  return resolvePanelMenuItemData(
+    (node.props ?? {}) as DeclarativeItemFields,
+    node.key,
+  );
 }
 
 export function panelMenuItemDataListFromChildren(children: ReactNode): PanelMenuItemData[] {
