@@ -56,6 +56,8 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   closeAriaLabel?: string;
   /** Called when the close button is clicked. When provided, the parent controls visibility; when omitted, the alert dismisses itself. */
   onClose?: () => void;
+  /** ARIA landmark or live-region role. Defaults to `"alert"`; pass `"region"`, `"note"`, or `"presentation"` for non-live banners. */
+  role?: HTMLAttributes<HTMLDivElement>["role"];
   /** Optional React 19 ref forwarded to the alert container. */
   ref?: Ref<HTMLDivElement>;
   children?: ReactNode;
@@ -76,6 +78,7 @@ export function Alert({
   allowClose = false,
   closeAriaLabel = "Close alert",
   onClose,
+  role = "alert",
   className = "",
   style,
   children,
@@ -119,11 +122,13 @@ export function Alert({
     .filter(Boolean)
     .join(" ");
 
+  const isLiveRegion = role === "alert" || role === "status";
+
   return (
     <div
       ref={ref}
-      role="alert"
-      aria-atomic="true"
+      role={role}
+      aria-atomic={isLiveRegion ? "true" : undefined}
       className={classes}
       style={style}
       {...rest}
