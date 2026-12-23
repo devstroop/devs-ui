@@ -371,7 +371,7 @@
   @keyframes dx-steps-slide-forward {
     from {
       opacity: 0;
-      transform: translateX(calc(16px * var(--_dx-slide-dir, 1)));
+      transform: translateX(calc(var(--dx-space-4, 16px) * var(--_dx-slide-dir, 1)));
     }
 
     to {
@@ -383,7 +383,7 @@
   @keyframes dx-steps-slide-backward {
     from {
       opacity: 0;
-      transform: translateX(calc(-16px * var(--_dx-slide-dir, 1)));
+      transform: translateX(calc(-1 * var(--dx-space-4, 16px) * var(--_dx-slide-dir, 1)));
     }
 
     to {
