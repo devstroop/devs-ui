@@ -514,9 +514,10 @@
 
       &:focus {
         border-color: var(--dx-brand);
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
+        box-shadow: var(--dx-input-focus-shadow);
       }
-
-      @include mx.focus-ring;
     }
 
     &__suggestions,
