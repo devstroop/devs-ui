@@ -123,9 +123,10 @@
       }
 
       &:focus-within {
-        outline: var(--dx-focus-ring);
-        outline-offset: var(--dx-focus-offset);
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
         border-color: var(--dx-brand);
+        box-shadow: var(--dx-input-focus-shadow);
       }
     }
 
@@ -234,8 +235,7 @@
 
     &__panel {
       top: calc(100% + 4px);
-      left: 0;
-      right: 0;
+      inset-inline: 0;
     }
 
     &__header {
@@ -339,7 +339,7 @@
 
     &__clear {
       position: absolute;
-      right: 8px;
+      inset-inline-end: 8px;
       appearance: none;
       border: 0;
       background: transparent;
@@ -506,7 +506,7 @@
 
     &__page-size {
       border: 1px solid var(--dx-input-border);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-input-bg);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);

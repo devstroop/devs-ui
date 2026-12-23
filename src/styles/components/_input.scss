@@ -227,7 +227,7 @@
     &__toggle {
       @include mx.icon-action(4px, null);
       position: absolute;
-      right: 6px;
+      inset-inline-end: 6px;
     }
   }
 
