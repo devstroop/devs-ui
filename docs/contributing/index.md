@@ -35,11 +35,9 @@ Every component in `src/components/` should follow these rules:
 Before committing, run the full check suite and confirm zero violations and zero errors:
 
 ```bash
-pnpm build:css
-pnpm build:js
 pnpm lint:tokens
+pnpm build
 pnpm typecheck
 pnpm test
 pnpm build:preview
-pnpm docs:build
 ```

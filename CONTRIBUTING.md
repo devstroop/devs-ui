@@ -6,7 +6,6 @@ Thank you for contributing to `@devstroop/dx-ui`. Please review our [Code of Con
 
 - Node.js 20+
 - `pnpm` (`packageManager` declared in `package.json`)
-- Optional: `mdbook` for building documentation locally
 
 ## Local development
 
