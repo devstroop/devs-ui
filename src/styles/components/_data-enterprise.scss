@@ -37,7 +37,7 @@
       min-height: var(--dx-control-sm);
       padding: 4px 8px;
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-sm);
@@ -375,12 +375,13 @@
       width: 100%;
       padding: 2px 6px;
       border: 1px solid var(--dx-brand);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-sm);
       font-family: var(--dx-font);
-      outline: none;
+
+      @include mx.focus-ring;
     }
 
     &__task-title {
@@ -727,7 +728,7 @@
       height: 28px;
       padding: 0 6px;
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);
@@ -837,7 +838,7 @@
       min-width: 96px;
 
       &--active {
-        outline: 2px solid var(--dx-brand);
+        outline: var(--dx-focus-ring);
         outline-offset: -2px;
       }
 
@@ -951,12 +952,13 @@
       width: 112px;
       padding: 4px 8px;
       border: 1px solid var(--dx-brand);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-surface-card);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);
       font-family: var(--dx-font);
-      outline: none;
+
+      @include mx.focus-ring;
     }
 
     &__tab-close {
