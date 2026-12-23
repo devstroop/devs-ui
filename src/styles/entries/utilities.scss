@@ -91,6 +91,14 @@
   .dx-border-left { border-left: 1px solid var(--dx-border-hairline); }
   .dx-border-start { border-inline-start: 1px solid var(--dx-border-hairline); }
   .dx-border-end { border-inline-end: 1px solid var(--dx-border-hairline); }
+
+  $dx-border-tones: (primary, secondary, base, info, success, warning, danger, light, dark);
+  @each $tone in $dx-border-tones {
+    .dx-border-#{$tone} {
+      border: 1px solid var(--dx-#{$tone});
+    }
+  }
+
   .dx-border-top-0 { border-top-width: 0; }
   .dx-border-right-0 { border-right-width: 0; }
   .dx-border-bottom-0 { border-bottom-width: 0; }
@@ -129,13 +137,6 @@
     .dx-color-#{$token} { color: var(--dx-#{$token}); }
     .dx-bg-#{$token} { background-color: var(--dx-#{$token}); }
     .dx-border-color-#{$token} { border-color: var(--dx-#{$token}); }
-  }
-
-  $dx-border-tones: (primary, secondary, base, info, success, warning, danger, light, dark);
-  @each $tone in $dx-border-tones {
-    .dx-border-#{$tone} {
-      border: 1px solid var(--dx-#{$tone});
-    }
   }
 
   /* Spacing (margin & padding) */
