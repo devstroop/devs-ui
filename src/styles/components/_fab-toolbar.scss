@@ -334,6 +334,7 @@
       align-items: center;
       gap: var(--dx-toolbar-gap);
       flex-shrink: 0;
+      max-width: 100%;
     }
 
     &__more {
@@ -440,10 +441,12 @@
       border: 0;
       border-radius: var(--dx-radius-md);
       background: var(--dx-surface-card);
+      color: var(--dx-ink-primary);
       box-shadow: var(--dx-shadow-sm);
       font-family: var(--dx-font);
       font-size: var(--dx-text-lg);
       line-height: 1;
+      cursor: pointer;
       transition: var(--dx-transition-colors);
 
       &:hover:not(:disabled) {
@@ -452,6 +455,10 @@
 
       &:active:not(:disabled) {
         background: var(--dx-surface-active);
+      }
+
+      &:disabled {
+        @include mx.disabled;
       }
 
       @include mx.focus-ring;
