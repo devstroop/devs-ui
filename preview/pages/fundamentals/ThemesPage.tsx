@@ -56,6 +56,11 @@ const THEME_META: Record<string, ThemeMeta> = {
     description: "Strong foreground/background separation and crisp borders for readability.",
     stylesheet: "@devstroop/dx-ui/dist/themes/high-contrast.css",
   },
+  geist: {
+    id: "geist",
+    description: "Monochrome modern-web aesthetic inspired by Vercel Geist with razor-sharp hairlines.",
+    stylesheet: "@devstroop/dx-ui/dist/themes/geist.css",
+  },
 };
 
 function copyToken(value: string, onAction: (msg: string) => void) {

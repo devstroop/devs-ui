@@ -2,6 +2,7 @@
 import { DEFAULT_THEME_ID } from "../src/theme";
 import defaultThemeCss from "../dist/themes/default-tokens.css?inline";
 import fluentThemeCss from "../dist/themes/fluent-tokens.css?inline";
+import geistThemeCss from "../dist/themes/geist-tokens.css?inline";
 import githubThemeCss from "../dist/themes/github-tokens.css?inline";
 import highContrastThemeCss from "../dist/themes/high-contrast-tokens.css?inline";
 import material3ThemeCss from "../dist/themes/material3-tokens.css?inline";
@@ -22,6 +23,7 @@ export const PREVIEW_THEMES: PreviewTheme[] = [
   { id: "zen", label: "Zen", css: zenThemeCss },
   { id: "github", label: "GitHub", css: githubThemeCss },
   { id: "high-contrast", label: "High Contrast", css: highContrastThemeCss },
+  { id: "geist", label: "Geist", css: geistThemeCss },
 ];
 
 export function getPreviewTheme(id: string | null | undefined): PreviewTheme {
