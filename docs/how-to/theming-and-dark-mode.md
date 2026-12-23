@@ -51,8 +51,8 @@ Use the built-in zero-dependency helpers exported from `@devstroop/dx-ui` (`useC
 import { Icon, ToggleButton, setContrast, setDirection, useColorMode } from "@devstroop/dx-ui";
 
 export function ThemeToggle() {
-  const [mode, setMode, resolved] = useColorMode();
-  const isDark = resolved === "dark";
+  const { resolvedMode, setMode } = useColorMode();
+  const isDark = resolvedMode === "dark";
 
   return (
     <ToggleButton

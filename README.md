@@ -50,9 +50,9 @@ export function App() {
 ```tsx
 import { setContrast, setDirection, useColorMode } from "@devstroop/dx-ui";
 
-const [mode, setMode] = useColorMode(); // syncs data-theme & prefers-color-scheme
-setContrast("high");                    // activates wcag.css AAA overlay
-setDirection("rtl");                    // switches document dir for logical CSS
+const { mode, resolvedMode, setMode, toggle } = useColorMode(); // syncs data-theme & prefers-color-scheme
+setContrast("high");                                            // activates wcag.css AAA overlay
+setDirection("rtl");                                            // switches document dir for logical CSS
 ```
 
 ## Scripts

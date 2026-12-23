@@ -61,13 +61,13 @@ Re-exported from `@devstroop/dx-ui`:
 
 | Symbol | Signature | Behavior |
 | :--- | :--- | :--- |
-| `UI_THEMES` | `readonly ThemeMeta[]` | Metadata list for all 6 built-in themes (`id`, `label`, `description`, `stylesheet`). |
-| `getThemeMeta` | `(id: ThemeId) => ThemeMeta` | Looks up a theme's metadata entry by ID. |
+| `UI_THEMES` | `readonly UiThemeMeta[]` | Metadata list for all 6 built-in themes (`id`, `label`, `stylesheet`, `baseStylesheet`, `tokensStylesheet`, `brand`, `brandDark`, `surface`, `surfaceDark`, `radius`). |
+| `getThemeMeta` | `(id: string \| null \| undefined) => UiThemeMeta \| undefined` | Looks up a theme's metadata entry by ID. |
 | `resolveColorMode` | `(mode: ColorMode) => "light" \| "dark"` | Resolves `"system"` against `matchMedia("(prefers-color-scheme: dark)")`. |
-| `setColorMode` | `(mode: ColorMode, target?: HTMLElement) => void` | Sets `data-theme="light" \| "dark"` (or removes `data-theme` for `"system"` zero-FOUC media query mode). |
-| `setContrast` | `(contrast: ContrastMode, target?: HTMLElement) => void` | Sets `data-contrast="high"` (for `wcag.css`) or removes it for `"normal"`. |
+| `setColorMode` | `(mode: ColorMode, target?: HTMLElement, attribute?: string) => void` | Writes raw `data-theme` and resolved `data-resolved-theme` (plus any custom attribute) on the target element. |
+| `setContrast` | `(contrast: ContrastMode, target?: HTMLElement) => void` | Sets `data-contrast="high"` (for `wcag.css`) or `data-contrast="normal"`. |
 | `setDirection` | `(dir: TextDirection, target?: HTMLElement) => void` | Sets `dir="ltr" \| "rtl"` on the target element (`document.documentElement` by default). |
-| `useColorMode` | `(initial?: ColorMode) => [ColorMode, (next: ColorMode) => void, "light" \| "dark"]` | React hook managing color mode, syncing `data-theme`, and reacting to OS `prefers-color-scheme` changes. |
+| `useColorMode` | `(options?: UseColorModeOptions) => UseColorModeResult` | React hook returning `{ mode, resolvedMode, setMode, toggle }`, syncing `data-theme` and reacting to OS `prefers-color-scheme` changes. |
 
 ## Routing helpers (`src/routing.ts`)
 
