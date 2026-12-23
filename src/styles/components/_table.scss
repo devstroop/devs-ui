@@ -99,8 +99,8 @@
     line-height: var(--dx-leading-relaxed);
     background: var(--dx-logs-bg);
     color: var(--dx-logs-color);
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     padding: var(--dx-space-3) var(--dx-space-4);
     max-height: 400px;
     overflow-y: auto;
