@@ -236,7 +236,7 @@ export function AiPrompt({
                 value={selectedModel}
                 disabled={disabled || isGenerating}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="dx-datafilter__select dx-ai-prompt__model"
+                className="dx-ai-prompt__model"
               >
                 {models.map((m) => (
                   <option key={m} value={m}>
