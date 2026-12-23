@@ -19,8 +19,8 @@
     background: var(--dx-err-bg);
     color: var(--dx-err-text);
     border: 1px solid var(--dx-err-dot);
-    border-radius: var(--dx-tooltip-radius);
-    box-shadow: var(--dx-tooltip-shadow);
+    border-radius: var(--dx-radius-sm);
+    box-shadow: var(--dx-shadow-elevated);
     font-weight: var(--dx-weight-medium);
     pointer-events: none;
 
