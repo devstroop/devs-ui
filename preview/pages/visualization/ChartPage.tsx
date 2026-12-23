@@ -98,6 +98,7 @@ export function ChartPage() {
       <Stack gap={12}>
         <div className="dx-preview-toolbar" style={{ flexWrap: "wrap", gap: 8 }}>
           <SelectBar
+            size="sm"
             value={chartType}
             onChange={(v) => setChartType(v as ChartType)}
             options={[
@@ -112,6 +113,7 @@ export function ChartPage() {
             ]}
           />
           <SelectBar
+            size="sm"
             value={chartType}
             onChange={(v) => setChartType(v as ChartType)}
             options={[
@@ -125,6 +127,7 @@ export function ChartPage() {
             ]}
           />
           <SelectBar
+            size="sm"
             value={chartType}
             onChange={(v) => setChartType(v as ChartType)}
             options={[
@@ -135,6 +138,13 @@ export function ChartPage() {
               { value: "candlestick", label: "Candle" },
               { value: "ohlc", label: "OHLC" },
               { value: "boxPlot", label: "BoxPlot" },
+            ]}
+          />
+          <SelectBar
+            size="sm"
+            value={chartType}
+            onChange={(v) => setChartType(v as ChartType)}
+            options={[
               { value: "funnel", label: "Funnel" },
               { value: "pyramid", label: "Pyramid" },
               { value: "pie", label: "Pie" },
