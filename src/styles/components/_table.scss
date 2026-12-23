@@ -25,7 +25,7 @@
 
     th {
       font-size: var(--dx-text-sm);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       text-transform: var(--dx-table-head-transform);
       letter-spacing: 0.03em;
       color: var(--dx-ink-muted);
@@ -37,7 +37,7 @@
       background: var(--dx-datagrid-footer-bg);
       border-top: 1px solid var(--dx-border-strong);
       border-bottom: 0;
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
     }
 
@@ -118,7 +118,7 @@
     gap: var(--dx-space-2);
 
     &__title {
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-secondary);
     }
 

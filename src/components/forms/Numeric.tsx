@@ -65,7 +65,7 @@ export const Numeric = forwardRef<HTMLInputElement, NumericProps>(function Numer
     formatValue,
     currency = "USD",
     locale,
-    size = "lg",
+    size = "md",
     visible = true,
     textAlign,
     convertValue,

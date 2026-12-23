@@ -8,11 +8,11 @@
     justify-content: center;
     gap: 5px;
     padding: 2px 7px;
-    border-radius: var(--dx-radius-sm);
+    border-radius: var(--dx-radius-xs);
     border: 1px solid transparent;
     font-size: var(--dx-text-sm);
     font-weight: var(--dx-weight-semibold);
-    line-height: 1.35;
+    line-height: var(--dx-leading-snug);
     white-space: nowrap;
     vertical-align: middle;
 
@@ -44,20 +44,24 @@
 
     &--lg {
       padding: 3px 10px;
+      border-radius: var(--dx-radius-sm);
       font-size: var(--dx-text-base);
       gap: 6px;
 
       &.dx-badge--pill {
+        border-radius: var(--dx-badge-radius);
         padding-inline: 12px;
       }
     }
 
     &--xl {
       padding: 4px 12px;
+      border-radius: var(--dx-radius-sm);
       font-size: var(--dx-text-md);
       gap: 7px;
 
       &.dx-badge--pill {
+        border-radius: var(--dx-badge-radius);
         padding-inline: 14px;
       }
     }

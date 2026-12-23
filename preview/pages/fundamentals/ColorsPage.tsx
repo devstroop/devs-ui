@@ -1,282 +1,90 @@
 import { Breadcrumb, Column, Row, Stack, Text, Toc } from "../../../src";
 import { DemoSection } from "../../components/DemoSection";
 
-interface TokenSwatch {
+interface NeutralSwatch {
   token: string;
-  bg: string;
-  fg: string;
+  bgClass: string;
+  fgClass: string;
 }
 
 interface ToneSpec {
   severity: "base" | "primary" | "secondary" | "info" | "success" | "warning" | "danger";
   label: string;
-  token: string;
 }
 
-const NEUTRAL_SWATCHES: TokenSwatch[] = [
-  { token: "--dx-surface-page", bg: "var(--dx-surface-page)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-surface-card", bg: "var(--dx-surface-card)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-surface-subtle", bg: "var(--dx-surface-subtle)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-surface-band", bg: "var(--dx-surface-band)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-surface-hover", bg: "var(--dx-surface-hover)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-surface-active", bg: "var(--dx-surface-active)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-border-hairline", bg: "var(--dx-border-hairline)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-border-strong", bg: "var(--dx-border-strong)", fg: "var(--dx-ink-primary)" },
-  { token: "--dx-ink-muted", bg: "var(--dx-ink-muted)", fg: "var(--dx-on-brand)" },
-  { token: "--dx-ink-secondary", bg: "var(--dx-ink-secondary)", fg: "var(--dx-on-brand)" },
-  { token: "--dx-ink-heading", bg: "var(--dx-ink-heading)", fg: "var(--dx-on-brand)" },
-  { token: "--dx-ink-primary", bg: "var(--dx-ink-primary)", fg: "var(--dx-surface-page)" },
+const NEUTRAL_SWATCHES: NeutralSwatch[] = [
+  { token: "surface-page", bgClass: "dx-bg-surface-page", fgClass: "dx-color-ink-primary" },
+  { token: "surface-card", bgClass: "dx-bg-surface-card", fgClass: "dx-color-ink-primary" },
+  { token: "surface-subtle", bgClass: "dx-bg-surface-subtle", fgClass: "dx-color-ink-primary" },
+  { token: "surface-band", bgClass: "dx-bg-surface-band", fgClass: "dx-color-ink-primary" },
+  { token: "surface-hover", bgClass: "dx-bg-surface-hover", fgClass: "dx-color-ink-primary" },
+  { token: "surface-active", bgClass: "dx-bg-surface-active", fgClass: "dx-color-ink-primary" },
+  { token: "border-hairline", bgClass: "dx-bg-border-hairline", fgClass: "dx-color-ink-primary" },
+  { token: "border-strong", bgClass: "dx-bg-border-strong", fgClass: "dx-color-ink-primary" },
+  { token: "ink-muted", bgClass: "dx-bg-ink-muted", fgClass: "dx-color-on-primary" },
+  { token: "ink-secondary", bgClass: "dx-bg-ink-secondary", fgClass: "dx-color-on-primary" },
+  { token: "ink-heading", bgClass: "dx-bg-ink-heading", fgClass: "dx-color-on-primary" },
+  { token: "ink-primary", bgClass: "dx-bg-ink-primary", fgClass: "dx-color-surface-page" },
 ];
 
 const CORE_TONES: ToneSpec[] = [
-  { severity: "base", label: "base", token: "--dx-surface-band" },
-  { severity: "primary", label: "primary", token: "--dx-brand" },
-  { severity: "secondary", label: "secondary", token: "--dx-secondary" },
+  { severity: "base", label: "base" },
+  { severity: "primary", label: "primary" },
+  { severity: "secondary", label: "secondary" },
 ];
 
 const STATUS_TONES: ToneSpec[] = [
-  { severity: "info", label: "info", token: "--dx-info-dot" },
-  { severity: "success", label: "success", token: "--dx-ok-dot" },
-  { severity: "warning", label: "warning", token: "--dx-warn-dot" },
-  { severity: "danger", label: "danger", token: "--dx-err-dot" },
+  { severity: "info", label: "info" },
+  { severity: "success", label: "success" },
+  { severity: "warning", label: "warning" },
+  { severity: "danger", label: "danger" },
 ];
 
 const SHADES = ["lighter", "light", "dark", "darker"] as const;
 
-const SERIES_TOKENS = Array.from({ length: 12 }, (_, idx) => {
-  const n = idx + 1;
-  return {
-    token: `--dx-series-${n}`,
-    value: `var(--dx-series-${n})`,
-  };
-});
+const SERIES_TOKENS = Array.from({ length: 12 }, (_, idx) => `series-${idx + 1}`);
 
 interface UtilityColor {
-  label: string;
-  copyValue: string;
-  bg: string;
-  fg: string;
-  color: string;
-  border: string;
+  name: string;
+  fgClass: string;
 }
 
 const UTILITY_COLORS: UtilityColor[] = [
-  {
-    label: "--dx-surface-page",
-    copyValue: "var(--dx-surface-page)",
-    bg: "var(--dx-surface-page)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-surface-page)",
-    border: "var(--dx-surface-page)",
-  },
-  {
-    label: "--dx-surface-subtle",
-    copyValue: "var(--dx-surface-subtle)",
-    bg: "var(--dx-surface-subtle)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-surface-subtle)",
-    border: "var(--dx-surface-subtle)",
-  },
-  {
-    label: "--dx-surface-band",
-    copyValue: "var(--dx-surface-band)",
-    bg: "var(--dx-surface-band)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-surface-band)",
-    border: "var(--dx-surface-band)",
-  },
-  {
-    label: "--dx-surface-hover",
-    copyValue: "var(--dx-surface-hover)",
-    bg: "var(--dx-surface-hover)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-surface-hover)",
-    border: "var(--dx-surface-hover)",
-  },
-  {
-    label: "--dx-surface-active",
-    copyValue: "var(--dx-surface-active)",
-    bg: "var(--dx-surface-active)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-surface-active)",
-    border: "var(--dx-surface-active)",
-  },
-  {
-    label: "--dx-border-hairline",
-    copyValue: "var(--dx-border-hairline)",
-    bg: "var(--dx-border-hairline)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-border-hairline)",
-    border: "var(--dx-border-hairline)",
-  },
-  {
-    label: "--dx-border-strong",
-    copyValue: "var(--dx-border-strong)",
-    bg: "var(--dx-border-strong)",
-    fg: "var(--dx-ink-primary)",
-    color: "var(--dx-border-strong)",
-    border: "var(--dx-border-strong)",
-  },
-  {
-    label: "--dx-ink-muted",
-    copyValue: "var(--dx-ink-muted)",
-    bg: "var(--dx-ink-muted)",
-    fg: "var(--dx-on-brand)",
-    color: "var(--dx-ink-muted)",
-    border: "var(--dx-ink-muted)",
-  },
-  {
-    label: "--dx-ink-secondary",
-    copyValue: "var(--dx-ink-secondary)",
-    bg: "var(--dx-ink-secondary)",
-    fg: "var(--dx-on-brand)",
-    color: "var(--dx-ink-secondary)",
-    border: "var(--dx-ink-secondary)",
-  },
-  {
-    label: "--dx-ink-heading",
-    copyValue: "var(--dx-ink-heading)",
-    bg: "var(--dx-ink-heading)",
-    fg: "var(--dx-on-brand)",
-    color: "var(--dx-ink-heading)",
-    border: "var(--dx-ink-heading)",
-  },
-  {
-    label: "--dx-ink-primary",
-    copyValue: "var(--dx-ink-primary)",
-    bg: "var(--dx-ink-primary)",
-    fg: "var(--dx-surface-page)",
-    color: "var(--dx-ink-primary)",
-    border: "var(--dx-ink-primary)",
-  },
-  {
-    label: "--dx-brand-soft",
-    copyValue: "var(--dx-brand-soft)",
-    bg: "var(--dx-brand-soft)",
-    fg: "var(--dx-brand-text)",
-    color: "var(--dx-brand-soft)",
-    border: "var(--dx-brand-soft)",
-  },
-  {
-    label: "--dx-brand",
-    copyValue: "var(--dx-brand)",
-    bg: "var(--dx-brand)",
-    fg: "var(--dx-on-brand)",
-    color: "var(--dx-brand)",
-    border: "var(--dx-brand)",
-  },
-  {
-    label: "--dx-brand-hover",
-    copyValue: "var(--dx-brand-hover)",
-    bg: "var(--dx-brand-hover)",
-    fg: "var(--dx-on-brand)",
-    color: "var(--dx-brand-hover)",
-    border: "var(--dx-brand-hover)",
-  },
-  {
-    label: "--dx-info-bg",
-    copyValue: "var(--dx-info-bg)",
-    bg: "var(--dx-info-bg)",
-    fg: "var(--dx-info-text)",
-    color: "var(--dx-info-bg)",
-    border: "var(--dx-info-bg)",
-  },
-  {
-    label: "--dx-info-dot",
-    copyValue: "var(--dx-info-dot)",
-    bg: "var(--dx-info-dot)",
-    fg: "var(--dx-on-info)",
-    color: "var(--dx-info-dot)",
-    border: "var(--dx-info-dot)",
-  },
-  {
-    label: "--dx-info-text",
-    copyValue: "var(--dx-info-text)",
-    bg: "var(--dx-info-text)",
-    fg: "var(--dx-on-info)",
-    color: "var(--dx-info-text)",
-    border: "var(--dx-info-text)",
-  },
-  {
-    label: "--dx-ok-bg",
-    copyValue: "var(--dx-ok-bg)",
-    bg: "var(--dx-ok-bg)",
-    fg: "var(--dx-ok-text)",
-    color: "var(--dx-ok-bg)",
-    border: "var(--dx-ok-bg)",
-  },
-  {
-    label: "--dx-ok-dot",
-    copyValue: "var(--dx-ok-dot)",
-    bg: "var(--dx-ok-dot)",
-    fg: "var(--dx-on-ok)",
-    color: "var(--dx-ok-dot)",
-    border: "var(--dx-ok-dot)",
-  },
-  {
-    label: "--dx-ok-text",
-    copyValue: "var(--dx-ok-text)",
-    bg: "var(--dx-ok-text)",
-    fg: "var(--dx-on-ok)",
-    color: "var(--dx-ok-text)",
-    border: "var(--dx-ok-text)",
-  },
-  {
-    label: "--dx-warn-bg",
-    copyValue: "var(--dx-warn-bg)",
-    bg: "var(--dx-warn-bg)",
-    fg: "var(--dx-warn-text)",
-    color: "var(--dx-warn-bg)",
-    border: "var(--dx-warn-bg)",
-  },
-  {
-    label: "--dx-warn-dot",
-    copyValue: "var(--dx-warn-dot)",
-    bg: "var(--dx-warn-dot)",
-    fg: "var(--dx-on-warn)",
-    color: "var(--dx-warn-dot)",
-    border: "var(--dx-warn-dot)",
-  },
-  {
-    label: "--dx-warn-text",
-    copyValue: "var(--dx-warn-text)",
-    bg: "var(--dx-warn-text)",
-    fg: "var(--dx-on-warn)",
-    color: "var(--dx-warn-text)",
-    border: "var(--dx-warn-text)",
-  },
-  {
-    label: "--dx-err-bg",
-    copyValue: "var(--dx-err-bg)",
-    bg: "var(--dx-err-bg)",
-    fg: "var(--dx-err-text)",
-    color: "var(--dx-err-bg)",
-    border: "var(--dx-err-bg)",
-  },
-  {
-    label: "--dx-err-dot",
-    copyValue: "var(--dx-err-dot)",
-    bg: "var(--dx-err-dot)",
-    fg: "var(--dx-on-err)",
-    color: "var(--dx-err-dot)",
-    border: "var(--dx-err-dot)",
-  },
-  {
-    label: "--dx-err-text",
-    copyValue: "var(--dx-err-text)",
-    bg: "var(--dx-err-text)",
-    fg: "var(--dx-on-err)",
-    color: "var(--dx-err-text)",
-    border: "var(--dx-err-text)",
-  },
-  ...SERIES_TOKENS.map((s) => ({
-    label: s.token,
-    copyValue: s.value,
-    bg: s.value,
-    fg: "var(--dx-on-brand)",
-    color: s.value,
-    border: s.value,
-  })),
+  { name: "surface-page", fgClass: "dx-color-ink-primary" },
+  { name: "surface-subtle", fgClass: "dx-color-ink-primary" },
+  { name: "surface-band", fgClass: "dx-color-ink-primary" },
+  { name: "surface-hover", fgClass: "dx-color-ink-primary" },
+  { name: "surface-active", fgClass: "dx-color-ink-primary" },
+  { name: "border-hairline", fgClass: "dx-color-ink-primary" },
+  { name: "border-strong", fgClass: "dx-color-ink-primary" },
+  { name: "ink-muted", fgClass: "dx-color-on-primary" },
+  { name: "ink-secondary", fgClass: "dx-color-on-primary" },
+  { name: "ink-heading", fgClass: "dx-color-on-primary" },
+  { name: "ink-primary", fgClass: "dx-color-surface-page" },
+  { name: "base", fgClass: "dx-color-on-base" },
+  { name: "base-lighter", fgClass: "dx-color-on-base-lighter" },
+  { name: "base-dark", fgClass: "dx-color-on-base-dark" },
+  { name: "primary", fgClass: "dx-color-on-primary" },
+  { name: "primary-lighter", fgClass: "dx-color-on-primary-lighter" },
+  { name: "primary-light", fgClass: "dx-color-on-primary-light" },
+  { name: "primary-dark", fgClass: "dx-color-on-primary-dark" },
+  { name: "primary-darker", fgClass: "dx-color-on-primary-darker" },
+  { name: "secondary", fgClass: "dx-color-on-secondary" },
+  { name: "secondary-lighter", fgClass: "dx-color-on-secondary-lighter" },
+  { name: "secondary-dark", fgClass: "dx-color-on-secondary-dark" },
+  { name: "info", fgClass: "dx-color-on-info" },
+  { name: "info-lighter", fgClass: "dx-color-on-info-lighter" },
+  { name: "info-dark", fgClass: "dx-color-on-info-dark" },
+  { name: "success", fgClass: "dx-color-on-success" },
+  { name: "success-lighter", fgClass: "dx-color-on-success-lighter" },
+  { name: "success-dark", fgClass: "dx-color-on-success-dark" },
+  { name: "warning", fgClass: "dx-color-on-warning" },
+  { name: "warning-lighter", fgClass: "dx-color-on-warning-lighter" },
+  { name: "warning-dark", fgClass: "dx-color-on-warning-dark" },
+  { name: "danger", fgClass: "dx-color-on-danger" },
+  { name: "danger-lighter", fgClass: "dx-color-on-danger-lighter" },
+  { name: "danger-dark", fgClass: "dx-color-on-danger-dark" },
+  ...SERIES_TOKENS.map((name) => ({ name, fgClass: "dx-color-on-primary" })),
 ];
 
 function copyToken(value: string, onAction: (msg: string) => void) {
@@ -298,11 +106,11 @@ function ToneCard({
       <div className="dx-preview-swatch-group">
         <button
           type="button"
-          className={`dx-preview-swatch dx-preview-swatch--tone dx-tone--${tone.severity}`}
-          onClick={() => onCopy(`var(${tone.token})`)}
-          title={`Copy var(${tone.token})`}
+          className={`dx-preview-swatch dx-bg-${tone.severity} dx-color-on-${tone.severity}`}
+          onClick={() => onCopy(`var(--dx-${tone.severity})`)}
+          title={`Copy var(--dx-${tone.severity})`}
         >
-          <span>{tone.label}</span>
+          <span>--dx-{tone.label}</span>
         </button>
       </div>
       <div className="dx-preview-swatch-group">
@@ -310,12 +118,12 @@ function ToneCard({
           <button
             key={shade}
             type="button"
-            className={`dx-preview-swatch dx-preview-swatch--compact dx-preview-swatch--tone dx-tone--${tone.severity} dx-shade--${shade}`}
-            onClick={() => onCopy(`.dx-tone--${tone.severity}.dx-shade--${shade}`)}
-            title={`Copy .dx-tone--${tone.severity}.dx-shade--${shade}`}
+            className={`dx-preview-swatch dx-preview-swatch--compact dx-bg-${tone.severity}-${shade} dx-color-on-${tone.severity}-${shade}`}
+            onClick={() => onCopy(`var(--dx-${tone.severity}-${shade})`)}
+            title={`Copy var(--dx-${tone.severity}-${shade})`}
           >
             <span>
-              {tone.label}-{shade}
+              --dx-{tone.label}-{shade}
             </span>
           </button>
         ))}
@@ -342,9 +150,9 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
               Colors
             </Text>
             <Text variant="subtitle1" as="p" muted>
-              Root theme tokens, orthogonal tone shades, and data-visualization series colors.
-              Switch the theme or color mode in the header to preview live values. Click any swatch
-              to copy its token or class.
+              Root theme tokens, semantic palette shades with paired <code>on-*</code> foregrounds,
+              and data-visualization series colors. Switch the theme or color mode in the header to
+              preview live values. Click any swatch to copy its CSS variable or utility class.
             </Text>
           </Stack>
 
@@ -352,7 +160,7 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
             <DemoSection
               id="theme-colors"
               title="Theme Colors"
-              description="Neutral surface, border, and ink tokens alongside severity × shade tones from the orthogonal variant engine."
+              description="Neutral surface, border, and ink tokens alongside semantic palettes and shades rendered with .dx-bg-* and .dx-color-on-* utilities."
             >
               <Row gap={16}>
                 <Column span={12} spanMD={3}>
@@ -361,12 +169,11 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
                       <button
                         key={swatch.token}
                         type="button"
-                        className="dx-preview-swatch dx-preview-swatch--compact"
-                        style={{ background: swatch.bg, color: swatch.fg }}
-                        onClick={() => handleCopy(`var(${swatch.token})`)}
-                        title={`Copy var(${swatch.token})`}
+                        className={`dx-preview-swatch dx-preview-swatch--compact ${swatch.bgClass} ${swatch.fgClass}`}
+                        onClick={() => handleCopy(`var(--dx-${swatch.token})`)}
+                        title={`Copy var(--dx-${swatch.token})`}
                       >
-                        <span>{swatch.token}</span>
+                        <span>--dx-{swatch.token}</span>
                       </button>
                     ))}
                   </div>
@@ -398,20 +205,19 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
               description="Twelve ordered chart and data-visualization palette tokens (--dx-series-1 through --dx-series-12)."
             >
               <div className="dx-preview-series-strip">
-                {SERIES_TOKENS.map((s) => (
+                {SERIES_TOKENS.map((name) => (
                   <button
-                    key={s.token}
+                    key={name}
                     type="button"
                     className="dx-preview-series-item"
-                    onClick={() => handleCopy(`var(${s.token})`)}
-                    title={`Copy var(${s.token})`}
+                    onClick={() => handleCopy(`var(--dx-${name})`)}
+                    title={`Copy var(--dx-${name})`}
                   >
                     <span
-                      className="dx-preview-series-chip"
-                      style={{ background: s.value }}
+                      className={`dx-preview-series-chip dx-bg-${name}`}
                       aria-hidden="true"
                     />
-                    <span className="dx-preview-series-label">{s.token}</span>
+                    <span className="dx-preview-series-label">--dx-{name}</span>
                   </button>
                 ))}
               </div>
@@ -419,8 +225,8 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
 
             <DemoSection
               id="token-usage"
-              title="Background, Text & Border Tokens"
-              description="Compare token legibility as backgrounds, foreground text on light and dark surfaces, and 1px borders."
+              title="Utility Classes: Background, Text & Border"
+              description="Click any row to copy its .dx-bg-*, .dx-color-*, or .dx-border-color-* utility class."
             >
               <Row gap={16}>
                 <Column span={12} spanMD={3}>
@@ -431,13 +237,12 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
                     <div className="dx-preview-color-list">
                       {UTILITY_COLORS.map((item) => (
                         <button
-                          key={`bg-${item.label}`}
+                          key={`bg-${item.name}`}
                           type="button"
-                          className="dx-preview-color-row"
-                          style={{ background: item.bg, color: item.fg }}
-                          onClick={() => handleCopy(item.copyValue)}
+                          className={`dx-preview-color-row dx-bg-${item.name} ${item.fgClass}`}
+                          onClick={() => handleCopy(`.dx-bg-${item.name}`)}
                         >
-                          {item.label}
+                          .dx-bg-{item.name}
                         </button>
                       ))}
                     </div>
@@ -452,13 +257,12 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
                     <div className="dx-preview-color-list dx-preview-color-list--light">
                       {UTILITY_COLORS.map((item) => (
                         <button
-                          key={`light-${item.label}`}
+                          key={`light-${item.name}`}
                           type="button"
-                          className="dx-preview-color-row"
-                          style={{ color: item.color }}
-                          onClick={() => handleCopy(item.copyValue)}
+                          className={`dx-preview-color-row dx-preview-color-row--plain dx-color-${item.name}`}
+                          onClick={() => handleCopy(`.dx-color-${item.name}`)}
                         >
-                          {item.label}
+                          .dx-color-{item.name}
                         </button>
                       ))}
                     </div>
@@ -473,13 +277,12 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
                     <div className="dx-preview-color-list dx-preview-color-list--dark">
                       {UTILITY_COLORS.map((item) => (
                         <button
-                          key={`dark-${item.label}`}
+                          key={`dark-${item.name}`}
                           type="button"
-                          className="dx-preview-color-row"
-                          style={{ color: item.color }}
-                          onClick={() => handleCopy(item.copyValue)}
+                          className={`dx-preview-color-row dx-preview-color-row--plain dx-color-${item.name}`}
+                          onClick={() => handleCopy(`.dx-color-${item.name}`)}
                         >
-                          {item.label}
+                          .dx-color-{item.name}
                         </button>
                       ))}
                     </div>
@@ -494,13 +297,12 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
                     <div className="dx-preview-border-list">
                       {UTILITY_COLORS.map((item) => (
                         <button
-                          key={`border-${item.label}`}
+                          key={`border-${item.name}`}
                           type="button"
-                          className="dx-preview-border-row"
-                          style={{ borderColor: item.border }}
-                          onClick={() => handleCopy(item.copyValue)}
+                          className={`dx-preview-border-row dx-border-color-${item.name}`}
+                          onClick={() => handleCopy(`.dx-border-color-${item.name}`)}
                         >
-                          {item.label}
+                          .dx-border-color-{item.name}
                         </button>
                       ))}
                     </div>
@@ -520,7 +322,7 @@ export function ColorsPage({ onAction }: { onAction: (msg: string) => void }) {
           items={[
             { id: "theme-colors", label: "Theme Colors" },
             { id: "series-colors", label: "Series Colors" },
-            { id: "token-usage", label: "Background, Text & Border Tokens" },
+            { id: "token-usage", label: "Utility Classes" },
           ]}
         />
       </aside>

@@ -1,4 +1,5 @@
-import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
+import type { Key, KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
+import { Children, isValidElement, useState } from "react";
 import { Icon, renderIcon } from "../fundamentals/Icon.js";
 
 export interface PanelMenuItemData {
@@ -14,7 +15,20 @@ export interface PanelMenuItemData {
 }
 
 export interface PanelMenuItemProps {
-  item: PanelMenuItemData;
+  item?: PanelMenuItemData;
+  /** Declarative item key (used when composing children). */
+  itemKey?: string;
+  /** Declarative label (alias for item.label). */
+  label?: string;
+  text?: string;
+  href?: string;
+  icon?: string | ReactNode;
+  iconColor?: string;
+  badge?: string | number;
+  disabled?: boolean;
+  onClick?: () => void;
+  items?: PanelMenuItemData[];
+  children?: ReactNode;
   depth?: number;
   compact?: boolean;
   stacked?: boolean;
@@ -22,16 +36,71 @@ export interface PanelMenuItemProps {
   renderMode?: "lazy" | "keepMounted";
   activeKey?: string;
   focusedKey?: string | null;
-  expandedKeys: string[];
-  onToggle: (key: string) => void;
+  /** Initial expanded keys when used standalone (uncontrolled). */
+  defaultExpandedKeys?: string[];
+  /** Controlled expanded keys; supply `onToggle` to update them. */
+  expandedKeys?: string[];
+  onToggle?: (key: string) => void;
   onSelect?: (item: PanelMenuItemData) => void;
   onFocusKey?: (key: string) => void;
   onKeyDown?: (e: ReactKeyboardEvent<HTMLElement>, key: string) => void;
   registerRef?: (key: string, el: HTMLElement | null) => void;
 }
 
+type DeclarativeItemFields = Pick<
+  PanelMenuItemProps,
+  | "item"
+  | "itemKey"
+  | "label"
+  | "text"
+  | "href"
+  | "icon"
+  | "iconColor"
+  | "badge"
+  | "disabled"
+  | "onClick"
+  | "items"
+  | "children"
+>;
+
+function resolvePanelMenuItemData(
+  props: DeclarativeItemFields,
+  elementKey?: Key | null,
+): PanelMenuItemData | null {
+  const base = props.item;
+  const label = props.label ?? props.text ?? base?.label ?? "";
+  if (!label) return null;
+  const nested = props.children
+    ? panelMenuItemDataListFromChildren(props.children)
+    : [];
+  const fallbackKey = elementKey != null ? String(elementKey) : undefined;
+  const key = props.itemKey ?? base?.key ?? fallbackKey ?? label;
+  return {
+    key,
+    label,
+    href: props.href ?? base?.href,
+    icon: props.icon ?? base?.icon,
+    iconColor: props.iconColor ?? base?.iconColor,
+    badge: props.badge ?? base?.badge,
+    disabled: props.disabled ?? base?.disabled,
+    onClick: props.onClick ?? base?.onClick,
+    items: nested.length > 0 ? nested : (props.items ?? base?.items),
+  };
+}
+
 export function PanelMenuItem({
   item,
+  itemKey,
+  label,
+  text,
+  href,
+  icon,
+  iconColor,
+  badge,
+  disabled,
+  onClick,
+  items,
+  children,
   depth = 0,
   compact = false,
   stacked = false,
@@ -39,6 +108,7 @@ export function PanelMenuItem({
   renderMode = "lazy",
   activeKey,
   focusedKey,
+  defaultExpandedKeys = [],
   expandedKeys,
   onToggle,
   onSelect,
@@ -46,19 +116,50 @@ export function PanelMenuItem({
   onKeyDown,
   registerRef,
 }: PanelMenuItemProps) {
-  const hasChildren = Boolean(item.items && item.items.length > 0);
-  const isExpanded = expandedKeys.includes(item.key);
-  const isActive = activeKey === item.key;
+  const [internalExpandedKeys, setInternalExpandedKeys] = useState<string[]>(defaultExpandedKeys);
+  const isControlled = expandedKeys !== undefined;
+  const effectiveExpandedKeys = isControlled ? expandedKeys : internalExpandedKeys;
+  const effectiveOnToggle = (key: string) => {
+    if (!isControlled) {
+      setInternalExpandedKeys((prev) =>
+        prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
+      );
+    }
+    onToggle?.(key);
+  };
+
+  const resolvedItem = resolvePanelMenuItemData({
+    item,
+    itemKey,
+    label,
+    text,
+    href,
+    icon,
+    iconColor,
+    badge,
+    disabled,
+    onClick,
+    items,
+    children,
+  });
+
+  if (!resolvedItem) {
+    return null;
+  }
+
+  const hasChildren = Boolean(resolvedItem.items && resolvedItem.items.length > 0);
+  const isExpanded = effectiveExpandedKeys.includes(resolvedItem.key);
+  const isActive = activeKey === resolvedItem.key;
 
   const className = `dx-nav-item ${isActive ? "dx-nav-item--active" : ""} ${
-    item.disabled ? "dx-panel-menu__item--disabled" : ""
+    resolvedItem.disabled ? "dx-panel-menu__item--disabled" : ""
   }`.trim();
 
   const tabIndex =
     focusedKey !== undefined
-      ? item.disabled
+      ? resolvedItem.disabled
         ? -1
-        : focusedKey === item.key
+        : focusedKey === resolvedItem.key
           ? 0
           : -1
       : undefined;
@@ -66,15 +167,15 @@ export function PanelMenuItem({
   const innerContent = (
     <>
       <span className="dx-panel-menu__lead">
-        {renderIcon(item.icon, {
+        {renderIcon(resolvedItem.icon, {
           size: stacked ? 20 : depth === 0 ? 18 : 16,
-          color: item.iconColor,
+          color: resolvedItem.iconColor,
         })}
-        <span className="dx-panel-menu__label">{item.label}</span>
+        <span className="dx-panel-menu__label">{resolvedItem.label}</span>
       </span>
       <span className="dx-panel-menu__trail">
-        {item.badge !== undefined ? (
-          <span className="dx-nav-count">{item.badge}</span>
+        {resolvedItem.badge !== undefined ? (
+          <span className="dx-nav-count">{resolvedItem.badge}</span>
         ) : null}
         {hasChildren && showArrow ? (
           <span
@@ -94,24 +195,24 @@ export function PanelMenuItem({
 
   return (
     <div className="dx-panel-menu__node">
-      {!hasChildren && item.href && !item.disabled ? (
+      {!hasChildren && resolvedItem.href && !resolvedItem.disabled ? (
         <a
-          ref={(el) => registerRef?.(item.key, el)}
-          href={item.href}
+          ref={(el) => registerRef?.(resolvedItem.key, el)}
+          href={resolvedItem.href}
           tabIndex={tabIndex}
-          title={compact ? item.label : undefined}
-          aria-label={compact ? item.label : undefined}
+          title={compact ? resolvedItem.label : undefined}
+          aria-label={compact ? resolvedItem.label : undefined}
           aria-current={isActive ? "page" : undefined}
-          onFocus={() => onFocusKey?.(item.key)}
-          onKeyDown={(e) => onKeyDown?.(e, item.key)}
+          onFocus={() => onFocusKey?.(resolvedItem.key)}
+          onKeyDown={(e) => onKeyDown?.(e, resolvedItem.key)}
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
               return;
             }
-            if (onSelect || item.onClick) {
+            if (onSelect || resolvedItem.onClick) {
               e.preventDefault();
-              item.onClick?.();
-              onSelect?.(item);
+              resolvedItem.onClick?.();
+              onSelect?.(resolvedItem);
             }
           }}
           className={className}
@@ -120,23 +221,23 @@ export function PanelMenuItem({
         </a>
       ) : (
         <button
-          ref={(el) => registerRef?.(item.key, el)}
+          ref={(el) => registerRef?.(resolvedItem.key, el)}
           type="button"
-          disabled={item.disabled}
+          disabled={resolvedItem.disabled}
           tabIndex={tabIndex}
-          title={compact ? item.label : undefined}
-          aria-label={compact ? item.label : undefined}
+          title={compact ? resolvedItem.label : undefined}
+          aria-label={compact ? resolvedItem.label : undefined}
           aria-expanded={hasChildren ? isExpanded : undefined}
           aria-current={!hasChildren && isActive ? "page" : undefined}
-          onFocus={() => onFocusKey?.(item.key)}
-          onKeyDown={(e) => onKeyDown?.(e, item.key)}
+          onFocus={() => onFocusKey?.(resolvedItem.key)}
+          onKeyDown={(e) => onKeyDown?.(e, resolvedItem.key)}
           onClick={() => {
-            if (item.disabled) return;
+            if (resolvedItem.disabled) return;
             if (hasChildren) {
-              onToggle(item.key);
+              effectiveOnToggle(resolvedItem.key);
             } else {
-              item.onClick?.();
-              onSelect?.(item);
+              resolvedItem.onClick?.();
+              onSelect?.(resolvedItem);
             }
           }}
           className={className}
@@ -146,7 +247,7 @@ export function PanelMenuItem({
       )}
       {shouldRenderChildren ? (
         <div className="dx-panel-menu__children" hidden={!isExpanded}>
-          {item.items!.map((child) => (
+          {resolvedItem.items!.map((child) => (
             <PanelMenuItem
               key={child.key}
               item={child}
@@ -157,8 +258,8 @@ export function PanelMenuItem({
               renderMode={renderMode}
               activeKey={activeKey}
               focusedKey={focusedKey}
-              expandedKeys={expandedKeys}
-              onToggle={onToggle}
+              expandedKeys={effectiveExpandedKeys}
+              onToggle={effectiveOnToggle}
               onSelect={onSelect}
               onFocusKey={onFocusKey}
               onKeyDown={onKeyDown}
@@ -170,3 +271,23 @@ export function PanelMenuItem({
     </div>
   );
 }
+
+export function panelMenuItemDataFromNode(node: unknown): PanelMenuItemData | null {
+  if (!isValidElement(node)) return null;
+  if (node.type !== PanelMenuItem) return null;
+  return resolvePanelMenuItemData(
+    (node.props ?? {}) as DeclarativeItemFields,
+    node.key,
+  );
+}
+
+export function panelMenuItemDataListFromChildren(children: ReactNode): PanelMenuItemData[] {
+  const out: PanelMenuItemData[] = [];
+  Children.forEach(children, (child) => {
+    const data = panelMenuItemDataFromNode(child);
+    if (data) out.push(data);
+  });
+  return out;
+}
+
+PanelMenuItem.displayName = "PanelMenuItem";

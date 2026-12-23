@@ -1,11 +1,8 @@
-/* @devstroop/dx-ui — Base Stylesheet (Theme-Agnostic Structure + Default Tokens) */
+/* @devstroop/dx-ui — Base Stylesheet (Full Standalone Default Theme: Light & Dark) */
 
-@use "layers";
-@use "tokens-default";
-@use "fonts";
-@use "reset";
-@use "scrollbar";
-@use "icons";
-@use "typography";
-@use "variants";
-@use "components";
+@use "bundle" with (
+  $base: false,
+  $font-path: "./fonts",
+  $include-inter: true
+);
+@use "themes/default-vars";

@@ -31,7 +31,7 @@ export const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextB
     mono = false,
     invalid = false,
     visible = true,
-    size = "lg",
+    size = "md",
     leadingIcon,
     trailing,
     clearable = false,

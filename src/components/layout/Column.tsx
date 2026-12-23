@@ -90,28 +90,51 @@ export function Column({
   children,
   ...rest
 }: ColumnProps) {
+  // Cascade breakpoint values explicitly so nested <Column> elements never
+  // inherit an ancestor Column's --_col-*-{bp} custom properties.
+  const xsSpan = spanXS ?? span;
+  const smSpan = spanSM ?? xsSpan;
+  const mdSpan = spanMD ?? smSpan;
+  const lgSpan = spanLG ?? mdSpan;
+  const xlSpan = spanXL ?? lgSpan;
+  const xxSpan = spanXX ?? xlSpan;
+
+  const xsStart = offsetToStart(offsetXS ?? offset) ?? "auto";
+  const smStart = offsetToStart(offsetSM) ?? xsStart;
+  const mdStart = offsetToStart(offsetMD) ?? smStart;
+  const lgStart = offsetToStart(offsetLG) ?? mdStart;
+  const xlStart = offsetToStart(offsetXL) ?? lgStart;
+  const xxStart = offsetToStart(offsetXX) ?? xlStart;
+
+  const xsOrder = resolveOrder(orderXS ?? order) ?? 0;
+  const smOrder = resolveOrder(orderSM) ?? xsOrder;
+  const mdOrder = resolveOrder(orderMD) ?? smOrder;
+  const lgOrder = resolveOrder(orderLG) ?? mdOrder;
+  const xlOrder = resolveOrder(orderXL) ?? lgOrder;
+  const xxOrder = resolveOrder(orderXX) ?? xlOrder;
+
   const colStyle: ColumnStyleVars = {
     "--_col-span": span,
-    ...(spanXS !== undefined ? { "--_col-span-xs": spanXS } : {}),
-    ...(spanSM !== undefined ? { "--_col-span-sm": spanSM } : {}),
-    ...(spanMD !== undefined ? { "--_col-span-md": spanMD } : {}),
-    ...(spanLG !== undefined ? { "--_col-span-lg": spanLG } : {}),
-    ...(spanXL !== undefined ? { "--_col-span-xl": spanXL } : {}),
-    ...(spanXX !== undefined ? { "--_col-span-xx": spanXX } : {}),
-    ...(offset !== undefined ? { "--_col-start": offsetToStart(offset) } : {}),
-    ...(offsetXS !== undefined ? { "--_col-start-xs": offsetToStart(offsetXS) } : {}),
-    ...(offsetSM !== undefined ? { "--_col-start-sm": offsetToStart(offsetSM) } : {}),
-    ...(offsetMD !== undefined ? { "--_col-start-md": offsetToStart(offsetMD) } : {}),
-    ...(offsetLG !== undefined ? { "--_col-start-lg": offsetToStart(offsetLG) } : {}),
-    ...(offsetXL !== undefined ? { "--_col-start-xl": offsetToStart(offsetXL) } : {}),
-    ...(offsetXX !== undefined ? { "--_col-start-xx": offsetToStart(offsetXX) } : {}),
-    ...(order !== undefined ? { "--_col-order": resolveOrder(order) } : {}),
-    ...(orderXS !== undefined ? { "--_col-order-xs": resolveOrder(orderXS) } : {}),
-    ...(orderSM !== undefined ? { "--_col-order-sm": resolveOrder(orderSM) } : {}),
-    ...(orderMD !== undefined ? { "--_col-order-md": resolveOrder(orderMD) } : {}),
-    ...(orderLG !== undefined ? { "--_col-order-lg": resolveOrder(orderLG) } : {}),
-    ...(orderXL !== undefined ? { "--_col-order-xl": resolveOrder(orderXL) } : {}),
-    ...(orderXX !== undefined ? { "--_col-order-xx": resolveOrder(orderXX) } : {}),
+    "--_col-span-xs": xsSpan,
+    "--_col-span-sm": smSpan,
+    "--_col-span-md": mdSpan,
+    "--_col-span-lg": lgSpan,
+    "--_col-span-xl": xlSpan,
+    "--_col-span-xx": xxSpan,
+    "--_col-start": offsetToStart(offset) ?? "auto",
+    "--_col-start-xs": xsStart,
+    "--_col-start-sm": smStart,
+    "--_col-start-md": mdStart,
+    "--_col-start-lg": lgStart,
+    "--_col-start-xl": xlStart,
+    "--_col-start-xx": xxStart,
+    "--_col-order": resolveOrder(order) ?? 0,
+    "--_col-order-xs": xsOrder,
+    "--_col-order-sm": smOrder,
+    "--_col-order-md": mdOrder,
+    "--_col-order-lg": lgOrder,
+    "--_col-order-xl": xlOrder,
+    "--_col-order-xx": xxOrder,
     ...style,
   };
 

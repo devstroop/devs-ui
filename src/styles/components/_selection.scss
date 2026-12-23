@@ -15,7 +15,7 @@
     background: var(--_tone-bg, var(--dx-surface-band));
     color: var(--_tone-fg, var(--dx-ink-primary));
     font-size: var(--dx-text-sm);
-    font-weight: 500;
+    font-weight: var(--dx-weight-medium);
     line-height: 1;
     white-space: nowrap;
     cursor: default;
@@ -236,7 +236,7 @@
     }
 
     &__select-all {
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
     }
   }
 
@@ -664,7 +664,7 @@
       border: 0;
       background: transparent;
       padding: 2px;
-      font-size: 18px;
+      font-size: var(--dx-text-xl);
       line-height: 1;
       color: var(--dx-border-strong);
       cursor: pointer;

@@ -16,6 +16,7 @@ describe("Fab", () => {
     expect(btn.className).toContain("dx-variant--flat");
     expect(btn.className).toContain("dx-btn--lg");
 
+
     rerender(<Fab icon="add" size="md" aria-label="Medium FAB" />);
     const mdBtn = screen.getByRole("button", { name: "Medium FAB" });
     expect(mdBtn.className).toContain("dx-fab");

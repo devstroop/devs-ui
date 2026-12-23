@@ -5,14 +5,17 @@ import {
   useState,
   type HTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
 } from "react";
 import { PanelMenuItem, type PanelMenuItemData } from "./PanelMenuItem.js";
+import { panelMenuItemDataListFromChildren } from "./PanelMenuItem.js";
 
 export type PanelMenuDisplayStyle = "default" | "icon" | "stacked";
 export type PanelMenuRenderMode = "lazy" | "keepMounted";
 
 export interface PanelMenuProps extends HTMLAttributes<HTMLElement> {
-  items: PanelMenuItemData[];
+  items?: PanelMenuItemData[];
+  children?: ReactNode;
   activeKey?: string;
   multiple?: boolean;
   displayStyle?: PanelMenuDisplayStyle;
@@ -52,6 +55,7 @@ function flattenVisibleNodes(
 
 export function PanelMenu({
   items,
+  children,
   activeKey,
   multiple = true,
   displayStyle = "default",
@@ -73,9 +77,17 @@ export function PanelMenu({
   const [focusedKey, setFocusedKey] = useState<string | null>(activeKey ?? null);
   const itemRefs = useRef<Record<string, HTMLElement | null>>({});
 
+  const resolvedItems = useMemo(
+    () =>
+      items && items.length
+        ? items
+        : panelMenuItemDataListFromChildren(children),
+    [items, children],
+  );
+
   const visibleNodes = useMemo(
-    () => flattenVisibleNodes(items, expandedKeys),
-    [items, expandedKeys],
+    () => flattenVisibleNodes(resolvedItems, expandedKeys),
+    [resolvedItems, expandedKeys],
   );
 
   const enabledNodes = useMemo(
@@ -187,7 +199,7 @@ export function PanelMenu({
       style={style}
       {...rest}
     >
-      {items.map((item) => (
+      {resolvedItems.map((item) => (
         <PanelMenuItem
           key={item.key}
           item={item}

@@ -28,7 +28,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
     mono = false,
     invalid = false,
     visible = true,
-    size = "lg",
+    size = "md",
     rows = 4,
     cols,
     immediate = true,

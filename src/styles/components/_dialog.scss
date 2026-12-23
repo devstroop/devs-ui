@@ -1,4 +1,5 @@
 /* @devstroop/dx-ui — Dialog, ConfirmDialog & AlertDialog */
+@use "../mixins" as mx;
 
 @layer dx.components {
   .dx-dialog-backdrop {
@@ -87,7 +88,7 @@
   }
 
   .dx-dialog-head {
-    padding: var(--dx-space-4) var(--dx-space-6);
+    padding: var(--dx-space-5) var(--dx-space-5) var(--dx-space-3);
     border-bottom: 1px solid var(--dx-border-hairline);
     display: flex;
     align-items: flex-start;
@@ -117,8 +118,8 @@
 
   .dx-dialog-title {
     margin: 0;
-    font-size: var(--dx-text-lg);
-    font-weight: 600;
+    font-size: var(--dx-text-xl);
+    font-weight: var(--dx-weight-semibold);
     color: var(--dx-ink-primary);
   }
 
@@ -154,10 +155,12 @@
       opacity: var(--dx-disabled-opacity);
       cursor: not-allowed;
     }
+
+    @include mx.focus-ring;
   }
 
   .dx-dialog-body {
-    padding: var(--dx-space-6);
+    padding: var(--dx-space-5);
     display: flex;
     flex-direction: column;
     gap: var(--dx-space-4);
@@ -166,7 +169,7 @@
   }
 
   .dx-dialog-foot {
-    padding: var(--dx-space-3) var(--dx-space-6);
+    padding: var(--dx-space-3) var(--dx-space-5);
     border-top: 1px solid var(--dx-border-hairline);
     background: var(--dx-dialog-foot-bg);
     display: flex;
@@ -179,7 +182,7 @@
   .dx-confirm-dialog {
     &__description {
       color: var(--dx-ink-secondary);
-      line-height: 1.55;
+      line-height: var(--dx-leading-normal);
     }
   }
 }

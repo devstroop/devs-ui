@@ -174,7 +174,7 @@ Add handlers for saving a new or updated member (triggered only when `TemplateFo
 
 ## Step 4: Assemble the page, `Drawer`, `ConfirmDialog`, and `Notification`
 
-Return the composed layout. `DataGrid` provides built-in search (`searchable`) and pagination (`paginated`), while `Drawer` hosts the validated `TemplateForm`.
+Return the composed layout. `DataGrid` provides sorting, column filtering, and pagination (`paginated`), while `Drawer` hosts the validated `TemplateForm`.
 
 ```tsx
   return (
@@ -193,7 +193,6 @@ Return the composed layout. `DataGrid` provides built-in search (`searchable`) a
         rows={members}
         columns={columns}
         getRowKey={(row) => row.id}
-        searchable
         paginated
         pageSize={5}
         striped
@@ -276,7 +275,7 @@ Return the composed layout. `DataGrid` provides built-in search (`searchable`) a
 
 ## What you built
 
-- A searchable, sortable, paginated **`DataGrid`** with per-row actions and status **`Badge`** pills.
+- A sortable, filterable, paginated **`DataGrid`** with per-row actions and status **`Badge`** pills.
 - A slide-over **`Drawer`** containing a **`TemplateForm`** with **`RequiredValidator`** and **`EmailValidator`** rules.
 - A destructive **`ConfirmDialog`** guard before mutating state.
 - Live feedback via **`Notification`** toasts.

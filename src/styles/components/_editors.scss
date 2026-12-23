@@ -47,7 +47,7 @@
       color: var(--dx-ink-primary);
       font-family: var(--dx-mono);
       font-size: var(--dx-text-sm);
-      line-height: 1.6;
+      line-height: var(--dx-leading-relaxed);
       resize: vertical;
       outline: none;
 
@@ -96,7 +96,7 @@
       border-radius: var(--dx-radius-sm);
       background: var(--dx-input-bg);
       font-size: var(--dx-text-xs);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
       cursor: pointer;
     }
@@ -126,7 +126,7 @@
     &__content {
       padding: 12px;
       font-size: var(--dx-text-base);
-      line-height: 1.6;
+      line-height: var(--dx-leading-relaxed);
       color: var(--dx-ink-primary);
       outline: none;
     }

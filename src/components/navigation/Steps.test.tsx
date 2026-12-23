@@ -161,3 +161,16 @@ describe("Steps", () => {
     expect(container.querySelector(".dx-steps__panel--slide-backward")).not.toBeNull();
   });
 });
+
+describe("Steps bordered panel", () => {
+  it("is frameless by default and bordered when requested", () => {
+    const steps = [{ id: "s1", label: "One", content: "Panel 1" }];
+    const { container, rerender } = render(<Steps steps={steps} />);
+    const panel = container.querySelector(".dx-steps__panel") as HTMLElement;
+    expect(panel.className).not.toContain("dx-steps__panel--bordered");
+
+    rerender(<Steps steps={steps} bordered />);
+    const borderedPanel = container.querySelector(".dx-steps__panel") as HTMLElement;
+    expect(borderedPanel.className).toContain("dx-steps__panel--bordered");
+  });
+});

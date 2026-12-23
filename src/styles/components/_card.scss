@@ -54,7 +54,7 @@
   .dx-card-title {
     margin: 0;
     font-size: var(--dx-text-md);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     color: var(--dx-ink-primary);
   }
 
@@ -64,6 +64,11 @@
     flex-direction: row;
     flex-wrap: nowrap;
     gap: 0;
+
+    &:has(> .dx-card--filled) {
+      border-radius: var(--dx-card-radius);
+      box-shadow: var(--dx-card-shadow);
+    }
 
     > .dx-card {
       flex: 1 1 0;
@@ -79,6 +84,10 @@
         border-start-end-radius: var(--dx-card-radius);
         border-end-end-radius: var(--dx-card-radius);
       }
+    }
+
+    > .dx-card--filled {
+      box-shadow: none;
     }
 
     > .dx-card--filled + .dx-card--filled,
@@ -150,7 +159,7 @@
 
   .dx-kpi-label {
     font-size: var(--dx-text-sm);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: var(--dx-ink-muted);
@@ -158,8 +167,8 @@
 
   .dx-kpi-value {
     font-size: var(--dx-text-2xl);
-    font-weight: 600;
-    line-height: 1.2;
+    font-weight: var(--dx-weight-semibold);
+    line-height: var(--dx-leading-tight);
     color: var(--dx-ink-primary);
     font-variant-numeric: tabular-nums;
   }

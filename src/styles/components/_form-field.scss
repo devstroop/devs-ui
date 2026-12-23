@@ -236,12 +236,12 @@
     align-items: center;
     gap: 4px;
     font-size: var(--dx-text-sm);
-    font-weight: 600;
+    font-weight: var(--dx-weight-semibold);
     color: var(--dx-ink-secondary);
 
     &--muted {
       color: var(--dx-ink-muted);
-      font-weight: 400;
+      font-weight: var(--dx-weight-normal);
     }
 
     &__required {
@@ -259,7 +259,7 @@
     &__legend {
       padding: 0 8px;
       font-size: var(--dx-text-base);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
     }
 

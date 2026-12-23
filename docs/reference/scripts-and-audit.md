@@ -8,9 +8,9 @@ Defined in `package.json` (`pnpm@10.24.0`):
 | :--- | :--- | :--- |
 | `pnpm dev` | `pnpm build:css && vite --config preview/vite.config.ts` | Build CSS and start the interactive preview catalog with HMR |
 | `pnpm preview` | `pnpm build:css && vite --config preview/vite.config.ts` | Alias for `pnpm dev` |
-| `pnpm build:css` | `sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/*.woff2 src/assets/fonts/LICENSE-*.txt dist/fonts/` | Compile `base.css`, all theme stylesheets, and copy fonts and license files into `dist/` |
+| `pnpm build:css` | `sass --style=compressed --no-source-map src/styles/base.scss:dist/base.css src/styles/entries/structure.scss:dist/structure.css src/styles/entries/reset.scss:dist/reset.css src/styles/entries/fonts.scss:dist/fonts.css src/styles/entries/utilities.scss:dist/utilities.css src/styles/themes:dist/themes && mkdir -p dist/fonts && cp src/assets/fonts/*.woff2 src/assets/fonts/LICENSE-*.txt dist/fonts/` | Compile `base.css`, structure, reset, fonts, utilities, all theme stylesheets, and copy fonts and license files into `dist/` |
 | `pnpm build:js` | `tsc -p tsconfig.build.json` | Emit compiled ESM JavaScript and TypeScript `.d.ts` declarations into `dist/` |
-| `pnpm watch:css` | `sass --watch --no-source-map src/styles/base.scss:dist/base.css src/styles/themes:dist/themes` | Watch SCSS partials and recompile `dist/` on change |
+| `pnpm watch:css` | `sass --watch --no-source-map src/styles/base.scss:dist/base.css src/styles/entries/structure.scss:dist/structure.css src/styles/entries/reset.scss:dist/reset.css src/styles/entries/fonts.scss:dist/fonts.css src/styles/entries/utilities.scss:dist/utilities.css src/styles/themes:dist/themes` | Watch SCSS partials and recompile `dist/` on change |
 | `pnpm build:preview` | `pnpm build:css && vite build --config preview/vite.config.ts` | Compile CSS and build the static preview bundle |
 | `pnpm typecheck` | `tsc --noEmit` | Run strict TypeScript type-checking across `src/` and `preview/` |
 | `pnpm test` | `vitest run` | Run Vitest unit and component test suites once |

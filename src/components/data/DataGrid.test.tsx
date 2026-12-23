@@ -54,36 +54,36 @@ describe("DataGrid", () => {
         columns={COLUMNS}
         getRowKey={(r) => r.id}
         paginated={false}
+        filterMode="simple"
         allowMultiColumnSorting
       />,
     );
 
     const latencyBtn = screen.getByRole("button", { name: /Latency/i });
     fireEvent.click(latencyBtn);
-    let bodyRows = screen.getAllByRole("row").slice(2); // skip header + filter row
+    let bodyRows = screen.getAllByRole("row").slice(1); // skip header row
     expect(within(bodyRows[0]).getByText("Edge Beta")).toBeInTheDocument();
 
     fireEvent.click(latencyBtn);
-    bodyRows = screen.getAllByRole("row").slice(2);
+    bodyRows = screen.getAllByRole("row").slice(1);
     expect(within(bodyRows[0]).getByText("Edge Gamma")).toBeInTheDocument();
 
     // Add secondary sort on Region
-    fireEvent.click(screen.getByRole("button", { name: /Region/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Region$/i }));
     expect(screen.getByText("1")).toBeInTheDocument();
     expect(screen.getByText("2")).toBeInTheDocument();
   });
 
-  it("filters via global search and per-column filter inputs", () => {
-    render(
-      <DataGrid rows={ROWS} columns={COLUMNS} getRowKey={(r) => r.id} searchable paginated={false} />,
+  it("filters via header popup filter inputs without rendering a filter row or buried search bar", () => {
+    const { container } = render(
+      <DataGrid rows={ROWS} columns={COLUMNS} getRowKey={(r) => r.id} paginated={false} filterMode="simple" />,
     );
 
-    fireEvent.change(screen.getByLabelText("Filter rows…"), { target: { value: "ap-south" } });
-    expect(screen.getByText("Edge Delta")).toBeInTheDocument();
-    expect(screen.queryByText("Edge Alpha")).not.toBeInTheDocument();
+    expect(container.querySelector(".dx-datagrid__filter-row")).not.toBeInTheDocument();
+    expect(container.querySelector(".dx-search-field")).not.toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText("Filter rows…"), { target: { value: "" } });
-    fireEvent.change(screen.getByLabelText("Filter Region"), { target: { value: "eu-central" } });
+    fireEvent.click(screen.getByRole("button", { name: "Filter Region" }));
+    fireEvent.change(screen.getByLabelText("Filter Region input"), { target: { value: "eu-central" } });
     expect(screen.getByText("Edge Beta")).toBeInTheDocument();
     expect(screen.queryByText("Edge Delta")).not.toBeInTheDocument();
   });
@@ -189,7 +189,7 @@ describe("DataGrid", () => {
       />,
     );
 
-    const nameHeader = screen.getByRole("button", { name: /Name/i }).closest("th")!;
+    const nameHeader = screen.getByRole("button", { name: /^Name$/i }).closest("th")!;
     expect(nameHeader.className).toContain("dx-datagrid__cell--pinned-left");
     expect(nameHeader.className).toContain("dx-datagrid__cell--pinned-left-edge");
     expect(nameHeader.style.insetInlineStart).toBe("36px");
@@ -217,14 +217,15 @@ describe("DataGrid", () => {
         rows={ROWS}
         columns={COLUMNS}
         getRowKey={(r) => r.id}
-        searchable
+        filterMode="simple"
         exportable
         onExportCsv={onExportCsv}
         pageSize={2}
       />,
     );
 
-    fireEvent.change(screen.getByLabelText("Filter rows…"), { target: { value: "us-east" } });
+    fireEvent.click(screen.getByRole("button", { name: "Filter Region" }));
+    fireEvent.change(screen.getByLabelText("Filter Region input"), { target: { value: "us-east" } });
     fireEvent.click(screen.getByRole("button", { name: /Export CSV/i }));
     expect(onExportCsv).toHaveBeenCalledTimes(1);
     const [csv, exportedRows] = onExportCsv.mock.calls[0];
@@ -254,7 +255,7 @@ describe("DataGrid", () => {
       },
     ];
 
-    render(
+    const { container } = render(
       <DataGrid
         rows={ROWS}
         columns={bandedCols}
@@ -267,6 +268,7 @@ describe("DataGrid", () => {
       />,
     );
 
+    expect(container.querySelector(".dx-datagrid__filter-row")).not.toBeInTheDocument();
     expect(screen.getByText("Metrics").closest("th")).toHaveAttribute("colspan", "2");
     expect(screen.getByText("Name").closest("th")?.className).toContain("dx-datagrid__cell--pinned-left");
 
@@ -319,5 +321,211 @@ describe("DataGrid", () => {
     expect(screen.getByRole("group", { name: "Filter options for Region" })).toBeInTheDocument();
     fireEvent.pointerDown(document.body);
     expect(screen.queryByRole("group", { name: "Filter options for Region" })).not.toBeInTheDocument();
+  });
+
+  it("includes active pageSize in Pager pageSizeOptions even when omitted from defaults", () => {
+    render(
+      <DataGrid
+        rows={ROWS}
+        columns={COLUMNS}
+        getRowKey={(r) => r.id}
+        pageSize={2}
+      />,
+    );
+
+    const select = screen.getByLabelText("Rows") as HTMLSelectElement;
+    const values = Array.from(select.options).map((o) => o.value);
+    expect(values).toEqual(["2", "10", "25", "50"]);
+    expect(select.value).toBe("2");
+  });
+
+  it("displays visible count, supports Show all, and dismisses column picker on Escape and outside click", () => {
+    render(
+      <DataGrid
+        rows={ROWS}
+        columns={COLUMNS}
+        getRowKey={(r) => r.id}
+        paginated={false}
+        allowColumnPicking
+      />,
+    );
+
+    const trigger = screen.getByRole("button", { name: /Columns \(3\/3\)/i });
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Region" }));
+    expect(screen.getByRole("button", { name: /Columns \(2\/3\)/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Show all" }));
+    expect(screen.getByRole("button", { name: /Columns \(3\/3\)/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("group", { name: "Columns" })).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+
+    fireEvent.click(trigger);
+    expect(screen.getByRole("group", { name: "Columns" })).toBeInTheDocument();
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("group", { name: "Columns" })).not.toBeInTheDocument();
+  });
+
+  it("invokes onColumnResize when resizing via keyboard", () => {
+    const onColumnResize = vi.fn();
+    render(
+      <DataGrid
+        rows={ROWS}
+        columns={COLUMNS}
+        getRowKey={(r) => r.id}
+        paginated={false}
+        allowColumnResize
+        onColumnResize={onColumnResize}
+      />,
+    );
+
+    const separator = screen.getByRole("separator", { name: "Resize Name column" });
+    fireEvent.keyDown(separator, { key: "ArrowRight" });
+    expect(onColumnResize).toHaveBeenCalledWith("name", 172);
+  });
+
+  it("supports filterMode='advanced' without a second filter row, evaluating operators, logic, Clear/Apply, and Escape", () => {
+    const cols: DataGridColumn<ServerRow>[] = [
+      { key: "name", header: "Name", sortable: true, filterable: true, render: (r) => r.name },
+      { key: "region", header: "Region", sortable: true, filterable: true, render: (r) => r.region },
+      {
+        key: "latency",
+        header: "Latency",
+        sortable: true,
+        filterable: true,
+        render: (r) => `${r.latency} ms`,
+      },
+      { key: "note", header: "Note", filterable: true, render: (r) => r.note ?? "" },
+    ];
+    const rowsWithEmpty: ServerRow[] = [
+      ...ROWS,
+      { id: "s5", name: "Edge Epsilon", region: "eu-west", latency: 120, note: "" },
+    ];
+
+    const { container } = render(
+      <DataGrid
+        rows={rowsWithEmpty}
+        columns={cols}
+        getRowKey={(r) => r.id}
+        paginated={false}
+        filterMode="advanced"
+      />,
+    );
+
+    // No second filter row
+    expect(container.querySelector(".dx-datagrid__filter-row")).not.toBeInTheDocument();
+
+    // Open Latency popover and filter > 40
+    const latencyTrigger = screen.getByRole("button", { name: "Filter Latency" });
+    fireEvent.click(latencyTrigger);
+    expect(screen.getByRole("dialog", { name: "Filter Latency" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Operator 1 for Latency"), { target: { value: "gt" } });
+    fireEvent.change(screen.getByLabelText("Value 1 for Latency"), { target: { value: "40" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+
+    expect(screen.getByText("Edge Alpha")).toBeInTheDocument(); // 42
+    expect(screen.getByText("Edge Gamma")).toBeInTheDocument(); // 95
+    expect(screen.getByText("Edge Epsilon")).toBeInTheDocument(); // 120
+    expect(screen.queryByText("Edge Beta")).not.toBeInTheDocument(); // 18
+    expect(screen.queryByText("Edge Delta")).not.toBeInTheDocument(); // 31
+
+    // Two-condition OR on Latency: < 20 OR > 100
+    fireEvent.click(latencyTrigger);
+    fireEvent.change(screen.getByLabelText("Operator 1 for Latency"), { target: { value: "lt" } });
+    fireEvent.change(screen.getByLabelText("Value 1 for Latency"), { target: { value: "20" } });
+    fireEvent.change(screen.getByLabelText("Logical operator for Latency"), { target: { value: "or" } });
+    fireEvent.change(screen.getByLabelText("Operator 2 for Latency"), { target: { value: "gt" } });
+    fireEvent.change(screen.getByLabelText("Value 2 for Latency"), { target: { value: "100" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+
+    expect(screen.getByText("Edge Beta")).toBeInTheDocument(); // 18
+    expect(screen.getByText("Edge Epsilon")).toBeInTheDocument(); // 120
+    expect(screen.queryByText("Edge Alpha")).not.toBeInTheDocument();
+
+    // Clear resets rows
+    fireEvent.click(latencyTrigger);
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.getByText("Edge Alpha")).toBeInTheDocument();
+    expect(screen.getByText("Edge Delta")).toBeInTheDocument();
+
+    // isEmpty on Note
+    const noteTrigger = screen.getByRole("button", { name: "Filter Note" });
+    fireEvent.click(noteTrigger);
+    fireEvent.change(screen.getByLabelText("Operator 1 for Note"), { target: { value: "isEmpty" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    expect(screen.getByText("Edge Epsilon")).toBeInTheDocument();
+    expect(screen.queryByText("Edge Alpha")).not.toBeInTheDocument();
+
+    // Escape closes popover and returns focus
+    fireEvent.click(noteTrigger);
+    expect(screen.getByRole("dialog", { name: "Filter Note" })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Filter Note" })).not.toBeInTheDocument();
+    expect(noteTrigger).toHaveFocus();
+  });
+
+  it("renders themed CheckBox selection controls and toggles scroll-edge classes on horizontal scroll", () => {
+    const { container } = render(
+      <DataGrid
+        rows={ROWS}
+        columns={COLUMNS}
+        getRowKey={(r) => r.id}
+        paginated={false}
+        selectionMode="multiple"
+        striped
+      />,
+    );
+
+    const selectAll = screen.getByLabelText("Select all visible rows");
+    expect(selectAll.className).toContain("dx-checkbox__input");
+    const rowCheck = screen.getByLabelText("Select row s1");
+    expect(rowCheck.className).toContain("dx-checkbox__input");
+
+    const grid = container.querySelector(".dx-datagrid")!;
+    const scrollWrap = container.querySelector(".dx-table-wrap")!;
+    Object.defineProperty(scrollWrap, "scrollWidth", { value: 900, configurable: true });
+    Object.defineProperty(scrollWrap, "clientWidth", { value: 500, configurable: true });
+    Object.defineProperty(scrollWrap, "scrollLeft", { value: 120, configurable: true });
+
+    fireEvent.scroll(scrollWrap);
+    expect(grid.className).toContain("dx-datagrid--scrolled-left");
+    expect(grid.className).toContain("dx-datagrid--scrolled-right");
+  });
+
+  it("supports remote data binding via totalCount and onLoadData without client-side slicing", () => {
+    const onLoadData = vi.fn();
+    render(
+      <DataGrid
+        rows={ROWS.slice(0, 2)}
+        columns={COLUMNS}
+        getRowKey={(r) => r.id}
+        totalCount={42}
+        pageSize={2}
+        onLoadData={onLoadData}
+      />,
+    );
+
+    expect(screen.getByText("1–2 of 42")).toBeInTheDocument();
+    expect(screen.getByText("Edge Alpha")).toBeInTheDocument();
+    expect(screen.getByText("Edge Beta")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(onLoadData).toHaveBeenCalledWith(
+      expect.objectContaining({
+        page: 2,
+        pageSize: 2,
+        skip: 2,
+      }),
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Latency/i }));
+    expect(onLoadData).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+        sorts: [{ key: "latency", dir: "asc" }],
+      }),
+    );
   });
 });

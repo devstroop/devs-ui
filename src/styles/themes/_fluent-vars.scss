@@ -1,0 +1,331 @@
+/* @devstroop/dx-ui — Fluent 2 Theme (Light & Dark)
+ * Inspired by Microsoft Fluent 2: crisp 4px controls, layered neutral elevation,
+ * Communication Blue brand ramp, bottom-accent text fields, NavDrawer indicator,
+ * and open Pivot tab strip.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@layer dx.theme {
+  @include theme.light("fluent") {
+
+    /* Neutral surfaces (Fluent 2 Light) */
+    --dx-surface-page: #ffffff;
+    --dx-surface-subtle: #fafafa;
+    --dx-surface-band: #f5f5f5;
+    --dx-surface-card: #ffffff;
+    --dx-surface-hover: #f0f0f0;
+    --dx-surface-active: #e0e0e0;
+
+    /* Typography inks */
+    --dx-ink-primary: #242424;
+    --dx-ink-heading: #141414;
+    --dx-ink-secondary: #424242;
+    --dx-ink-muted: #616161;
+
+    /* Strokes */
+    --dx-border-hairline: #e0e0e0;
+    --dx-border-strong: #d1d1d1;
+
+    /* Brand (Fluent Communication Blue) */
+    --dx-brand: #0f6cbd;
+    --dx-brand-hover: #115ea3;
+    --dx-brand-soft: #ebf3fc;
+    --dx-brand-text: #0f548c;
+    --dx-on-brand: #ffffff;
+
+    /* Status tokens */
+    --dx-info-bg: #ebf3fc;
+    --dx-info-text: #0f548c;
+    --dx-info-dot: #0f6cbd;
+
+    --dx-ok-bg: #f1faf1;
+    --dx-ok-text: #0e700e;
+    --dx-ok-dot: #107c10;
+
+    --dx-warn-bg: #fff9f5;
+    --dx-warn-text: #bc4b09;
+    --dx-warn-dot: #f7630c;
+    --dx-on-warn: #141414;
+
+    --dx-err-bg: #fdf3f4;
+    --dx-err-text: #b10e1c;
+    --dx-err-dot: #c50f1f;
+
+    /* Focus & selection (Fluent 2 crisp bottom-bar focus on inputs, 2px ink ring on controls) */
+    --dx-focus-ring: 2px solid var(--dx-ink-primary);
+    --dx-focus-offset: 1px;
+    --dx-input-focus-outline: 2px solid transparent;
+    --dx-input-focus-offset: 0px;
+    --dx-input-focus-shadow: inset 0 -2px 0 0 var(--dx-brand);
+    --dx-input-focus-shadow-error: inset 0 -2px 0 0 var(--dx-err-dot);
+    --dx-selection-bg: var(--dx-brand-soft);
+    --dx-selection-text: var(--dx-ink-primary);
+
+    /* Typography */
+    --dx-font: "Segoe UI Variable", "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Radius scale */
+    --dx-radius-xs: 2px;
+    --dx-radius-sm: 4px;
+    --dx-radius-md: 6px;
+    --dx-radius-lg: 8px;
+    --dx-radius-xl: 12px;
+    --dx-radius-pill: 9999px;
+
+    /* Fluent Depth Shadows */
+    --dx-shadow-sm: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+    --dx-shadow-card: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+    --dx-shadow-elevated: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+    --dx-shadow-lg: 0 0 8px rgba(0, 0, 0, 0.18), 0 14px 28px rgba(0, 0, 0, 0.22);
+
+    /* Motion (Fluent Accelerate/Decelerate) */
+    --dx-duration-fast: 100ms;
+    --dx-duration-base: 150ms;
+    --dx-duration-slow: 250ms;
+    --dx-ease: cubic-bezier(0.33, 0, 0.67, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --dx-duration-fast: 0ms;
+        --dx-duration-base: 0ms;
+        --dx-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series (12-color Fluent 2) */
+    --dx-series-1: #0f6cbd;
+    --dx-series-2: #107c10;
+    --dx-series-3: #f7630c;
+    --dx-series-4: #c50f1f;
+    --dx-series-5: #616161;
+    --dx-series-6: #5c2e91;
+    --dx-series-7: #008272;
+    --dx-series-8: #c239b3;
+    --dx-series-9: #498205;
+    --dx-series-10: #ca5010;
+    --dx-series-11: #8764b8;
+    --dx-series-12: #0078d4;
+
+    /* Scrollbars */
+    --dx-scrollbar-thumb: rgba(97, 97, 97, 0.35);
+    --dx-scrollbar-thumb-hover: rgba(97, 97, 97, 0.55);
+
+    /* Tier 2 — Fluent 2 Component Tokens */
+    --dx-btn-radius: var(--dx-radius-sm);
+    --dx-btn-padding-x: 12px;
+    --dx-btn-padding-y: 5px;
+    --dx-btn-font-weight: var(--dx-weight-semibold);
+    --dx-btn-shadow: none;
+    --dx-btn-filled-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+    --dx-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.18);
+    --dx-btn-filled-active-shadow: none;
+
+    --dx-input-radius: var(--dx-radius-sm);
+    --dx-input-bg: var(--dx-surface-page);
+    --dx-input-border: var(--dx-border-strong);
+
+    --dx-sidebar-bg: var(--dx-surface-subtle);
+
+    --dx-card-radius: var(--dx-radius-lg);
+    --dx-card-border: var(--dx-border-hairline);
+    --dx-card-shadow: var(--dx-shadow-card);
+    --dx-alert-filled-shadow: var(--dx-shadow-card);
+    --dx-toolbar-filled-shadow: var(--dx-shadow-card);
+
+    --dx-dialog-radius: var(--dx-radius-lg);
+    --dx-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.2), 0 14px 28px rgba(0, 0, 0, 0.24);
+    --dx-dialog-foot-bg: var(--dx-surface-page);
+
+    --dx-tabs-radius: var(--dx-radius-sm);
+    --dx-tab-radius: var(--dx-radius-sm);
+    --dx-tab-active-bg: transparent;
+    --dx-tab-active-color: var(--dx-ink-primary);
+
+    --dx-badge-radius: var(--dx-radius-sm);
+    --dx-chip-radius: var(--dx-radius-pill);
+    --dx-nav-item-radius: var(--dx-radius-sm);
+    --dx-panel-menu-children-border: none;
+
+    --dx-table-head-bg: var(--dx-surface-subtle);
+    --dx-table-head-transform: none;
+
+    --dx-menu-radius: var(--dx-radius-sm);
+    --dx-option-radius: var(--dx-radius-sm);
+  }
+
+  @include theme.dark("fluent") {
+
+    /* Neutral surfaces (Fluent 2 Dark) */
+    --dx-surface-page: #1f1f1f;
+    --dx-surface-subtle: #141414;
+    --dx-surface-band: #292929;
+    --dx-surface-card: #242424;
+    --dx-surface-hover: #2e2e2e;
+    --dx-surface-active: #383838;
+
+    /* Typography inks */
+    --dx-ink-primary: #ffffff;
+    --dx-ink-heading: #ffffff;
+    --dx-ink-secondary: #d6d6d6;
+    --dx-ink-muted: #adadad;
+
+    /* Strokes */
+    --dx-border-hairline: #383838;
+    --dx-border-strong: #525252;
+
+    /* Brand (Fluent Dark Blue) */
+    --dx-brand: #479ef5;
+    --dx-brand-hover: #62abf5;
+    --dx-brand-soft: rgba(71, 158, 245, 0.18);
+    --dx-brand-text: #77b7f7;
+    --dx-on-brand: #141414;
+
+    /* Status tokens */
+    --dx-info-bg: rgba(71, 158, 245, 0.18);
+    --dx-info-text: #77b7f7;
+    --dx-info-dot: #479ef5;
+
+    --dx-ok-bg: rgba(84, 176, 84, 0.16);
+    --dx-ok-text: #9fd89f;
+    --dx-ok-dot: #54b054;
+
+    --dx-warn-bg: rgba(250, 160, 107, 0.16);
+    --dx-warn-text: #fdcfb4;
+    --dx-warn-dot: #faa06b;
+    --dx-on-warn: #141414;
+
+    --dx-err-bg: rgba(220, 98, 109, 0.18);
+    --dx-err-text: #eeacb2;
+    --dx-err-dot: #dc626d;
+
+    --dx-backdrop: rgba(0, 0, 0, 0.64);
+    --dx-shadow-sm: 0 0 2px rgba(0, 0, 0, 0.22), 0 1px 2px rgba(0, 0, 0, 0.26);
+    --dx-shadow-card: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+    --dx-shadow-elevated: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.36);
+    --dx-shadow-lg: 0 0 8px rgba(0, 0, 0, 0.3), 0 14px 28px rgba(0, 0, 0, 0.42);
+    --dx-btn-filled-shadow: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+    --dx-btn-filled-hover-shadow: 0 0 2px rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.36);
+    --dx-btn-filled-active-shadow: none;
+    --dx-dialog-shadow: 0 0 8px rgba(0, 0, 0, 0.32), 0 14px 28px rgba(0, 0, 0, 0.44);
+
+    --dx-series-1: #479ef5;
+    --dx-series-2: #54b054;
+    --dx-series-3: #faa06b;
+    --dx-series-4: #dc626d;
+    --dx-series-5: #adadad;
+    --dx-series-6: #a78bfa;
+    --dx-series-7: #4fd1c5;
+    --dx-series-8: #e879f9;
+    --dx-series-9: #84cc16;
+    --dx-series-10: #fb923c;
+    --dx-series-11: #c4b5fd;
+    --dx-series-12: #38bdf8;
+
+    --dx-scrollbar-thumb: rgba(173, 173, 173, 0.28);
+    --dx-scrollbar-thumb-hover: rgba(173, 173, 173, 0.48);
+
+    --dx-sidebar-bg: var(--dx-surface-subtle);
+  }
+
+
+  /* Fluent 2 signature bottom-border emphasis on inputs */
+  .dx-input,
+  .dx-input-box,
+  .dx-search-field {
+    border-bottom-color: var(--dx-ink-muted);
+
+    &:focus,
+    &:focus-within {
+      border-color: var(--dx-border-strong);
+      border-bottom-color: var(--dx-brand);
+    }
+  }
+
+  /* Fluent 2 default/outlined button subtle bottom bevel */
+  .dx-btn.dx-variant--outlined.dx-tone--base:not(.dx-btn--active) {
+    border-bottom-color: color-mix(in srgb, var(--dx-border-strong) 70%, var(--dx-ink-muted));
+  }
+
+  /* Fluent 2 NavDrawer active item: neutral fill + 3px vertical brand pill indicator */
+  .dx-nav-item--active,
+  .dx-nav-item--active:hover:not(:disabled):not(.dx-panel-menu__item--disabled),
+  .dx-nav-item--active:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
+    position: relative;
+    background: var(--dx-surface-hover);
+    color: var(--dx-ink-primary);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 16px;
+      border-radius: var(--dx-radius-pill);
+      background: var(--dx-brand);
+    }
+  }
+
+  /* Fluent 2 Pivot / TabList: open strip with 3px rounded bottom brand indicator */
+  .dx-tabs {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: var(--dx-space-1);
+
+    &:not(.dx-tabs--left):not(.dx-tabs--right) {
+      border-bottom: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tabs--left {
+      border-inline-end: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tabs--right {
+      border-inline-start: 1px solid var(--dx-border-hairline);
+    }
+  }
+
+  .dx-tab-item--active {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .dx-tab--active {
+    position: relative;
+    background: transparent;
+    color: var(--dx-ink-primary);
+    font-weight: var(--dx-weight-semibold);
+    box-shadow: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: var(--dx-space-2);
+      bottom: 0;
+      height: 3px;
+      border-radius: var(--dx-radius-pill);
+      background: var(--dx-brand);
+    }
+  }
+
+  .dx-tabs--left .dx-tab--active::after,
+  .dx-tabs--right .dx-tab--active::after {
+    inset-inline: auto;
+    inset-block: var(--dx-space-1);
+    width: 3px;
+    height: auto;
+    bottom: auto;
+  }
+
+  .dx-tabs--left .dx-tab--active::after {
+    inset-inline-end: 0;
+  }
+
+  .dx-tabs--right .dx-tab--active::after {
+    inset-inline-start: 0;
+  }
+}

@@ -131,7 +131,7 @@
 
     &__header {
       font-size: var(--dx-text-sm);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-muted);
     }
 
@@ -177,7 +177,7 @@
         color: var(--dx-brand-text);
 
         .dx-tree__label {
-          font-weight: 600;
+          font-weight: var(--dx-weight-semibold);
         }
       }
 
@@ -254,7 +254,7 @@
       color: inherit;
       font-family: var(--dx-font);
       font-size: var(--dx-text-base);
-      font-weight: 400;
+      font-weight: var(--dx-weight-normal);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -345,7 +345,7 @@
 
     &__title {
       font-size: var(--dx-text-base);
-      font-weight: 600;
+      font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
     }
 
@@ -445,7 +445,7 @@
     flex-direction: column;
     gap: 8px;
     font-size: var(--dx-text-base);
-    line-height: 1.6;
+    line-height: var(--dx-leading-relaxed);
     color: var(--dx-ink-primary);
 
     a {

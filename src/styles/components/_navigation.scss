@@ -319,8 +319,11 @@
     &__panel {
       padding: var(--dx-space-4);
       border-radius: var(--dx-radius-md);
-      border: 1px solid var(--dx-border-hairline);
-      background: var(--dx-surface-card);
+
+      &--bordered {
+        border: 1px solid var(--dx-border-hairline);
+        background: var(--dx-surface-card);
+      }
 
       &--fade {
         animation: dx-steps-fade 200ms ease both;
@@ -398,7 +401,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      line-height: 1.2;
+      line-height: var(--dx-leading-tight);
     }
 
     &__name {
@@ -789,7 +792,7 @@
 
       .dx-panel-menu__label {
         font-size: var(--dx-text-xs);
-        line-height: 1.2;
+        line-height: var(--dx-leading-tight);
       }
 
       .dx-panel-menu__trail {
@@ -880,13 +883,13 @@
       background: transparent;
       color: var(--dx-ink-secondary);
       font-size: var(--dx-text-base);
-      font-weight: 400;
+      font-weight: var(--dx-weight-normal);
       text-decoration: none;
 
       &--active {
         background: var(--dx-brand-soft);
         color: var(--dx-brand-text);
-        font-weight: 600;
+        font-weight: var(--dx-weight-semibold);
       }
     }
   }
