@@ -4,7 +4,7 @@
 @layer dx.components {
   .dx-scheduler {
     border: 1px solid var(--dx-scheduler-border);
-    border-radius: var(--dx-radius-md);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-scheduler-bg);
     overflow: hidden;
 
@@ -108,7 +108,7 @@
       min-width: 190px;
       padding: 8px;
       border: 1px solid var(--dx-border-strong);
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-menu-radius);
       background: var(--dx-surface-page);
       box-shadow: var(--dx-shadow-elevated);
       display: flex;
