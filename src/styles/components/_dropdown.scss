@@ -234,8 +234,7 @@
 
     &__panel {
       top: calc(100% + 4px);
-      left: 0;
-      right: 0;
+      inset-inline: 0;
     }
 
     &__header {
@@ -339,7 +338,7 @@
 
     &__clear {
       position: absolute;
-      right: 8px;
+      inset-inline-end: 8px;
       appearance: none;
       border: 0;
       background: transparent;
