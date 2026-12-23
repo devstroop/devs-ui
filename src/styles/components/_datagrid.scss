@@ -620,7 +620,7 @@
     &__filter-popover-logic {
       height: var(--dx-control-sm);
       padding: 0 8px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       color: var(--dx-ink-primary);
@@ -698,7 +698,7 @@
     &__select {
       height: var(--dx-control-sm);
       padding: 0 8px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       color: var(--dx-ink-primary);
@@ -763,7 +763,7 @@
     &__select {
       height: var(--dx-control-md);
       padding: 0 8px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       color: var(--dx-ink-primary);
