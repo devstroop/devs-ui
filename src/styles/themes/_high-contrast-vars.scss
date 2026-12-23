@@ -103,6 +103,17 @@
     --dx-datagrid-border: var(--dx-border-strong);
     --dx-scheduler-border: var(--dx-border-strong);
     --dx-alert-border: var(--dx-border-strong);
+
+    /* Ensure OFF switch track is clearly hollow/outlined vs solid ON track */
+    .dx-switch__track:not(.dx-switch__track--checked) {
+      background: var(--dx-surface-page);
+      border: 2px solid var(--dx-border-strong);
+
+      .dx-switch__thumb {
+        top: 0;
+        background: var(--dx-ink-primary);
+      }
+    }
   }
 
   @include theme.dark("high-contrast") {
