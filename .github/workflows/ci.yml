@@ -76,7 +76,7 @@ jobs:
             "package/dist/reset.css" \
             "package/dist/fonts.css" \
             "package/dist/utilities.css" \
-            "package/dist/themes/devstroop.css" \
+            "package/dist/themes/default.css" \
             "package/dist/themes/wcag.css"
           do
             if ! grep -qx "$required" <<< "$CONTENTS"; then
