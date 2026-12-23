@@ -13,6 +13,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: var(--dx-space-3);
       padding: var(--dx-space-3) var(--dx-space-4);
       border-bottom: 1px solid var(--dx-border-hairline);
@@ -23,12 +24,14 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: var(--dx-space-3);
     }
 
     &__toolbar-actions {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: var(--dx-space-2);
     }
 
@@ -72,6 +75,8 @@
       &:hover {
         text-decoration: underline;
       }
+
+      @include mx.focus-ring;
     }
 
     &__picker-item {
@@ -385,6 +390,7 @@
       border-bottom: 0;
       font-weight: var(--dx-weight-semibold);
       color: var(--dx-ink-primary);
+      white-space: nowrap;
     }
 
     &--compact .dx-table {
@@ -532,6 +538,8 @@
       &:hover {
         text-decoration: underline;
       }
+
+      @include mx.focus-ring;
     }
 
     &__cb-filter-list {
@@ -624,7 +632,9 @@
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       color: var(--dx-ink-primary);
+      font-family: var(--dx-font);
       font-size: var(--dx-text-sm);
+      cursor: pointer;
 
       @include mx.focus-ring;
     }
@@ -676,6 +686,7 @@
     &__nav {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
     }
 
@@ -686,6 +697,7 @@
     &__meta {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
     }
 
@@ -693,21 +705,30 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      line-height: 1;
     }
 
     &__select {
       height: var(--dx-control-sm);
+      margin: 0;
       padding: 0 8px;
       border-radius: var(--dx-input-radius);
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       color: var(--dx-ink-primary);
+      font-family: var(--dx-font);
       font-size: var(--dx-text-sm);
+      line-height: normal;
+      vertical-align: middle;
+      cursor: pointer;
 
       @include mx.focus-ring;
     }
 
     &__summary {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
     }
   }
@@ -767,7 +788,9 @@
       border: 1px solid var(--dx-border-strong);
       background: var(--dx-surface-page);
       color: var(--dx-ink-primary);
+      font-family: var(--dx-font);
       font-size: var(--dx-text-base);
+      cursor: pointer;
 
       @include mx.focus-ring;
     }
