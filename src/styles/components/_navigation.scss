@@ -145,8 +145,8 @@
   .dx-accordion {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
     overflow: hidden;
 
@@ -737,8 +737,8 @@
     gap: 2px;
     padding: var(--dx-space-2);
     background: var(--dx-surface-page);
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
 
     .dx-layout-sidebar & {
       padding: 0;
