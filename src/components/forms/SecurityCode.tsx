@@ -71,7 +71,7 @@ export const SecurityCode = forwardRef<HTMLInputElement, SecurityCodeProps>(func
   return (
     <div
       role="group"
-      aria-label={ariaLabel}
+      aria-label={rest["aria-label"] ?? ariaLabel}
       className={`dx-security-code ${className}`.trim()}
       style={{ ...(resolvedGap ? { gap: resolvedGap } : undefined), ...style }}
       {...rest}

@@ -537,7 +537,7 @@ export function Tree({
     <div
       ref={treeRef}
       role="tree"
-      aria-label={ariaLabel}
+      aria-label={rest["aria-label"] ?? ariaLabel}
       className={`dx-tree ${className}`.trim()}
       style={style}
       {...rest}

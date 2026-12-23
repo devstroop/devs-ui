@@ -1734,7 +1734,7 @@ export function DataGrid<T>({
             ref={tableRef}
             className={tableClasses}
             role={selectionMode !== "none" ? "grid" : undefined}
-            aria-label={ariaLabel}
+            aria-label={rest["aria-label"] ?? ariaLabel}
           >
             <thead>
               {headerMatrix ? (

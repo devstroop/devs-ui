@@ -219,7 +219,7 @@ export function FabMenu({
         disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        aria-label={ariaLabel}
+        aria-label={rest["aria-label"] ?? ariaLabel}
         onClick={(e) => {
           if (disabled) return;
           const next = !isOpen;
