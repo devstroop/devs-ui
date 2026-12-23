@@ -252,8 +252,8 @@
   .dx-fieldset {
     margin: 0;
     padding: 16px;
-    border: 1px solid var(--dx-border-hairline);
-    border-radius: var(--dx-radius-md);
+    border: 1px solid var(--dx-card-border);
+    border-radius: var(--dx-card-radius);
     background: var(--dx-surface-card);
 
     &__legend {
@@ -421,8 +421,8 @@
       flex-direction: column;
       gap: 2px;
       padding: 4px;
-      border: 1px solid var(--dx-border-hairline);
-      border-radius: var(--dx-radius-sm);
+      border: 1px solid var(--dx-card-border);
+      border-radius: var(--dx-menu-radius);
       background: var(--dx-surface-page);
     }
 

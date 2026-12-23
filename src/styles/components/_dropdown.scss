@@ -123,9 +123,10 @@
       }
 
       &:focus-within {
-        outline: var(--dx-focus-ring);
-        outline-offset: var(--dx-focus-offset);
+        outline: var(--dx-input-focus-outline);
+        outline-offset: var(--dx-input-focus-offset);
         border-color: var(--dx-brand);
+        box-shadow: var(--dx-input-focus-shadow);
       }
     }
 
@@ -505,7 +506,7 @@
 
     &__page-size {
       border: 1px solid var(--dx-input-border);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-input-bg);
       color: var(--dx-ink-primary);
       font-size: var(--dx-text-xs);
