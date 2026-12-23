@@ -831,7 +831,7 @@
       }
 
       /* Level 3+ nested items */
-      .dx-panel-menu__children .dx-nav-item:not(.dx-nav-item--active) {
+      .dx-panel-menu__children .dx-nav-item:not(.dx-nav-item--active):not(:hover) {
         color: var(--dx-ink-secondary);
       }
     }
