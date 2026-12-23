@@ -100,6 +100,7 @@ export function Steps({
   const [internalIndex, setInternalIndex] = useState(defaultIndex);
   const current = activeIndex ?? internalIndex;
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
+  const [hasNavigated, setHasNavigated] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState<number>(current);
 
   const prevCurrentRef = useRef(current);
@@ -109,6 +110,7 @@ export function Steps({
   useEffect(() => {
     if (prevCurrentRef.current !== current) {
       setDirection(current >= prevCurrentRef.current ? "forward" : "backward");
+      setHasNavigated(true);
       prevCurrentRef.current = current;
       setFocusedIndex(current);
     }
@@ -130,6 +132,7 @@ export function Steps({
 
   const commitGoTo = (idx: number) => {
     setDirection(idx >= current ? "forward" : "backward");
+    setHasNavigated(true);
     prevCurrentRef.current = idx;
     setFocusedIndex(idx);
     if (activeIndex === undefined) setInternalIndex(idx);
@@ -259,6 +262,7 @@ export function Steps({
   const panelClasses = [
     "dx-steps__panel",
     bordered ? "dx-steps__panel--bordered" : "",
+    !hasNavigated ? "dx-steps__panel--initial" : "",
     transition === "fade" ? "dx-steps__panel--fade" : "",
     transition === "slide"
       ? direction === "forward"
@@ -338,7 +342,10 @@ export function Steps({
         })}
       </ol>
 
-      {currentStep?.content !== undefined ? (
+      {currentStep?.content !== undefined &&
+      currentStep.content !== null &&
+      currentStep.content !== false &&
+      currentStep.content !== "" ? (
         <div
           key={transition !== "none" ? currentStep.id : undefined}
           className={panelClasses}
