@@ -523,7 +523,7 @@
       height: 26px;
       padding: 0 4px;
       border: 1px solid var(--dx-input-border);
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       background: var(--dx-input-bg);
       color: var(--dx-ink-primary);
       font-family: var(--dx-font);
@@ -731,7 +731,7 @@
       font-size: var(--dx-text-xs);
       font-weight: var(--dx-weight-semibold);
       padding: 4px 8px;
-      border-radius: var(--dx-radius-sm);
+      border-radius: var(--dx-input-radius);
       cursor: pointer;
       transition: var(--dx-transition-colors);
 
