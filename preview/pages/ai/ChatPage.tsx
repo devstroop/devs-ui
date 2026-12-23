@@ -338,7 +338,7 @@ export function ChatPage() {
                   messages={agentMessages}
                   renderToolCall={renderGenerativeToolCall}
                   readOnly
-                  maxHeight={420}
+                  maxHeight={640}
                   renderMessageFooter={(msg) =>
                     msg.role === "assistant" ? <span>Latency 1.2s · 412 tokens</span> : null
                   }
