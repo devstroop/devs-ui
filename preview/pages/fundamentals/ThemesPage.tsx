@@ -61,6 +61,11 @@ const THEME_META: Record<string, ThemeMeta> = {
     description: "Enterprise data-dense palette inspired by Ant Design v5 with crisp hairlines and blue focus halos.",
     stylesheet: "@devstroop/dx-ui/dist/themes/antd.css",
   },
+  geist: {
+    id: "geist",
+    description: "Monochrome modern-web aesthetic inspired by Vercel Geist with razor-sharp hairlines.",
+    stylesheet: "@devstroop/dx-ui/dist/themes/geist.css",
+  },
 };
 
 function copyToken(value: string, onAction: (msg: string) => void) {

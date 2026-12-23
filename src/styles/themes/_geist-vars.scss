@@ -1,0 +1,302 @@
+/* @devstroop/dx-ui — Vercel Geist Theme (Light & Dark)
+ * Monochrome modern-web aesthetic: stark black-on-white / white-on-black primary
+ * actions, razor-sharp hairlines, near-zero elevation, and crisp 6px/8px geometry.
+ */
+
+@use "../layers";
+@use "../mixins/theme" as theme;
+
+@layer dx.theme {
+  @include theme.light("geist") {
+
+    /* Geist Light surfaces */
+    --dx-surface-page: #ffffff;
+    --dx-surface-subtle: #fafafa;
+    --dx-surface-band: #f5f5f5;
+    --dx-surface-card: #ffffff;
+    --dx-surface-hover: #f2f2f2;
+    --dx-surface-active: #ebebeb;
+
+    /* Typography inks */
+    --dx-ink-primary: #171717;
+    --dx-ink-heading: #000000;
+    --dx-ink-secondary: #525252;
+    --dx-ink-muted: #666666;
+
+    /* Hairline borders */
+    --dx-border-hairline: #ebebeb;
+    --dx-border-strong: #d4d4d4;
+
+    /* Monochrome Brand (Black on White) */
+    --dx-brand: #171717;
+    --dx-brand-hover: #383838;
+    --dx-brand-soft: #f2f2f2;
+    --dx-brand-text: #171717;
+    --dx-on-brand: #ffffff;
+
+    /* Status tokens (Geist 10-step semantic tones) */
+    --dx-info-bg: #ebf5ff;
+    --dx-info-text: #0068d6;
+    --dx-info-dot: #0070f3;
+
+    --dx-ok-bg: #ebfaef;
+    --dx-ok-text: #297a3a;
+    --dx-ok-dot: #297a3a;
+
+    --dx-warn-bg: #fff6e0;
+    --dx-warn-text: #a35200;
+    --dx-warn-dot: #d97706;
+    --dx-on-warn: #171717;
+
+    --dx-err-bg: #ffebeb;
+    --dx-err-text: #cb2a2f;
+    --dx-err-dot: #e5484d;
+
+    /* Focus & selection */
+    --dx-focus-ring: 2px solid var(--dx-brand);
+    --dx-focus-offset: 2px;
+    --dx-input-focus-outline: 2px solid transparent;
+    --dx-input-focus-offset: 0px;
+    --dx-input-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--dx-brand) 16%, transparent);
+    --dx-input-focus-shadow-error: 0 0 0 3px color-mix(in srgb, var(--dx-err-dot) 22%, transparent);
+    --dx-selection-bg: #79ffe1;
+    --dx-selection-text: #000000;
+
+    /* Typography */
+    --dx-font: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --dx-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Radius scale */
+    --dx-radius-xs: 4px;
+    --dx-radius-sm: 6px;
+    --dx-radius-md: 8px;
+    --dx-radius-lg: 10px;
+    --dx-radius-xl: 12px;
+    --dx-radius-pill: 9999px;
+
+    /* Near-zero elevation (hairline-first) */
+    --dx-shadow-sm: none;
+    --dx-shadow-card: none;
+    --dx-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --dx-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+
+    /* Snappy motion */
+    --dx-duration-fast: 100ms;
+    --dx-duration-base: 150ms;
+    --dx-duration-slow: 220ms;
+    --dx-ease: cubic-bezier(0.2, 0, 0, 1);
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        --dx-duration-fast: 0ms;
+        --dx-duration-base: 0ms;
+        --dx-duration-slow: 0ms;
+      }
+    }
+
+    /* Data visualization series (12-color Geist) */
+    --dx-series-1: #0070f3;
+    --dx-series-2: #46a758;
+    --dx-series-3: #d97706;
+    --dx-series-4: #e5484d;
+    --dx-series-5: #666666;
+    --dx-series-6: #7928ca;
+    --dx-series-7: #06b6d4;
+    --dx-series-8: #ec4899;
+    --dx-series-9: #65a30d;
+    --dx-series-10: #f97316;
+    --dx-series-11: #8b5cf6;
+    --dx-series-12: #171717;
+
+    /* Scrollbars */
+    --dx-scrollbar-thumb: rgba(102, 102, 102, 0.28);
+    --dx-scrollbar-thumb-hover: rgba(102, 102, 102, 0.48);
+
+    /* Tier 2 — Geist Component Tokens */
+    --dx-btn-radius: var(--dx-radius-sm);
+    --dx-btn-padding-x: 12px;
+    --dx-btn-padding-y: 6px;
+    --dx-btn-font-weight: var(--dx-weight-medium);
+    --dx-btn-shadow: none;
+    --dx-btn-filled-shadow: none;
+    --dx-btn-filled-hover-shadow: none;
+    --dx-btn-filled-active-shadow: none;
+
+    --dx-input-radius: var(--dx-radius-sm);
+    --dx-input-bg: var(--dx-surface-page);
+    --dx-input-border: var(--dx-border-strong);
+
+    --dx-header-bg: var(--dx-surface-page);
+    --dx-sidebar-bg: var(--dx-surface-subtle);
+
+    --dx-card-radius: var(--dx-radius-md);
+    --dx-card-border: var(--dx-border-hairline);
+    --dx-card-shadow: none;
+    --dx-alert-filled-shadow: none;
+    --dx-toolbar-filled-shadow: none;
+
+    --dx-dialog-radius: var(--dx-radius-xl);
+    --dx-dialog-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+    --dx-dialog-foot-bg: var(--dx-surface-subtle);
+
+    --dx-tabs-radius: 0;
+    --dx-tab-radius: var(--dx-radius-sm);
+    --dx-tab-active-bg: transparent;
+    --dx-tab-active-color: var(--dx-ink-primary);
+
+    --dx-badge-radius: var(--dx-radius-pill);
+    --dx-chip-radius: var(--dx-radius-pill);
+    --dx-nav-item-radius: var(--dx-radius-sm);
+    --dx-panel-menu-children-border: none;
+
+    --dx-table-head-bg: var(--dx-surface-subtle);
+    --dx-table-head-transform: none;
+
+    --dx-menu-radius: var(--dx-radius-md);
+    --dx-option-radius: var(--dx-radius-xs);
+  }
+
+  @include theme.dark("geist") {
+
+    /* Geist Dark surfaces (pure black canvas + layered near-black) */
+    --dx-surface-page: #000000;
+    --dx-surface-subtle: #0a0a0a;
+    --dx-surface-band: #111111;
+    --dx-surface-card: #0a0a0a;
+    --dx-surface-hover: #1a1a1a;
+    --dx-surface-active: #242424;
+
+    /* Typography inks */
+    --dx-ink-primary: #ededed;
+    --dx-ink-heading: #ffffff;
+    --dx-ink-secondary: #a1a1a1;
+    --dx-ink-muted: #888888;
+
+    /* Hairline borders */
+    --dx-border-hairline: #262626;
+    --dx-border-strong: #3d3d3d;
+
+    /* Monochrome Brand (White on Black) */
+    --dx-brand: #ededed;
+    --dx-brand-hover: #cccccc;
+    --dx-brand-soft: #1f1f1f;
+    --dx-brand-text: #ffffff;
+    --dx-on-brand: #000000;
+
+    /* Status tokens */
+    --dx-info-bg: rgba(82, 168, 255, 0.15);
+    --dx-info-text: #52a8ff;
+    --dx-info-dot: #0070f3;
+
+    --dx-ok-bg: rgba(98, 192, 115, 0.15);
+    --dx-ok-text: #62c073;
+    --dx-ok-dot: #46a758;
+
+    --dx-warn-bg: rgba(255, 178, 36, 0.15);
+    --dx-warn-text: #f1a10d;
+    --dx-warn-dot: #ffb224;
+    --dx-on-warn: #0a0a0a;
+
+    --dx-err-bg: rgba(255, 97, 102, 0.15);
+    --dx-err-text: #ff6166;
+    --dx-err-dot: #e5484d;
+
+    --dx-selection-bg: #f81ce5;
+    --dx-selection-text: #000000;
+
+    --dx-backdrop: rgba(0, 0, 0, 0.78);
+    --dx-shadow-sm: none;
+    --dx-shadow-card: none;
+    --dx-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.65);
+    --dx-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.78);
+    --dx-btn-filled-shadow: none;
+    --dx-btn-filled-hover-shadow: none;
+    --dx-btn-filled-active-shadow: none;
+    --dx-dialog-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
+
+    --dx-header-bg: var(--dx-surface-page);
+    --dx-sidebar-bg: var(--dx-surface-subtle);
+
+    --dx-series-1: #52a8ff;
+    --dx-series-2: #62c073;
+    --dx-series-3: #ffb224;
+    --dx-series-4: #ff6166;
+    --dx-series-5: #a1a1a1;
+    --dx-series-6: #bf7af0;
+    --dx-series-7: #22d3ee;
+    --dx-series-8: #f472b6;
+    --dx-series-9: #a3e635;
+    --dx-series-10: #fb923c;
+    --dx-series-11: #a78bfa;
+    --dx-series-12: #ededed;
+
+    --dx-scrollbar-thumb: rgba(161, 161, 161, 0.25);
+    --dx-scrollbar-thumb-hover: rgba(161, 161, 161, 0.45);
+  }
+
+  /* Geist open flat tabs with sharp monochrome bottom indicator */
+  .dx-tabs {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: var(--dx-space-2);
+
+    &:not(.dx-tabs--left):not(.dx-tabs--right) {
+      border-bottom: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tabs--left {
+      border-inline-end: 1px solid var(--dx-border-hairline);
+    }
+
+    &.dx-tabs--right {
+      border-inline-start: 1px solid var(--dx-border-hairline);
+    }
+  }
+
+  .dx-tab-item--active {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .dx-tab--active {
+    position: relative;
+    background: transparent;
+    color: var(--dx-ink-primary);
+    font-weight: var(--dx-weight-medium);
+    box-shadow: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--dx-brand);
+    }
+  }
+
+  .dx-tabs--left .dx-tab--active::after,
+  .dx-tabs--right .dx-tab--active::after {
+    inset-inline: auto;
+    inset-block: var(--dx-space-1);
+    width: 2px;
+    height: auto;
+  }
+
+  .dx-tabs--left .dx-tab--active::after {
+    inset-inline-end: 0;
+  }
+
+  .dx-tabs--right .dx-tab--active::after {
+    inset-inline-start: 0;
+  }
+
+  .dx-nav-item--active,
+  .dx-nav-item--active:hover:not(:disabled):not(.dx-panel-menu__item--disabled),
+  .dx-nav-item--active:active:not(:disabled):not(.dx-panel-menu__item--disabled) {
+    background: var(--dx-surface-hover);
+    color: var(--dx-ink-primary);
+    font-weight: var(--dx-weight-medium);
+  }
+}
