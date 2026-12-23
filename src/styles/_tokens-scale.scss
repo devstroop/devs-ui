@@ -35,16 +35,13 @@
     --dx-button-group-gap: 1px;
     --dx-sidebar-width: 240px;
 
-    /* Layout chrome defaults (overridable per theme) */
+    /* Layout chrome geometry (overridable per theme) */
     --dx-header-min-height: 52px;
+    --dx-shell-header-min-height: 60px;
     --dx-header-padding-x: var(--dx-space-4);
-    --dx-header-border: 1px solid var(--dx-border-hairline);
     --dx-body-padding: var(--dx-space-6);
     --dx-footer-padding-y: var(--dx-space-3);
     --dx-footer-padding-x: var(--dx-space-4);
-    --dx-sidebar-border: 1px solid var(--dx-border-hairline);
-    --dx-sidebar-header-border: 1px solid var(--dx-border-hairline);
-    --dx-sidebar-footer-border: 1px solid var(--dx-border-hairline);
 
     /* Radius scale defaults (overridable per theme) */
     --dx-radius-xs: 4px;
