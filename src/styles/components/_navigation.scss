@@ -317,24 +317,29 @@
     }
 
     &__panel {
+      --_dx-slide-dir: 1;
       padding: var(--dx-space-4);
-      border-radius: var(--dx-radius-md);
+      border-radius: var(--dx-card-radius);
+
+      [dir="rtl"] & {
+        --_dx-slide-dir: -1;
+      }
 
       &--bordered {
-        border: 1px solid var(--dx-border-hairline);
+        border: 1px solid var(--dx-card-border);
         background: var(--dx-surface-card);
       }
 
       &--fade {
-        animation: dx-steps-fade 200ms ease both;
+        animation: dx-steps-fade var(--dx-duration-base) var(--dx-ease) both;
       }
 
       &--slide-forward {
-        animation: dx-steps-slide-forward 200ms ease both;
+        animation: dx-steps-slide-forward var(--dx-duration-base) var(--dx-ease) both;
       }
 
       &--slide-backward {
-        animation: dx-steps-slide-backward 200ms ease both;
+        animation: dx-steps-slide-backward var(--dx-duration-base) var(--dx-ease) both;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -366,7 +371,7 @@
   @keyframes dx-steps-slide-forward {
     from {
       opacity: 0;
-      transform: translateX(16px);
+      transform: translateX(calc(16px * var(--_dx-slide-dir, 1)));
     }
 
     to {
@@ -378,7 +383,7 @@
   @keyframes dx-steps-slide-backward {
     from {
       opacity: 0;
-      transform: translateX(-16px);
+      transform: translateX(calc(-16px * var(--_dx-slide-dir, 1)));
     }
 
     to {
@@ -393,7 +398,8 @@
     display: inline-block;
 
     &__trigger {
-      padding: 4px 10px 4px 6px;
+      padding-block: 4px;
+      padding-inline: 6px 10px;
       gap: var(--dx-space-2);
     }
 
