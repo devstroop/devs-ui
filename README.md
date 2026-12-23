@@ -48,11 +48,19 @@ export function App() {
 `@devstroop/dx-ui` exports zero-dependency runtime helpers for color mode (`"light" | "dark" | "system"`), WCAG contrast (`"normal" | "high"`), and text direction (`"ltr" | "rtl"`):
 
 ```tsx
+import { useEffect } from "react";
 import { setContrast, setDirection, useColorMode } from "@devstroop/dx-ui";
 
-const { mode, resolvedMode, setMode, toggle } = useColorMode(); // syncs data-theme & prefers-color-scheme
-setContrast("high");                                            // activates wcag.css AAA overlay
-setDirection("rtl");                                            // switches document dir for logical CSS
+function ThemeControls() {
+  const { mode, resolvedMode, setMode, toggle } = useColorMode(); // syncs data-theme & prefers-color-scheme
+
+  useEffect(() => {
+    setContrast("high");   // activates wcag.css AAA overlay
+    setDirection("rtl");    // switches document dir for logical CSS
+  }, []);
+
+  return (/* ... */);
+}
 ```
 
 ## Scripts

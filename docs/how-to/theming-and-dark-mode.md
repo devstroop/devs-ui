@@ -65,7 +65,7 @@ export function ThemeToggle() {
   );
 }
 
-// Optional WCAG AAA overlay & RTL switching:
+// Optional WCAG AAA overlay & RTL switching (run inside an effect or event handler):
 setContrast("high"); // sets data-contrast="high" (pairs with @devstroop/dx-ui/themes/wcag.css)
 setDirection("rtl"); // sets dir="rtl" on documentElement
 ```
