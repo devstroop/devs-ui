@@ -380,6 +380,14 @@
       }
     }
 
+    &__opposite {
+      font-size: var(--dx-text-xs);
+      font-family: var(--dx-mono);
+      color: var(--dx-ink-muted);
+      padding-top: 3px;
+      min-width: 0;
+    }
+
     &--align-alternate {
       .dx-timeline__item {
         grid-template-columns: 1fr 24px 1fr;
@@ -396,10 +404,27 @@
         text-align: end;
       }
 
+      .dx-timeline__item--start .dx-timeline__header {
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+      }
+
+      .dx-timeline__item--start .dx-timeline__opposite {
+        grid-column: 3;
+        grid-row: 1;
+        text-align: start;
+      }
+
       .dx-timeline__item--end .dx-timeline__body {
         grid-column: 3;
         grid-row: 1;
         text-align: start;
+      }
+
+      .dx-timeline__item--end .dx-timeline__opposite {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: end;
       }
     }
 
