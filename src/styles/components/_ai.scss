@@ -182,6 +182,9 @@
       cursor: pointer;
       font-weight: var(--dx-weight-medium);
       user-select: none;
+      border-radius: var(--dx-radius-xs);
+
+      @include mx.focus-ring;
     }
 
     &__reasoning-body {
@@ -463,6 +466,7 @@
 
     &__input {
       flex: 1;
+      min-width: 0;
     }
 
     &--compact {
@@ -586,6 +590,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 6px 10px;
       border-top: 1px solid var(--dx-border-hairline);
@@ -595,12 +600,22 @@
     &__footer-left {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
     &__model {
       height: var(--dx-control-sm);
+      padding: 0 8px;
+      border-radius: var(--dx-input-radius);
+      border: 1px solid var(--dx-border-strong);
+      background: var(--dx-surface-page);
+      color: var(--dx-ink-primary);
+      font-family: var(--dx-font);
       font-size: var(--dx-text-sm);
+      cursor: pointer;
+
+      @include mx.focus-ring;
     }
 
     &__output {
