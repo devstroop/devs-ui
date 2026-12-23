@@ -167,6 +167,8 @@
       &:hover:not(:disabled) {
         color: var(--dx-ink-primary);
       }
+
+      @include mx.focus-ring;
     }
 
     &__value {
@@ -324,12 +326,6 @@
       color: var(--dx-ink-muted);
     }
 
-    &__chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-    }
   }
 
   .dx-autocomplete {
@@ -392,6 +388,8 @@
       &:hover {
         color: var(--dx-ink-primary);
       }
+
+      @include mx.focus-ring;
     }
 
     &__th--sortable {
@@ -415,6 +413,8 @@
       &:hover {
         background: var(--dx-surface-hover);
       }
+
+      @include mx.focus-ring(-1px);
     }
 
     &__align-left {
@@ -509,8 +509,12 @@
       border-radius: var(--dx-input-radius);
       background: var(--dx-input-bg);
       color: var(--dx-ink-primary);
+      font-family: var(--dx-font);
       font-size: var(--dx-text-xs);
       padding: 2px 6px;
+      cursor: pointer;
+
+      @include mx.focus-ring;
     }
   }
 }
