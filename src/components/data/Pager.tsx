@@ -98,7 +98,7 @@ export function Pager({
     pages.push(p);
   }
 
-  const btnSizeClass = size === "md" ? "dx-btn--md" : size === "lg" ? "dx-btn--lg" : "dx-btn--sm";
+  const btnSizeClass = size === "md" ? "" : size === "lg" ? "dx-btn--lg" : "dx-btn--sm";
   const summaryInfo: PagingSummaryInfo = { page: current, totalPages, total, start, end };
 
   const pagerClasses = [
