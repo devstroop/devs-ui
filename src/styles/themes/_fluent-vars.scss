@@ -238,7 +238,7 @@
     &:focus,
     &:focus-within {
       border-color: var(--dx-border-strong);
-      border-bottom-color: var(--dx-brand);
+      border-bottom-color: var(--dx-brand-text);
     }
   }
 
@@ -264,7 +264,7 @@
       width: 3px;
       height: 16px;
       border-radius: var(--dx-radius-pill);
-      background: var(--dx-brand);
+      background: var(--dx-brand-text);
     }
   }
 
@@ -308,7 +308,7 @@
       bottom: 0;
       height: 3px;
       border-radius: var(--dx-radius-pill);
-      background: var(--dx-brand);
+      background: var(--dx-brand-text);
     }
   }
 
