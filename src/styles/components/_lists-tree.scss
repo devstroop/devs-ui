@@ -316,10 +316,10 @@
       }
 
       &--default { background: var(--dx-ink-muted); }
-      &--info { background: var(--dx-brand); }
-      &--ok { background: var(--dx-ok-dot); }
-      &--warn { background: var(--dx-warn-dot); }
-      &--err { background: var(--dx-err-dot); }
+      &--info { background: var(--dx-info); color: var(--dx-on-info); }
+      &--ok { background: var(--dx-success); color: var(--dx-on-success); }
+      &--warn { background: var(--dx-warning); color: var(--dx-on-warning); }
+      &--err { background: var(--dx-danger); color: var(--dx-on-danger); }
     }
 
     &__connector {
