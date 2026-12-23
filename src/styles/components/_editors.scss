@@ -52,7 +52,7 @@
       outline: none;
 
       &:focus-visible {
-        outline: 2px solid var(--dx-brand);
+        outline: var(--dx-focus-ring);
         outline-offset: -2px;
       }
     }
@@ -129,6 +129,11 @@
       line-height: var(--dx-leading-relaxed);
       color: var(--dx-ink-primary);
       outline: none;
+
+      &:focus-visible {
+        outline: var(--dx-focus-ring);
+        outline-offset: -2px;
+      }
     }
 
     &__source {
