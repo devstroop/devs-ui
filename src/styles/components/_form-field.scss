@@ -12,6 +12,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 
     &__control {
       display: flex;
@@ -38,7 +39,9 @@
         }
 
         .dx-input,
-        .dx-textarea {
+        .dx-textarea,
+        .dx-dropdown__trigger,
+        .dx-dropdown__editable {
           border: 0;
           border-radius: 0;
           padding-inline: 0;
@@ -91,7 +94,9 @@
     }
 
     &--filled &__control:not(:has(.dx-form-field__affix)) .dx-input,
-    &--filled &__control:not(:has(.dx-form-field__affix)) .dx-textarea {
+    &--filled &__control:not(:has(.dx-form-field__affix)) .dx-textarea,
+    &--filled &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__trigger,
+    &--filled &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__editable {
       background: var(--dx-surface-band);
       border-color: transparent;
       border-bottom: 1px solid var(--dx-border-strong);
@@ -127,7 +132,9 @@
     }
 
     &--flat &__control:not(:has(.dx-form-field__affix)) .dx-input,
-    &--flat &__control:not(:has(.dx-form-field__affix)) .dx-textarea {
+    &--flat &__control:not(:has(.dx-form-field__affix)) .dx-textarea,
+    &--flat &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__trigger,
+    &--flat &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__editable {
       background: transparent;
       border-color: transparent;
       border-bottom: 1px solid var(--dx-border-hairline);
@@ -151,7 +158,7 @@
         top: 50%;
         transform: translateY(-50%);
         padding: 0 4px;
-        background: var(--dx-surface-card);
+        background: var(--_form-field-label-bg, var(--dx-surface-card));
         color: var(--dx-ink-muted);
         pointer-events: none;
         transition:
@@ -174,7 +181,9 @@
 
     &--error:not(&--filled):not(&--flat) &__control:has(.dx-form-field__affix),
     &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-input,
-    &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-textarea {
+    &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-textarea,
+    &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__trigger,
+    &--error:not(&--filled):not(&--flat) &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__editable {
       border-color: var(--dx-err-dot);
     }
 
@@ -202,8 +211,12 @@
 
     &--filled#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-input,
     &--filled#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-textarea,
+    &--filled#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__trigger,
+    &--filled#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__editable,
     &--flat#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-input,
-    &--flat#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-textarea {
+    &--flat#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-textarea,
+    &--flat#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__trigger,
+    &--flat#{&}--error &__control:not(:has(.dx-form-field__affix)) .dx-dropdown__editable {
       border-color: transparent;
       border-bottom-color: var(--dx-err-dot);
 
