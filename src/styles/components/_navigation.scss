@@ -342,6 +342,10 @@
         animation: dx-steps-slide-backward var(--dx-duration-base) var(--dx-ease) both;
       }
 
+      &--initial {
+        animation: none;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         &--fade,
         &--slide-forward,
