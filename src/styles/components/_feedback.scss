@@ -240,24 +240,23 @@
     }
 
     &--info {
-      background: var(--dx-brand);
-      color: var(--dx-on-brand);
+      background: var(--dx-info);
+      color: var(--dx-on-info);
     }
 
     &--ok {
-      background: var(--dx-ok-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-success);
+      color: var(--dx-on-success);
     }
 
     &--warn {
-      background: var(--dx-warn-bg);
-      color: var(--dx-warn-text);
-      border: 1px solid var(--dx-warn-dot);
+      background: var(--dx-warning);
+      color: var(--dx-on-warning);
     }
 
     &--err {
-      background: var(--dx-err-dot);
-      color: var(--dx-on-brand);
+      background: var(--dx-danger);
+      color: var(--dx-on-danger);
     }
   }
 
